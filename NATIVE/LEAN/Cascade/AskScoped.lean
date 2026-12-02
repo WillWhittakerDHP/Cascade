@@ -28,8 +28,8 @@ asked of the organization generated from a finite classification
 (`askCellScoped_listed`); `unlisted bs` — these candidate bearers are not listed, and every structural
 atom about them is false by construction (`askCellScoped_unlisted`); `cellBlobs` — the question reads
 cells by number; `unclassifiedAlong` — every candidate is listed, but some are in no class of a
-perspective the question reads, so a *no* about them along it says only that the classification puts them
-in none of its classes (`askCellScoped_unclassifiedAlong`).  `listed` is returned only when every
+perspective that the question, the constraints or the definitional laws read, so a *no* about them along
+it says only that the classification puts them in none of its classes (`askCellScoped_unclassifiedAlong`).  `listed` is returned only when every
 candidate bearer is in some class of each perspective read (`askCellScoped_listed_covered`).
 
 In every case the reply is exactly the reply of the unscoped entry (`askScoped_reply`,
@@ -99,8 +99,8 @@ theorem askCellScoped_unlisted {S : Organization.CellGen.Spec} {I : Input} {q : 
   obtain ⟨h1, h2⟩ := hb b hm
   exact ⟨h1, h2, S.unlisted_holds_nowhere h2⟩
 
-/-- **A `listed` marker also says that every candidate bearer is in some class of each perspective the
-question reads.** -/
+/-- **A `listed` marker also says that every candidate bearer is in some class of each perspective that
+the question, the constraints or the definitional laws read.** -/
 theorem askCellScoped_listed_covered {S : Organization.CellGen.Spec} {I : Input} {q : Question}
     (h : (askCellScoped S I q).2 = .listed) :
     ∀ p ∈ S.readPersps I q, ∀ b ∈ I.toA.candBearers, S.inPersp p b = true :=

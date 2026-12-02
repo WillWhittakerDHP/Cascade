@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Partition every library module of the candidate into Book I / Book II / combined, from the compiled
-import graph, and write a TSV.  usage: python3 -I scripts/book_partition.py GRAPH_ALL.tsv OUT.tsv
+import graph, and write a TSV.  usage: python3 -I -B scripts/book_partition.py GRAPH_ALL.tsv OUT.tsv
 Book I = the import closure of `BookI`.  Book II = the closure of `BookII` minus Book I.  Combined = every
 other library module (the executable routes over interpreted organizations, entry points, cases, audit)."""
 import sys
