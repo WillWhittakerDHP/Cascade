@@ -1283,8 +1283,8 @@ asked of the organization generated from a finite classification
 (`askCellScoped_listed`); `unlisted bs` — these candidate bearers are not listed, and every structural
 atom about them is false by construction (`askCellScoped_unlisted`); `cellBlobs` — the question reads
 cells by number; `unclassifiedAlong` — every candidate is listed, but some are in no class of a
-perspective the question reads, so a *no* about them along it says only that the classification puts them
-in none of its classes (`askCellScoped_unclassifiedAlong`).  `listed` is returned only when every
+perspective that the question, the constraints or the definitional laws read, so a *no* about them along
+it says only that the classification puts them in none of its classes (`askCellScoped_unclassifiedAlong`).  `listed` is returned only when every
 candidate bearer is in some class of each perspective read (`askCellScoped_listed_covered`).
 
 In every case the reply is exactly the reply of the unscoped entry (`askScoped_reply`,
@@ -1328,8 +1328,14 @@ number, so the answer speaks of this listing's cells.  The public path that asks
 generated organization and returns the marker beside the unchanged reply is
 `Cascade.askCellScoped` (`Cascade.AskScoped`).  No existence law is added and the record is not closed: an unlisted bearer is
 reported, not classified.  `unclassifiedAlong gs` names listed candidates in no class of a perspective
-the question reads (`cellScope_unclassifiedAlong`); `listed` requires every candidate to be in some class
-of each perspective read (`cellScope_listed_covered`).  A classification decides every membership of a
-listed bearer, so a record that leaves some classes of a perspective open for a bearer is not represented
-by one specification: split the perspective, or supply an interval of suppliers.
+that the question, the constraints or the definitional laws read — every law of the input, called or
+not; the root reads every perspective (`cellScope_unclassifiedAlong`); `listed` requires every candidate
+to be in some class of each perspective read (`cellScope_listed_covered`).  A classification decides
+every membership of a listed bearer, so a record that leaves some classes of a perspective open for a
+bearer is not represented by one specification.  Splitting the perspective so that in each new
+perspective, for every bearer, the record decides every class or places the bearer in none, makes an
+open membership in a perspective read prevent `listed`; it does not preserve which entries were open.
+Moving only one bearer's open classes does not meet this when open sets overlap but differ.  One
+perspective per class, with a class for the decided negatives, also preserves every yes, no and open
+entry.  Where the question is which memberships may hold, supply an interval of suppliers.
 <!-- END GENERATED: moduledoc Organization.CellScope -->

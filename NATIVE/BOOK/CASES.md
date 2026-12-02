@@ -1277,7 +1277,8 @@ refusal with every registered route and its reason — in Part F of `tests/CaseB
 * **Setup.**  A classification with perspectives fuel (gas, electric) and venting (atmospheric) listing bearers `10`
   (gas, atmospheric), `11` (electric) and `12` (no class); the classification also puts the unlisted `13` in gas.
 * **Result.**  "Is it gas?" is *determined no* for `12` and for an unlisted, unclassified `14`, and for the classified but
-  unlisted `13`; the marker says `listed` for `12` and `unlisted` for `13` and `14`.  Listing `13` turns its answer to
+  unlisted `13`; the marker says unclassified along fuel for `12` (`unclassifiedAlong [(0, [12])]`) and `unlisted` for
+  `13` and `14`.  Listing `13` turns its answer to
   *yes*, marked `listed`.
 * **Distinction.**  A determined negative about the supplied classification against a negative that only reflects the
   listing.

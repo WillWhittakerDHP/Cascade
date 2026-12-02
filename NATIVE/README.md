@@ -58,23 +58,26 @@ lake env lean tests/ImplicationRoute.lean    # the implication route under the r
 lake env lean tests/ReplyScope.lean          # what a reply rests on: adverse cases of the scope report
 lake env lean tests/CellScope.lean           # what an answer over a generated classification speaks of
 lake env lean --run scripts/ModGraph.lean > .lake/graph.tsv
-python3 -I scripts/check_imports.py .lake/graph.tsv           # layering R1–R6
-python3 -I scripts/check_books.py .lake/graph.tsv             # the book boundary B1–B5
+python3 -I -B scripts/check_imports.py .lake/graph.tsv           # layering R1–R6
+python3 -I -B scripts/check_books.py .lake/graph.tsv             # the book boundary B1–B5
 for c in NegBookI NegBookIRoute; do                           # must be rejected (B1, B4)
-  ! python3 -I scripts/check_books.py .lake/graph.tsv --source controls/$c.lean
+  ! python3 -I -B scripts/check_books.py .lake/graph.tsv --source controls/$c.lean
 done
-! python3 -I scripts/check_books.py .lake/graph.tsv --source controls/NegUntaggedRoute.lean --layer technical  # B5
+! python3 -I -B scripts/check_books.py .lake/graph.tsv --source controls/NegUntaggedRoute.lean --layer technical  # B5
 for c in ConflictingIdentifier InvalidEligibility FalseCertificate FalsePossibleAnswers NeverAnswers \
          FalseScopeWarranted FalseScopeEssential FalseEmptyDetermined FalseCellListed FalseUnclassifiedListed ListingHypothesisNeeded; do
   ! lake env lean controls/$c.lean                            # must fail to elaborate
 done
 cd ..
-python3 -I tools/check_docs.py --examples    # every cited name, path, route and generated block
-python3 -I tools/check_order.py --no-lean    # the order of discussion against the compiled library
-! python3 -I tools/check_order.py --no-lean --plant-book-i LEAN/controls/OrderPlantedBookI.md   # O2: must fail
-! python3 -I tools/check_order.py --no-lean \
+python3 -I -B tools/check_docs.py --examples    # every cited name, path, route and generated block
+python3 -I -B tools/check_order.py --no-lean    # the order of discussion against the compiled library
+! python3 -I -B tools/check_order.py --no-lean --plant-book-i LEAN/controls/OrderPlantedBookI.md   # O2: must fail
+! python3 -I -B tools/check_order.py --no-lean \
     --plant-doc Cascade.Answer.Setting=LEAN/controls/OrderPlantedDoc.lean                        # O6: must fail
 ```
+
+Python runs with `-B`: the distribution ships no bytecode and these checks write none, so after them every file of the
+native manifest is unchanged and no file is added outside the build directories `LEAN/.lake/` and `BENCH/.lake/`.
 
 The default build includes the audit (`LEAN/Audit.lean`): route links, route independence, the axioms of every library
 constant (only `propext`, `Classical.choice`, `Quot.sound`), and compiler substitutions; a violation is a build error.

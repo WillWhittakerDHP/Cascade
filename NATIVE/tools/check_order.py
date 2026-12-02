@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the order of discussion of the two books against their text and the compiled library.
 
-usage:  python3 -I tools/check_order.py [--no-lean] [--book-i PATH] [--book-ii PATH]
+usage:  python3 -I -B tools/check_order.py [--no-lean] [--book-i PATH] [--book-ii PATH]
                                       [--plant-book-i PATH] [--plant-doc MODULE=PATH]
 
 Run from the directory that contains `LEAN/` after `cd LEAN && lake build` (without `--no-lean` the compiled inputs

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the documentation against the compiled library.
 
-usage:  python3 -I tools/check_docs.py [--no-lean] [--examples]
+usage:  python3 -I -B tools/check_docs.py [--no-lean] [--examples]
 
 Run from the directory that contains `LEAN/` after `cd LEAN && lake build`.  Without `--no-lean` the inputs are first
 refreshed from the compiled library, as `gen_docs.py` does.  Checks, each reported separately:

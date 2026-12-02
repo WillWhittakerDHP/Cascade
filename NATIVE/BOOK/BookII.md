@@ -267,13 +267,14 @@ in.  It is `unlisted bs` when some candidate bearers `bs` of the input are not l
 false by construction, so a negative about them is a statement about the listing; otherwise `cellBlobs ws` when the
 question, the constraints or the definitional laws read wholes `ws` other than class blobs — cells, whose numbering is
 this listing's, or numbers naming no blob, which the scope check refuses; otherwise `unclassifiedAlong gs` when some
-candidate bearers are in no class of a perspective that the question, its constraints or its definitional laws read (the
+candidate bearers are in no class of a perspective that the question, the constraints or the definitional laws read (the
 root reads every perspective) — `gs` names
 each such perspective with those bearers, and a *no* about them along it says only that the classification puts them in
 none of its classes; otherwise `listed`, exactly when the hypotheses of listing invariance hold and every candidate
 bearer is in some class of each perspective read — the answer speaks of the classification.  The public entry returns
 the marker beside the unchanged reply.  The marker reads the candidates of every declared
-description, since constraints, reports and quantifiers can reach any of them; it is conservative in that sense.  No
+description, since constraints, reports and quantifiers can reach any of them, and the keys of every definitional law of
+the input, including a law that neither the question nor a constraint calls; it is conservative in that sense.  No
 existence law is added and no record is closed: an unlisted bearer is reported, not classified.
 
 Two further cases are kept apart.  An input whose organization is not generated from a classification carries no listing,
@@ -281,10 +282,20 @@ and receives the plain reply; a marker would claim a scope that was never suppli
 finite classification decides every membership of every listed bearer: whatever it does not put a listed bearer in, it
 asserts the bearer is not in.  The marker can see a perspective in which a bearer has no class at all; it cannot see a
 record that decides some classes of a perspective for a bearer and leaves others open, since the classification has
-already decided them.  Such a record is supplied faithfully in one of two ways: by moving the classes it leaves open for
-a bearer into a perspective of their own, in which the bearer then has no class and the marker reports it; or, where the
-membership itself is to be reasoned about, as an **interval of suppliers** (Book I §15.2), in which an unlisted entry is
-*possibly holding*, not *not holding*: there the question is answered over the family of suppliers, and an open
+already decided them.  Such a record can be supplied in three ways, each with its own guarantee.  Splitting the perspective so that, in each
+new perspective and for **every** bearer, the record either decides every class of that perspective or places the bearer
+in none of them protects a `listed` answer: a candidate bearer left open in a class is then in no class of the perspective
+that holds it, so the marker is not `listed` whenever that perspective or the root is read
+(`Organization.CellGen.Spec.cellScope_listed_covered`); when every candidate is listed and no cell is read, the marker
+names the bearer along that perspective.  The split does not preserve the record: for one bearer in a perspective
+{A, B}, the record "A decided no, B open" and the record "A open, B decided no" give the same classification and the same
+marker.  Moving the classes one bearer leaves open into a perspective of their own does not meet the condition when
+bearers' open classes overlap but differ: a second bearer that the record places in one moved class and leaves open in
+another is classified in the new perspective, and its open membership can then be answered as a *no* marked `listed`.
+To preserve every yes, no and open entry, use one perspective per class, with an explicit "not" class holding the bearers
+the record decides are not in it: a class's perspective then covers a candidate exactly when the record decides that
+class for it, and no bearer is marked for a decided negative.  Where the question is which memberships may actually
+hold, the record is read as an **interval of suppliers** (Book I §15.2), in which an unlisted entry is *possibly holding*, not *not holding*: there the question is answered over the family of suppliers, and an open
 membership gives an underdetermined answer rather than a scoped negative.  Within one classification, a class a record
 leaves open for a bearer is read as a class the bearer is not in.
 
@@ -847,9 +858,9 @@ Further declarations of this chapter, not cited above: `Cascade.Reference.run_wh
 * No set of operations here is claimed to generate the rest.  No temporal identity, state change, causal law, role or type system.
 * Interpretation choices are left to supplied meanings: which lift a relation between wholes means; whether a joint is a bearer or a
   blob; whether an unrealized combination is impossible; what "where" needs.
-* An answer over a generated classification speaks of the listing as well as the classification; the listing marker says which, and names the bearers the classification places in no class of a perspective that the question, its constraints or its
+* An answer over a generated classification speaks of the listing as well as the classification; the listing marker says which, and names the bearers the classification places in no class of a perspective that the question, the constraints or the
   definitional laws read.  The
-  marker is conservative: it reads every candidate of the input.  The generated organization is the cell organization over its
+  marker is conservative: it reads every candidate of the input and every definitional law, called or not.  The generated organization is the cell organization over its
   listed bearers up to isomorphism when every class is tagged with an existing perspective; without that the isomorphism can fail
   (shown for one instance).  Product meaning is proved for product presentations partitioned at the root only.
 * The procedures over organizations certify answers on their classes; coverage is not a bound on cost, and no efficiency theorem is

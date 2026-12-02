@@ -37,10 +37,16 @@ number, so the answer speaks of this listing's cells.  The public path that asks
 generated organization and returns the marker beside the unchanged reply is
 `Cascade.askCellScoped` (`Cascade.AskScoped`).  No existence law is added and the record is not closed: an unlisted bearer is
 reported, not classified.  `unclassifiedAlong gs` names listed candidates in no class of a perspective
-the question reads (`cellScope_unclassifiedAlong`); `listed` requires every candidate to be in some class
-of each perspective read (`cellScope_listed_covered`).  A classification decides every membership of a
-listed bearer, so a record that leaves some classes of a perspective open for a bearer is not represented
-by one specification: split the perspective, or supply an interval of suppliers.
+that the question, the constraints or the definitional laws read — every law of the input, called or
+not; the root reads every perspective (`cellScope_unclassifiedAlong`); `listed` requires every candidate
+to be in some class of each perspective read (`cellScope_listed_covered`).  A classification decides
+every membership of a listed bearer, so a record that leaves some classes of a perspective open for a
+bearer is not represented by one specification.  Splitting the perspective so that in each new
+perspective, for every bearer, the record decides every class or places the bearer in none, makes an
+open membership in a perspective read prevent `listed`; it does not preserve which entries were open.
+Moving only one bearer's open classes does not meet this when open sets overlap but differ.  One
+perspective per class, with a class for the decided negatives, also preserves every yes, no and open
+entry.  Where the question is which memberships may hold, supply an interval of suppliers.
 -/
 
 namespace Organization.CellGen
@@ -284,16 +290,18 @@ inductive CellScope where
   /-- these wholes are cells, numbered by this listing's realized signatures -/
   | cellBlobs (wholes : List Nat)
   /-- every candidate bearer is listed and only class blobs are read, but these listed bearers are in
-  no class of these perspectives that the question reads: a *no* about them along such a perspective
-  says only that the classification puts them in none of its classes -/
+  no class of these perspectives, which the question, the constraints or the definitional laws read: a
+  *no* about them along such a perspective says only that the classification puts them in none of its
+  classes -/
   | unclassifiedAlong (gaps : List (Nat × List Nat))
   deriving DecidableEq, Repr
 
 namespace Spec
 variable (S : Spec)
 
-/-- The perspectives a question reads: the root reads every perspective, a perspective blob its
-perspective, a class blob the perspective of its class. -/
+/-- The perspectives read by a question, the input's constraints and all of its definitional laws
+(the keys of `relevantKeys`): the root reads every perspective, a perspective blob its perspective, a
+class blob the perspective of its class. -/
 def readPersps (I : Input) (q : Question) : List Nat :=
   (((relevantKeys I.toA q).map Key.whole).flatMap (fun X =>
     if X = 0 then List.range S.np

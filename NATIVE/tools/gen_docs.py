@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate every derived part of the documentation from the compiled library.
 
-usage:  python3 -I tools/gen_docs.py [--no-lean]
+usage:  python3 -I -B tools/gen_docs.py [--no-lean]
 
 Run from the directory that contains `LEAN/` after `cd LEAN && lake build`.  Without `--no-lean` it first refreshes
 the inputs from the compiled library (`scripts/ModGraph.lean`, `scripts/DeclMap.lean`, `lake exe cascade-docs`).
