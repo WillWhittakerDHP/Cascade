@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (70)
+## Unchecked (71)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -77,3 +77,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Progress conditions for inquiry](../records/2026-12-01-n-oq-inquiry-progress.md) — question, open, N · unchecked, migrated · unreviewed
 - [The cost of joint adequacy](../records/2026-12-01-n-oq-joint-adequacy-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Necessary (sharp) reuse and invalidation conditions](../records/2026-12-01-n-oq-necessary-reuse-conditions.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Exact procedures for nested and correlated quantifiers](../records/2026-12-01-n-oq-nested-quantifiers.md) — opportunity, N · unchecked, migrated · unreviewed
