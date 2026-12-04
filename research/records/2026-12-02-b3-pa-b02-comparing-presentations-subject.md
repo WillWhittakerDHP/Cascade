@@ -7,6 +7,8 @@ author: Book III preparation (with B3-A07, A12 returns and Will's recovered ques
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-b02-comparing-presentations-subject.md'
 books: [III, II]
 concepts: [presentation, correspondence, transport, beck-chevalley, hiding, interface]
+relations:
+- {relates: 2026-12-03-organization-gluing}
 migrated: true
 ---
 
