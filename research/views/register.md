@@ -171,7 +171,7 @@
 - [A negative observation with coverage and a detection limit](../records/2026-12-02-observation-coverage-and-detection.md) — opportunity, N · unchecked, migrated · unreviewed
 - [One-source-at-a-time readings separate what an aggregate reading pools](../records/2026-12-02-per-state-readings.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (107)
+## Obligations (108)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -280,6 +280,7 @@
 - [Missing domain supply](../records/2026-12-02-n-obl-supply.md) — obligation, open, migrated · unreviewed
 - [Domain types and norms (N obligation TYPE)](../records/2026-12-02-n-obl-type.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [When a ground fails: which conclusions stand, which rivals reopen, how far it reaches](../records/2026-12-02-reach-of-invalidation.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Counted costs for the assembly routes](../records/2026-12-02-sa-assembly-route-costs.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (5)
 
