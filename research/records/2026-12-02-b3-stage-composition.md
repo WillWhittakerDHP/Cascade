@@ -16,6 +16,7 @@ relations:
 - {relates: 2026-12-02-b3-pa-c09-scope-audit-inherited-assumptions}
 - {relates: 2026-12-01-formation-transition}
 - {relates: 2026-12-02-state-formation-operations}
+- {relates: 2026-12-02-kinds-of-change}
 migrated: true
 ---
 
