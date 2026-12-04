@@ -10,6 +10,7 @@ concepts: [verification, whole-level condition, records, adequacy, case bank]
 relations:
 - {depends_on: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
 - {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
+- {depends_on: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 migrated: true
 ---
 
