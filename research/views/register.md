@@ -111,7 +111,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (59)
+## Obligations (60)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -172,6 +172,7 @@
 - [Changed warrant and actual intervention](../records/2026-12-02-b3-pa-e09-changed-warrant-against-actual.md) — obligation, open, migrated · unreviewed
 - [The frozen test of the anchored recorder (D3), with D1 and D2 as regressions (Book III PA-F01)](../records/2026-12-02-b3-pa-f01-frozen-test-anchored-recorder.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [A claim about organized wholes and its separate family draw (Book III PA-F02)](../records/2026-12-02-b3-pa-f02-claim-about-organized-wholes.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Execution, cost and interface obligations triggered by an executable construction (Book III PA-F03)](../records/2026-12-02-b3-pa-f03-execution-cost-interface-obligations.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
