@@ -59,7 +59,7 @@ A version difference is not staleness. *Checked* records list the active release
 - [Superseded marker wording in Lean docstrings and the generated reference](../records/2026-12-01-n-c3-stale-marker-docstrings.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
 - [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
-- [Running N's documented checks rewrites a manifest-pinned bytecode cache](../records/2026-12-01-n-f1-pycache-manifest.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Running N's documented checks rewrites a manifest-pinned bytecode cache](../records/2026-12-01-n-f1-pycache-manifest.md) — obligation, settled, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Identity over time is not a sameness relation of these books (N obligation PERSIST)](../records/2026-12-01-n-obl-persist.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [State distinct from organization and from its record (N obligation STATE)](../records/2026-12-01-n-obl-state.md) — obligation, open, N · unchecked, migrated · unreviewed

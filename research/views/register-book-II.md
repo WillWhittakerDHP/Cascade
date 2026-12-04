@@ -99,7 +99,7 @@
 - [Scope of negative answers when a register can grow](../records/2026-12-01-exhaustiveness-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [State the encoding hypothesis when `Matching` is written as a first-order sentence](../records/2026-12-01-matching-encoding-hypothesis.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Which matching does the Hall criterion characterize?](../records/2026-12-01-matching-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
-- [Running N's documented checks rewrites a manifest-pinned bytecode cache](../records/2026-12-01-n-f1-pycache-manifest.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Running N's documented checks rewrites a manifest-pinned bytecode cache](../records/2026-12-01-n-f1-pycache-manifest.md) — obligation, settled, N · unchecked, migrated · unreviewed
 - [Identity over time is not a sameness relation of these books (N obligation PERSIST)](../records/2026-12-01-n-obl-persist.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [State distinct from organization and from its record (N obligation STATE)](../records/2026-12-01-n-obl-state.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Occasions and temporal qualification (N obligation TIME)](../records/2026-12-01-n-obl-time.md) — obligation, open, N · unchecked, migrated · unreviewed

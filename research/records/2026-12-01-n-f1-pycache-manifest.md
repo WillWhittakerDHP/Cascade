@@ -2,7 +2,8 @@
 id: 2026-12-01-n-f1-pycache-manifest
 kind: obligation
 version: N
-state: open
+state: settled
+settled_by: 2026-12-03-earlier-register-dispositions
 author: Version N closeout (finding F1)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-f1-pycache-manifest.md'
 books: [I, II]
