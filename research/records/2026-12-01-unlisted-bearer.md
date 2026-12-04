@@ -9,6 +9,7 @@ books: [I]
 concepts: [unlisted bearer, denotation, candidate referent, exhaustiveness, existence]
 relations:
 - {relates: 2026-12-01-n-oq-distinct-bearers}
+- {relates: 2026-12-01-exhaustiveness-scope}
 migrated: true
 ---
 
