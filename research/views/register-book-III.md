@@ -3,7 +3,7 @@
 # Research register — Book III
 
 
-## Questions (8)
+## Questions (9)
 
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which downstream claims first need quantities, interventions or roles?](../records/2026-12-01-downstream-supply.md) — question, open, N · unchecked, migrated · unreviewed
@@ -13,6 +13,7 @@
 - [Progress conditions for inquiry](../records/2026-12-01-n-oq-inquiry-progress.md) — question, open, N · unchecked, migrated · unreviewed
 - [Identity relative to bearer, place, role and orientation](../records/2026-12-01-situated-reference.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which visibility questions remain after Book I?](../records/2026-12-01-visibility-legibility.md) — question, open, N · unchecked, migrated · unreviewed
+- [Composition of stages, alongside the composition of organization](../records/2026-12-02-b3-stage-composition.md) — question, open, migrated · unreviewed
 
 ## Findings (1)
 
