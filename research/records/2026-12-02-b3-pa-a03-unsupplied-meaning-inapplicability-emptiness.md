@@ -9,6 +9,7 @@ books: [III]
 concepts: [inapplicability, uninterpreted, diagnostic, partial interpretation, refusal, supply]
 relations:
 - {depends_on: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
+- {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
 migrated: true
 ---
 
