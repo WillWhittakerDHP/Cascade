@@ -9,6 +9,7 @@ books: [III]
 concepts: [order, change, recurrence, cycles, history]
 relations:
 - {depends_on: 2026-12-02-b3-pa-a04-same-subject-another-time}
+- {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 migrated: true
 ---
 
