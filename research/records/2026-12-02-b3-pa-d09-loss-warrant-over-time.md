@@ -9,6 +9,7 @@ books: [III]
 concepts: [warrant, staleness, re-observation, time, uncertainty, probability]
 relations:
 - {depends_on: 2026-12-02-b3-pa-c08-law-evidence-silence-which}
+- {depends_on: 2026-12-02-b3-pa-d02-which-observations-suffice-separating}
 migrated: true
 ---
 
