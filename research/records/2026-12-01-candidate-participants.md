@@ -9,6 +9,7 @@ books: [I, III, IV]
 concepts: [participant, identity, interface, interval, continuity]
 relations:
 - {relates: 2026-12-01-n-obl-state}
+- {relates: 2026-12-01-n-obl-persist}
 migrated: true
 ---
 
