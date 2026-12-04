@@ -6,6 +6,8 @@ author: Will (Book III Owner proposals, bearer and attribution)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-intended-observed-attribution.md'
 books: [I, II, III]
 concepts: [bearer, attribution, observation, conformance, designation, presentation, cross-book]
+relations:
+- {relates: 2026-12-02-n-obl-supply}
 migrated: true
 ---
 
