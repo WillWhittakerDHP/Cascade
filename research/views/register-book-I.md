@@ -3,7 +3,7 @@
 # Research register — Book I
 
 
-## Questions (11)
+## Questions (12)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -16,6 +16,7 @@
 - [Progress conditions for inquiry](../records/2026-12-01-n-oq-inquiry-progress.md) — question, open, N · unchecked, migrated · unreviewed
 - [A condition with no settled bearer](../records/2026-12-01-presence-without-attribution.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which Gen 9 record qualifications still need structure?](../records/2026-12-01-provenance-and-defeasibility.md) — question, open, N · unchecked, migrated · unreviewed
+- [Contextual records from incompatible local views](../records/2026-12-01-records-as-marginals.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (1)
 
