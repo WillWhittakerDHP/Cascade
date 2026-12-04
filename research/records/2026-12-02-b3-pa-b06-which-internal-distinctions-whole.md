@@ -9,6 +9,7 @@ books: [III, II]
 concepts: [factorization, splitting, coordinates, perspective, whole-level condition]
 relations:
 - {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
+- {depends_on: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 migrated: true
 ---
 
