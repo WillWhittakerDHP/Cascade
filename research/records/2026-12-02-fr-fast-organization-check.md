@@ -8,6 +8,7 @@ books: [I]
 concepts: [organization, admission, cost, execution, validation]
 relations:
 - {relates: 2026-12-02-n-live-c3-organization-validation-cost-all}
+- {refines: 2026-12-01-n-oq-admission-cost}
 migrated: true
 ---
 
