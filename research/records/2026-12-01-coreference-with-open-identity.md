@@ -6,6 +6,8 @@ author: Gen 9 recovery (G9R-A-05), with the B3-A03 review
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-coreference-with-open-identity.md'
 books: [I]
 concepts: [co-reference, identification, bearer, designation, joint family]
+relations:
+- {relates: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
 migrated: true
 ---
 
