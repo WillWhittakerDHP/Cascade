@@ -7,6 +7,8 @@ author: Gen 9 Governor (via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-grain-natural-home.md'
 books: [I, II]
 concepts: [grain, transport, placement, correspondence]
+relations:
+- {relates: 2026-12-01-partial-correspondence-composition}
 migrated: true
 ---
 
