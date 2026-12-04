@@ -9,6 +9,7 @@ books: [II, III]
 concepts: [classification, partial records, supply]
 relations:
 - {relates: 2026-12-02-n-live-p1-dprime-decided-membership-classification}
+- {relates: 2026-12-02-n-obl-cell-scope}
 migrated: true
 ---
 
