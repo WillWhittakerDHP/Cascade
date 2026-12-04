@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (97)
+## Unchecked (98)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -104,3 +104,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Middle exchange for a restricted family](../records/2026-12-01-relative-saturation.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Transport of particular routes across a family](../records/2026-12-01-route-witness-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Correspondence to Cascade 3.0.0 at the proposed series endpoint](../records/2026-12-01-running-correspondence.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Can supplied sided incidence warrant adjacency?](../records/2026-12-01-sided-boundary-adjacency.md) — question, open, N · unchecked, migrated · unreviewed
