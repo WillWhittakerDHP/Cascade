@@ -7,6 +7,8 @@ author: Version N return (obligations register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-obl-persist.md'
 books: [III, II]
 concepts: [persistence, identity over time, bearer, identification, later subject]
+relations:
+- {relates: 2026-12-02-b3-pa-a04-same-subject-another-time}
 migrated: true
 ---
 
