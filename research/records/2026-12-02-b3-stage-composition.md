@@ -9,6 +9,7 @@ books: [III]
 concepts: [stages, composition, recurrence, history, state, persistence]
 relations:
 - {relates: 2026-12-01-n-obl-state}
+- {relates: 2026-12-02-b3-pa-c06-order-change-recurrence}
 migrated: true
 ---
 
