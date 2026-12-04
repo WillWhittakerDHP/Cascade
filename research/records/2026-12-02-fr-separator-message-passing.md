@@ -9,6 +9,7 @@ books: [I]
 concepts: [separator, message passing, locality, join trees, tree families]
 relations:
 - {relates: 2026-12-01-n-oq-cyclic-coupling}
+- {relates: 2026-12-02-n-live-i4-join-trees-characterizations-multi}
 migrated: true
 ---
 
