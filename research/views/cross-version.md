@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (104)
+## Unchecked (105)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -111,3 +111,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [An automorphism test for claimed organizational relations](../records/2026-12-01-symmetry-obstruction.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Rival log semantics as Book III discriminators](../records/2026-12-01-t3-rival-log-semantics.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [Scope of bearer-renaming invariance](../records/2026-12-01-token-renaming.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
