@@ -7,6 +7,8 @@ author: Gen 9 planning discussion brought by Will (via the Gen 9 coverage follow
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-claims-with-force-and-source.md'
 books: [I]
 concepts: [claims, force, provenance, reports, compliance, norms, book vi, cross-book]
+relations:
+- {relates: 2026-12-01-provenance-and-defeasibility}
 migrated: true
 ---
 
