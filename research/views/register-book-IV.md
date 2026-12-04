@@ -14,9 +14,10 @@
 
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (1)
+## Opportunities (2)
 
 - [Which routes survive an intervention?](../records/2026-12-01-modular-interventions.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Port hold and slip under series composition](../records/2026-12-01-port-hold-slip.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Notes (2)
 

@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (83)
+## Unchecked (84)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -90,3 +90,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [What a performance or failure claim requires](../records/2026-12-01-performance-norms.md) — question, open, N · unchecked, migrated · unreviewed
 - [Pooling route alternatives under directedness](../records/2026-12-01-pooling-routes.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Six inquiries about populated higraphs](../records/2026-12-01-populated-higraph-directive.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Port hold and slip under series composition](../records/2026-12-01-port-hold-slip.md) — opportunity, N · unchecked, migrated · unreviewed
