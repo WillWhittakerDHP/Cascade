@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register SI-2)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-standin-applicability.md'
 books: [I]
 concepts: [stand-in, applicability, malformed input, presupposition]
+relations:
+- {relates: 2026-12-02-b3-pa-a03-unsupplied-meaning-inapplicability-emptiness}
 migrated: true
 ---
 
