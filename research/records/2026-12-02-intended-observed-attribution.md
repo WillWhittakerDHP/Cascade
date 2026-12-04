@@ -8,6 +8,7 @@ books: [I, II, III]
 concepts: [bearer, attribution, observation, conformance, designation, presentation, cross-book]
 relations:
 - {relates: 2026-12-02-n-obl-supply}
+- {relates: 2026-12-02-n-live-s3-question-relative-fidelity-supplied}
 migrated: true
 ---
 
