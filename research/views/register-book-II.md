@@ -3,11 +3,12 @@
 # Research register — Book II
 
 
-## Questions (3)
+## Questions (4)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
 - [Preservation of directness under changes of grain](../records/2026-12-01-directness-at-grain.md) — question, open, N · unchecked, migrated · unreviewed
+- [Natural home of correspondence transport](../records/2026-12-01-grain-natural-home.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Opportunities (6)
 
