@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A08 return; Will's location/role discu
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-g01-exercised-role-response-presuppose.md'
 books: [III, IV]
 concepts: [role, contribution, response, causation, formation, interaction, later subject]
+relations:
+- {relates: 2026-12-02-n-obl-role}
 migrated: true
 ---
 
