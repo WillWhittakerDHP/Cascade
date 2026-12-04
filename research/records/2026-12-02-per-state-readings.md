@@ -8,6 +8,7 @@ books: [III, IV]
 concepts: [operating states, observation, organization, aggregate, quantity]
 relations:
 - {relates: 2026-12-01-minimal-resolving-observations}
+- {relates: 2026-12-01-balance-closure}
 migrated: true
 ---
 
