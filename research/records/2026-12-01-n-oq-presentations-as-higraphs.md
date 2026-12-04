@@ -8,6 +8,7 @@ books: [II]
 concepts: [presentations, higraph, routes, correspondence]
 relations:
 - {relates: 2026-12-02-n-live-s1-suppliers-beyond-finite-tables}
+- {relates: 2026-12-02-n-obl-org-carrier}
 migrated: true
 ---
 
