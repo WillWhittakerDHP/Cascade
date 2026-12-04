@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (12)
+## Unchecked (13)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -19,3 +19,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Testing conservativity on two-valued questions](../records/2026-12-01-conservative-acts-polar.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
 - [When a report about one bearer bears on another](../records/2026-12-01-cross-bearer-evidence.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Constructive bounds for a restricted question language](../records/2026-12-01-definable-answer-bounds.md) — question, open, N · unchecked, migrated · unreviewed

@@ -3,12 +3,13 @@
 # Research register — all records
 
 
-## Questions (4)
+## Questions (5)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
+- [Constructive bounds for a restricted question language](../records/2026-12-01-definable-answer-bounds.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (1)
 
