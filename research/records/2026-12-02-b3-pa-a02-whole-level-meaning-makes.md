@@ -9,6 +9,7 @@ books: [III]
 concepts: [whole-level condition, meaning, organization, aggregation, designation, supply]
 relations:
 - {depends_on: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
+- {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
 migrated: true
 ---
 
