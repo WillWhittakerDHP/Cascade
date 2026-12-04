@@ -89,7 +89,7 @@
 - [Summary construction rounds capped at min(ℓ, n)](../records/2026-12-02-fr-summary-round-cap.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 
-## Obligations (20)
+## Obligations (21)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -111,3 +111,4 @@
 - [Pre-grounding dependency reduction with a separate guard](../records/2026-12-02-fr-pre-grounding-reduction.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Separator message passing with exactness for module-local questions](../records/2026-12-02-fr-separator-message-passing.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Applicability and malformed declarations for route stand-ins](../records/2026-12-02-fr-standin-applicability.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Bounds from records (N live B1)](../records/2026-12-02-n-live-b1-bounds-from-records.md) — obligation, open, N · unchecked, migrated · unreviewed
