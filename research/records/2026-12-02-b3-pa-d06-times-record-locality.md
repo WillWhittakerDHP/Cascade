@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A10 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-d06-times-record-locality.md'
 books: [III]
 concepts: [records, time, bitemporal, locality, admission]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c05-clocks-several-unanchored-dating}
 migrated: true
 ---
 
