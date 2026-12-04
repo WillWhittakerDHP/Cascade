@@ -7,6 +7,8 @@ author: Book III research (B3-A12 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261203-organization-gluing.md'
 books: [III, II, I]
 concepts: [gluing, organization, attribution, state, bearer, separation, cross-book]
+relations:
+- {relates: 2026-12-02-intended-observed-attribution}
 migrated: true
 ---
 
