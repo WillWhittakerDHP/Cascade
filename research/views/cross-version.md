@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (130)
+## Unchecked (131)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -137,3 +137,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Carrying a concern across an intervention: function continuity against bearer continuity](../records/2026-12-02-concern-transport.md) — question, open, N · unchecked, migrated · unreviewed
 - [What a retained key must keep depends on who consumes it](../records/2026-12-02-consumer-relative-keys.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Standing of the consumer pictures behind later-book ideas](../records/2026-12-02-consumer-source-standing.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [An operation that adds an omitted participant to an organization](../records/2026-12-02-fr-add-participant-operation.md) — question, open, N · unchecked, migrated · unreviewed
