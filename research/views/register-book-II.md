@@ -44,6 +44,10 @@
 - [Four account / distinction / route formulations](../records/2026-12-02-g9-account-distinction-route.md) — hypothesis, conjectured, open, Gen9 · unchecked, migrated · unreviewed
 - [Adjacency, connection and co-membership as readings of one situation](../records/2026-12-02-g9-adjacency-connection-switch.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
+## Findings (1)
+
+- [A certified atom supplier, with the reference evaluator over it](../records/2026-12-02-sa-certified-atom-supplier.md) — finding, argued, N · unchecked, migrated · unreviewed
+
 ## Objections (5)
 
 - [Book II §3.3 remedy is not faithful for several bearers](../records/2026-12-01-n-c1-partial-classification-remedy.md) — objection, argued, N · unchecked, migrated · unreviewed

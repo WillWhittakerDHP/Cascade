@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (224)
+## Unchecked (225)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -231,3 +231,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [An organizing scheme older than the six titles: nine jobs, eight capabilities, forms of participation](../records/2026-12-02-pre-title-scheme-jobs-and-capabilities.md) — note, remarked, N · unchecked, migrated · unreviewed
 - [When a ground fails: which conclusions stand, which rivals reopen, how far it reaches](../records/2026-12-02-reach-of-invalidation.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Counted costs for the assembly routes](../records/2026-12-02-sa-assembly-route-costs.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [A certified atom supplier, with the reference evaluator over it](../records/2026-12-02-sa-certified-atom-supplier.md) — finding, argued, N · unchecked, migrated · unreviewed
