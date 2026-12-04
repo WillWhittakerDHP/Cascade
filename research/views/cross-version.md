@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (175)
+## Unchecked (176)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -182,3 +182,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Reuse of a stored inside piece; presupposing split questions (N live I3)](../records/2026-12-02-n-live-i3-reuse-stored-inside-piece.md) — question, open, N · unchecked, migrated · unreviewed
 - [Join trees: characterizations and multi-node questions (N live I4)](../records/2026-12-02-n-live-i4-join-trees-characterizations-multi.md) — question, open, N · unchecked, migrated · unreviewed
 - [Amalgamation as exchange, used (N live I5)](../records/2026-12-02-n-live-i5-amalgamation-exchange-used.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Deciding joint conservativity (N live O1)](../records/2026-12-02-n-live-o1-deciding-joint-conservativity.md) — question, open, N · unchecked, migrated · unreviewed
