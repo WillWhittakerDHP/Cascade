@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (199)
+## Unchecked (200)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -206,3 +206,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Warrant for inner and outer families (N obligation BOUNDS)](../records/2026-12-02-n-obl-bounds.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Representation fidelity on independent records (N obligation CASES)](../records/2026-12-02-n-obl-cases.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Replies that speak only of a listed classification (N obligation CELL-SCOPE)](../records/2026-12-02-n-obl-cell-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Conservativity of extensions (N obligation CONS)](../records/2026-12-02-n-obl-cons.md) — obligation, open, N · unchecked, migrated · unreviewed
