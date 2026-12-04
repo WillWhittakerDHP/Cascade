@@ -81,7 +81,7 @@ native manifest is unchanged and no file is added outside the build directories 
 
 The default build includes the audit (`LEAN/Audit.lean`): route links, route independence, the axioms of every library
 constant (only `propext`, `Classical.choice`, `Quot.sound`), and compiler substitutions; a violation is a build error.
-Toolchain: Lean 4.35.0 (`LEAN/lean-toolchain`); Mathlib and its dependencies at the revisions of
+Toolchain: Lean 4.36.0 (`LEAN/lean-toolchain`); Mathlib and its dependencies at the revisions of
 `LEAN/lake-manifest.json`.
 
 Measured costs come from a separate measurement package beside the library (`BENCH/README.md`), which imports the

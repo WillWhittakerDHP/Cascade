@@ -1965,7 +1965,9 @@ theorem prepare_eq_admT {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
   · simp only [hw, ite_true]
     by_cases hn : Supply.problems I sh.name (.link sh.edges sh.ℓ sh.dm) ++ needsXY I sh = []
     · simp [hn]
-    · simp [hn]
+    · have hn' : ¬ (Supply.problems I sh.name (.link sh.edges sh.ℓ sh.dm) = [] ∧ needsXY I sh = []) := by
+        rwa [← List.append_eq_nil_iff]
+      simp [hn']
   · simp [hw]
 
 abbrev L (k : Nat) : NE := .lit k

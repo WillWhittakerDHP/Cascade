@@ -182,17 +182,34 @@ syntax (name := auditSubst) "#audit_compiler_substitutions" : command
     | none => false
   let csimps := ((Lean.Compiler.CSimp.ext.getState env).map.toList.filter (fun e => inLib e.1)).map
     (fun e => m!"{e.2.fromDeclName} ↦ {e.2.toDeclName} ({e.2.thmName})")
+  -- Lean 4.36 gives every inductive `T` a constructor index `T.ctorIdx` implemented by an unsafe
+  -- `T.ctorIdx._impl` it generates itself.  Exactly that pair is exempt, each half checked against the other.
+  let isInduct (t : Name) : Bool := match env.find? t with
+    | some (.inductInfo _) => true
+    | _ => false
+  let coreCtorIdx (c : Name) : Bool := match c with
+    | .str (.str t "ctorIdx") "_impl" =>
+      isInduct t && Lean.Compiler.implementedByAttr.getParam? env (.str t "ctorIdx") == some c &&
+        (Lean.Compiler.implementedByAttr.getParam? env c).isNone && !Lean.isExtern env c
+    | .str t "ctorIdx" =>
+      isInduct t && Lean.Compiler.implementedByAttr.getParam? env c == some (.str c "_impl") &&
+        !Lean.isExtern env c && !(env.find? c |>.map (·.isUnsafe) |>.getD true)
+    | _ => false
   let mut partials : Array Name := #[]
   let mut bad : Array Name := #[]
+  let mut ctorIdx : Nat := 0
   for (c, ci) in env.constants.toList do
     if inLib c then
+      if coreCtorIdx c then
+        ctorIdx := ctorIdx + 1
+        continue
       if ci matches .opaqueInfo _ then
         if env.contains (c ++ `_unsafe_rec) then partials := partials.push c
       if (Lean.Compiler.implementedByAttr.getParam? env c).isSome || Lean.isExtern env c then
         bad := bad.push c
       if ci.isUnsafe && !(c.toString.endsWith "._unsafe_rec") then bad := bad.push c
   if !bad.isEmpty then throwError m!"implemented_by, extern or unsafe in the library: {bad.toList}"
-  logInfo m!"compiler substitutions: no implemented_by, extern or unsafe declaration in the library; partial definitions (compiled from their own unsafe recursive implementation, no theorem about them): {partials.toList}; @[csimp] replacements, each a kernel-checked equality: {csimps}"
+  logInfo m!"compiler substitutions: no implemented_by, extern or unsafe declaration in the library (exempt: {ctorIdx} Lean-generated constructor-index declarations, `T.ctorIdx` and its `T.ctorIdx._impl`); partial definitions (compiled from their own unsafe recursive implementation, no theorem about them): {partials.toList}; @[csimp] replacements, each a kernel-checked equality: {csimps}"
 
 end Audit
 

@@ -135,7 +135,7 @@ theorem variant_facts (b13 b15 : Bool) :
     (∀ o ∈ (PBv b13 b15).refs, (PBv b13 b15).isHolder o = true → 4 ∈ (PBv b13 b15).ups o → o = 4) ∧
     (1, 2) ∈ (PBv b13 b15).known ∧ 3 ∈ (PBv b13 b15).refs ∧ 3 ∉ (PBv b13 b15).unsettled ∧
     4 ∈ (PBv b13 b15).refs ∧ 4 ∉ (PBv b13 b15).unsettled := by
-  cases b13 <;> cases b15 <;> decide
+  cases b13 <;> cases b15 <;> (set_option synthInstance.maxSize 256 in decide)
 
 /-- A leaf of the declared referent `x` (a holder with no declared part above itself but `x`). -/
 theorem leaf_of_pres {b13 b15 : Bool} {G : Comp} (hG : (PBv b13 b15).Completes G) {x : ℕ}
