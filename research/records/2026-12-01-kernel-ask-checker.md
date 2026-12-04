@@ -6,6 +6,8 @@ author: CL-01 Lab return (MATH_RETURN O-2; extension docket X-9)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-kernel-ask-checker.md'
 books: [I]
 concepts: [kernel, checker, semantic answer, execution]
+relations:
+- {relates: 2026-12-02-n-live-s6-which-questions-kernel-checked}
 migrated: true
 ---
 
