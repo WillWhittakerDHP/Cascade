@@ -9,6 +9,7 @@ books: [I, II]
 concepts: [supply, hyperedge, joint admissibility, participant, law]
 relations:
 - {relates: 2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations}
+- {relates: 2026-12-02-n-obl-law}
 migrated: true
 ---
 
