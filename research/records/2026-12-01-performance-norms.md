@@ -6,6 +6,8 @@ state: open
 author: Gen 9 Governor (via the Gen 9 recovery G9R-D-23)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-performance-norms.md'
 concepts: [performance, failure, norms, consumer, book vi]
+relations:
+- {relates: 2026-12-02-claims-with-force-and-source}
 migrated: true
 ---
 
