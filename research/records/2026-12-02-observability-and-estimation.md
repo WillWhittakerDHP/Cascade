@@ -6,6 +6,8 @@ author: Will (theory-study proposal, Book III)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-observability-and-estimation.md'
 books: [I, II, III]
 concepts: [observability, estimation, observation, state, recovery, filtering, later subject]
+relations:
+- {relates: 2026-12-02-state-through-interfaces}
 migrated: true
 ---
 
