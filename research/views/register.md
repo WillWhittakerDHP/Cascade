@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (9)
+## Questions (10)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -14,6 +14,7 @@
 - [Historical attribution of a distinction operation K](../records/2026-12-01-distinction-operation-source.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which downstream claims first need quantities, interventions or roles?](../records/2026-12-01-downstream-supply.md) — question, open, N · unchecked, migrated · unreviewed
 - [When assembly and temporal evolution commute](../records/2026-12-01-formation-transition.md) — question, open, N · unchecked, migrated · unreviewed
+- [Declared, in-use, actual and observed values](../records/2026-12-01-four-value-readings.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (1)
 
