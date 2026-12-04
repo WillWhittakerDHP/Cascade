@@ -6,6 +6,8 @@ author: Gen 9 Governor assessment (via the Gen 9 coverage follow-up)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-metric-observations-and-adequacy.md'
 books: [II, IV]
 concepts: [quantity, threshold, measurement, adequacy, bearer, cross-book]
+relations:
+- {relates: 2026-12-01-interface-adequacy}
 migrated: true
 ---
 
