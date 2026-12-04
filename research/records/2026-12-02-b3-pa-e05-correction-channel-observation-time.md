@@ -7,6 +7,8 @@ author: Book III preparation (row PA-E05)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-e05-correction-channel-observation-time.md'
 books: [III]
 concepts: [correction, channel, observation, time, clocks]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c05-clocks-several-unanchored-dating}
 migrated: true
 ---
 
