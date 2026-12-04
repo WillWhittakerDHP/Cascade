@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register QP-9)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-add-participant-operation.md'
 books: [I, II]
 concepts: [operations, organization, participant, supply, meaning]
+relations:
+- {relates: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
 migrated: true
 ---
 
