@@ -9,6 +9,7 @@ concepts: [intervention, route, maintenance, interface]
 relations:
 - {relates: 2026-12-01-n-obl-time}
 - {relates: 2026-12-02-concern-transport}
+- {relates: 2026-12-02-consumer-source-standing}
 migrated: true
 ---
 
