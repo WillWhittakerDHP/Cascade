@@ -10,6 +10,7 @@ concepts: [criterion, tolerance band, threshold, equality, estimation]
 relations:
 - {relates: 2026-12-03-organization-gluing}
 - {depends_on: 2026-12-02-b3-pa-c01-value-types-coordinates-that}
+- {depends_on: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 migrated: true
 ---
 
