@@ -7,6 +7,8 @@ author: Book III preparation (row PA-D05)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-d05-record-says-about-time.md'
 books: [III]
 concepts: [records, time, clause language, entry sorts, episodes]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c05-clocks-several-unanchored-dating}
 migrated: true
 ---
 
