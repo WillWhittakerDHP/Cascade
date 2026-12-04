@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (153)
+## Unchecked (154)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -160,3 +160,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Separator message passing with exactness for module-local questions](../records/2026-12-02-fr-separator-message-passing.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Settlement by a counted inference step](../records/2026-12-02-fr-settlement-by-inference.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Applicability and malformed declarations for route stand-ins](../records/2026-12-02-fr-standin-applicability.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Summary construction rounds capped at min(ℓ, n)](../records/2026-12-02-fr-summary-round-cap.md) — opportunity, N · unchecked, migrated · unreviewed
