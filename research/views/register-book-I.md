@@ -32,7 +32,7 @@
 - [What a candidate bearer can bear](../records/2026-12-02-bearer-degrees-of-freedom.md) — hypothesis, conjectured, open, migrated · unreviewed
 - [Capped families: edge-cap invariance and the member threshold](../records/2026-12-02-fr-capped-families.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (37)
+## Opportunities (38)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -71,6 +71,7 @@
 - [Extending the certified class of the counted direct path](../records/2026-12-02-fr-direct-path-class-extensions.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certificate tightness and a sub-exponential plan for non-unate gates](../records/2026-12-02-fr-direct-path-plan-quality.md) — opportunity, N · unchecked, migrated · unreviewed
 - [A fast exact organization check](../records/2026-12-02-fr-fast-organization-check.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (16)
 

@@ -42,6 +42,7 @@
 - [Extending the certified class of the counted direct path](../records/2026-12-02-fr-direct-path-class-extensions.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certificate tightness and a sub-exponential plan for non-unate gates](../records/2026-12-02-fr-direct-path-plan-quality.md) — opportunity, N · unchecked, migrated · unreviewed
 - [A fast exact organization check](../records/2026-12-02-fr-fast-organization-check.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
@@ -67,6 +68,7 @@
 - [An automorphism test for claimed organizational relations](../records/2026-12-01-symmetry-obstruction.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
