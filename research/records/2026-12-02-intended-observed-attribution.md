@@ -12,6 +12,7 @@ relations:
 - {relates: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 - {relates: 2026-12-02-b3-pa-e04-correction-subject-organization}
 - {relates: 2026-12-02-n-obl-type}
+- {relates: 2026-12-01-four-value-readings}
 migrated: true
 ---
 
