@@ -47,6 +47,7 @@
 - [Route summaries: composition across shared ports and constructive witnesses](../records/2026-12-02-fr-route-summaries-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Settlement by a counted inference step](../records/2026-12-02-fr-settlement-by-inference.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Summary construction rounds capped at min(ℓ, n)](../records/2026-12-02-fr-summary-round-cap.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 
 ## Book II
 
@@ -73,6 +74,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 
 ## Book III
 
@@ -80,6 +82,7 @@
 - [Law-based and evidence-based exclusions of histories](../records/2026-12-01-history-law-and-evidence.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 
 ## Book IV
 
