@@ -9,6 +9,7 @@ books: [I]
 concepts: [cost, counters, execution, efficiency]
 relations:
 - {relates: 2026-12-02-n-obl-cost}
+- {relates: 2026-12-02-n-obl-org-sufficiency}
 migrated: true
 ---
 
