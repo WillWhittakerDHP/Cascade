@@ -29,7 +29,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (46)
+## Obligations (47)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -77,6 +77,7 @@
 - [As-of answers, earlier meaning and recoverability (Book III PA-E08)](../records/2026-12-02-b3-pa-e08-answers-recoverability-which-partition.md) — obligation, open, migrated · unreviewed
 - [Changed warrant and actual intervention](../records/2026-12-02-b3-pa-e09-changed-warrant-against-actual.md) — obligation, open, migrated · unreviewed
 - [The frozen test of the anchored recorder (D3), with D1 and D2 as regressions (Book III PA-F01)](../records/2026-12-02-b3-pa-f01-frozen-test-anchored-recorder.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [A claim about organized wholes and its separate family draw (Book III PA-F02)](../records/2026-12-02-b3-pa-f02-claim-about-organized-wholes.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (1)
 

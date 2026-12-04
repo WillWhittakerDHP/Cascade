@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (121)
+## Unchecked (122)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -128,3 +128,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [What a record says about time: the clause language beyond the frozen claim (Book III PA-D05)](../records/2026-12-02-b3-pa-d05-record-says-about-time.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Correction of channel or of observation time (Book III PA-E05)](../records/2026-12-02-b3-pa-e05-correction-channel-observation-time.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [The frozen test of the anchored recorder (D3), with D1 and D2 as regressions (Book III PA-F01)](../records/2026-12-02-b3-pa-f01-frozen-test-anchored-recorder.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [A claim about organized wholes and its separate family draw (Book III PA-F02)](../records/2026-12-02-b3-pa-f02-claim-about-organized-wholes.md) — obligation, open, N · unchecked, migrated · unreviewed
