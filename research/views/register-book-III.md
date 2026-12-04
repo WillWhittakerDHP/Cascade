@@ -42,7 +42,7 @@
 - [A negative observation with coverage and a detection limit](../records/2026-12-02-observation-coverage-and-detection.md) — opportunity, N · unchecked, migrated · unreviewed
 - [One-source-at-a-time readings separate what an aggregate reading pools](../records/2026-12-02-per-state-readings.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (54)
+## Obligations (55)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -98,6 +98,7 @@
 - [Location, position and orientation (Book III PA-G03)](../records/2026-12-02-b3-pa-g03-location-position-orientation.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Physical laws, confinement and causal applicability (Book III PA-G04)](../records/2026-12-02-b3-pa-g04-physical-laws-confinement-causal.md) — obligation, open, migrated · unreviewed
 - [Norms, consumers and the series endpoint (Book III PA-G05)](../records/2026-12-02-b3-pa-g05-norms-consumers-series-endpoint.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [When a ground fails: which conclusions stand, which rivals reopen, how far it reaches](../records/2026-12-02-reach-of-invalidation.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (2)
 

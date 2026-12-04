@@ -113,7 +113,7 @@
 - [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
 - [A negative observation with coverage and a detection limit](../records/2026-12-02-observation-coverage-and-detection.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (37)
+## Obligations (38)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -152,3 +152,4 @@
 - [Certified, extensible public execution (N obligation ROUTES)](../records/2026-12-02-n-obl-routes.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Partial acceptance of one source (N obligation SOURCE-SPLIT)](../records/2026-12-02-n-obl-source-split.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Missing domain supply](../records/2026-12-02-n-obl-supply.md) — obligation, open, migrated · unreviewed
+- [When a ground fails: which conclusions stand, which rivals reopen, how far it reaches](../records/2026-12-02-reach-of-invalidation.md) — obligation, open, N · unchecked, migrated · unreviewed
