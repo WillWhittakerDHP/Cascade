@@ -79,7 +79,7 @@
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 - [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (26)
+## Obligations (27)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -107,3 +107,4 @@
 - [Whole-level relations do not fix member relations (N obligation ORG-EDGE)](../records/2026-12-02-n-obl-org-edge.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Qualified participation is not existence (N obligation ORG-PARTICIPATION)](../records/2026-12-02-n-obl-org-participation.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Question-relative views with construction, global guard and total cost (N obligation ORG-SUFFICIENCY)](../records/2026-12-02-n-obl-org-sufficiency.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Uncertain organization (N obligation ORG-VARYING)](../records/2026-12-02-n-obl-org-varying.md) — obligation, open, N · unchecked, migrated · unreviewed
