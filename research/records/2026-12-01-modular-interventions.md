@@ -6,6 +6,8 @@ author: Gen 9 Governor (via the Gen 9 recovery G9R-B-10)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-modular-interventions.md'
 books: [IV]
 concepts: [intervention, route, maintenance, interface]
+relations:
+- {relates: 2026-12-01-n-obl-time}
 migrated: true
 ---
 
