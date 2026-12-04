@@ -48,13 +48,14 @@
 - [A forward counterpart of the `reaches` atom](../records/2026-12-02-fr-forward-reaches.md) — question, open, N · unchecked, migrated · unreviewed
 - [Component membership when a coarsening merges all components](../records/2026-12-02-fr-incomponent-collapse.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Hypotheses (5)
+## Hypotheses (6)
 
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [What a candidate bearer can bear](../records/2026-12-02-bearer-degrees-of-freedom.md) — hypothesis, conjectured, open, migrated · unreviewed
 - [What a retained key must keep depends on who consumes it](../records/2026-12-02-consumer-relative-keys.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Capped families: edge-cap invariance and the member threshold](../records/2026-12-02-fr-capped-families.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
+- [Least-length interface summaries (discarded paper proposal)](../records/2026-12-02-fr-least-length-summaries.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
 ## Findings (2)
 
