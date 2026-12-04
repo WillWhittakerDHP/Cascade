@@ -29,4 +29,6 @@ example : ByHand.ctorIdx .c = 2 := rfl
 
 end CtorIdxTest
 
+/-- info: compiler substitutions in this file: none, apart from 16 declarations of Lean's generated constructor-index pairs -/
+#guard_msgs in
 #audit_compiler_substitutions_here

@@ -57,6 +57,7 @@ lake env lean tests/ParitySetting.lean       # a setting defined outside both bo
 lake env lean tests/ImplicationRoute.lean    # the implication route under the relational setting's registry
 lake env lean tests/ReplyScope.lean          # what a reply rests on: adverse cases of the scope report
 lake env lean tests/CellScope.lean           # what an answer over a generated classification speaks of
+lake env lean tests/CtorIdxGenuine.lean      # Lean's generated constructor-index pairs pass the substitution audit
 lake env lean --run scripts/ModGraph.lean > .lake/graph.tsv
 python3 -I -B scripts/check_imports.py .lake/graph.tsv           # layering R1–R6
 python3 -I -B scripts/check_books.py .lake/graph.tsv             # the book boundary B1–B5
@@ -65,7 +66,8 @@ for c in NegBookI NegBookIRoute; do                           # must be rejected
 done
 ! python3 -I -B scripts/check_books.py .lake/graph.tsv --source controls/NegUntaggedRoute.lean --layer technical  # B5
 for c in ConflictingIdentifier InvalidEligibility FalseCertificate FalsePossibleAnswers NeverAnswers \
-         FalseScopeWarranted FalseScopeEssential FalseEmptyDetermined FalseCellListed FalseUnclassifiedListed ListingHypothesisNeeded; do
+         FalseScopeWarranted FalseScopeEssential FalseEmptyDetermined FalseCellListed FalseUnclassifiedListed ListingHypothesisNeeded \
+         CtorIdxLyingImpl CtorIdxLyingKernelValue CtorIdxPermuted CtorIdxTamperedImpl CtorIdxSingleCtor CtorIdxBorrowedImpl; do
   ! lake env lean controls/$c.lean                            # must fail to elaborate
 done
 cd ..
@@ -80,7 +82,9 @@ Python runs with `-B`: the distribution ships no bytecode and these checks write
 native manifest is unchanged and no file is added outside the build directories `LEAN/.lake/` and `BENCH/.lake/`.
 
 The default build includes the audit (`LEAN/Audit.lean`): route links, route independence, the axioms of every library
-constant (only `propext`, `Classical.choice`, `Quot.sound`), and compiler substitutions; a violation is a build error.
+constant (only `propext`, `Classical.choice`, `Quot.sound`), and compiler substitutions (none, apart from the
+constructor-index pairs Lean generates for inductive types, each regenerated and compared; `controls/CtorIdx*.lean` are
+lookalikes it rejects); a violation is a build error.
 Toolchain: Lean 4.36.0 (`LEAN/lean-toolchain`); Mathlib and its dependencies at the revisions of
 `LEAN/lake-manifest.json`.
 
