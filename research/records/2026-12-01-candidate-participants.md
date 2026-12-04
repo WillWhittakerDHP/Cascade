@@ -7,6 +7,8 @@ author: Will (Gen 9, via the Gen 9 recovery G9R-D-06)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-candidate-participants.md'
 books: [I, III, IV]
 concepts: [participant, identity, interface, interval, continuity]
+relations:
+- {relates: 2026-12-01-n-obl-state}
 migrated: true
 ---
 
