@@ -49,6 +49,7 @@
 - [Presentations as higraphs with a proved route correspondence](../records/2026-12-01-n-oq-presentations-as-higraphs.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Question resolution with overlapping alternatives](../records/2026-12-01-overlapping-alternatives.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Composing correspondences for partial questions](../records/2026-12-01-partial-correspondence-composition.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Length-aware port summaries for multiple blocks](../records/2026-12-01-port-summary-blocks.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
