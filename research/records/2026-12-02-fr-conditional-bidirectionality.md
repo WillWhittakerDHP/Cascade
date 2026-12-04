@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register OP-5)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-conditional-bidirectionality.md'
 books: [I]
 concepts: [bidirectionality, applicability, supply, gates, converse, later subject]
+relations:
+- {relates: 2026-12-02-n-obl-law}
 migrated: true
 ---
 
