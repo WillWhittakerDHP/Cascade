@@ -9,6 +9,7 @@ books: [III]
 concepts: [bearer, co-reference, identification, candidate referent]
 relations:
 - {relates: 2026-12-02-bearer-degrees-of-freedom}
+- {relates: 2026-12-01-transport-open-identity}
 migrated: true
 ---
 
