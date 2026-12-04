@@ -2,3 +2,7 @@
 
 # Research register — all records
 
+
+## Notes (1)
+
+- [Dispositions carried over from the earlier register](../records/2026-12-03-earlier-register-dispositions.md) — note, remarked, migrated · unreviewed
