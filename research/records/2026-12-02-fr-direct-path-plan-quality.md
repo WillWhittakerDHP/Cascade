@@ -6,6 +6,8 @@ author: CL-05 (over Foundation Register OP-6)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-direct-path-plan-quality.md'
 books: [I]
 concepts: [certificates, tightness, execution, gates, extremes]
+relations:
+- {relates: 2026-12-02-fr-counted-direct-path-conditions}
 migrated: true
 ---
 
