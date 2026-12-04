@@ -10,7 +10,7 @@
 - [Preservation of directness under changes of grain](../records/2026-12-01-directness-at-grain.md) — question, open, N · unchecked, migrated · unreviewed
 - [Natural home of correspondence transport](../records/2026-12-01-grain-natural-home.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (6)
+## Opportunities (7)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -18,6 +18,7 @@
 - [When one cut certifies absence of every possible route](../records/2026-12-01-common-cut.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exact summaries of correlated outside routes](../records/2026-12-01-correlated-route-summaries.md) — opportunity, migrated · unreviewed
 - [Lifting coarse paths with entry-to-exit conditions](../records/2026-12-01-entry-exit-lifting.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Routes in the incidence relation and its projections](../records/2026-12-01-incidence-projection.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (3)
 

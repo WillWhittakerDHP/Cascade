@@ -25,6 +25,7 @@
 - [When one cut certifies absence of every possible route](../records/2026-12-01-common-cut.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exact summaries of correlated outside routes](../records/2026-12-01-correlated-route-summaries.md) — opportunity, migrated · unreviewed
 - [Lifting coarse paths with entry-to-exit conditions](../records/2026-12-01-entry-exit-lifting.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Routes in the incidence relation and its projections](../records/2026-12-01-incidence-projection.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
