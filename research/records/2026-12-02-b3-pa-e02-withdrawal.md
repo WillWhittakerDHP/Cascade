@@ -7,6 +7,8 @@ author: Book III preparation (with B3-A02, B3-A10 and B3-A12 returns; Will's aff
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-e02-withdrawal.md'
 books: [III, I]
 concepts: [withdrawal, support, reinstatement, justification, provenance, affine logic, cross-book]
+relations:
+- {relates: 2026-12-03-organization-gluing}
 migrated: true
 ---
 
