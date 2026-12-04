@@ -100,7 +100,7 @@
 - [Bounds beyond lists (N live B2)](../records/2026-12-02-n-live-b2-bounds-beyond-lists.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Amalgamation as exchange, used (N live I5)](../records/2026-12-02-n-live-i5-amalgamation-exchange-used.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (21)
+## Obligations (22)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -123,3 +123,4 @@
 - [Separator message passing with exactness for module-local questions](../records/2026-12-02-fr-separator-message-passing.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Applicability and malformed declarations for route stand-ins](../records/2026-12-02-fr-standin-applicability.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Bounds from records (N live B1)](../records/2026-12-02-n-live-b1-bounds-from-records.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Decided membership in a classification (N live P1″)](../records/2026-12-02-n-live-p1-dprime-decided-membership-classification.md) — obligation, open, N · unchecked, migrated · unreviewed
