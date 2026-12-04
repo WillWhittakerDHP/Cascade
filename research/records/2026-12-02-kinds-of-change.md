@@ -7,6 +7,8 @@ author: Post-ASI pre-Gen 9 planning discussion and CCR M-VI consumer baseline
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-kinds-of-change.md'
 books: [III, I]
 concepts: [change, correction, history, guidance, withdrawal, time]
+relations:
+- {relates: 2026-12-01-n-obl-time}
 migrated: true
 ---
 
