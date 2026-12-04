@@ -7,6 +7,8 @@ author: Version N (open question stated in locked N)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-oq-inquiry-progress.md'
 books: [I, III]
 concepts: [inquiry, progress, observation]
+relations:
+- {relates: 2026-12-02-b3-pa-d02-which-observations-suffice-separating}
 migrated: true
 ---
 
