@@ -16,9 +16,10 @@
 - [Composition of stages, alongside the composition of organization](../records/2026-12-02-b3-stage-composition.md) — question, open, migrated · unreviewed
 - [Carrying a concern across an intervention: function continuity against bearer continuity](../records/2026-12-02-concern-transport.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Hypotheses (1)
+## Hypotheses (2)
 
 - [What a candidate bearer can bear](../records/2026-12-02-bearer-degrees-of-freedom.md) — hypothesis, conjectured, open, migrated · unreviewed
+- [What a retained key must keep depends on who consumes it](../records/2026-12-02-consumer-relative-keys.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
 ## Findings (1)
 
