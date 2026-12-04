@@ -29,7 +29,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (33)
+## Obligations (34)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -64,6 +64,7 @@
 - [Overlapping and partial reports: compatibility (Book III PA-D04)](../records/2026-12-02-b3-pa-d04-overlapping-partial-reports-compatibility.md) — obligation, open, migrated · unreviewed
 - [What a record says about time: the clause language beyond the frozen claim (Book III PA-D05)](../records/2026-12-02-b3-pa-d05-record-says-about-time.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [The times of a record and the locality of its meaning (Book III PA-D06)](../records/2026-12-02-b3-pa-d06-times-record-locality.md) — obligation, open, migrated · unreviewed
+- [Sufficient records and summaries; growth (Book III PA-D07)](../records/2026-12-02-b3-pa-d07-sufficient-records-summaries-growth.md) — obligation, open, migrated · unreviewed
 
 ## Notes (1)
 
