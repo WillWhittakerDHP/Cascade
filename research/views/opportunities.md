@@ -35,6 +35,7 @@
 - [Discriminating tests for redescription claims](../records/2026-12-01-redescription-tests.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Middle exchange for a restricted family](../records/2026-12-01-relative-saturation.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Transport of particular routes across a family](../records/2026-12-01-route-witness-transport.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Minimal repairs, conflicts and complete sets of supports](../records/2026-12-01-supports-and-diagnoses.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
