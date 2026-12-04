@@ -6,6 +6,8 @@ author: Gen 9 Steward (via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-port-summary-blocks.md'
 books: [II]
 concepts: [ports, reach, summaries, blocks]
+relations:
+- {relates: 2026-12-01-correlated-route-summaries}
 migrated: true
 ---
 
