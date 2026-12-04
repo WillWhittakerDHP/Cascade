@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register cost entries QP-5, SR-5, OP-7 and others
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-counted-direct-path-conditions.md'
 books: [I]
 concepts: [cost, execution, conditions of use, direct path, counting]
+relations:
+- {relates: 2026-12-02-n-live-x3-end-end-counted-cost}
 migrated: true
 ---
 
