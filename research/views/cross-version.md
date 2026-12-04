@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (135)
+## Unchecked (136)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -142,3 +142,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Is the direct path's class check complete?](../records/2026-12-02-fr-class-check-completeness.md) — question, open, N · unchecked, migrated · unreviewed
 - [Conditional bidirectionality as applicability data](../records/2026-12-02-fr-conditional-bidirectionality.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [A question that separates the full model from the annihilated one](../records/2026-12-02-fr-configuration-membership-atom.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Supply kinds whose relation needs several participants together](../records/2026-12-02-fr-conjoining-hyperedge-supply.md) — question, open, N · unchecked, migrated · unreviewed

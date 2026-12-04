@@ -3,7 +3,7 @@
 # Research register — Book I
 
 
-## Questions (18)
+## Questions (19)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -23,6 +23,7 @@
 - [Claims about a house carry a source and a force: requirement, recommendation, explanation, limit, procedure](../records/2026-12-02-claims-with-force-and-source.md) — question, open, N · unchecked, migrated · unreviewed
 - [An operation that adds an omitted participant to an organization](../records/2026-12-02-fr-add-participant-operation.md) — question, open, N · unchecked, migrated · unreviewed
 - [Is the direct path's class check complete?](../records/2026-12-02-fr-class-check-completeness.md) — question, open, N · unchecked, migrated · unreviewed
+- [Supply kinds whose relation needs several participants together](../records/2026-12-02-fr-conjoining-hyperedge-supply.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (3)
 
