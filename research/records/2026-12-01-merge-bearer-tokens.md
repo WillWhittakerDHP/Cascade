@@ -6,6 +6,8 @@ author: Gen 9 recovery (G9R-E-16; CCR consumer baseline), with the B3-A01 and B3
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-merge-bearer-tokens.md'
 books: [I]
 concepts: [merge, identification, bearer, co-reference, revision]
+relations:
+- {relates: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
 migrated: true
 ---
 
