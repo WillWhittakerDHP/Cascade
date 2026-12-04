@@ -10,6 +10,7 @@ relations:
 - {relates: 2026-12-01-port-summary-blocks}
 - {relates: 2026-12-02-reach-of-invalidation}
 - {relates: 2026-12-02-b3-pa-e02-withdrawal}
+- {relates: 2026-12-02-state-formation-operations}
 migrated: true
 ---
 
