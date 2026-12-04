@@ -9,13 +9,14 @@
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
 - [Preservation of directness under changes of grain](../records/2026-12-01-directness-at-grain.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (5)
+## Opportunities (6)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Possible and forced pairs under a coarse presentation](../records/2026-12-01-coarse-pair-witnesses.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When one cut certifies absence of every possible route](../records/2026-12-01-common-cut.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exact summaries of correlated outside routes](../records/2026-12-01-correlated-route-summaries.md) — opportunity, migrated · unreviewed
+- [Lifting coarse paths with entry-to-exit conditions](../records/2026-12-01-entry-exit-lifting.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (2)
 
