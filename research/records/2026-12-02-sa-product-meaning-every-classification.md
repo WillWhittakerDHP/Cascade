@@ -7,6 +7,8 @@ author: Second Assembly docket 15a; Version N
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-sa-product-meaning-every-classification.md'
 books: [II]
 concepts: [product meaning, classification, organization, perspective]
+relations:
+- {relates: 2026-12-02-n-obl-org-carrier}
 migrated: true
 ---
 
