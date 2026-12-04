@@ -151,7 +151,7 @@ A version difference is not staleness. *Checked* records list the active release
 - [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Component membership when a coarsening merges all components](../records/2026-12-02-fr-incomponent-collapse.md) — question, open, N · unchecked, migrated · unreviewed
 - [Input-level bearer renaming preserves the semantic verdict](../records/2026-12-02-fr-input-renaming-theorem.md) — finding, argued, N · unchecked, migrated · unreviewed
-- [Least-length interface summaries (discarded paper proposal)](../records/2026-12-02-fr-least-length-summaries.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
+- [Least-length interface summaries (discarded paper proposal)](../records/2026-12-02-fr-least-length-summaries.md) — hypothesis, conjectured, withdrawn, N · unchecked, migrated · unreviewed
 - [Listed alternative organizations: port count and total budget](../records/2026-12-02-fr-listed-organization-guards.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [A narrow-frontier representation of links](../records/2026-12-02-fr-narrow-frontier-links.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Pre-grounding dependency reduction with a separate guard](../records/2026-12-02-fr-pre-grounding-reduction.md) — obligation, open, N · unchecked, migrated · unreviewed

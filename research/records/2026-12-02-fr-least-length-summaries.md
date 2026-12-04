@@ -3,7 +3,8 @@ id: 2026-12-02-fr-least-length-summaries
 kind: hypothesis
 grade: conjectured
 version: N
-state: open
+state: withdrawn
+settled_by: 2026-12-01-n-oq-necessary-reuse-conditions
 author: Foundation Register (FORM-9 paper proposal), via CL-05
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-least-length-summaries.md'
 books: [I]
