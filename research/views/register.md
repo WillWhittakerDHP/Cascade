@@ -49,7 +49,7 @@
 - [Component membership when a coarsening merges all components](../records/2026-12-02-fr-incomponent-collapse.md) — question, open, N · unchecked, migrated · unreviewed
 - [Removing redundant routes with a proved warrant](../records/2026-12-02-fr-redundant-route-removal.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Hypotheses (6)
+## Hypotheses (7)
 
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -57,6 +57,7 @@
 - [What a retained key must keep depends on who consumes it](../records/2026-12-02-consumer-relative-keys.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Capped families: edge-cap invariance and the member threshold](../records/2026-12-02-fr-capped-families.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Least-length interface summaries (discarded paper proposal)](../records/2026-12-02-fr-least-length-summaries.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
+- [Four account / distinction / route formulations](../records/2026-12-02-g9-account-distinction-route.md) — hypothesis, conjectured, open, Gen9 · unchecked, migrated · unreviewed
 
 ## Findings (2)
 
