@@ -6,6 +6,8 @@ author: CL-05 (over Foundation Register PUB-2 and Second Assembly docket 9a)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-fast-organization-check.md'
 books: [I]
 concepts: [organization, admission, cost, execution, validation]
+relations:
+- {relates: 2026-12-02-n-live-c3-organization-validation-cost-all}
 migrated: true
 ---
 
