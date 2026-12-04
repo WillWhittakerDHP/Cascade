@@ -7,6 +7,8 @@ author: CascadeLab math return O-3 (T3)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-t3-rival-log-semantics.md'
 books: [III]
 concepts: [log semantics, observation, history, discriminator, partition]
+relations:
+- {relates: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 migrated: true
 ---
 
