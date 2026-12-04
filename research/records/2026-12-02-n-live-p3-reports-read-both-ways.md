@@ -7,6 +7,8 @@ author: Version N return (live mathematics register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-live-p3-reports-read-both-ways.md'
 books: [I]
 concepts: [reports, policy, verdict, provenance]
+relations:
+- {relates: 2026-12-02-n-obl-report-policy}
 migrated: true
 ---
 
