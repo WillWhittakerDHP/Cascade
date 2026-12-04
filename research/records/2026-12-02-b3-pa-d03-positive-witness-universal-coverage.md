@@ -7,6 +7,8 @@ author: Book III preparation (row PA-D03)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-d03-positive-witness-universal-coverage.md'
 books: [III]
 concepts: [witness, coverage, field of regard, legibility, observation]
+relations:
+- {depends_on: 2026-12-02-b3-pa-b05-reach-between-whole-parts}
 migrated: true
 ---
 
