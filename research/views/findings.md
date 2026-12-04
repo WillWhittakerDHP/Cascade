@@ -8,6 +8,7 @@
 - [Input-level bearer renaming preserves the semantic verdict](../records/2026-12-02-fr-input-renaming-theorem.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [A certified atom supplier, with the reference evaluator over it](../records/2026-12-02-sa-certified-atom-supplier.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [One source for the two-search principle and extremal decision](../records/2026-12-02-sa-common-source-two-search.md) — finding, argued, N · unchecked, migrated · unreviewed
+- [Polynomial classes beyond polarity](../records/2026-12-02-sa-polynomial-classes-beyond-polarity.md) — finding, argued, N · unchecked, migrated · unreviewed
 
 ## Book II
 
