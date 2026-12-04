@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register XW-4)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-input-renaming-theorem.md'
 books: [I]
 concepts: [renaming, bearer, semantic answer, invariance]
+relations:
+- {relates: 2026-12-02-n-live-v1-identifications-completions}
 migrated: true
 ---
 
