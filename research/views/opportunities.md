@@ -38,6 +38,7 @@
 - [Minimal repairs, conflicts and complete sets of supports](../records/2026-12-01-supports-and-diagnoses.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Scope of bearer-renaming invariance](../records/2026-12-01-token-renaming.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
+- [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
@@ -62,6 +63,7 @@
 - [Transport of particular routes across a family](../records/2026-12-01-route-witness-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [An automorphism test for claimed organizational relations](../records/2026-12-01-symmetry-obstruction.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
+- [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
