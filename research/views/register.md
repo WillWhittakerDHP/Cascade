@@ -15,7 +15,7 @@
 
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (8)
+## Opportunities (9)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -25,6 +25,7 @@
 - [Warranting co-reference while leaving the bearer open](../records/2026-12-01-coreference-with-open-identity.md) — opportunity, migrated · unreviewed
 - [Exact summaries of correlated outside routes](../records/2026-12-01-correlated-route-summaries.md) — opportunity, migrated · unreviewed
 - [When a report about one bearer bears on another](../records/2026-12-01-cross-bearer-evidence.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Iterating a change through an observation](../records/2026-12-01-descent-of-change.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (1)
 
