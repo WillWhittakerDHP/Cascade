@@ -9,7 +9,7 @@
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
 - [Constructive bounds for a restricted question language](../records/2026-12-01-definable-answer-bounds.md) — question, open, N · unchecked, migrated · unreviewed
-- [Historical attribution of a distinction operation K](../records/2026-12-01-distinction-operation-source.md) — question, open, N · unchecked, migrated · unreviewed
+- [Historical attribution of a distinction operation K](../records/2026-12-01-distinction-operation-source.md) — question, withdrawn, N · unchecked, migrated · unreviewed
 - [Declared, in-use, actual and observed values](../records/2026-12-01-four-value-readings.md) — question, open, N · unchecked, migrated · unreviewed
 - [Natural home of correspondence transport](../records/2026-12-01-grain-natural-home.md) — question, open, N · unchecked, migrated · unreviewed
 - [What evidence licenses joint bearing?](../records/2026-12-01-joint-bearing.md) — question, open, N · unchecked, migrated · unreviewed
