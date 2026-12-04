@@ -1964,10 +1964,8 @@ theorem prepare_eq_admT {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
   by_cases hw : I.checkWF = true
   · simp only [hw, ite_true]
     by_cases hn : Supply.problems I sh.name (.link sh.edges sh.ℓ sh.dm) ++ needsXY I sh = []
-    · simp [hn]
-    · have hn' : ¬ (Supply.problems I sh.name (.link sh.edges sh.ℓ sh.dm) = [] ∧ needsXY I sh = []) := by
-        rwa [← List.append_eq_nil_iff]
-      simp [hn']
+    · rw [if_pos hn, if_pos (List.isEmpty_iff.mpr hn)]
+    · rw [if_neg hn, if_neg (fun h => hn (List.isEmpty_iff.mp h))]
   · simp [hw]
 
 abbrev L (k : Nat) : NE := .lit k

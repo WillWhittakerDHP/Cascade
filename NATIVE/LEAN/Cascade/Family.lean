@@ -42,9 +42,12 @@ variable {M A : Type}
 /-- **Accept** evidence or a premise: keep the completions satisfying `e`. -/
 def restrict (Γ : Set M) (e : M → Prop) : Set M := {m | m ∈ Γ ∧ e m}
 
+/-- Accepting evidence keeps only completions already in the family. -/
+theorem restrict_subset (Γ : Set M) (e : M → Prop) : restrict Γ e ⊆ Γ := fun _ hm => hm.1
+
 /-- Acceptance is monotonicity of the field (`Field.mono`) along `restrict Γ e ⊆ Γ`. -/
 theorem restrict_field_sub (Γ : Set M) (e : M → Prop) (q : M → A) :
-    Field (restrict Γ e) q ⊆ Field Γ q := Field.mono (Γ := restrict Γ e) (fun _ hm => hm.1) q
+    Field (restrict Γ e) q ⊆ Field Γ q := Field.mono (restrict_subset Γ e) q
 
 theorem restrict_restrict (Γ : Set M) (e e' : M → Prop) :
     restrict (restrict Γ e) e' = restrict Γ (fun m => e m ∧ e' m) := by

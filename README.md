@@ -9,7 +9,7 @@ Cascade is versioned as one continuously developed mathematical system. Books re
 | Version | Tag | Mathematics | Status |
 | --- | --- | --- | --- |
 | **1.0.0** | `v1.0.0` | Books I–II exactly as **N-r2** (the bounded repair of Version N locked for Book III) | adopted |
-| 1.0.1-rc.1 | branch `release/1.0.1-rc.1` | 1.0.0 carried to Lean 4.36.0 / Mathlib v4.36.0: proof and compiler repairs only, every statement unchanged | candidate, not adopted |
+| 1.0.1-rc.1 | branch `release/1.0.1-rc.1` | 1.0.0 carried to Lean 4.36.0 / Mathlib v4.36.0: proof repairs, two subset lemmas added, every existing statement unchanged | in progress: the build audit's treatment of Lean 4.36's generated `ctorIdx` helpers awaits the Owner's decision |
 
 - **Major**: a consequential incompatible change to existing foundations, meanings or capabilities.
 - **Minor**: a compatible extension or new capability.
@@ -27,7 +27,7 @@ Historical names are kept, not rewritten: tags `historical/N` (Version N, 2026-1
 ```sh
 cd NATIVE && sha256sum -c ../NATIVE_MANIFEST.sha256      # every native file, byte for byte
 sha256sum ../NATIVE_MANIFEST.sha256                       # 1.0.0: 3d348586edf5eb4eb9b4612e385a5260d4c61c40475501bdc74a31bd137239a8
-                                                          # 1.0.1-rc.1: 9ba3b6fe46f10f8c416cfc15f41b973a61324e242051659254f4c6ecaeb72c6d
+                                                          # 1.0.1-rc.1: 7977e7a0995786d3d879d27987edd5feb5c4dcb5087dea0d51fb19dc314c5ea9
 ```
 
 `NATIVE/LEAN` is a Lake project (Lean 4.35.0 and its pinned Mathlib in 1.0.0; Lean 4.36.0 and Mathlib v4.36.0 in 1.0.1-rc.1).

@@ -56,6 +56,10 @@ variable {M V A : Type}
 def Entailed (G : Set (V → Prop)) (Γ : Set M) (v : M → V) : Set (V → Prop) :=
   {φ | φ ∈ G ∧ ∀ s ∈ Γ, φ (v s)}
 
+/-- Every entailed fact is a fact of the grammar. -/
+theorem entailed_subset (G : Set (V → Prop)) (Γ : Set M) (v : M → V) : Entailed G Γ v ⊆ G :=
+  fun _ h => h.1
+
 /-- `Rest` with one fact `φ` about the view added. -/
 def withFact (Rest : Set M) (v : M → V) (φ : V → Prop) : Set M := {s | s ∈ Rest ∧ φ (v s)}
 
@@ -163,7 +167,7 @@ theorem strongest_of_finite (hfin : G.Finite) (htop : (fun _ => True) ∈ G)
       rcases hφ with rfl | hφ
       · exact hw.2
       · exact hle φ hφ w hw.1
-  obtain ⟨φ₀, hφ₀, hle⟩ := key (Entailed G Γ v) (hfin.subset (fun _ h => h.1)) le_rfl
+  obtain ⟨φ₀, hφ₀, hle⟩ := key _ (hfin.subset (entailed_subset G Γ v)) le_rfl
   exact ⟨φ₀, hφ₀, hle⟩
 
 /-- **For finite grammars closed under conjunction, one fact replaces iff the entailed theory

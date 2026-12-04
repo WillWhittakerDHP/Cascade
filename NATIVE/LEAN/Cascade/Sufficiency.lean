@@ -171,7 +171,7 @@ theorem lower_attained {D : Set M} {α : M → V} {e : M → Prop} {S : Set V} (
 /-- The updated field through a sufficient view. -/
 theorem updated_field_view {D Γ : Set M} {q : M → A} {α : M → V} {q' : V → A} {e : M → Prop}
     (hq : SuffOn D q α q') (hΓ : Γ ⊆ D) : Field (restrict Γ e) q = q' '' (α '' restrict Γ e) := by
-  rw [field_view (Γ := restrict Γ e) (fun m hm => hq m (hΓ hm.1))]; rfl
+  rw [field_view (fun m hm => hq m (hΓ (restrict_subset Γ e hm)))]; rfl
 
 /-- **The updated field from the bounds**, when the question agrees on them. -/
 theorem updated_field_of_bounds {D Γ : Set M} {q : M → A} {α : M → V} {q' : V → A} {e : M → Prop}
