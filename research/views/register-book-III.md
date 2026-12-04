@@ -9,9 +9,10 @@
 - [Which downstream claims first need quantities, interventions or roles?](../records/2026-12-01-downstream-supply.md) — question, open, N · unchecked, migrated · unreviewed
 - [When assembly and temporal evolution commute](../records/2026-12-01-formation-transition.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (1)
+## Opportunities (2)
 
 - [Iterating a change through an observation](../records/2026-12-01-descent-of-change.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Law-based and evidence-based exclusions of histories](../records/2026-12-01-history-law-and-evidence.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Notes (1)
 
