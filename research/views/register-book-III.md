@@ -23,7 +23,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (7)
+## Obligations (8)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -32,6 +32,7 @@
 - [Occasions and temporal qualification (N obligation TIME)](../records/2026-12-01-n-obl-time.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Counting distinct bearers](../records/2026-12-01-n-oq-distinct-bearers.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Per-report retraction](../records/2026-12-01-n-oq-per-report-retraction.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Independent warrant for a later-book use of earlier mathematics](../records/2026-12-01-rebuilt-or-preserved.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (1)
 

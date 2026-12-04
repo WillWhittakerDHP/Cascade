@@ -51,7 +51,7 @@
 - [Pooling route alternatives under directedness](../records/2026-12-01-pooling-routes.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Composition on classes of indistinguishable records](../records/2026-12-01-quotient-of-readings.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (9)
+## Obligations (10)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -62,3 +62,4 @@
 - [Per-report retraction](../records/2026-12-01-n-oq-per-report-retraction.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Faithful Boolean coding of questions with missing denotation](../records/2026-12-01-partial-question-denotation.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Six inquiries about populated higraphs](../records/2026-12-01-populated-higraph-directive.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Independent warrant for a later-book use of earlier mathematics](../records/2026-12-01-rebuilt-or-preserved.md) — obligation, open, N · unchecked, migrated · unreviewed

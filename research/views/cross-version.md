@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (91)
+## Unchecked (92)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -98,3 +98,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Which Gen 9 record qualifications still need structure?](../records/2026-12-01-provenance-and-defeasibility.md) — question, open, N · unchecked, migrated · unreviewed
 - [Composition on classes of indistinguishable records](../records/2026-12-01-quotient-of-readings.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Readout coupling and conserving junctions](../records/2026-12-01-readout-coupling.md) — question, open, N · unchecked, migrated · unreviewed
+- [Independent warrant for a later-book use of earlier mathematics](../records/2026-12-01-rebuilt-or-preserved.md) — obligation, open, N · unchecked, migrated · unreviewed
