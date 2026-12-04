@@ -7,6 +7,8 @@ author: Will (Gen 9 intake R, revision 16, via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-g9-joint-distinctions-participants.md'
 books: [I, II]
 concepts: [distinction, participant, adjacency, membership, witness, record]
+relations:
+- {relates: 2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations}
 migrated: true
 ---
 
