@@ -9,6 +9,7 @@ books: [III, IV, V]
 concepts: [book architecture, history, book plan, laws, cross-book, book vi]
 relations:
 - {relates: 2026-12-01-laws-and-book-placement}
+- {relates: 2026-12-01-running-correspondence}
 migrated: true
 ---
 
