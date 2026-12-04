@@ -1,5 +1,5 @@
 # Cascade, Books I and II — the Lean library.
-# Lean 4.35.0 (`lean-toolchain`); Mathlib at the revision pinned below (`lake-manifest.json`).
+# Lean 4.36.0 (`lean-toolchain`); Mathlib at the revision pinned below (`lake-manifest.json`).
 #
 # Libraries:
 #   Books         — the book entry points `BookI` (with `BookI.Families`) and `BookII`.
@@ -14,7 +14,7 @@ defaultTargets = ["Books", "Cascade", "Organization", "Audit", "cascade"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "Books"

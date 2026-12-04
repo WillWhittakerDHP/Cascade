@@ -179,7 +179,7 @@ theorem Question.answer_inapplicable_iff (q : Question σ) (I : Interp σ E) :
   unfold Question.answer; split_ifs <;> simp_all
 
 /-- **The answer field** of a question over a family of interpretations. -/
-def Question.field (q : Question σ) (Γ : Set (Interp σ E)) : Set Cascade.Ans :=
+noncomputable def Question.field (q : Question σ) (Γ : Set (Interp σ E)) : Set Cascade.Ans :=
   Cascade.Answer.Field Γ q.answer
 
 open Classical in
