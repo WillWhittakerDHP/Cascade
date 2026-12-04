@@ -13,6 +13,7 @@ relations:
 - {relates: 2026-12-02-b3-pa-d07-sufficient-records-summaries-growth}
 - {relates: 2026-12-02-b3-pa-d09-loss-warrant-over-time}
 - {relates: 2026-12-02-b3-pa-c08-law-evidence-silence-which}
+- {relates: 2026-12-02-observation-coverage-and-detection}
 migrated: true
 ---
 
