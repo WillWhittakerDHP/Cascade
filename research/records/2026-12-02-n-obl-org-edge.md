@@ -10,6 +10,7 @@ concepts: [organization, lift, whole-level relations, adjacency]
 relations:
 - {relates: 2026-12-02-b3-pa-b05-reach-between-whole-parts}
 - {relates: 2026-12-02-fr-conjoining-hyperedge-supply}
+- {relates: 2026-12-02-n-obl-loc}
 migrated: true
 ---
 
