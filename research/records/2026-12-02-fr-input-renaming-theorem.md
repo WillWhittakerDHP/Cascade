@@ -9,6 +9,7 @@ books: [I]
 concepts: [renaming, bearer, semantic answer, invariance]
 relations:
 - {relates: 2026-12-02-n-live-v1-identifications-completions}
+- {relates: 2026-12-01-n-obl-persist}
 migrated: true
 ---
 
