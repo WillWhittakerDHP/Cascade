@@ -7,6 +7,8 @@ author: Book III preparation (row PA-F02)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-f02-claim-about-organized-wholes.md'
 books: [III]
 concepts: [verification, whole-level condition, records, adequacy, case bank]
+relations:
+- {depends_on: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
 migrated: true
 ---
 
