@@ -3,9 +3,10 @@
 # Research register — Book V
 
 
-## Questions (1)
+## Questions (2)
 
 - [Which downstream claims first need quantities, interventions or roles?](../records/2026-12-01-downstream-supply.md) — question, open, N · unchecked, migrated · unreviewed
+- [Distinguishing four uses of law in the early book plan](../records/2026-12-01-laws-and-book-placement.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Notes (1)
 
