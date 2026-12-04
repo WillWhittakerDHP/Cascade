@@ -57,7 +57,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (18)
+## Obligations (19)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -77,3 +77,4 @@
 - [Joint admissibility of internal configurations](../records/2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations.md) — obligation, open, migrated · unreviewed
 - [Reach between a whole and its parts](../records/2026-12-02-b3-pa-b05-reach-between-whole-parts.md) — obligation, open, migrated · unreviewed
 - [Which internal distinctions a whole-level answer depends on](../records/2026-12-02-b3-pa-b06-which-internal-distinctions-whole.md) — obligation, open, migrated · unreviewed
+- [Location, position and orientation (Book III PA-G03)](../records/2026-12-02-b3-pa-g03-location-position-orientation.md) — obligation, open, N · unchecked, migrated · unreviewed
