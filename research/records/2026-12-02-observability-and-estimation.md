@@ -16,6 +16,7 @@ relations:
 - {relates: 2026-12-02-observation-coverage-and-detection}
 - {relates: 2026-12-02-consumer-relative-keys}
 - {relates: 2026-12-01-minimal-resolving-observations}
+- {relates: 2026-12-01-supports-and-diagnoses}
 migrated: true
 ---
 
