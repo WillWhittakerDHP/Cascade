@@ -8,6 +8,8 @@ author: Will (planning discussion carried into Gen 9; assistant-written passage 
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-pre-title-scheme-jobs-and-capabilities.md'
 books: [III, IV, V]
 concepts: [book architecture, jobs, capabilities, participation, history, cross-book, book vi]
+relations:
+- {relates: 2026-12-01-interaction-from-organization}
 migrated: true
 ---
 
