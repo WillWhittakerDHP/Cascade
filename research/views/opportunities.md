@@ -21,6 +21,7 @@
 - [Warranting passage through a body with open port identity](../records/2026-12-01-junction-with-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Kernel-reducible checking of Book I instances](../records/2026-12-01-kernel-ask-checker.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
@@ -34,6 +35,7 @@
 - [Joint realization from local compatibility](../records/2026-12-01-joint-realization.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Warranting passage through a body with open port identity](../records/2026-12-01-junction-with-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Which relational laws survive merging elements?](../records/2026-12-01-laws-after-merging.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
