@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (31)
+## Questions (32)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -36,6 +36,7 @@
 - [Identity relative to bearer, place, role and orientation](../records/2026-12-01-situated-reference.md) — question, open, N · unchecked, migrated · unreviewed
 - [Gluing stored quantities across time](../records/2026-12-01-storage-bridge.md) — question, open, N · unchecked, migrated · unreviewed
 - [Identity of a whole when membership is revised](../records/2026-12-01-uncertain-whole-identity.md) — question, open, N · unchecked, migrated · unreviewed
+- [What licenses an observation with an unidentified subject?](../records/2026-12-01-unidentified-subject.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 
