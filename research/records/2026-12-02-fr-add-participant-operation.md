@@ -9,6 +9,7 @@ books: [I, II]
 concepts: [operations, organization, participant, supply, meaning]
 relations:
 - {relates: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
+- {relates: 2026-12-02-n-obl-cons}
 migrated: true
 ---
 
