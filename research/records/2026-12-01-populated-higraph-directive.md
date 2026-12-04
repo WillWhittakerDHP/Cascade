@@ -11,6 +11,7 @@ relations:
 - {relates: 2026-12-01-finite-premise-support}
 - {relates: 2026-12-01-unlisted-bearer}
 - {relates: 2026-12-01-minimal-resolving-observations}
+- {relates: 2026-12-01-end-to-end-warrant}
 migrated: true
 ---
 
