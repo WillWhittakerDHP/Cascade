@@ -9,6 +9,7 @@ books: [I, II]
 concepts: [supply, correlation, suppliers, intervals, listing]
 relations:
 - {relates: 2026-12-01-n-oq-edge-element-meaning}
+- {relates: 2026-12-02-n-live-e3-beyond-implication-constraints}
 migrated: true
 ---
 
