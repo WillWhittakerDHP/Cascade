@@ -6,6 +6,8 @@ author: Gen 9 Steward (via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-symmetry-obstruction.md'
 books: [II]
 concepts: [symmetry, automorphism, invariance, incidence]
+relations:
+- {relates: 2026-12-02-oq-q23-interface-incidence}
 migrated: true
 ---
 
