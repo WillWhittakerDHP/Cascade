@@ -7,6 +7,8 @@ author: Book III preparation (row PA-A04)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-a04-same-subject-another-time.md'
 books: [III]
 concepts: [identity, continuity, replacement, reorganization, time, bearer]
+relations:
+- {depends_on: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
 migrated: true
 ---
 
