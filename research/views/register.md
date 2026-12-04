@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (38)
+## Questions (39)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -43,6 +43,7 @@
 - [Claims about a house carry a source and a force: requirement, recommendation, explanation, limit, procedure](../records/2026-12-02-claims-with-force-and-source.md) — question, open, N · unchecked, migrated · unreviewed
 - [Carrying a concern across an intervention: function continuity against bearer continuity](../records/2026-12-02-concern-transport.md) — question, open, N · unchecked, migrated · unreviewed
 - [An operation that adds an omitted participant to an organization](../records/2026-12-02-fr-add-participant-operation.md) — question, open, N · unchecked, migrated · unreviewed
+- [Is the direct path's class check complete?](../records/2026-12-02-fr-class-check-completeness.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (5)
 
