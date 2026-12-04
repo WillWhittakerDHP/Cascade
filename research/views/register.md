@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (44)
+## Questions (45)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -49,6 +49,7 @@
 - [Component membership when a coarsening merges all components](../records/2026-12-02-fr-incomponent-collapse.md) — question, open, N · unchecked, migrated · unreviewed
 - [Removing redundant routes with a proved warrant](../records/2026-12-02-fr-redundant-route-removal.md) — question, open, N · unchecked, migrated · unreviewed
 - [Distinctions in joint organization, and disclosed participants](../records/2026-12-02-g9-joint-distinctions-participants.md) — question, open, Gen9 · unchecked, migrated · unreviewed
+- [Book II questions that test whether Book I primitives are adequate](../records/2026-12-02-g9-reopen-book-i-primitives.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (8)
 

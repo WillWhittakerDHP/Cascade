@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (157)
+## Unchecked (158)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -164,3 +164,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Four account / distinction / route formulations](../records/2026-12-02-g9-account-distinction-route.md) — hypothesis, conjectured, open, Gen9 · unchecked, migrated · unreviewed
 - [Adjacency, connection and co-membership as readings of one situation](../records/2026-12-02-g9-adjacency-connection-switch.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Distinctions in joint organization, and disclosed participants](../records/2026-12-02-g9-joint-distinctions-participants.md) — question, open, Gen9 · unchecked, migrated · unreviewed
+- [Book II questions that test whether Book I primitives are adequate](../records/2026-12-02-g9-reopen-book-i-primitives.md) — question, open, N · unchecked, migrated · unreviewed
