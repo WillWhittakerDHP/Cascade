@@ -8,6 +8,7 @@ origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-consumer-sou
 concepts: [provenance, attribution, consumers, source standing, cross-book]
 relations:
 - {relates: 2026-12-02-reach-of-invalidation}
+- {relates: 2026-12-02-status-of-a-line-of-inquiry}
 migrated: true
 ---
 
