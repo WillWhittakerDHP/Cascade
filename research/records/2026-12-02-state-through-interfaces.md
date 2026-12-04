@@ -11,6 +11,7 @@ relations:
 - {relates: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
 - {relates: 2026-12-02-b3-pa-b05-reach-between-whole-parts}
 - {relates: 2026-12-02-b3-pa-b06-which-internal-distinctions-whole}
+- {relates: 2026-12-02-b3-pa-c01-value-types-coordinates-that}
 migrated: true
 ---
 
