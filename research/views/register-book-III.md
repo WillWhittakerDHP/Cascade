@@ -21,11 +21,12 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (3)
+## Obligations (4)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Identity over time is not a sameness relation of these books (N obligation PERSIST)](../records/2026-12-01-n-obl-persist.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [State distinct from organization and from its record (N obligation STATE)](../records/2026-12-01-n-obl-state.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (1)
 
