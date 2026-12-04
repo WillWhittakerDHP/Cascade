@@ -23,6 +23,7 @@
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Which questions survive a non-injective identification?](../records/2026-12-01-merge-bearer-tokens.md) — opportunity, migrated · unreviewed
+- [Minimal sufficient observations as supports](../records/2026-12-01-minimal-resolving-observations.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
