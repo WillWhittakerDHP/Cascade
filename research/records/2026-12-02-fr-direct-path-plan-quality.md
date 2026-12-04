@@ -8,6 +8,7 @@ books: [I]
 concepts: [certificates, tightness, execution, gates, extremes]
 relations:
 - {relates: 2026-12-02-fr-counted-direct-path-conditions}
+- {relates: 2026-12-02-n-live-e3-beyond-implication-constraints}
 migrated: true
 ---
 
