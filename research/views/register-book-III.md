@@ -29,7 +29,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (50)
+## Obligations (51)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -81,6 +81,7 @@
 - [Execution, cost and interface obligations triggered by an executable construction (Book III PA-F03)](../records/2026-12-02-b3-pa-f03-execution-cost-interface-obligations.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Unexamined source ranges that could contradict a claim in this register (Book III PA-F04)](../records/2026-12-02-b3-pa-f04-unexamined-source-ranges-that.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Exercised role, response and actual contribution (Book III PA-G01)](../records/2026-12-02-b3-pa-g01-exercised-role-response-presuppose.md) — obligation, open, migrated · unreviewed
+- [Interaction, balance and joint dynamics (Book III PA-G02)](../records/2026-12-02-b3-pa-g02-interaction-joint-dynamics-balance.md) — obligation, open, migrated · unreviewed
 
 ## Notes (1)
 
