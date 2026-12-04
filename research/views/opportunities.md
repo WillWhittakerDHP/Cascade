@@ -53,6 +53,7 @@
 - [A sharper cell-scope marker (N live P1′)](../records/2026-12-02-n-live-p1-prime-sharper-cell-scope-marker.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Open `Ask` (N live X2)](../records/2026-12-02-n-live-x2-open-ask.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
+- [A negative observation with coverage and a detection limit](../records/2026-12-02-observation-coverage-and-detection.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
@@ -91,6 +92,7 @@
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 - [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
+- [A negative observation with coverage and a detection limit](../records/2026-12-02-observation-coverage-and-detection.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book IV
 
