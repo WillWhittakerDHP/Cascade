@@ -10,6 +10,7 @@ concepts: [stages, composition, recurrence, history, state, persistence]
 relations:
 - {relates: 2026-12-01-n-obl-state}
 - {relates: 2026-12-02-b3-pa-c06-order-change-recurrence}
+- {relates: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 migrated: true
 ---
 
