@@ -111,7 +111,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (41)
+## Obligations (42)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -154,6 +154,7 @@
 - [Scope audit of inherited assumptions in the history carrier (Book III PA-C09)](../records/2026-12-02-b3-pa-c09-scope-audit-inherited-assumptions.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Answer partitions, observation partitions and settlement](../records/2026-12-02-b3-pa-d01-answer-partition-observation-partition.md) — obligation, open, migrated · unreviewed
 - [Which observations suffice, and how can they be obtained?](../records/2026-12-02-b3-pa-d02-which-observations-suffice-separating.md) — obligation, open, migrated · unreviewed
+- [A positive witness, universal coverage, and what the observer could have seen (Book III PA-D03)](../records/2026-12-02-b3-pa-d03-positive-witness-universal-coverage.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 

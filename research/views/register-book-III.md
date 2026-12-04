@@ -29,7 +29,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (29)
+## Obligations (30)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -60,6 +60,7 @@
 - [Scope audit of inherited assumptions in the history carrier (Book III PA-C09)](../records/2026-12-02-b3-pa-c09-scope-audit-inherited-assumptions.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Answer partitions, observation partitions and settlement](../records/2026-12-02-b3-pa-d01-answer-partition-observation-partition.md) — obligation, open, migrated · unreviewed
 - [Which observations suffice, and how can they be obtained?](../records/2026-12-02-b3-pa-d02-which-observations-suffice-separating.md) — obligation, open, migrated · unreviewed
+- [A positive witness, universal coverage, and what the observer could have seen (Book III PA-D03)](../records/2026-12-02-b3-pa-d03-positive-witness-universal-coverage.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (1)
 
