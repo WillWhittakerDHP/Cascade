@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (24)
+## Questions (25)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -29,6 +29,7 @@
 - [When do two shared members determine a whole?](../records/2026-12-01-pair-determines-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [What a performance or failure claim requires](../records/2026-12-01-performance-norms.md) — question, open, N · unchecked, migrated · unreviewed
 - [A condition with no settled bearer](../records/2026-12-01-presence-without-attribution.md) — question, open, N · unchecked, migrated · unreviewed
+- [Which Gen 9 record qualifications still need structure?](../records/2026-12-01-provenance-and-defeasibility.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 
