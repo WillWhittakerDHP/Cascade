@@ -6,6 +6,8 @@ author: Gen 9 Steward (via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-entry-exit-lifting.md'
 books: [I, II]
 concepts: [lifting, coarse paths, entry, exit]
+relations:
+- {relates: 2026-12-01-route-witness-transport}
 migrated: true
 ---
 
