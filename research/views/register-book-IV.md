@@ -23,6 +23,10 @@
 - [Which port laws generalize beyond integers?](../records/2026-12-01-port-relation-generality.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When edge differences come from node potentials](../records/2026-12-01-potential-differences.md) — opportunity, N · unchecked, migrated · unreviewed
 
+## Obligations (1)
+
+- [Exercised role, response and actual contribution (Book III PA-G01)](../records/2026-12-02-b3-pa-g01-exercised-role-response-presuppose.md) — obligation, open, migrated · unreviewed
+
 ## Notes (2)
 
 - [Direction from a connection or an operating condition](../records/2026-12-01-direction-confinement.md) — note, remarked, N · unchecked, migrated · unreviewed
