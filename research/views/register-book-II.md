@@ -11,9 +11,10 @@
 - [Natural home of correspondence transport](../records/2026-12-01-grain-natural-home.md) — question, open, N · unchecked, migrated · unreviewed
 - [What evidence licenses joint bearing?](../records/2026-12-01-joint-bearing.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Objections (1)
+## Objections (2)
 
 - [Book II §3.3 remedy is not faithful for several bearers](../records/2026-12-01-n-c1-partial-classification-remedy.md) — objection, argued, N · unchecked, migrated · unreviewed
+- ["its definitional laws" is narrower than the code](../records/2026-12-01-n-c2-definitional-laws-wording.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 
 ## Opportunities (11)
 
