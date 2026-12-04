@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (33)
+## Questions (34)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -38,6 +38,7 @@
 - [Identity of a whole when membership is revised](../records/2026-12-01-uncertain-whole-identity.md) — question, open, N · unchecked, migrated · unreviewed
 - [What licenses an observation with an unidentified subject?](../records/2026-12-01-unidentified-subject.md) — question, open, N · unchecked, migrated · unreviewed
 - [Containment of unions from the containment order](../records/2026-12-01-union-containment.md) — question, open, N · unchecked, migrated · unreviewed
+- [Which visibility questions remain after Book I?](../records/2026-12-01-visibility-legibility.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 
