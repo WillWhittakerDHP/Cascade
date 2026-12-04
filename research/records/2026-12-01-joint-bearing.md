@@ -9,6 +9,7 @@ books: [I, II]
 concepts: [joint bearing, bearer, collective law, member transfer, attribution]
 relations:
 - {relates: 2026-12-01-n-oq-blob-candidate-bearers}
+- {relates: 2026-12-01-aggregate-transport}
 migrated: true
 ---
 
