@@ -6,6 +6,8 @@ author: CL-05 (over Foundation Register OP-1, SR-12)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-direct-path-class-extensions.md'
 books: [I]
 concepts: [direct path, class check, execution, cost]
+relations:
+- {relates: 2026-12-02-fr-counted-direct-path-conditions}
 migrated: true
 ---
 
