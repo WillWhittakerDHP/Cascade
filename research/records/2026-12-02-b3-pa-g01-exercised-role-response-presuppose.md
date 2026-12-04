@@ -10,6 +10,7 @@ concepts: [role, contribution, response, causation, formation, interaction, late
 relations:
 - {relates: 2026-12-02-n-obl-role}
 - {depends_on: 2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations}
+- {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 migrated: true
 ---
 
