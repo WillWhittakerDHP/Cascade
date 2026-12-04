@@ -44,11 +44,12 @@
 - [Four account / distinction / route formulations](../records/2026-12-02-g9-account-distinction-route.md) — hypothesis, conjectured, open, Gen9 · unchecked, migrated · unreviewed
 - [Adjacency, connection and co-membership as readings of one situation](../records/2026-12-02-g9-adjacency-connection-switch.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Findings (3)
+## Findings (4)
 
 - [A certified atom supplier, with the reference evaluator over it](../records/2026-12-02-sa-certified-atom-supplier.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [Listed versus general cells, as an equation](../records/2026-12-02-sa-listed-versus-general-cells.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [One isomorphism for cells over listed bearers](../records/2026-12-02-sa-one-isomorphism-for-cells.md) — finding, argued, N · unchecked, migrated · unreviewed
+- [Product meaning for every classification with one perspective per bearer](../records/2026-12-02-sa-product-meaning-every-classification.md) — finding, argued, N · unchecked, migrated · unreviewed
 
 ## Objections (5)
 
