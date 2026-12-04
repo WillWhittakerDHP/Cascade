@@ -83,7 +83,7 @@
 - [Composing correspondences for partial questions](../records/2026-12-01-partial-correspondence-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Pooling route alternatives under directedness](../records/2026-12-01-pooling-routes.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (16)
+## Obligations (17)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -101,6 +101,7 @@
 - [Counting distinct bearers](../records/2026-12-01-n-oq-distinct-bearers.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Per-report retraction](../records/2026-12-01-n-oq-per-report-retraction.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Faithful Boolean coding of questions with missing denotation](../records/2026-12-01-partial-question-denotation.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Six inquiries about populated higraphs](../records/2026-12-01-populated-higraph-directive.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
