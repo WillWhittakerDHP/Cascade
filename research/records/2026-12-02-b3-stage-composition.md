@@ -17,6 +17,7 @@ relations:
 - {relates: 2026-12-01-formation-transition}
 - {relates: 2026-12-02-state-formation-operations}
 - {relates: 2026-12-02-kinds-of-change}
+- {relates: 2026-12-02-observability-and-estimation}
 migrated: true
 ---
 
