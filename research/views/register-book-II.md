@@ -3,7 +3,7 @@
 # Research register — Book II
 
 
-## Questions (14)
+## Questions (15)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
@@ -19,6 +19,7 @@
 - [When do two shared members determine a whole?](../records/2026-12-01-pair-determines-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which Gen 9 record qualifications still need structure?](../records/2026-12-01-provenance-and-defeasibility.md) — question, open, N · unchecked, migrated · unreviewed
 - [Can supplied sided incidence warrant adjacency?](../records/2026-12-01-sided-boundary-adjacency.md) — question, open, N · unchecked, migrated · unreviewed
+- [Identity relative to bearer, place, role and orientation](../records/2026-12-01-situated-reference.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Objections (5)
 

@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (28)
+## Questions (29)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -33,6 +33,7 @@
 - [Readout coupling and conserving junctions](../records/2026-12-01-readout-coupling.md) — question, open, N · unchecked, migrated · unreviewed
 - [Contextual records from incompatible local views](../records/2026-12-01-records-as-marginals.md) — question, open, N · unchecked, migrated · unreviewed
 - [Can supplied sided incidence warrant adjacency?](../records/2026-12-01-sided-boundary-adjacency.md) — question, open, N · unchecked, migrated · unreviewed
+- [Identity relative to bearer, place, role and orientation](../records/2026-12-01-situated-reference.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 
