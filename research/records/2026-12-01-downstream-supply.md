@@ -7,6 +7,8 @@ author: Gen 9 Steward and recovery (G9R-B-16 Steward; G9R-D-12 origin unclear)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-downstream-supply.md'
 books: [III, IV, V]
 concepts: [supply, quantities, interventions, roles, downstream, book vi]
+relations:
+- {relates: 2026-12-01-candidate-participants}
 migrated: true
 ---
 
