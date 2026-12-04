@@ -9,6 +9,7 @@ concepts: [settlement, inference, execution, cost]
 relations:
 - {relates: 2026-12-01-n-oq-complete-settlement}
 - {relates: 2026-12-02-fr-direct-path-class-extensions}
+- {relates: 2026-12-02-n-live-e3-beyond-implication-constraints}
 migrated: true
 ---
 
