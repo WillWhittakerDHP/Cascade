@@ -15,6 +15,10 @@
 - [Which visibility questions remain after Book I?](../records/2026-12-01-visibility-legibility.md) — question, open, N · unchecked, migrated · unreviewed
 - [Composition of stages, alongside the composition of organization](../records/2026-12-02-b3-stage-composition.md) — question, open, migrated · unreviewed
 
+## Hypotheses (1)
+
+- [What a candidate bearer can bear](../records/2026-12-02-bearer-degrees-of-freedom.md) — hypothesis, conjectured, open, migrated · unreviewed
+
 ## Findings (1)
 
 - [Rival log semantics as Book III discriminators](../records/2026-12-01-t3-rival-log-semantics.md) — finding, argued, N · unchecked, migrated · unreviewed

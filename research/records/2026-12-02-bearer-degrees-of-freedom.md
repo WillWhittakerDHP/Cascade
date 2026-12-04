@@ -1,0 +1,80 @@
+---
+id: 2026-12-02-bearer-degrees-of-freedom
+kind: hypothesis
+grade: conjectured
+version: 1.0.0
+state: open
+author: Will
+origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-bearer-degrees-of-freedom.md'
+books: [I, II, III]
+concepts: [bearer, degrees of freedom, attribution, existence, identity, organization, state, cross-book]
+migrated: true
+---
+
+# What a candidate bearer can bear
+
+## The foundation hypothesis
+
+“What it bears is attributed irreducible degrees of freedom.” Will proposes that these degrees of freedom give *bearer* its meaning from the introduction of candidacy in Book I. Several claims can concern one proposed subject while its existence, identification, organization and condition remain unsettled. The [proposal](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/BOOK_III_OWNER_PROPOSALS.md#bearer-and-attribution) asks what makes those attributions belong to one bearer, how identification can be corrected, and how indistinguishable observed profiles can still concern distinct bearers.
+
+Existence, identity and organization may have independently borne, differently structured meanings; state is proposed as a further such kind. “Independent” here need not mean free combination: denotation can imply existence while neither kind determines the other. The question concerns values, operations, grounds and interpretations, not simply adding coordinates. A reduction should be assessed by the questions and changes it preserves as well as its representation of current values.
+
+Supplying a kind of attribution, attributing a value under an interpretation, and accepting a source's report may be distinct acts. They respectively establish meaningful distinctions, make a claim and change what inquiry warrants. Their order can matter. Shared answer labels alone do not establish shared content.
+
+Existence is proposed as Boolean of the world. N-r2 separately distinguishes candidate existence, possible non-denotation and the answer field of a defined Boolean question: true only, false only, both or empty. These are inquiry possibilities, not four world-level existence values or a derivation of intended/observed combinations. A plan calling for an absent item can give a coherent, determined discrepancy. The relationships with free-logic readings need explicit constructions: native reference formulas use classical connectives and a separately supplied presupposition gate, so the atomic comparisons do not classify all polar questions as neutral free logic.
+
+## What the representation comparisons show
+
+[Meaning probes](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/200581c677d60cc3a467995a7f08328b03035c5f/COMMISSIONS/B3-A01/meaning/SuppliedMeaning.lean#L85) give N-r2 worlds with the same reference, ordinary attributes and structural supplier whose native reference-layer reports agree under every source policy, while an existence formula distinguishes them. Other examples vary co-reference at fixed existence and organization, or organizational reach at fixed world. These are scoped distinctions; they do not prove the irreducibility of state.
+
+The [degrees-of-freedom account](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/tree/81f52f147623b18b10424e075130d5de2b4b7030/COMMISSIONS/B3-A01/degrees) preserves a specified formula fragment under profile-preserving reference redirection, excluding reference equality and laws. Admitted twins have different co-reference answers and become co-referent under collapse. Current possibilities also fail to determine succession; restricted transitions reproduce the tested law reading. These results constrain reductions but leave richer reconstructions available.
+
+The [designation and anchor comparison](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/tree/599b2a463fcc63cbd3cee33917dac87a3d9702f8/COMMISSIONS/B3-A02/attribution) distinguishes designation of absent K, absent L and no candidate. The tested native reference interface loses that distinction through non-denotation and cannot inspect absent candidates' ordinary attributes or supplier relations under its admissibility premises. This is not a result against generic families or general signatures; native existence formulas can mention candidate tokens directly.
+
+Explicit designation and coupled anchor flags both implement the tested sourced existence inquiry and reference correction. The anchor stores designation, existence and called-for content on an existing bearer. A new primitive is not forced. `native_possible_iff` factors the specified native semantics through `Case → World`; it is not a general translation of custom families. Fixed indices provide formal vocabulary, while their common-subject interpretation across alternatives still needs identification or correspondence. The claimed encoding-cost advantage of designation over flags is not established generally.
+
+The [sourced identification account](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A03/REVIEW.md) adds a field-and-revision bridge over a fixed unary Boolean fragment. Agreement is supplied per kind: subject-level attributions and handle-level plan entries need not obey the same rule. Its abstract coupled-flag representation concerns the handle-level view, not complete cases or arbitrary raw subject-number questions; surjective realization assumes countable handles, and the native implementation covers two handles. Handle persistence and total designation are supplied. Partial designation, relational kinds, organized merge/split and cross-occasion re-identification remain open. Destructive merge counterexamples require adequate retained support for later correction; they do not prove that every original handle or every claim must always be stored literally.
+
+## Different algebra and operation-relative loss
+
+[A07's reviewed construction](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A07/REVIEW.md) provides a precise example of different logical structure. `Critic.no_distributive_encoding` rules out an injective representation of identifications of three fixed handles in any distributive lattice preserving both merge-closure and common refinement. Pointwise Boolean OR/AND cannot preserve both. Flags with transitive closure, canonical class labels and other faithful representations remain possible. `labels_not_faithful` concerns redundant unnormalised names, not all label encodings.
+
+The admitted existence/designation pairs are (absent, non-denoting), (present, non-denoting) and (present, denoting). Neither attribution determines the other although they do not combine freely. Restricting evidence at fixed attribution maps can create derivability, not destroy an existing derivation. Schematic freedom remains relative to the chosen law families. Neither non-derivability nor different algebra identifies an intrinsic bearer kind by itself.
+
+Connected-component grouping supplies a complementary example. `Response.comp_join` preserves join while `comp_not_meet` fails meet preservation. A chain and triangle have the same grouping, but deleting the same edge disconnects only the chain. Present-answer preservation can therefore lose distinctions needed by later operations. Directed reach, ports, hierarchy, varying membership and meaningful state changes remain richer tests of a proposed reduction.
+
+## Attributed carriers, views and where state attaches
+
+The [A11 view constructions](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A11/REVIEW.md) make an attributed carrier with consumer-relative derived views a serious provisional architecture. A declared class of questions and operations determines retention requirements. `State.parity_not_coordinate` gives a view that is not a subtuple of two supplied Boolean coordinates; neither coordinate alone resolves parity, while the pair retains more. Enlarging the operation class changes the distinction needed: `reset_refines` and, in that model, `reset_full` separate all coordinate pairs. The trap model likewise separates current behavior from later answers under a declared loss law. These results do not establish a universal carrier or require every original coordinate for every future use.
+
+A new question can distinguish cases a former view identified. Possible responses include retaining a richer record, including replacement or withdrawal in the original operation language, preserving identity and provenance as observations, or supplying a justified refinement when inquiry changes. A bare carrier supplies no branching or dependence. Correlation can survive in a set of complete jointly possible summary records: a question factoring through their joint summary has the same field on the correlated image. Products of component marginals and pooled incompatible passages make different, lossy constructions; see [correlated summaries](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261201-correlated-route-summaries.md).
+
+Will's [state-attachment question](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/BOOK_III_OWNER_PROPOSALS.md#questions-recovered-from-the-interrupted-a12-discussion) keeps several accounts live: state directly attributed to a bearer, state attributed to its blob or organization, or state attached to a relationship involving both. An organization-indexed family over a bearer is another candidate. What survives changes of organization, membership, description or components while the inquiry still concerns the same subject? These alternatives need not give every attribution kind the same logical structure.
+
+[A12's provisional local/global model](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/63fcec7a8a839ea02992378a6926aa83a9ddda19/COMMISSIONS/B3-A12/attachment/Attachment.lean) compares sets of complete constituent assignments with their restrictions to selected subsets. It exposes two different issues: local descriptions can lose global correlations, and compatible local families can lack a simultaneous global realization. Its separation theorem quantifies over **all arbitrary global possibility sets**, with every constituent able to vary. It does not establish that every actual system requires an extra whole-state coordinate, nor rule out reconstruction from proper parts for a restricted class of states. The [local/global attribution question](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261203-organization-gluing.md) develops these distinctions.
+
+This model fixes identified constituents and their value types, uses flat subsets as organizations and supplies no time or state-changing operations. A dependent or relational rival remains unconstructed. Which of those assumptions capture the subject and which conceal the attribution question is still open. A12's absence of case-bank draws leaves the architectural interpretation provisional; its source cannot settle where state belongs or force a new attribution primitive.
+
+## The unresolved reconstruction of Books I–II
+
+Will expects consequential logical, structural and sequential changes to the earlier books may be necessary. A candidate reconstruction should compare intended and observed interpretations, source-attributed claims, correction, withdrawal and meaningful organization/state operations—not merely reproduce one worked example. It may relocate general foundations, add hypotheses or replace inadequate constructions.
+
+The existing source is a substantive rival. N-r2 already introduces descriptions, bearers, source policies and supplied structure before family algebra; expansion, traces, meanings and supports can reconstruct meaning supply. A07's generic field transfer and one-input reference bridge do not show that every reference-specific or executable result transfers. A11's retention module still imports A10; a common earlier operational foundation with rebuilt consumers remains to be developed.
+
+The actual A07 recutting and revision operations and the preparation constructions have not yet been compared in depth with A11's Boolean views. New primitives, reconstructed earlier carriers, relational or dependent presentations and operational accounts remain serious alternatives. The question is which meanings, admitted cases and operations each preserves, what it loses, and what explanation it makes possible. The cited research remains provisional; no architecture or compulsory order of attribution kinds follows.
+
+---
+
+*Migrated from the earlier register* (https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-bearer-degrees-of-freedom.md), where it was `idea`, status `open`.
+
+Sources recorded there:
+- Will, RESEARCH/BOOK_III_OWNER_PROPOSALS.md#bearer-and-attribution, #earlier-book-reconstruction and #questions-recovered-from-the-interrupted-a12-discussion
+- N-r2 Book I §§1–4, 8–9 and Book II §2; COMMISSIONS/B3-A01/FOUNDATION_LOCK.md
+- B3-A01 state return 17674f6ec36a5e15145d09cfbac6229848327cbf; meaning probes 200581c677d60cc3a467995a7f08328b03035c5f; degrees return 81f52f147623b18b10424e075130d5de2b4b7030
+- B3-A02 return 599b2a463fcc63cbd3cee33917dac87a3d9702f8, COMMISSIONS/B3-A02/attribution; B3-A03 return 3249e6089cd673153286d4f22c29ca9b22ca4c83, COMMISSIONS/B3-A03/identity; COMMISSIONS/B3-A03/REVIEW.md
+- B3-A07 return 889866c907bca42fe451dee24dec5665bdd3e8f1, COMMISSIONS/B3-A07/attribution; COMMISSIONS/B3-A07/REVIEW.md
+- B3-A11 return d35708a54e2d68453a311f4512c5138531eaf393, COMMISSIONS/B3-A11/synthesis and PROPOSALS.md; COMMISSIONS/B3-A11/REVIEW.md
+- Related Gen 9 state conjectures G9R-D-07 and G9R-D-08
+- B3-A12 return 63fcec7a8a839ea02992378a6926aa83a9ddda19, COMMISSIONS/B3-A12/attachment/Attachment.lean (provisional, N-r2; no case-bank draws)
+
+*Migration note:* This record is a current account that bundles Will's foundation hypothesis with many provisional results from B3-A01–A11; those results are candidates for separate finding records that support or object to it. Version 1.0.0: the account is stated against N-r2.
