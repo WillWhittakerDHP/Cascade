@@ -1,0 +1,51 @@
+---
+id: 2026-12-02-kinds-of-change
+kind: question
+version: 1.0.0
+state: open
+author: Post-ASI pre-Gen 9 planning discussion and CCR M-VI consumer baseline
+origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-kinds-of-change.md'
+books: [III, I]
+concepts: [change, correction, history, guidance, withdrawal, time]
+migrated: true
+---
+
+# Kinds of change: the house, evidence, interpretation, guidance and requirements
+
+The original planning discussion distinguishes five independently dated changes: physical, evidential, interpretive, guidance and requirement. The consumer baseline refines these into eight ways an earlier communication may change standing: reinterpretation, correction, invalidated ground, house change, refinement, expression error, external knowledge and recipient context. Two distinctions organize the problem: true then versus true now, and a mistaken account versus a changed house. Changed guidance can alter a warranted conclusion without physically changing a roof.
+
+## Why the family alone does not identify the act
+
+[Provisional Gen 9 mathematics over N](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/1c8cc4acdbfe6d76b01153f3d2d5f59a92554c7d/RESEARCH/gen9-coverage/lean/Gen9Coverage/KindsOfChange.lean) models a physical account paired with guidance. Restricting guidance leaves every physical answer field unchanged iff no physical account is removed (`physical_fields_iff`). Coordinate independence is sufficient (`rectangle_silent`). Correlation can let a guidance restriction settle a physical question—for example, which edition applies can carry evidence of a building's age. A physically silent guidance act can still settle compliance (`Compliance.silent_and_conclusion_changes`).
+
+The kind of act is not determined by its before-and-after families. Demoting a ground and retracting a mistaken report can produce the same expansion; Book I's conservative/restricting/reopening trichotomy does not distinguish their meanings. This is an analytical observation about the tested family interface, not a limitation on generic families enriched with additional structure. Physical change needs a temporal account as well as an inquiry edit.
+
+## Correction, meaning and support
+
+A07's `correct_preserves_worlds` changes designation while leaving physical worlds fixed. Its socket example separates correction and physical-change hypothesis families, but does not yet give a general algebra of both on one common inquiry. [Attribution and correction review](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A07/REVIEW.md)
+
+The as-made result has a precise scope: under a fixed Boolean interpretation and admitted worlds that separate candidates, preserving every assertion at a handle is equivalent to retaining its designatum (`asMade_preserved_iff`). Literal storage of both old designation and old meaning is not universally necessary. Analytically, renaming candidates by `π` and translating their interpretation by `π⁻¹` preserves asserted content. An original binding, interpreted predicate or meaning-preserving transport can suffice for selected questions; recovery of earlier construals and withdrawal may need further support.
+
+In `SourcedOrganization`, a strict state claim can continue to require a part after its explicit presence source is withdrawn; a conditional claim need not. Equal accepted families can therefore have different withdrawal results. That excludes the bare current family as the complete update state, while source-enriched families remain a rival. Freezing a report under its original reading and rereading it after meanings change also differ. [Subject/organization correction](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-e04-correction-subject-organization.md)
+
+## Physical time and the history of an inquiry
+
+A10 distinguishes valid time in the subject's history from admission stage in the inquiry. Its bitemporal examples preserve an earlier accepted answer alongside a revised answer about the same valid time, and separate different values at different times from conflict at one time. Recency is a supplied selection policy; it does not prove that the older report was wrong. A general latest-entry interpretation needs an admission-ordered log. [Histories and revision review](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A10/REVIEW.md)
+
+The repaired correction keeps an unrelated coordinate settled in an unconstrained Boolean-product example. Temporal laws can couple coordinates, so this is not unrestricted noninterference. Conjunctive evidence on a fixed history carrier narrows fields, possibly to empty; physically advancing a present-state family or changing a question's interpretation is a different act.
+
+## The continuing question
+
+How do these kinds of change compose, and what must remain available for later withdrawal, correction, re-admission, objection, changed law and historical inquiry? Two time-indexed accounts with the same present projection but different physical histories remain a useful discriminator, without exhausting the question about meanings and grounds. Adequacy for separate operation classes need not survive mixed sequences. The general future-equivalence mathematics supplies a framework, while its meaningful instances remain to develop. [Retention](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-d07-sufficient-records-summaries-growth.md) · [As-of answers](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-e08-answers-recoverability-which-partition.md) · [Stage composition](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-stage-composition.md) · [Intended and observed attribution](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-intended-observed-attribution.md)
+
+---
+
+*Migrated from the earlier register* (https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-kinds-of-change.md), where it was `idea`, status `open`.
+
+Sources recorded there:
+- Post_ASI_Pre_Gen9_Plan.md, Requirements, guidance, and professional knowledge; CCR_M-VI_Consumer_Capability_Baseline.md §§3.7, 4.7, 11 (recovered Mac sources)
+- Gen 9 recovery 1c8cc4acdbfe6d76b01153f3d2d5f59a92554c7d, RESEARCH/gen9-coverage/lean/Gen9Coverage/KindsOfChange.lean (provisional over N)
+- B3-A07 return 889866c907bca42fe451dee24dec5665bdd3e8f1 (provisional, N-r2); COMMISSIONS/B3-A07/REVIEW.md
+- B3-A10 return 166b6d6fe010d55a2608a99d45c5cd3b2bdd877b (provisional, N-r2); COMMISSIONS/B3-A10/REVIEW.md
+
+*Migration note:* Earlier kind was idea; the record ends in its continuing question (how kinds of change compose), so question, kept whole although it bundles provisional Gen 9 over N and B3-A07/A10 results that could become separate findings. Version 1.0.0 because its current account rests on N-r2 returns; N is the alternative for its Gen 9 coverage part.
