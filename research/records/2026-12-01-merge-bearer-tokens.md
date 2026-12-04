@@ -8,6 +8,7 @@ books: [I]
 concepts: [merge, identification, bearer, co-reference, revision]
 relations:
 - {relates: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
+- {relates: 2026-12-02-bearer-degrees-of-freedom}
 migrated: true
 ---
 
