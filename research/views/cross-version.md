@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (44)
+## Unchecked (45)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -51,3 +51,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Distinguishing four uses of law in the early book plan](../records/2026-12-01-laws-and-book-placement.md) — question, open, N · unchecked, migrated · unreviewed
 - [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
 - [State the encoding hypothesis when `Matching` is written as a first-order sentence](../records/2026-12-01-matching-encoding-hypothesis.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Which matching does the Hall criterion characterize?](../records/2026-12-01-matching-scope.md) — obligation, open, N · unchecked, migrated · unreviewed

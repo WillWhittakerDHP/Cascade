@@ -25,9 +25,10 @@
 - [Which relational laws survive merging elements?](../records/2026-12-01-laws-after-merging.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (4)
+## Obligations (5)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Scope of negative answers when a register can grow](../records/2026-12-01-exhaustiveness-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [State the encoding hypothesis when `Matching` is written as a first-order sentence](../records/2026-12-01-matching-encoding-hypothesis.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Which matching does the Hall criterion characterize?](../records/2026-12-01-matching-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
