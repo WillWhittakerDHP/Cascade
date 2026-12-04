@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (61)
+## Unchecked (62)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -68,3 +68,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Are candidate bearers blobs of a finer organization?](../records/2026-12-01-n-oq-blob-candidate-bearers.md) — question, open, N · unchecked, migrated · unreviewed
 - [A complete settlement checker](../records/2026-12-01-n-oq-complete-settlement.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Contract-relative essentiality](../records/2026-12-01-n-oq-contract-relative-essentiality.md) — question, open, N · unchecked, migrated · unreviewed
+- [Cost bounds for coupled families](../records/2026-12-01-n-oq-coupled-family-cost.md) — opportunity, N · unchecked, migrated · unreviewed
