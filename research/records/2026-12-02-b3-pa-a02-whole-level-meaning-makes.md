@@ -7,6 +7,8 @@ author: Book III preparation (row PA-A02, with Will's refinement of 2026-12-02)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-a02-whole-level-meaning-makes.md'
 books: [III]
 concepts: [whole-level condition, meaning, organization, aggregation, designation, supply]
+relations:
+- {depends_on: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
 migrated: true
 ---
 
