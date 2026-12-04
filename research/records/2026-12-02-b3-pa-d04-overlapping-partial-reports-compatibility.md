@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A09 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-d04-overlapping-partial-reports-compatibility.md'
 books: [III]
 concepts: [reports, compatibility, filtering, partition, records]
+relations:
+- {depends_on: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 migrated: true
 ---
 
