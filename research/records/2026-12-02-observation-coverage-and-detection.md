@@ -8,6 +8,7 @@ books: [I, III]
 concepts: [observation, coverage, detection limit, negative evidence, supply]
 relations:
 - {relates: 2026-12-01-n-obl-obs}
+- {relates: 2026-12-01-minimal-resolving-observations}
 migrated: true
 ---
 
