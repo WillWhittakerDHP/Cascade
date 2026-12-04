@@ -9,6 +9,7 @@ books: [I, II, III]
 concepts: [state, interface, whole, observation, passive conditions, later subject]
 relations:
 - {relates: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
+- {relates: 2026-12-02-b3-pa-b05-reach-between-whole-parts}
 migrated: true
 ---
 
