@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (76)
+## Unchecked (77)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -83,3 +83,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Presentations as higraphs with a proved route correspondence](../records/2026-12-01-n-oq-presentations-as-higraphs.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Readings of the unordered product for coinciding entries](../records/2026-12-01-n-oq-unordered-product-readings.md) — question, open, N · unchecked, migrated · unreviewed
 - [No single representation connects N's settings](../records/2026-12-01-n-universal-representation.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Question resolution with overlapping alternatives](../records/2026-12-01-overlapping-alternatives.md) — opportunity, N · unchecked, migrated · unreviewed

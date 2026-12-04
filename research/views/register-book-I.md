@@ -19,7 +19,7 @@
 
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (23)
+## Opportunities (24)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -44,6 +44,7 @@
 - [Exploiting cyclic coupling structure](../records/2026-12-01-n-oq-cyclic-coupling.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Necessary (sharp) reuse and invalidation conditions](../records/2026-12-01-n-oq-necessary-reuse-conditions.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exact procedures for nested and correlated quantifiers](../records/2026-12-01-n-oq-nested-quantifiers.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Question resolution with overlapping alternatives](../records/2026-12-01-overlapping-alternatives.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (7)
 
