@@ -17,6 +17,7 @@
 - [When one cut certifies absence of every possible route](../records/2026-12-01-common-cut.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exact summaries of correlated outside routes](../records/2026-12-01-correlated-route-summaries.md) — opportunity, migrated · unreviewed
 
-## Obligations (1)
+## Obligations (2)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed

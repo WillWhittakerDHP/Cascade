@@ -30,9 +30,10 @@
 - [When a report about one bearer bears on another](../records/2026-12-01-cross-bearer-evidence.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Iterating a change through an observation](../records/2026-12-01-descent-of-change.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (1)
+## Obligations (2)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (2)
 
