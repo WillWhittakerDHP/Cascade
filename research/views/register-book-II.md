@@ -51,7 +51,7 @@
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
 - [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 
-## Opportunities (25)
+## Opportunities (26)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -78,6 +78,7 @@
 - [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 - [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
 
 ## Obligations (28)
 

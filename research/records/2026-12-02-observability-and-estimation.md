@@ -1,0 +1,51 @@
+---
+id: 2026-12-02-observability-and-estimation
+kind: opportunity
+version: 1.0.0
+author: Will (theory-study proposal, Book III)
+origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-observability-and-estimation.md'
+books: [I, II, III]
+concepts: [observability, estimation, observation, state, recovery, filtering, later subject]
+migrated: true
+---
+
+# Observability and estimation as mathematical resources
+
+Will's [theory-study proposal](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/BOOK_III_OWNER_PROPOSALS.md#substantial-study-of-other-formalisms) asks what control-theoretic observability, state estimation and functional observability can contribute to Cascade, including new questions. The motivations, explanatory prose, constructions and disagreements of substantial theories matter alongside transferable theorems. Full-state and selected-target recovery, exact and approximate reconstruction, identification and effective estimation, histories and snapshots, known and uncertain models, and choices of inputs offer connected ways into the subject. Linear, nonlinear, functional, set-based and probabilistic accounts need not answer the same question.
+
+Known dynamics, input access, observation scope, uncertainty families and probability laws are supplied where used. An expected configuration does not exhaust factual possibilities, and a dynamical definition of state need not settle every Cascade use of “condition.” [Theory sources](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A06/SOURCES.md) · [Operating-state readings](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-per-state-readings.md) · [Whole conditions](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-state-through-interfaces.md)
+
+## Recovery, observers and uncertainty
+
+The provisional N-r2 research develops linear recovery, possible-state recursion, conditioned exact updates, interface converses, experiment choice, observer error identities, quantitative bounds and weighted filtering. These form a comparison of capabilities, not an implication ladder. An estimate may converge because dynamics forget an initial condition even when the readings never distinguish it. [A06 findings and corrections](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A06/REVIEW.md) · [A09 findings and corrections](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A09/REVIEW.md)
+
+For linear maps, functional-observer closure has the exact form `FA = NF + JC`: suitable `N,J` exist iff the current target and reading determine the next target. The version also using `CA` corresponds to an observer with output feedthrough. Failure of closure on the original target coordinates shows those coordinates may be insufficient for this recursion; it does **not** rule out an augmented observer. The PNAS source's Eq. 3 guarantees theoretical existence of a suitable augmentation in its setting. The formal development proves discrete-time closure and error identities, not the source's continuous-time stable design, pole placement or minimum augmentation. Observer gain leaves the whole never-seen subspace unaffected, giving an algebraic necessity behind detectability rather than a complete design theorem.
+
+Pointwise convergence, a uniform error guarantee and a settled criterion differ. Analytically, `x_n = 2^(-n) x_0` tends to zero for each fixed `x_0`, while an unrestricted initial family yields all real current values at each finite time. A supplied bound `|x_0| ≤ R` yields shrinking intervals and eventual tolerance decisions. The returned contraction theorem supplies a power bound; geometric convergence additionally requires a factor below one. [Tolerance criteria](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-c02-criterion-applied-value-equality.md) · [Warrant over time](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-d09-loss-warrant-over-time.md)
+
+Scope also changes what recovery means. Linear decoders are proved on supplied linear subspaces; affine and nonlinear families need their own conditions. Exact finite-dimensional linear recovery gives a Lipschitz bound, whereas cubic and exponential examples separate local, global, Hölder and relative-error guarantees. Known inputs can leave distinguishability unchanged in a fixed linear problem while unknown inputs, bilinear dynamics or parameter identification change it. [Operating regimes](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-c04-regime-scope-given-condition.md)
+
+## Weights, compatible sets and retained information
+
+On a finite carrier, the support of a nonnegative-weight recursion equals the relational filter built from its positive-weight transitions and reports. No normalization is needed for that algebraic theorem. A posterior-probability interpretation additionally needs a justified statistical model, dependence assumptions and nonzero total weight. All-zero weight is inconsistency; a positive likelihood preserves support in the observation update, though prediction can change it. Continuous density support requires a different account.
+
+The Kalman comparison is narrower than its original description: the proved finite example separates conditional mean from the best affine estimate; it is neither the general conditional-expectation optimality theorem nor a Kalman recursion. The A06 review also qualifies Gaussian-support claims. Costs, weights and compatible sets are distinct retained objects with precise connections. Copying one report may preserve support while making independent-likelihood multiplication inappropriate. [Report compatibility](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-d04-overlapping-partial-reports-compatibility.md) · [Dependence](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-e07-dependence-among-entries-corroboration.md)
+
+A09's future-answer map and A10's future equivalence are now formally connected through N-r2 agreement in A11. The canonical map supports all supplied future answers and exact updating; a finer summary may answer them without updating all its extra content. Restricted collections, mixed operation sequences, feasible experimental access and historical recovery complicate any claim of a universal minimal record. [Sufficient summaries](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-d07-sufficient-records-summaries-growth.md)
+
+## What these connections leave open
+
+N-r2 already has family-relative `Resolves`, `SuffOn`, `image_update_iff`, `updated_field_recoverable_iff`, `recover_field_not_survivors`, `Abstraction.nonidentifiable` and interface assembly. Its Approximation distinguishes one-sided conclusions from determination with nonempty possibilities. A conditional-on-consistency formulation does not alone expose a missing primitive.
+
+Substantive opportunities remain in quantitative moduli, observer construction and reliability, model acquisition, unknown dynamics, experimental choice, probabilistic warrant and source-sensitive revision. Histories, selected-target recovery and later operations can change which observations count as useful. Established theory may suggest a better formulation than the present interfaces; an earlier-book foundation or a later-book question can emerge from that comparison. The current scoped results do not exhaust this inquiry or determine a single interpretation of state.
+
+---
+
+*Migrated from the earlier register* (https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-observability-and-estimation.md), where it was `opportunity`, status `open`.
+
+Sources recorded there:
+- Will's theory-study and breadth proposals, RESEARCH/BOOK_III_OWNER_PROPOSALS.md; COMMISSIONS/B3-A06/SOURCES.md
+- Locked N-r2, COMMISSIONS/B3-A01/FOUNDATION_LOCK.md; Cascade/Sufficiency.lean, Abstraction.lean, Assembly.lean
+- B3-A06 return 2e58251b85232b012d83819e1437f978395d8e93 (provisional, N-r2); COMMISSIONS/B3-A06/REVIEW.md
+- B3-A09 return 8546faa9be8b9f79b3d6de5fb8cf73017e8df4bd (provisional, N-r2); COMMISSIONS/B3-A09/REVIEW.md
+- B3-A11 return d35708a54e2d68453a311f4512c5138531eaf393 (provisional, N-r2); COMMISSIONS/B3-A11/REVIEW.md

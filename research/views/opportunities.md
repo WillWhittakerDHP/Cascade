@@ -52,6 +52,7 @@
 - [Amalgamation as exchange, used (N live I5)](../records/2026-12-02-n-live-i5-amalgamation-exchange-used.md) — opportunity, N · unchecked, migrated · unreviewed
 - [A sharper cell-scope marker (N live P1′)](../records/2026-12-02-n-live-p1-prime-sharper-cell-scope-marker.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Open `Ask` (N live X2)](../records/2026-12-02-n-live-x2-open-ask.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
 
 ## Book II
 
@@ -80,6 +81,7 @@
 - [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 - [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
 
 ## Book III
 
@@ -88,6 +90,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
+- [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
 
 ## Book IV
 
