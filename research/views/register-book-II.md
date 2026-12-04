@@ -36,7 +36,7 @@
 - [Which relational laws survive merging elements?](../records/2026-12-01-laws-after-merging.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (9)
+## Obligations (10)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -47,3 +47,4 @@
 - [Identity over time is not a sameness relation of these books (N obligation PERSIST)](../records/2026-12-01-n-obl-persist.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [State distinct from organization and from its record (N obligation STATE)](../records/2026-12-01-n-obl-state.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Occasions and temporal qualification (N obligation TIME)](../records/2026-12-01-n-obl-time.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Counting distinct bearers](../records/2026-12-01-n-oq-distinct-bearers.md) — obligation, open, N · unchecked, migrated · unreviewed
