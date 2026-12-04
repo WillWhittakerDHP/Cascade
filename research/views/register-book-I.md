@@ -33,6 +33,10 @@
 - [What a candidate bearer can bear](../records/2026-12-02-bearer-degrees-of-freedom.md) — hypothesis, conjectured, open, migrated · unreviewed
 - [Capped families: edge-cap invariance and the member threshold](../records/2026-12-02-fr-capped-families.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
+## Findings (1)
+
+- [Input-level bearer renaming preserves the semantic verdict](../records/2026-12-02-fr-input-renaming-theorem.md) — finding, argued, N · unchecked, migrated · unreviewed
+
 ## Opportunities (38)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed

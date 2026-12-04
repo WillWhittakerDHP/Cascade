@@ -3,6 +3,10 @@
 # Findings
 
 
+## Book I
+
+- [Input-level bearer renaming preserves the semantic verdict](../records/2026-12-02-fr-input-renaming-theorem.md) — finding, argued, N · unchecked, migrated · unreviewed
+
 ## Book III
 
 - [Rival log semantics as Book III discriminators](../records/2026-12-01-t3-rival-log-semantics.md) — finding, argued, N · unchecked, migrated · unreviewed
