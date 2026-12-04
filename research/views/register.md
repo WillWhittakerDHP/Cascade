@@ -91,7 +91,7 @@
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
 - [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 
-## Opportunities (63)
+## Opportunities (64)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -156,6 +156,7 @@
 - [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Bounds beyond lists (N live B2)](../records/2026-12-02-n-live-b2-bounds-beyond-lists.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Amalgamation as exchange, used (N live I5)](../records/2026-12-02-n-live-i5-amalgamation-exchange-used.md) — opportunity, N · unchecked, migrated · unreviewed
+- [A sharper cell-scope marker (N live P1′)](../records/2026-12-02-n-live-p1-prime-sharper-cell-scope-marker.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (78)
 
