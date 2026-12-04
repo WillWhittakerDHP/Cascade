@@ -9,6 +9,7 @@ books: [I]
 concepts: [bidirectionality, applicability, supply, gates, converse, later subject]
 relations:
 - {relates: 2026-12-02-n-obl-law}
+- {relates: 2026-12-02-n-obl-loc}
 migrated: true
 ---
 
