@@ -222,8 +222,9 @@
 - [What coverage claims (N live C1)](../records/2026-12-02-n-live-c1-coverage-claims.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Checkers as mathematics of the manuscript (N live C2)](../records/2026-12-02-n-live-c2-checkers-mathematics-manuscript.md) — obligation, open, N · unchecked, migrated · unreviewed
 
-## Notes (3)
+## Notes (4)
 
 - [Direction from a connection or an operating condition](../records/2026-12-01-direction-confinement.md) — note, remarked, N · unchecked, migrated · unreviewed
 - [Provisional subjects and sequence of the later books](../records/2026-12-01-historical-book-architecture.md) — note, conjectured, Gen9 · unchecked, migrated · unreviewed
+- [Measurement variance (N live C4)](../records/2026-12-02-n-live-c4-measurement-variance.md) — note, remarked, N · unchecked, migrated · unreviewed
 - [Dispositions carried over from the earlier register](../records/2026-12-03-earlier-register-dispositions.md) — note, remarked, migrated · unreviewed

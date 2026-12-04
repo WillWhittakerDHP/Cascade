@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (164)
+## Unchecked (165)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -171,3 +171,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [What coverage claims (N live C1)](../records/2026-12-02-n-live-c1-coverage-claims.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Checkers as mathematics of the manuscript (N live C2)](../records/2026-12-02-n-live-c2-checkers-mathematics-manuscript.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Organization validation cost in all parameters (N live C3)](../records/2026-12-02-n-live-c3-organization-validation-cost-all.md) — question, open, N · unchecked, migrated · unreviewed
+- [Measurement variance (N live C4)](../records/2026-12-02-n-live-c4-measurement-variance.md) — note, remarked, N · unchecked, migrated · unreviewed
