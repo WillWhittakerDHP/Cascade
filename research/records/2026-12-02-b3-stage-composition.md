@@ -12,6 +12,7 @@ relations:
 - {relates: 2026-12-02-b3-pa-c06-order-change-recurrence}
 - {relates: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 - {relates: 2026-12-02-b3-pa-c05-clocks-several-unanchored-dating}
+- {relates: 2026-12-02-b3-pa-d08-joining-histories-known-part}
 migrated: true
 ---
 
