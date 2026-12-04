@@ -50,7 +50,7 @@
 - [Which relational laws survive merging elements?](../records/2026-12-01-laws-after-merging.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (6)
+## Obligations (7)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -58,6 +58,7 @@
 - [Finite witnesses for exclusions from infinite catalogues](../records/2026-12-01-finite-premise-support.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Specify which JSON number and key forms N's adapter intends to accept](../records/2026-12-01-json-adapter-spec.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [State the encoding hypothesis when `Matching` is written as a first-order sentence](../records/2026-12-01-matching-encoding-hypothesis.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
