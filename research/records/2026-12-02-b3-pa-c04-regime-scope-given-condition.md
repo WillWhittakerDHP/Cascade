@@ -9,6 +9,7 @@ books: [III]
 concepts: [regime, scope, identification, parameter, persistence]
 relations:
 - {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
+- {depends_on: 2026-12-02-b3-pa-c08-law-evidence-silence-which}
 migrated: true
 ---
 
