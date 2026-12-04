@@ -7,6 +7,8 @@ author: Second Assembly docket 3; Version N
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-sa-polynomial-classes-beyond-polarity.md'
 books: [I]
 concepts: [polarity, horn, implication, decidability]
+relations:
+- {relates: 2026-12-02-n-live-e3-beyond-implication-constraints}
 migrated: true
 ---
 
