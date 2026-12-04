@@ -7,6 +7,8 @@ author: Book III preparation (with B3-A06, A08, A09, A10, A11 returns)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-d07-sufficient-records-summaries-growth.md'
 books: [III, I]
 concepts: [sufficient records, summaries, retention, future answers, records, cross-book]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 migrated: true
 ---
 
