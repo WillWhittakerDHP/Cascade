@@ -20,6 +20,10 @@
 - [Possible and forced pairs under a coarse presentation](../records/2026-12-01-coarse-pair-witnesses.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When one cut certifies absence of every possible route](../records/2026-12-01-common-cut.md) — opportunity, N · unchecked, migrated · unreviewed
 
+## Obligations (1)
+
+- [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
+
 ## Notes (1)
 
 - [Dispositions carried over from the earlier register](../records/2026-12-03-earlier-register-dispositions.md) — note, remarked, migrated · unreviewed
