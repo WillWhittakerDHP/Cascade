@@ -9,6 +9,7 @@ books: [III, II]
 concepts: [presentation, correspondence, transport, beck-chevalley, hiding, interface]
 relations:
 - {relates: 2026-12-03-organization-gluing}
+- {depends_on: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
 migrated: true
 ---
 
