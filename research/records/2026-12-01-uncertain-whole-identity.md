@@ -7,6 +7,8 @@ author: Gen 9 reviewer (via the Gen 9 recovery G9R-E-12)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-uncertain-whole-identity.md'
 books: [I, II]
 concepts: [identity, whole, membership, revision, correspondence]
+relations:
+- {relates: 2026-12-01-n-obl-persist}
 migrated: true
 ---
 
