@@ -6,6 +6,8 @@ author: Version N return (live mathematics register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-live-p1-prime-sharper-cell-scope-marker.md'
 books: [I]
 concepts: [cells, cell scope, locality, listed bearers]
+relations:
+- {relates: 2026-12-02-n-obl-cell-scope}
 migrated: true
 ---
 
