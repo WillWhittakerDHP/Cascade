@@ -7,6 +7,8 @@ author: Will (stage-composition questions, 2026-12-02)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-stage-composition.md'
 books: [III]
 concepts: [stages, composition, recurrence, history, state, persistence]
+relations:
+- {relates: 2026-12-01-n-obl-state}
 migrated: true
 ---
 
