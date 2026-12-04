@@ -9,6 +9,7 @@ books: [III]
 concepts: [temporal property, episode, capacity, worsening, duration]
 relations:
 - {depends_on: 2026-12-02-b3-pa-c02-criterion-applied-value-equality}
+- {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 migrated: true
 ---
 
