@@ -9,6 +9,7 @@ books: [I, II]
 concepts: [organization, uncertain organization, supplier]
 relations:
 - {relates: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
+- {relates: 2026-12-02-fr-hierarchy-reduction}
 migrated: true
 ---
 
