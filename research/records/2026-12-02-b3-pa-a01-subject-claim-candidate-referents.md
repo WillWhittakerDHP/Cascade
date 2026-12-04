@@ -7,6 +7,8 @@ author: Book III preparation (with B3-A02, B3-A03 returns)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-a01-subject-claim-candidate-referents.md'
 books: [III]
 concepts: [bearer, co-reference, identification, candidate referent]
+relations:
+- {relates: 2026-12-02-bearer-degrees-of-freedom}
 migrated: true
 ---
 
