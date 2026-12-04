@@ -29,7 +29,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (16)
+## Obligations (17)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -47,6 +47,7 @@
 - [Comparing presentations of one subject (Book III PA-B02)](../records/2026-12-02-b3-pa-b02-comparing-presentations-subject.md) — obligation, open, migrated · unreviewed
 - [Interacting systems and a common history (Book III PA-B03)](../records/2026-12-02-b3-pa-b03-interacting-systems-common-history.md) — obligation, open, migrated · unreviewed
 - [Joint admissibility of internal configurations](../records/2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations.md) — obligation, open, migrated · unreviewed
+- [Reach between a whole and its parts](../records/2026-12-02-b3-pa-b05-reach-between-whole-parts.md) — obligation, open, migrated · unreviewed
 
 ## Notes (1)
 
