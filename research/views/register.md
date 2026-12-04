@@ -42,7 +42,7 @@
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
 - [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 
-## Opportunities (39)
+## Opportunities (40)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -83,6 +83,7 @@
 - [Composing correspondences for partial questions](../records/2026-12-01-partial-correspondence-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Pooling route alternatives under directedness](../records/2026-12-01-pooling-routes.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Port hold and slip under series composition](../records/2026-12-01-port-hold-slip.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Which port laws generalize beyond integers?](../records/2026-12-01-port-relation-generality.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (17)
 
