@@ -7,6 +7,8 @@ author: Gen 8 governance docket (via the Gen 9 coverage follow-up)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-concern-transport.md'
 books: [III, IV]
 concepts: [concerns, transport, intervention, correspondence, consumers, continuity, cross-book]
+relations:
+- {relates: 2026-12-01-n-obl-persist}
 migrated: true
 ---
 
