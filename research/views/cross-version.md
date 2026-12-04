@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (172)
+## Unchecked (173)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -179,3 +179,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Reuse of constructed extremes after a new constraint (N live E5)](../records/2026-12-02-n-live-e5-reuse-constructed-extremes-after.md) — question, open, N · unchecked, migrated · unreviewed
 - [Extremal summaries under disjunctive evidence (N live I1)](../records/2026-12-02-n-live-i1-extremal-summaries-under-disjunctive.md) — question, open, N · unchecked, migrated · unreviewed
 - [Recombination for containment-coherent splits (N live I2)](../records/2026-12-02-n-live-i2-recombination-containment-coherent-splits.md) — question, open, N · unchecked, migrated · unreviewed
+- [Reuse of a stored inside piece; presupposing split questions (N live I3)](../records/2026-12-02-n-live-i3-reuse-stored-inside-piece.md) — question, open, N · unchecked, migrated · unreviewed
