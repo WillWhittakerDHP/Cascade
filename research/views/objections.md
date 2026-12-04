@@ -13,6 +13,8 @@
   - (unanswered)
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
   - (unanswered)
+- [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
+  - (unanswered)
 
 ## Book III
 

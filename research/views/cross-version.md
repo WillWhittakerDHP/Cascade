@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (51)
+## Unchecked (52)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -58,3 +58,4 @@ A version difference is not staleness. *Checked* records list the active release
 - ["its definitional laws" is narrower than the code](../records/2026-12-01-n-c2-definitional-laws-wording.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 - [Superseded marker wording in Lean docstrings and the generated reference](../records/2026-12-01-n-c3-stale-marker-docstrings.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
+- [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed

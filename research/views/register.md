@@ -25,12 +25,13 @@
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Objections (4)
+## Objections (5)
 
 - [Book II §3.3 remedy is not faithful for several bearers](../records/2026-12-01-n-c1-partial-classification-remedy.md) — objection, argued, N · unchecked, migrated · unreviewed
 - ["its definitional laws" is narrower than the code](../records/2026-12-01-n-c2-definitional-laws-wording.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 - [Superseded marker wording in Lean docstrings and the generated reference](../records/2026-12-01-n-c3-stale-marker-docstrings.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
+- [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 
 ## Opportunities (25)
 
