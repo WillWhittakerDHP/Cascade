@@ -34,6 +34,7 @@
 - [Composition on classes of indistinguishable records](../records/2026-12-01-quotient-of-readings.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Discriminating tests for redescription claims](../records/2026-12-01-redescription-tests.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Middle exchange for a restricted family](../records/2026-12-01-relative-saturation.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Transport of particular routes across a family](../records/2026-12-01-route-witness-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
@@ -55,6 +56,7 @@
 - [Length-aware port summaries for multiple blocks](../records/2026-12-01-port-summary-blocks.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Discriminating tests for redescription claims](../records/2026-12-01-redescription-tests.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Middle exchange for a restricted family](../records/2026-12-01-relative-saturation.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Transport of particular routes across a family](../records/2026-12-01-route-witness-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
