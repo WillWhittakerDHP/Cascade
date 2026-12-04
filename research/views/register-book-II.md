@@ -113,7 +113,7 @@
 - [Reach between a whole and its parts](../records/2026-12-02-b3-pa-b05-reach-between-whole-parts.md) — obligation, open, migrated · unreviewed
 - [Which internal distinctions a whole-level answer depends on](../records/2026-12-02-b3-pa-b06-which-internal-distinctions-whole.md) — obligation, open, migrated · unreviewed
 - [Location, position and orientation (Book III PA-G03)](../records/2026-12-02-b3-pa-g03-location-position-orientation.md) — obligation, open, N · unchecked, migrated · unreviewed
-- [A question that separates the full model from the annihilated one](../records/2026-12-02-fr-configuration-membership-atom.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [A question that separates the full model from the annihilated one](../records/2026-12-02-fr-configuration-membership-atom.md) — obligation, settled, N · unchecked, migrated · unreviewed
 - [Relevance closure over a decider (N live S5)](../records/2026-12-02-n-live-s5-relevance-closure-over-decider.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Replies that speak only of a listed classification (N obligation CELL-SCOPE)](../records/2026-12-02-n-obl-cell-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Faithful organizational carrier and its interpretation (N obligation ORG-CARRIER)](../records/2026-12-02-n-obl-org-carrier.md) — obligation, open, N · unchecked, migrated · unreviewed

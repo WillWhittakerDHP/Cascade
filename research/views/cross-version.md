@@ -141,7 +141,7 @@ A version difference is not staleness. *Checked* records list the active release
 - [Capped families: edge-cap invariance and the member threshold](../records/2026-12-02-fr-capped-families.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Is the direct path's class check complete?](../records/2026-12-02-fr-class-check-completeness.md) — question, open, N · unchecked, migrated · unreviewed
 - [Conditional bidirectionality as applicability data](../records/2026-12-02-fr-conditional-bidirectionality.md) — obligation, open, N · unchecked, migrated · unreviewed
-- [A question that separates the full model from the annihilated one](../records/2026-12-02-fr-configuration-membership-atom.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [A question that separates the full model from the annihilated one](../records/2026-12-02-fr-configuration-membership-atom.md) — obligation, settled, N · unchecked, migrated · unreviewed
 - [Supply kinds whose relation needs several participants together](../records/2026-12-02-fr-conjoining-hyperedge-supply.md) — question, open, N · unchecked, migrated · unreviewed
 - [Conditions of use of the counted bound on the direct path (`runT` / `publicT`)](../records/2026-12-02-fr-counted-direct-path-conditions.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Extending the certified class of the counted direct path](../records/2026-12-02-fr-direct-path-class-extensions.md) — opportunity, N · unchecked, migrated · unreviewed

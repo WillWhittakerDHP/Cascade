@@ -2,7 +2,8 @@
 id: 2026-12-02-fr-configuration-membership-atom
 kind: obligation
 version: N
-state: open
+state: settled
+settled_by: 2026-12-03-earlier-register-dispositions
 author: CL-05 (over Foundation Register XW-1)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-configuration-membership-atom.md'
 books: [II]
