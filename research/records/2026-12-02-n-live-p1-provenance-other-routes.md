@@ -7,6 +7,8 @@ author: Version N return (live mathematics register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-live-p1-provenance-other-routes.md'
 books: [I]
 concepts: [provenance, support, routes, catalogues]
+relations:
+- {relates: 2026-12-02-n-obl-provenance}
 migrated: true
 ---
 
