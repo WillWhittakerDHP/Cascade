@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register XW-1)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-configuration-membership-atom.md'
 books: [II]
 concepts: [membership, configuration, annihilation, organization, constituency]
+relations:
+- {relates: 2026-12-02-n-obl-org-carrier}
 migrated: true
 ---
 
