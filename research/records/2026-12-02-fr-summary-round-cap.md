@@ -8,6 +8,7 @@ books: [I]
 concepts: [summary, rounds, execution, reach]
 relations:
 - {relates: 2026-12-02-fr-counted-direct-path-conditions}
+- {relates: 2026-12-02-fr-route-summaries-composition}
 migrated: true
 ---
 
