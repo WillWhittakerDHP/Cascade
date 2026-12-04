@@ -24,7 +24,7 @@
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (19)
+## Opportunities (20)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -45,6 +45,7 @@
 - [Joint realization from local compatibility](../records/2026-12-01-joint-realization.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Warranting passage through a body with open port identity](../records/2026-12-01-junction-with-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Kernel-reducible checking of Book I instances](../records/2026-12-01-kernel-ask-checker.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (5)
 
