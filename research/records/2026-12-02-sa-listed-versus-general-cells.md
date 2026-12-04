@@ -7,6 +7,8 @@ author: Second Assembly docket 15b; Version N
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-sa-listed-versus-general-cells.md'
 books: [II]
 concepts: [cells, listed bearers, organization]
+relations:
+- {relates: 2026-12-02-n-obl-cell-scope}
 migrated: true
 ---
 
