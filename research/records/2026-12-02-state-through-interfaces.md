@@ -1,0 +1,78 @@
+---
+id: 2026-12-02-state-through-interfaces
+kind: question
+version: 1.0.0
+state: open
+author: Will (proposal on passive state, interiors and wholes, Book III)
+origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-state-through-interfaces.md'
+books: [I, II, III]
+concepts: [state, interface, whole, observation, passive conditions, later subject]
+migrated: true
+---
+
+# Exterior evidence and composed conditions of organized wholes
+
+## The question and its intended breadth
+
+What can accessible observations warrant about an unseen interior condition, and how do relationships among constituent conditions support an attribution to the whole? Will's [proposal](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/BOOK_III_OWNER_PROPOSALS.md#passive-state-interiors-and-wholes) connects this with Book II's exterior traversal and interfaces. It reaches beyond aligning separately reported occurrences: the inquiry concerns meaningful local conditions, joint possibilities, whole criteria, observation and operations on the organized thing.
+
+Passive or retained conditions belong alongside switching and activity. A water-filled trap, directional passage allowance and tension motivate different ways a condition can matter without an active command or visible motion. Odor or observed condensate discharge illustrate learning about a concealed condition through a manifestation elsewhere; they are not asserted diagnostic implications. Construction, allowance, condition, activity and observation supply different facts. “Passive” here does not assert a technical passivity theorem.
+
+Constituents may have heterogeneous state types: modes, grades, quantities, ranges or relational conditions. A Boolean question about a value does not make the value Boolean. A whole's condition need not distribute unchanged to its parts: “on” may involve coordinated active and inactive participants, a designated participant, or an aggregate within a supplied tolerance. Neither containment nor similarly named predicates supplies that interpretation. A criterion can group many interior configurations, so evidence may settle the whole while constituent values remain open. That unknown is usually an inquiry status, not another physical mode. Individually acceptable parts can also fail the joint criterion. These observations settle neither universal reduction nor irreducibility.
+
+The factual family, coordinate meanings, whole criterion and permitted operations need to remain distinguishable. Admitting only intended configurations can exclude the defects the inquiry is meant to investigate. A tolerance is a supplied criterion; its normative significance is further supply. Exterior inference also needs a scoped observation and a justified joint relationship. Proximity supplies neither implication nor causal direction. Coverage, location, detection limits, duration, common subject and occasion matter where the inference uses them.
+
+<a id="inherited-resources-and-their-limits"></a>
+
+## What composition and factorization already establish
+
+N-r2's `Assembly.field_of_amalg` recovers exact inside fields through interface values under a concrete amalgamation premise. A selected whole question using that theorem must factor through the designated inside. The converse `fieldEq_iff_amalg` concerns all inside/outside evidences and the full inside readout; it is stronger than sufficiency for one question. A question reading both sides can require joint information, as `shareMsg_loses_correlation` shows. The [A06 review](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A06/REVIEW.md) identifies an exact zigzag criterion for its universal recovery converse, weaker than amalgamation.
+
+Other inherited boundaries remain useful. `Abstraction.nonidentifiable` obstructs exact recovery when identical observations conceal different answers. `Excursion.Correlated.union_not_exact` exhibits loss of common-case compatibility when passages are pooled. `Combined.summary_exact` concerns the specified ungated route question; `gated_support_not_feasible` blocks automatic transfer to gated feasibility. None supplies physical state meaning.
+
+The [whole-condition and grouping results](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A08/REVIEW.md) distinguish decomposition relative to supplied coordinates and operations from decomposition into physically natural parts. In A05's criterion, trap and valve form one block of the finest conjunctive splitting, the plug separates, and the block itself is a disjunction. Restricting the admitted family can change the splitting. These results are not a general prime-decomposition theory; [PA-B06](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-b06-which-internal-distinctions-whole.md) preserves the broader presentation question.
+
+The same return derives environmental tolerance bounds for a whole-condition band under a positive incremental margin. Without that margin, existence, uniqueness and reliability require separate investigation; their failure does not follow. Whole-line solutions must meet the interpreted physical domain and member laws. Algebraic balance, actual response, passive persistence, deadlock and dynamic stability are distinct issues. [Interaction and balance](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-g02-interaction-joint-dynamics-balance.md) retains those alternatives.
+
+## Substitutable interfaces and obtainable observations
+
+The [static passage development](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A11/REVIEW.md), at the pinned A11 return, establishes general mathematics with actual whole-condition consumers. `Passage.sealed_dual`, `exterior_steps_iff` and `exterior_route_congr` apply N-r2 excursion mathematics to exterior endpoints with the interior hidden. Weighted summaries recover the unit-step statement and can themselves be inputs to further summarization. The part/context account defines port traversals from the part alone and proves `plug`, `plug_congr` and `plug_two` under separation premises; `Whole.trap_substitution` uses it. Port substitution has its own induction and has not been derived from the weighted excursion theorem as one common implementation.
+
+With arbitrary allowed replacement contexts and direct port access, full-abstraction results characterize exact walk-weight, bounded-weight and connectivity questions. Their summaries are strictly ordered. With fixed surroundings, however, a bypass can conceal whether a part passes at all; the critic's bounded-route characterization includes the surrounding structure. Restricted endpoints can hide wet/dry trap distinctions behind a closing valve. A general account jointly parameterized by context class and endpoint access remains open. An ideal record of every exterior experiment supplies neither a finite obtainable menu nor an effective decoder or physically reliable measurement.
+
+The graph model defines isolation independently as absence of a sewer-to-room route and derives a criterion from supplied local passage meanings. It settles a whole condition without settling every part. The [A05 review](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A05/REVIEW.md) already retains a route-list criterion, relevant part ambiguity and a split-relative assembly result, while correcting an all-route claim described as fixture-local. A11's graph reconstruction omits some of A05's quantitative and detection structure; it is not a transfer of that full carrier. Graph adequacy, local meanings and observation coverage remain supply. [Whole/part reach](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-b05-reach-between-whole-parts.md) records the precise bridge limits.
+
+## Experiments, quantitative criteria and retained information
+
+In the [Boolean valve experiment](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A09/REVIEW.md), forcing positions identifies series versus parallel organization but cannot recover the pre-intervention positions it overwrites. Post-intervention positions are known because the operation imposes them. This is a model of inquiry, not a physical diagnostic rule or a general experiment-bearing interface theorem. Organization-dependent coordinates, admission and meaningful operations remain part of a broader construction.
+
+Adaptive experiments can outperform every finite fixed plan through destructive effects. Even with repeatable deterministic tests, the ideal joint record of all tests need not be finitely obtainable: a finite fixed counterpart requires a finite menu or equivalent access premise. [Observation choice](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-d02-which-observations-suffice-separating.md) retains both mechanisms.
+
+A target recoverable from history may need extra retained coordinates for recursive updating. The functional-observer closure criterion asks when current target and reading determine the next target. Failure of unaugmented closure does not deny augmented observer existence in the source's finite-dimensional linear setting. Stable design, continuous-time transfer and an interface-specific construction remain open.
+
+Quantitative bounds can settle a whole criterion while leaving values imprecise. The upper-threshold guard uses a decoder bound and reading-error margin; determination also needs nonempty compatible possibilities and coverage of the actual subject by the supplied model. Global absolute-error instability may coexist with useful restricted-domain or relative-error bounds. [Criteria](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-c02-criterion-applied-value-equality.md), [regimes](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-c04-regime-scope-given-condition.md) and [coverage](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-observation-coverage-and-detection.md) keep these premises explicit.
+
+## Changing conditions and continuing witnesses
+
+In the trap-depth model, depths 1 and 2 share a current exterior record and differ later under the declared unit-loss law. Agreement over all finite horizons is equality of depth: exact loss and exact observation allow waiting for the first dry reading to identify initial depth. A fixed finite horizon can leave larger depths together. Uncertain loss, partial observation and physical applicability remain open.
+
+The static passage theory does not yet let a traversal change internal condition, compete for a resource or choose a state-dependent response. Its direct reuse is Book I excursion and field mathematics; its new context predicates and graph are not yet connected to native Book II organization and assembly. The preparation's equipped/effective organization, moving-segment transport, shared witnesses and coupled formation remain substantial resources for that connection.
+
+One stateful predecessor is [`CoupledFormation.hidden_route_exact`](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/sources/BookIII-preparation/replay/Dynamics18/ASIMath/CoupledFormation.lean). It preserves unlabelled visible-component routes under independence from the hidden readout, compatible-partner coverage and accompaniment of every visible step from every compatible joint state. In [`RMoore.abstrB_strict_loss`](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/sources/BookIII-preparation/replay/Dynamics18/ASIMath/RMoore.lean), forgetting a feedback limit switch invents an abstract route to position 3 that the coupled system cannot reach. This concerns continuing hidden witnesses, not merely present agreement. These sources were inspected on the historical Dynamics18/ASI Cascade 3.0.0 foundation; their N-r2 transfer and fresh replay were not established.
+
+The open relationship is how attributed, uncertain and changing component conditions yield compositional views adequate for observation, intervention and revision. A view may preserve a present whole criterion while losing a later response or correction. Shared realizations, heterogeneous conditions, quantitative criteria and correlations must meet the actual consumer's questions and operations. This can inform later distinctions between assigned duty, available capacity and actual contribution without identifying role with a state value. The results above are provisional research; neither a universal interface architecture nor a reduction of whole state has been adopted.
+
+---
+
+*Migrated from the earlier register* (https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-state-through-interfaces.md), where it was `idea`, status `open`.
+
+Sources recorded there:
+- Will, RESEARCH/BOOK_III_OWNER_PROPOSALS.md#passive-state-interiors-and-wholes; state, whole/part conditions and exterior evidence
+- N-r2, COMMISSIONS/B3-A01/FOUNDATION_LOCK.md; NATIVE/LEAN/Cascade/{Assembly,Abstraction,Excursion}.lean and NATIVE/LEAN/Combined/{Summary,Op}.lean
+- B3-A05 return 3559da1cc73d3a95e9812e4c0c7be7614f429560, COMMISSIONS/B3-A05/exterior; COMMISSIONS/B3-A05/REVIEW.md
+- B3-A06 and B3-A08 mathematical reviews, COMMISSIONS/B3-A06/REVIEW.md and COMMISSIONS/B3-A08/REVIEW.md; A08 return 5527db8e96987a98d45e7d52a043065be5180bd2
+- B3-A09 return 8546faa9be8b9f79b3d6de5fb8cf73017e8df4bd, COMMISSIONS/B3-A09/inquiry; COMMISSIONS/B3-A09/REVIEW.md
+- B3-A11 return d35708a54e2d68453a311f4512c5138531eaf393, COMMISSIONS/B3-A11/synthesis and PROPOSALS.md; COMMISSIONS/B3-A11/REVIEW.md
+- Historical Dynamics18/ASI Cascade 3.0.0, sources/BookIII-preparation/replay/Dynamics18/ASIMath/CoupledFormation.lean and RMoore.lean; source inspection recorded in COMMISSIONS/B3-A11/REVIEW.md
+
+*Migration note:* Earlier kind was idea; it asks what exterior observations warrant about interior and whole conditions, so question. It bundles provisional A05-A11 results over N-r2, kept whole.
