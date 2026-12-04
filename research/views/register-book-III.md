@@ -12,3 +12,7 @@
 ## Opportunities (1)
 
 - [Iterating a change through an observation](../records/2026-12-01-descent-of-change.md) — opportunity, N · unchecked, migrated · unreviewed
+
+## Notes (1)
+
+- [Provisional subjects and sequence of the later books](../records/2026-12-01-historical-book-architecture.md) — note, conjectured, Gen9 · unchecked, migrated · unreviewed

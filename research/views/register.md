@@ -42,7 +42,8 @@
 - [Scope of negative answers when a register can grow](../records/2026-12-01-exhaustiveness-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Finite witnesses for exclusions from infinite catalogues](../records/2026-12-01-finite-premise-support.md) — obligation, open, N · unchecked, migrated · unreviewed
 
-## Notes (2)
+## Notes (3)
 
 - [Direction from a connection or an operating condition](../records/2026-12-01-direction-confinement.md) — note, remarked, N · unchecked, migrated · unreviewed
+- [Provisional subjects and sequence of the later books](../records/2026-12-01-historical-book-architecture.md) — note, conjectured, Gen9 · unchecked, migrated · unreviewed
 - [Dispositions carried over from the earlier register](../records/2026-12-03-earlier-register-dispositions.md) — note, remarked, migrated · unreviewed
