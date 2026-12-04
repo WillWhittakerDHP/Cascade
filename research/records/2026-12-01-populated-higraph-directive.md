@@ -9,6 +9,7 @@ books: [I, II]
 concepts: [higraph, populated, directive, scope]
 relations:
 - {relates: 2026-12-01-finite-premise-support}
+- {relates: 2026-12-01-unlisted-bearer}
 migrated: true
 ---
 
