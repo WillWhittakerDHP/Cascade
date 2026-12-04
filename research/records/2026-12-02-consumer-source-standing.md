@@ -6,6 +6,8 @@ state: open
 author: Gen 9 consumer baseline (CCR Module VI, via the Gen 9 coverage follow-up)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-consumer-source-standing.md'
 concepts: [provenance, attribution, consumers, source standing, cross-book]
+relations:
+- {relates: 2026-12-02-reach-of-invalidation}
 migrated: true
 ---
 
