@@ -102,7 +102,7 @@
 - [Amalgamation as exchange, used (N live I5)](../records/2026-12-02-n-live-i5-amalgamation-exchange-used.md) — opportunity, N · unchecked, migrated · unreviewed
 - [A sharper cell-scope marker (N live P1′)](../records/2026-12-02-n-live-p1-prime-sharper-cell-scope-marker.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (23)
+## Obligations (24)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -127,3 +127,4 @@
 - [Bounds from records (N live B1)](../records/2026-12-02-n-live-b1-bounds-from-records.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Decided membership in a classification (N live P1″)](../records/2026-12-02-n-live-p1-dprime-decided-membership-classification.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Provenance for the other routes (N live P1)](../records/2026-12-02-n-live-p1-provenance-other-routes.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Reports read both ways, executable (N live P3)](../records/2026-12-02-n-live-p3-reports-read-both-ways.md) — obligation, open, N · unchecked, migrated · unreviewed
