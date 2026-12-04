@@ -29,7 +29,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (43)
+## Obligations (44)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -74,6 +74,7 @@
 - [Correction of channel or of observation time (Book III PA-E05)](../records/2026-12-02-b3-pa-e05-correction-channel-observation-time.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Objection: targets, force and later resolution](../records/2026-12-02-b3-pa-e06-objection.md) — obligation, open, migrated · unreviewed
 - [Corroboration, copies, shared witnesses and downstream conclusions](../records/2026-12-02-b3-pa-e07-dependence-among-entries-corroboration.md) — obligation, open, migrated · unreviewed
+- [As-of answers, earlier meaning and recoverability (Book III PA-E08)](../records/2026-12-02-b3-pa-e08-answers-recoverability-which-partition.md) — obligation, open, migrated · unreviewed
 
 ## Notes (1)
 
