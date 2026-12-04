@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (182)
+## Unchecked (183)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -189,3 +189,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [`WellTagged` necessary in general (N live O5)](../records/2026-12-02-n-live-o5-welltagged-necessary-general.md) — question, open, N · unchecked, migrated · unreviewed
 - [Decided membership in a classification (N live P1″)](../records/2026-12-02-n-live-p1-dprime-decided-membership-classification.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [A sharper cell-scope marker (N live P1′)](../records/2026-12-02-n-live-p1-prime-sharper-cell-scope-marker.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Provenance for the other routes (N live P1)](../records/2026-12-02-n-live-p1-provenance-other-routes.md) — obligation, open, N · unchecked, migrated · unreviewed
