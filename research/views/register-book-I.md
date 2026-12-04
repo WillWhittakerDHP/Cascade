@@ -68,7 +68,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (15)
+## Obligations (16)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -85,3 +85,4 @@
 - [Withdrawal, support and reinstatement (Book III PA-E02)](../records/2026-12-02-b3-pa-e02-withdrawal.md) — obligation, open, migrated · unreviewed
 - [Corroboration, copies, shared witnesses and downstream conclusions](../records/2026-12-02-b3-pa-e07-dependence-among-entries-corroboration.md) — obligation, open, migrated · unreviewed
 - [Conditional bidirectionality as applicability data](../records/2026-12-02-fr-conditional-bidirectionality.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Conditions of use of the counted bound on the direct path (`runT` / `publicT`)](../records/2026-12-02-fr-counted-direct-path-conditions.md) — obligation, open, N · unchecked, migrated · unreviewed
