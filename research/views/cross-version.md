@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (34)
+## Unchecked (35)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -41,3 +41,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [From an available connection to a physical response](../records/2026-12-01-interaction-from-organization.md) — question, open, N · unchecked, migrated · unreviewed
 - [What evidence licenses joint bearing?](../records/2026-12-01-joint-bearing.md) — question, open, N · unchecked, migrated · unreviewed
 - [Combining records under a shared interpretation](../records/2026-12-01-joint-reading.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Joint realization from local compatibility](../records/2026-12-01-joint-realization.md) — opportunity, N · unchecked, migrated · unreviewed

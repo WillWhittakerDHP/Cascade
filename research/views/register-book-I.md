@@ -18,7 +18,7 @@
 
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (12)
+## Opportunities (13)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -32,6 +32,7 @@
 - [Lifting coarse paths with entry-to-exit conditions](../records/2026-12-01-entry-exit-lifting.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Recovered Gen 9 results re-proved over Version N](../records/2026-12-01-gen9-recovery-over-n.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Combining records under a shared interpretation](../records/2026-12-01-joint-reading.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Joint realization from local compatibility](../records/2026-12-01-joint-realization.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (4)
 

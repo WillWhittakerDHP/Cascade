@@ -24,7 +24,7 @@
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (16)
+## Opportunities (17)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -42,6 +42,7 @@
 - [Routes in the incidence relation and its projections](../records/2026-12-01-incidence-projection.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When does a bearer-level view lose an interface answer?](../records/2026-12-01-interface-adequacy.md) — opportunity, migrated · unreviewed
 - [Combining records under a shared interpretation](../records/2026-12-01-joint-reading.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Joint realization from local compatibility](../records/2026-12-01-joint-realization.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (4)
 
