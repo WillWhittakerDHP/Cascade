@@ -6,6 +6,8 @@ author: Gen 9 recovery (G9R-D-25, origin unclear)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-knowledge-deterioration.md'
 books: [I, III]
 concepts: [deterioration, warrant, time, re-observation, entropy]
+relations:
+- {relates: 2026-12-01-visibility-legibility}
 migrated: true
 ---
 
