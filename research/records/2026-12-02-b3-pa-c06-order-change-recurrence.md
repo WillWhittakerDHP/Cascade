@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A10 return and Will's further question
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-c06-order-change-recurrence.md'
 books: [III]
 concepts: [order, change, recurrence, cycles, history]
+relations:
+- {depends_on: 2026-12-02-b3-pa-a04-same-subject-another-time}
 migrated: true
 ---
 
