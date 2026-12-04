@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A11 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-b05-reach-between-whole-parts.md'
 books: [III, II]
 concepts: [whole, parts, reach, open remainder, isolation]
+relations:
+- {depends_on: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
 migrated: true
 ---
 
