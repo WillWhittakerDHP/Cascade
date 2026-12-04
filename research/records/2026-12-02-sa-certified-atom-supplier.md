@@ -9,6 +9,7 @@ books: [I, II]
 concepts: [supplier, organization, structural atoms, evaluator]
 relations:
 - {relates: 2026-12-02-n-live-s1-suppliers-beyond-finite-tables}
+- {relates: 2026-12-02-n-live-s5-relevance-closure-over-decider}
 migrated: true
 ---
 
