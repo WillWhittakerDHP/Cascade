@@ -7,6 +7,8 @@ author: Book III preparation (with B3-A09, A12 returns and Will's proposal)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-c02-criterion-applied-value-equality.md'
 books: [III]
 concepts: [criterion, tolerance band, threshold, equality, estimation]
+relations:
+- {relates: 2026-12-03-organization-gluing}
 migrated: true
 ---
 
