@@ -7,6 +7,8 @@ author: Book III preparation (row PA-C09)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-c09-scope-audit-inherited-assumptions.md'
 books: [III]
 concepts: [scope audit, inherited assumptions, history, worked model]
+relations:
+- {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
 migrated: true
 ---
 
