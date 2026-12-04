@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (127)
+## Unchecked (128)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -134,3 +134,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Location, position and orientation (Book III PA-G03)](../records/2026-12-02-b3-pa-g03-location-position-orientation.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Norms, consumers and the series endpoint (Book III PA-G05)](../records/2026-12-02-b3-pa-g05-norms-consumers-series-endpoint.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Claims about a house carry a source and a force: requirement, recommendation, explanation, limit, procedure](../records/2026-12-02-claims-with-force-and-source.md) — question, open, N · unchecked, migrated · unreviewed
+- [Carrying a concern across an intervention: function continuity against bearer continuity](../records/2026-12-02-concern-transport.md) — question, open, N · unchecked, migrated · unreviewed

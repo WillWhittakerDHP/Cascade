@@ -3,7 +3,7 @@
 # Research register — Book IV
 
 
-## Questions (6)
+## Questions (7)
 
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which downstream claims first need quantities, interventions or roles?](../records/2026-12-01-downstream-supply.md) — question, open, N · unchecked, migrated · unreviewed
@@ -11,6 +11,7 @@
 - [From an available connection to a physical response](../records/2026-12-01-interaction-from-organization.md) — question, open, N · unchecked, migrated · unreviewed
 - [Readout coupling and conserving junctions](../records/2026-12-01-readout-coupling.md) — question, open, N · unchecked, migrated · unreviewed
 - [Gluing stored quantities across time](../records/2026-12-01-storage-bridge.md) — question, open, N · unchecked, migrated · unreviewed
+- [Carrying a concern across an intervention: function continuity against bearer continuity](../records/2026-12-02-concern-transport.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (1)
 
