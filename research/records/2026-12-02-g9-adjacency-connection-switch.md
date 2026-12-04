@@ -10,6 +10,7 @@ books: [II]
 concepts: [adjacency, connection, membership, reach, route]
 relations:
 - {relates: 2026-12-02-b3-pa-c06-order-change-recurrence}
+- {relates: 2026-12-02-n-obl-loc}
 migrated: true
 ---
 
