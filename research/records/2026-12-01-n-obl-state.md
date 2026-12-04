@@ -11,6 +11,7 @@ relations:
 - {relates: 2026-12-02-b3-pa-c01-value-types-coordinates-that}
 - {relates: 2026-12-02-bearer-degrees-of-freedom}
 - {relates: 2026-12-02-state-formation-operations}
+- {relates: 2026-12-02-consumer-relative-keys}
 migrated: true
 ---
 
