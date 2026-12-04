@@ -11,6 +11,7 @@ relations:
 - {relates: 2026-12-01-laws-and-book-placement}
 - {relates: 2026-12-01-running-correspondence}
 - {relates: 2026-12-02-pre-title-scheme-jobs-and-capabilities}
+- {relates: 2026-12-02-claims-with-force-and-source}
 migrated: true
 ---
 
