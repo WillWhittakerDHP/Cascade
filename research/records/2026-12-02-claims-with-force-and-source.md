@@ -10,6 +10,7 @@ concepts: [claims, force, provenance, reports, compliance, norms, book vi, cross
 relations:
 - {relates: 2026-12-01-provenance-and-defeasibility}
 - {relates: 2026-12-01-n-oq-nested-quantifiers}
+- {relates: 2026-12-02-kinds-of-change}
 migrated: true
 ---
 
