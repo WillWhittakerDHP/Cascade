@@ -3,7 +3,7 @@
 # Research register — Book III
 
 
-## Questions (11)
+## Questions (12)
 
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which downstream claims first need quantities, interventions or roles?](../records/2026-12-01-downstream-supply.md) — question, open, N · unchecked, migrated · unreviewed
@@ -16,6 +16,7 @@
 - [Composition of stages, alongside the composition of organization](../records/2026-12-02-b3-stage-composition.md) — question, open, migrated · unreviewed
 - [Carrying a concern across an intervention: function continuity against bearer continuity](../records/2026-12-02-concern-transport.md) — question, open, N · unchecked, migrated · unreviewed
 - [Kinds of change: the house, evidence, interpretation, guidance and requirements](../records/2026-12-02-kinds-of-change.md) — question, open, migrated · unreviewed
+- [Reported is not accepted (N obligation REPORT-POLICY)](../records/2026-12-02-n-obl-report-policy.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 
