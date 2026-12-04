@@ -79,7 +79,7 @@
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 - [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (21)
+## Obligations (22)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -102,3 +102,4 @@
 - [Location, position and orientation (Book III PA-G03)](../records/2026-12-02-b3-pa-g03-location-position-orientation.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [A question that separates the full model from the annihilated one](../records/2026-12-02-fr-configuration-membership-atom.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Relevance closure over a decider (N live S5)](../records/2026-12-02-n-live-s5-relevance-closure-over-decider.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Replies that speak only of a listed classification (N obligation CELL-SCOPE)](../records/2026-12-02-n-obl-cell-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
