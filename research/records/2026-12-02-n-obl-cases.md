@@ -6,6 +6,8 @@ state: open
 author: Version N return (obligations register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-obl-cases.md'
 concepts: [case draws, representation fidelity, supply, cross-book]
+relations:
+- {relates: 2026-12-02-b3-pa-f02-claim-about-organized-wholes}
 migrated: true
 ---
 
