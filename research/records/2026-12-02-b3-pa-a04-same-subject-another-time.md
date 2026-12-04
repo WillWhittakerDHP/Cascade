@@ -9,6 +9,7 @@ books: [III]
 concepts: [identity, continuity, replacement, reorganization, time, bearer]
 relations:
 - {depends_on: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
+- {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 migrated: true
 ---
 
