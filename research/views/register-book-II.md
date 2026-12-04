@@ -3,7 +3,7 @@
 # Research register — Book II
 
 
-## Questions (10)
+## Questions (11)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
@@ -15,6 +15,7 @@
 - [A directional refinement of organizations](../records/2026-12-01-n-oq-directional-refinement.md) — question, open, N · unchecked, migrated · unreviewed
 - [What an edge `E` says about elements](../records/2026-12-01-n-oq-edge-element-meaning.md) — question, open, N · unchecked, migrated · unreviewed
 - [A semantic standard for needs that come from no slot](../records/2026-12-01-n-oq-non-slot-needs.md) — question, open, N · unchecked, migrated · unreviewed
+- [Readings of the unordered product for coinciding entries](../records/2026-12-01-n-oq-unordered-product-readings.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Objections (5)
 
