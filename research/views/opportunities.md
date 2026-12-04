@@ -83,6 +83,7 @@
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 - [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
+- [A summary exact for answers need not be sufficient for revision](../records/2026-12-02-summaries-under-revision.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
@@ -94,6 +95,7 @@
 - [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
 - [A negative observation with coverage and a detection limit](../records/2026-12-02-observation-coverage-and-detection.md) — opportunity, N · unchecked, migrated · unreviewed
 - [One-source-at-a-time readings separate what an aggregate reading pools](../records/2026-12-02-per-state-readings.md) — opportunity, N · unchecked, migrated · unreviewed
+- [A summary exact for answers need not be sufficient for revision](../records/2026-12-02-summaries-under-revision.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book IV
 
