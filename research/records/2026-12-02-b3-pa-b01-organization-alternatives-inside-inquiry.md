@@ -7,6 +7,8 @@ author: Book III preparation (with B3-A07, A08, A09 returns)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-b01-organization-alternatives-inside-inquiry.md'
 books: [III, II]
 concepts: [organization, alternatives, dependent carrier, coordinates, absence, intervention]
+relations:
+- {depends_on: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
 migrated: true
 ---
 
