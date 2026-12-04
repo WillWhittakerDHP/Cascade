@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (48)
+## Questions (49)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -53,6 +53,7 @@
 - [Kinds of change: the house, evidence, interpretation, guidance and requirements](../records/2026-12-02-kinds-of-change.md) — question, open, migrated · unreviewed
 - [Organization validation cost in all parameters (N live C3)](../records/2026-12-02-n-live-c3-organization-validation-cost-all.md) — question, open, N · unchecked, migrated · unreviewed
 - [Homomorphism preservation at this semantics (N live E1)](../records/2026-12-02-n-live-e1-homomorphism-preservation-this-semantics.md) — question, open, N · unchecked, migrated · unreviewed
+- [Necessity of definable upsets for the "everywhere" half (N live E2)](../records/2026-12-02-n-live-e2-necessity-definable-upsets-everywhere.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (8)
 
