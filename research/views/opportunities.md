@@ -40,6 +40,7 @@
 - [Warranting passage through a body with open port identity](../records/2026-12-01-junction-with-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Which relational laws survive merging elements?](../records/2026-12-01-laws-after-merging.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
+- [The cost of joint adequacy](../records/2026-12-01-n-oq-joint-adequacy-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 

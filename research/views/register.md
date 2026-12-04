@@ -38,7 +38,7 @@
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
 - [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 
-## Opportunities (30)
+## Opportunities (31)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -70,6 +70,7 @@
 - [Cost bounds for coupled families](../records/2026-12-01-n-oq-coupled-family-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exploiting cyclic coupling structure](../records/2026-12-01-n-oq-cyclic-coupling.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Size of a gated world question](../records/2026-12-01-n-oq-gated-world-size.md) — opportunity, N · unchecked, migrated · unreviewed
+- [The cost of joint adequacy](../records/2026-12-01-n-oq-joint-adequacy-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (14)
 
