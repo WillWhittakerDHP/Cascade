@@ -10,6 +10,10 @@
 - [When assembly and temporal evolution commute](../records/2026-12-01-formation-transition.md) — question, open, N · unchecked, migrated · unreviewed
 - [Distinguishing four uses of law in the early book plan](../records/2026-12-01-laws-and-book-placement.md) — question, open, N · unchecked, migrated · unreviewed
 
+## Objections (1)
+
+- [Book II §3.3 remedy is not faithful for several bearers](../records/2026-12-01-n-c1-partial-classification-remedy.md) — objection, argued, N · unchecked, migrated · unreviewed
+
 ## Opportunities (4)
 
 - [Iterating a change through an observation](../records/2026-12-01-descent-of-change.md) — opportunity, N · unchecked, migrated · unreviewed
