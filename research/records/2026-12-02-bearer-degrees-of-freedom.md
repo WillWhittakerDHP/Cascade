@@ -11,6 +11,7 @@ concepts: [bearer, degrees of freedom, attribution, existence, identity, organiz
 relations:
 - {relates: 2026-12-02-intended-observed-attribution}
 - {relates: 2026-12-02-state-formation-operations}
+- {relates: 2026-12-02-n-obl-supply}
 migrated: true
 ---
 
