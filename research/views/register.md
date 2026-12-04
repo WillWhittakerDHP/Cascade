@@ -33,7 +33,7 @@
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
 - [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 
-## Opportunities (25)
+## Opportunities (26)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -60,6 +60,7 @@
 - [Which questions survive a non-injective identification?](../records/2026-12-01-merge-bearer-tokens.md) — opportunity, migrated · unreviewed
 - [Minimal sufficient observations as supports](../records/2026-12-01-minimal-resolving-observations.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Which routes survive an intervention?](../records/2026-12-01-modular-interventions.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Polynomial admission on shared containment](../records/2026-12-01-n-oq-admission-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (13)
 

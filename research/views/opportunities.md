@@ -53,3 +53,4 @@
 ## No book
 
 - [When does a bearer-level view lose an interface answer?](../records/2026-12-01-interface-adequacy.md) — opportunity, migrated · unreviewed
+- [Polynomial admission on shared containment](../records/2026-12-01-n-oq-admission-cost.md) — opportunity, N · unchecked, migrated · unreviewed
