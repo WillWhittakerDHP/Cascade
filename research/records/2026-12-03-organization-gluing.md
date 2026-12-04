@@ -10,6 +10,7 @@ concepts: [gluing, organization, attribution, state, bearer, separation, cross-b
 relations:
 - {relates: 2026-12-02-intended-observed-attribution}
 - {relates: 2026-12-02-b3-pa-c06-order-change-recurrence}
+- {relates: 2026-12-02-state-through-interfaces}
 migrated: true
 ---
 
