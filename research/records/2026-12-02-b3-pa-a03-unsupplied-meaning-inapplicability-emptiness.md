@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A07 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-a03-unsupplied-meaning-inapplicability-emptiness.md'
 books: [III]
 concepts: [inapplicability, uninterpreted, diagnostic, partial interpretation, refusal, supply]
+relations:
+- {depends_on: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
 migrated: true
 ---
 
