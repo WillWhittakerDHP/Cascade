@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (19)
+## Questions (20)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -24,6 +24,7 @@
 - [A directional refinement of organizations](../records/2026-12-01-n-oq-directional-refinement.md) — question, open, N · unchecked, migrated · unreviewed
 - [What an edge `E` says about elements](../records/2026-12-01-n-oq-edge-element-meaning.md) — question, open, N · unchecked, migrated · unreviewed
 - [Progress conditions for inquiry](../records/2026-12-01-n-oq-inquiry-progress.md) — question, open, N · unchecked, migrated · unreviewed
+- [A semantic standard for needs that come from no slot](../records/2026-12-01-n-oq-non-slot-needs.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 
