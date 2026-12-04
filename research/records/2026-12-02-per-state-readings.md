@@ -10,6 +10,7 @@ relations:
 - {relates: 2026-12-01-minimal-resolving-observations}
 - {relates: 2026-12-01-balance-closure}
 - {relates: 2026-12-02-state-formation-operations}
+- {relates: 2026-12-02-b3-pa-c04-regime-scope-given-condition}
 migrated: true
 ---
 
