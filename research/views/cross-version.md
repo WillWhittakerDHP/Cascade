@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (167)
+## Unchecked (168)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -174,3 +174,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Measurement variance (N live C4)](../records/2026-12-02-n-live-c4-measurement-variance.md) — note, remarked, N · unchecked, migrated · unreviewed
 - [Homomorphism preservation at this semantics (N live E1)](../records/2026-12-02-n-live-e1-homomorphism-preservation-this-semantics.md) — question, open, N · unchecked, migrated · unreviewed
 - [Necessity of definable upsets for the "everywhere" half (N live E2)](../records/2026-12-02-n-live-e2-necessity-definable-upsets-everywhere.md) — question, open, N · unchecked, migrated · unreviewed
+- [Beyond implication constraints (N live E3)](../records/2026-12-02-n-live-e3-beyond-implication-constraints.md) — question, open, N · unchecked, migrated · unreviewed
