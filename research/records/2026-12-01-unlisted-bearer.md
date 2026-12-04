@@ -7,6 +7,8 @@ author: Will and Gen 9 reviewer (via the Gen 9 recovery G9R-B-05, E-04)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-unlisted-bearer.md'
 books: [I]
 concepts: [unlisted bearer, denotation, candidate referent, exhaustiveness, existence]
+relations:
+- {relates: 2026-12-01-n-oq-distinct-bearers}
 migrated: true
 ---
 
