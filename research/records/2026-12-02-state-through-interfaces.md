@@ -7,6 +7,8 @@ author: Will (proposal on passive state, interiors and wholes, Book III)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-state-through-interfaces.md'
 books: [I, II, III]
 concepts: [state, interface, whole, observation, passive conditions, later subject]
+relations:
+- {relates: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
 migrated: true
 ---
 
