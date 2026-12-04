@@ -9,6 +9,7 @@ books: [III]
 concepts: [as-of answers, recoverability, revision, history, retention, bitemporal]
 relations:
 - {depends_on: 2026-12-02-b3-pa-d06-times-record-locality}
+- {depends_on: 2026-12-02-b3-pa-e01-acts-inquiry-their-classes}
 migrated: true
 ---
 
