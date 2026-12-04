@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (190)
+## Unchecked (191)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -197,3 +197,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Question-relative fidelity of supplied structural relations (N live S3)](../records/2026-12-02-n-live-s3-question-relative-fidelity-supplied.md) — question, open, N · unchecked, migrated · unreviewed
 - [Intervals without enumeration (N live S4)](../records/2026-12-02-n-live-s4-intervals-without-enumeration.md) — question, open, N · unchecked, migrated · unreviewed
 - [Relevance closure over a decider (N live S5)](../records/2026-12-02-n-live-s5-relevance-closure-over-decider.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [`which` questions and kernel-checked evaluation over a decider (N live S6)](../records/2026-12-02-n-live-s6-which-questions-kernel-checked.md) — question, open, N · unchecked, migrated · unreviewed
