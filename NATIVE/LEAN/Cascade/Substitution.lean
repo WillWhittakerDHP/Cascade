@@ -163,7 +163,7 @@ theorem strongest_of_finite (hfin : G.Finite) (htop : (fun _ => True) ∈ G)
       rcases hφ with rfl | hφ
       · exact hw.2
       · exact hle φ hφ w hw.1
-  obtain ⟨φ₀, hφ₀, hle⟩ := key (Entailed G Γ v) (hfin.subset (fun _ h => h.1)) le_rfl
+  obtain ⟨φ₀, hφ₀, hle⟩ := key _ (hfin.subset (fun _ h => h.1)) le_rfl
   exact ⟨φ₀, hφ₀, hle⟩
 
 /-- **For finite grammars closed under conjunction, one fact replaces iff the entailed theory
