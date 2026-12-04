@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (66)
+## Unchecked (67)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -73,3 +73,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [A directional refinement of organizations](../records/2026-12-01-n-oq-directional-refinement.md) — question, open, N · unchecked, migrated · unreviewed
 - [Counting distinct bearers](../records/2026-12-01-n-oq-distinct-bearers.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [What an edge `E` says about elements](../records/2026-12-01-n-oq-edge-element-meaning.md) — question, open, N · unchecked, migrated · unreviewed
+- [Size of a gated world question](../records/2026-12-01-n-oq-gated-world-size.md) — opportunity, N · unchecked, migrated · unreviewed
