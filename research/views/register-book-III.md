@@ -16,6 +16,10 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
+## Obligations (1)
+
+- [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
+
 ## Notes (1)
 
 - [Provisional subjects and sequence of the later books](../records/2026-12-01-historical-book-architecture.md) — note, conjectured, Gen9 · unchecked, migrated · unreviewed

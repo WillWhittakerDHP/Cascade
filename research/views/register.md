@@ -47,13 +47,14 @@
 - [Kernel-reducible checking of Book I instances](../records/2026-12-01-kernel-ask-checker.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (5)
+## Obligations (6)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Scope of negative answers when a register can grow](../records/2026-12-01-exhaustiveness-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Finite witnesses for exclusions from infinite catalogues](../records/2026-12-01-finite-premise-support.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Specify which JSON number and key forms N's adapter intends to accept](../records/2026-12-01-json-adapter-spec.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
