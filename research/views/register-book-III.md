@@ -99,6 +99,7 @@
 - [Physical laws, confinement and causal applicability (Book III PA-G04)](../records/2026-12-02-b3-pa-g04-physical-laws-confinement-causal.md) — obligation, open, migrated · unreviewed
 - [Norms, consumers and the series endpoint (Book III PA-G05)](../records/2026-12-02-b3-pa-g05-norms-consumers-series-endpoint.md) — obligation, open, N · unchecked, migrated · unreviewed
 
-## Notes (1)
+## Notes (2)
 
 - [Provisional subjects and sequence of the later books](../records/2026-12-01-historical-book-architecture.md) — note, conjectured, Gen9 · unchecked, migrated · unreviewed
+- [An organizing scheme older than the six titles: nine jobs, eight capabilities, forms of participation](../records/2026-12-02-pre-title-scheme-jobs-and-capabilities.md) — note, remarked, N · unchecked, migrated · unreviewed

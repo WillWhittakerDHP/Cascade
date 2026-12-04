@@ -9,6 +9,7 @@
 - [Distinguishing four uses of law in the early book plan](../records/2026-12-01-laws-and-book-placement.md) — question, open, N · unchecked, migrated · unreviewed
 - [Gluing stored quantities across time](../records/2026-12-01-storage-bridge.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Notes (1)
+## Notes (2)
 
 - [Provisional subjects and sequence of the later books](../records/2026-12-01-historical-book-architecture.md) — note, conjectured, Gen9 · unchecked, migrated · unreviewed
+- [An organizing scheme older than the six titles: nine jobs, eight capabilities, forms of participation](../records/2026-12-02-pre-title-scheme-jobs-and-capabilities.md) — note, remarked, N · unchecked, migrated · unreviewed

@@ -280,9 +280,10 @@
 - [Missing domain supply](../records/2026-12-02-n-obl-supply.md) — obligation, open, migrated · unreviewed
 - [Domain types and norms (N obligation TYPE)](../records/2026-12-02-n-obl-type.md) — obligation, open, N · unchecked, migrated · unreviewed
 
-## Notes (4)
+## Notes (5)
 
 - [Direction from a connection or an operating condition](../records/2026-12-01-direction-confinement.md) — note, remarked, N · unchecked, migrated · unreviewed
 - [Provisional subjects and sequence of the later books](../records/2026-12-01-historical-book-architecture.md) — note, conjectured, Gen9 · unchecked, migrated · unreviewed
 - [Measurement variance (N live C4)](../records/2026-12-02-n-live-c4-measurement-variance.md) — note, remarked, N · unchecked, migrated · unreviewed
+- [An organizing scheme older than the six titles: nine jobs, eight capabilities, forms of participation](../records/2026-12-02-pre-title-scheme-jobs-and-capabilities.md) — note, remarked, N · unchecked, migrated · unreviewed
 - [Dispositions carried over from the earlier register](../records/2026-12-03-earlier-register-dispositions.md) — note, remarked, migrated · unreviewed

@@ -30,7 +30,8 @@
 
 - [Exercised role, response and actual contribution (Book III PA-G01)](../records/2026-12-02-b3-pa-g01-exercised-role-response-presuppose.md) — obligation, open, migrated · unreviewed
 
-## Notes (2)
+## Notes (3)
 
 - [Direction from a connection or an operating condition](../records/2026-12-01-direction-confinement.md) — note, remarked, N · unchecked, migrated · unreviewed
 - [Provisional subjects and sequence of the later books](../records/2026-12-01-historical-book-architecture.md) — note, conjectured, Gen9 · unchecked, migrated · unreviewed
+- [An organizing scheme older than the six titles: nine jobs, eight capabilities, forms of participation](../records/2026-12-02-pre-title-scheme-jobs-and-capabilities.md) — note, remarked, N · unchecked, migrated · unreviewed
