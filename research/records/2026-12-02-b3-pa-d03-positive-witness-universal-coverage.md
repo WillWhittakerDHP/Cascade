@@ -9,6 +9,7 @@ books: [III]
 concepts: [witness, coverage, field of regard, legibility, observation]
 relations:
 - {depends_on: 2026-12-02-b3-pa-b05-reach-between-whole-parts}
+- {depends_on: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 migrated: true
 ---
 
