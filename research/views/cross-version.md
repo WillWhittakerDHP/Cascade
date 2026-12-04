@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (138)
+## Unchecked (139)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -145,3 +145,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Supply kinds whose relation needs several participants together](../records/2026-12-02-fr-conjoining-hyperedge-supply.md) — question, open, N · unchecked, migrated · unreviewed
 - [Conditions of use of the counted bound on the direct path (`runT` / `publicT`)](../records/2026-12-02-fr-counted-direct-path-conditions.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Extending the certified class of the counted direct path](../records/2026-12-02-fr-direct-path-class-extensions.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Certificate tightness and a sub-exponential plan for non-unate gates](../records/2026-12-02-fr-direct-path-plan-quality.md) — opportunity, N · unchecked, migrated · unreviewed
