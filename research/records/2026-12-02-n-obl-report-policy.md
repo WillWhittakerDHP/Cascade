@@ -7,6 +7,8 @@ author: Version N return (obligations register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-obl-report-policy.md'
 books: [I, III]
 concepts: [reports, acceptance, source policy, supply]
+relations:
+- {relates: 2026-12-02-b3-pa-d04-overlapping-partial-reports-compatibility}
 migrated: true
 ---
 
