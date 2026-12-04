@@ -9,6 +9,7 @@ books: [III]
 concepts: [objection, policy, justification, revision, reliability]
 relations:
 - {depends_on: 2026-12-02-b3-pa-e01-acts-inquiry-their-classes}
+- {depends_on: 2026-12-02-b3-pa-e07-dependence-among-entries-corroboration}
 migrated: true
 ---
 
