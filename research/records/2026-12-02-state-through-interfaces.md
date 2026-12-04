@@ -17,6 +17,7 @@ relations:
 - {relates: 2026-12-02-observation-coverage-and-detection}
 - {relates: 2026-12-02-b3-pa-g01-exercised-role-response-presuppose}
 - {relates: 2026-12-01-correlated-route-summaries}
+- {relates: 2026-12-02-b3-stage-composition}
 migrated: true
 ---
 
