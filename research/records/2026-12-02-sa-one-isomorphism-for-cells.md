@@ -7,6 +7,8 @@ author: Second Assembly docket 13; Version N
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-sa-one-isomorphism-for-cells.md'
 books: [II]
 concepts: [cells, listed bearers, isomorphism, organization]
+relations:
+- {relates: 2026-12-02-n-obl-org-carrier}
 migrated: true
 ---
 
