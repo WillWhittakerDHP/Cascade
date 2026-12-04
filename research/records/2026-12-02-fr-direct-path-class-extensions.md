@@ -8,6 +8,7 @@ books: [I]
 concepts: [direct path, class check, execution, cost]
 relations:
 - {relates: 2026-12-02-fr-counted-direct-path-conditions}
+- {relates: 2026-12-02-n-obl-routes}
 migrated: true
 ---
 
