@@ -7,6 +7,8 @@ author: Gen 9 reviewer and Steward (via the Gen 9 recovery G9R-B-13, C-02)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-joint-bearing.md'
 books: [I, II]
 concepts: [joint bearing, bearer, collective law, member transfer, attribution]
+relations:
+- {relates: 2026-12-01-n-oq-blob-candidate-bearers}
 migrated: true
 ---
 
