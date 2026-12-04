@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (79)
+## Unchecked (80)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -86,3 +86,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Question resolution with overlapping alternatives](../records/2026-12-01-overlapping-alternatives.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When do two shared members determine a whole?](../records/2026-12-01-pair-determines-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Composing correspondences for partial questions](../records/2026-12-01-partial-correspondence-composition.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Faithful Boolean coding of questions with missing denotation](../records/2026-12-01-partial-question-denotation.md) — obligation, open, N · unchecked, migrated · unreviewed

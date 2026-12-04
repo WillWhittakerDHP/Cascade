@@ -81,7 +81,7 @@
 - [Question resolution with overlapping alternatives](../records/2026-12-01-overlapping-alternatives.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Composing correspondences for partial questions](../records/2026-12-01-partial-correspondence-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (15)
+## Obligations (16)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -98,6 +98,7 @@
 - [Occasions and temporal qualification (N obligation TIME)](../records/2026-12-01-n-obl-time.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Counting distinct bearers](../records/2026-12-01-n-oq-distinct-bearers.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Per-report retraction](../records/2026-12-01-n-oq-per-report-retraction.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Faithful Boolean coding of questions with missing denotation](../records/2026-12-01-partial-question-denotation.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
