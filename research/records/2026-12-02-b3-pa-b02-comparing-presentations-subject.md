@@ -10,6 +10,7 @@ concepts: [presentation, correspondence, transport, beck-chevalley, hiding, inte
 relations:
 - {relates: 2026-12-03-organization-gluing}
 - {depends_on: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
+- {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
 migrated: true
 ---
 
