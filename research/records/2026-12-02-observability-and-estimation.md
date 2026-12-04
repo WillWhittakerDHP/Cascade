@@ -18,6 +18,7 @@ relations:
 - {relates: 2026-12-01-minimal-resolving-observations}
 - {relates: 2026-12-01-supports-and-diagnoses}
 - {relates: 2026-12-02-per-state-readings}
+- {relates: 2026-12-02-b3-pa-c04-regime-scope-given-condition}
 migrated: true
 ---
 
