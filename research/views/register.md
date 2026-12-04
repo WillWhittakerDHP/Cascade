@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (55)
+## Questions (56)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -60,6 +60,7 @@
 - [Extremal summaries under disjunctive evidence (N live I1)](../records/2026-12-02-n-live-i1-extremal-summaries-under-disjunctive.md) — question, open, N · unchecked, migrated · unreviewed
 - [Recombination for containment-coherent splits (N live I2)](../records/2026-12-02-n-live-i2-recombination-containment-coherent-splits.md) — question, open, N · unchecked, migrated · unreviewed
 - [Reuse of a stored inside piece; presupposing split questions (N live I3)](../records/2026-12-02-n-live-i3-reuse-stored-inside-piece.md) — question, open, N · unchecked, migrated · unreviewed
+- [Join trees: characterizations and multi-node questions (N live I4)](../records/2026-12-02-n-live-i4-join-trees-characterizations-multi.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (8)
 
