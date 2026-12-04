@@ -10,6 +10,7 @@ concepts: [identity, place, role, orientation, replacement, bearer]
 relations:
 - {relates: 2026-12-01-n-obl-persist}
 - {relates: 2026-12-02-b3-pa-g03-location-position-orientation}
+- {relates: 2026-12-02-n-obl-role}
 migrated: true
 ---
 
