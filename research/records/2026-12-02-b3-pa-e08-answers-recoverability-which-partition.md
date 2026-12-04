@@ -7,6 +7,8 @@ author: Book III preparation (with B3-A07, B3-A09 and B3-A10 returns)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-e08-answers-recoverability-which-partition.md'
 books: [III]
 concepts: [as-of answers, recoverability, revision, history, retention, bitemporal]
+relations:
+- {depends_on: 2026-12-02-b3-pa-d06-times-record-locality}
 migrated: true
 ---
 
