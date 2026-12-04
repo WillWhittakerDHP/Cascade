@@ -8,6 +8,7 @@ books: [I]
 concepts: [settlement, inference, execution, cost]
 relations:
 - {relates: 2026-12-01-n-oq-complete-settlement}
+- {relates: 2026-12-02-fr-direct-path-class-extensions}
 migrated: true
 ---
 
