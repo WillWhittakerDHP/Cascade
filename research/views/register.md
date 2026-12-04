@@ -166,7 +166,7 @@
 - [A sharper cell-scope marker (N live P1′)](../records/2026-12-02-n-live-p1-prime-sharper-cell-scope-marker.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Open `Ask` (N live X2)](../records/2026-12-02-n-live-x2-open-ask.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (89)
+## Obligations (90)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -257,6 +257,7 @@
 - [Replies that speak only of a listed classification (N obligation CELL-SCOPE)](../records/2026-12-02-n-obl-cell-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Conservativity of extensions (N obligation CONS)](../records/2026-12-02-n-obl-cons.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Honest total cost for any efficiency claim (N obligation COST)](../records/2026-12-02-n-obl-cost.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Asking an extension's questions (N obligation EXTENSION-ENTRY)](../records/2026-12-02-n-obl-extension-entry.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (4)
 
