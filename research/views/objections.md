@@ -11,6 +11,8 @@
   - (unanswered)
 - [Superseded marker wording in Lean docstrings and the generated reference](../records/2026-12-01-n-c3-stale-marker-docstrings.md) — objection, conjectured, N · unchecked, migrated · unreviewed
   - (unanswered)
+- [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
+  - (unanswered)
 
 ## Book III
 
