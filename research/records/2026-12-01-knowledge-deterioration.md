@@ -8,6 +8,7 @@ books: [I, III]
 concepts: [deterioration, warrant, time, re-observation, entropy]
 relations:
 - {relates: 2026-12-01-visibility-legibility}
+- {relates: 2026-12-02-status-of-a-line-of-inquiry}
 migrated: true
 ---
 
