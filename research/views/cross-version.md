@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (196)
+## Unchecked (197)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -203,3 +203,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Open `Ask` (N live X2)](../records/2026-12-02-n-live-x2-open-ask.md) — opportunity, N · unchecked, migrated · unreviewed
 - [End-to-end counted cost (N live X3)](../records/2026-12-02-n-live-x3-end-end-counted-cost.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Budget sufficiency for the Book II search routes (N live X4)](../records/2026-12-02-n-live-x4-budget-sufficiency-book-ii.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Warrant for inner and outer families (N obligation BOUNDS)](../records/2026-12-02-n-obl-bounds.md) — obligation, open, N · unchecked, migrated · unreviewed
