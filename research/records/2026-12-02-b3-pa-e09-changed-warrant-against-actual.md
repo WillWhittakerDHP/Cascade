@@ -10,6 +10,7 @@ concepts: [warrant, intervention, revision, bitemporal, change]
 relations:
 - {depends_on: 2026-12-02-b3-pa-a04-same-subject-another-time}
 - {depends_on: 2026-12-02-b3-pa-c06-order-change-recurrence}
+- {depends_on: 2026-12-02-b3-pa-e03-correction-act-changes}
 migrated: true
 ---
 
