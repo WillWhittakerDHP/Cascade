@@ -132,7 +132,7 @@
 - [Route summaries: composition across shared ports and constructive witnesses](../records/2026-12-02-fr-route-summaries-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Settlement by a counted inference step](../records/2026-12-02-fr-settlement-by-inference.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (73)
+## Obligations (74)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -207,6 +207,7 @@
 - [Listed alternative organizations: port count and total budget](../records/2026-12-02-fr-listed-organization-guards.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Pre-grounding dependency reduction with a separate guard](../records/2026-12-02-fr-pre-grounding-reduction.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Separator message passing with exactness for module-local questions](../records/2026-12-02-fr-separator-message-passing.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Applicability and malformed declarations for route stand-ins](../records/2026-12-02-fr-standin-applicability.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
