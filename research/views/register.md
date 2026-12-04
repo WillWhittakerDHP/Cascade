@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (58)
+## Questions (59)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -63,6 +63,7 @@
 - [Join trees: characterizations and multi-node questions (N live I4)](../records/2026-12-02-n-live-i4-join-trees-characterizations-multi.md) — question, open, N · unchecked, migrated · unreviewed
 - [Deciding joint conservativity (N live O1)](../records/2026-12-02-n-live-o1-deciding-joint-conservativity.md) — question, open, N · unchecked, migrated · unreviewed
 - [Indispensability over law families (N live O2)](../records/2026-12-02-n-live-o2-indispensability-over-law-families.md) — question, open, N · unchecked, migrated · unreviewed
+- [Possible-answer agreement of the rival (N live O3)](../records/2026-12-02-n-live-o3-possible-answer-agreement-rival.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (8)
 
