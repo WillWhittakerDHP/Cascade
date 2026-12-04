@@ -18,7 +18,7 @@
 
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (17)
+## Opportunities (18)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -37,6 +37,7 @@
 - [Kernel-reducible checking of Book I instances](../records/2026-12-01-kernel-ask-checker.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Which questions survive a non-injective identification?](../records/2026-12-01-merge-bearer-tokens.md) — opportunity, migrated · unreviewed
 
 ## Obligations (4)
 
