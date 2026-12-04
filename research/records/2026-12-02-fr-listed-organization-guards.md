@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register SI-4)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-listed-organization-guards.md'
 books: [I]
 concepts: [alternatives, organization, ports, budget, cost]
+relations:
+- {relates: 2026-12-02-n-obl-org-varying}
 migrated: true
 ---
 
