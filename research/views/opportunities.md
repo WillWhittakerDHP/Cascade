@@ -31,6 +31,7 @@
 - [Question resolution with overlapping alternatives](../records/2026-12-01-overlapping-alternatives.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Composing correspondences for partial questions](../records/2026-12-01-partial-correspondence-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Pooling route alternatives under directedness](../records/2026-12-01-pooling-routes.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Composition on classes of indistinguishable records](../records/2026-12-01-quotient-of-readings.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
