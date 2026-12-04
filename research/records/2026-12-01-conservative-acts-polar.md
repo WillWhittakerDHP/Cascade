@@ -6,6 +6,8 @@ author: Will (Gen 9, via the Gen 9 recovery G9R-B-02; with the Gen 9 Steward, G9
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-conservative-acts-polar.md'
 books: [I]
 concepts: [conservativity, supply, polar questions, trace]
+relations:
+- {relates: 2026-12-01-rebuilt-or-preserved}
 migrated: true
 ---
 
