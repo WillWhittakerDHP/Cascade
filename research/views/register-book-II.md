@@ -3,9 +3,10 @@
 # Research register — Book II
 
 
-## Questions (1)
+## Questions (2)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
+- [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Opportunities (5)
 
