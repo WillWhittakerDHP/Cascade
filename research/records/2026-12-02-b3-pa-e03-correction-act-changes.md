@@ -9,6 +9,7 @@ books: [III]
 concepts: [correction, revision, interpretation, bitemporal, dependent claims]
 relations:
 - {depends_on: 2026-12-02-b3-pa-e01-acts-inquiry-their-classes}
+- {depends_on: 2026-12-02-b3-pa-e08-answers-recoverability-which-partition}
 migrated: true
 ---
 
