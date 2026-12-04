@@ -10,6 +10,7 @@ concepts: [change, correction, history, guidance, withdrawal, time]
 relations:
 - {relates: 2026-12-01-n-obl-time}
 - {relates: 2026-12-01-n-obl-obs}
+- {relates: 2026-12-02-reach-of-invalidation}
 migrated: true
 ---
 
