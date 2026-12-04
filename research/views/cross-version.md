@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (203)
+## Unchecked (204)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -210,3 +210,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Honest total cost for any efficiency claim (N obligation COST)](../records/2026-12-02-n-obl-cost.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Asking an extension's questions (N obligation EXTENSION-ENTRY)](../records/2026-12-02-n-obl-extension-entry.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Graded and defeasible support (N obligation GRADE)](../records/2026-12-02-n-obl-grade.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Substantive laws and witness compatibility (N obligation LAW)](../records/2026-12-02-n-obl-law.md) — obligation, open, N · unchecked, migrated · unreviewed
