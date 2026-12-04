@@ -13,6 +13,10 @@
 - [Declared, in-use, actual and observed values](../records/2026-12-01-four-value-readings.md) — question, open, N · unchecked, migrated · unreviewed
 - [Natural home of correspondence transport](../records/2026-12-01-grain-natural-home.md) — question, open, N · unchecked, migrated · unreviewed
 
+## Hypotheses (1)
+
+- [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
+
 ## Opportunities (11)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
