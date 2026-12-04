@@ -29,7 +29,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (24)
+## Obligations (25)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -55,6 +55,7 @@
 - [Regimes: scopes given by conditions (Book III PA-C04)](../records/2026-12-02-b3-pa-c04-regime-scope-given-condition.md) — obligation, open, migrated · unreviewed
 - [Clocks, relative dates and common-time supply (Book III PA-C05)](../records/2026-12-02-b3-pa-c05-clocks-several-unanchored-dating.md) — obligation, open, migrated · unreviewed
 - [Order, change and recurrence](../records/2026-12-02-b3-pa-c06-order-change-recurrence.md) — obligation, open, migrated · unreviewed
+- [The temporal property expressed by an ordinary condition word](../records/2026-12-02-b3-pa-c07-time-like-property-ordinary.md) — obligation, open, migrated · unreviewed
 
 ## Notes (1)
 
