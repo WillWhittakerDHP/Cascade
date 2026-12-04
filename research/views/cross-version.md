@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (210)
+## Unchecked (211)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -217,3 +217,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Qualified participation is not existence (N obligation ORG-PARTICIPATION)](../records/2026-12-02-n-obl-org-participation.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Question-relative views with construction, global guard and total cost (N obligation ORG-SUFFICIENCY)](../records/2026-12-02-n-obl-org-sufficiency.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Uncertain organization (N obligation ORG-VARYING)](../records/2026-12-02-n-obl-org-varying.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [What supply a determined answer rests on (N obligation PROVENANCE)](../records/2026-12-02-n-obl-provenance.md) — obligation, open, N · unchecked, migrated · unreviewed

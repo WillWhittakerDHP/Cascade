@@ -109,7 +109,7 @@
 - [A sharper cell-scope marker (N live P1′)](../records/2026-12-02-n-live-p1-prime-sharper-cell-scope-marker.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Open `Ask` (N live X2)](../records/2026-12-02-n-live-x2-open-ask.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (32)
+## Obligations (33)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -143,3 +143,4 @@
 - [Qualified participation is not existence (N obligation ORG-PARTICIPATION)](../records/2026-12-02-n-obl-org-participation.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Question-relative views with construction, global guard and total cost (N obligation ORG-SUFFICIENCY)](../records/2026-12-02-n-obl-org-sufficiency.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Uncertain organization (N obligation ORG-VARYING)](../records/2026-12-02-n-obl-org-varying.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [What supply a determined answer rests on (N obligation PROVENANCE)](../records/2026-12-02-n-obl-provenance.md) — obligation, open, N · unchecked, migrated · unreviewed
