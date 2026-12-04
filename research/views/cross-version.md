@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (148)
+## Unchecked (149)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -155,3 +155,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Listed alternative organizations: port count and total budget](../records/2026-12-02-fr-listed-organization-guards.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [A narrow-frontier representation of links](../records/2026-12-02-fr-narrow-frontier-links.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Pre-grounding dependency reduction with a separate guard](../records/2026-12-02-fr-pre-grounding-reduction.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Removing redundant routes with a proved warrant](../records/2026-12-02-fr-redundant-route-removal.md) — question, open, N · unchecked, migrated · unreviewed
