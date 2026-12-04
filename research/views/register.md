@@ -111,7 +111,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (23)
+## Obligations (24)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -136,6 +136,7 @@
 - [The subject of a claim: candidate referents and co-reference](../records/2026-12-02-b3-pa-a01-subject-claim-candidate-referents.md) — obligation, open, migrated · unreviewed
 - [Whole-level meaning: what makes the claim true under each organization (Book III PA-A02)](../records/2026-12-02-b3-pa-a02-whole-level-meaning-makes.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Unsupplied meaning, inapplicability, emptiness, underdetermination and refusal](../records/2026-12-02-b3-pa-a03-unsupplied-meaning-inapplicability-emptiness.md) — obligation, open, migrated · unreviewed
+- [The same subject at another time: identity, replacement and continuity (Book III PA-A04)](../records/2026-12-02-b3-pa-a04-same-subject-another-time.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
