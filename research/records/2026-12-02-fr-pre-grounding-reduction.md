@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register SR-8)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-pre-grounding-reduction.md'
 books: [I]
 concepts: [relevance closure, reduction, guard, relevance, semantic answer]
+relations:
+- {relates: 2026-12-02-n-obl-org-sufficiency}
 migrated: true
 ---
 
