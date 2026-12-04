@@ -58,6 +58,7 @@
 - [Discriminating tests for redescription claims](../records/2026-12-01-redescription-tests.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Middle exchange for a restricted family](../records/2026-12-01-relative-saturation.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Transport of particular routes across a family](../records/2026-12-01-route-witness-transport.md) — opportunity, N · unchecked, migrated · unreviewed
+- [An automorphism test for claimed organizational relations](../records/2026-12-01-symmetry-obstruction.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
