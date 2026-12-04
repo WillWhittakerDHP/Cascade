@@ -5,6 +5,8 @@ version: N
 author: Version N (open question stated in locked N)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-oq-admission-cost.md'
 concepts: [admission, well-formedness, cost, execution]
+relations:
+- {relates: 2026-12-02-n-live-c3-organization-validation-cost-all}
 migrated: true
 ---
 
