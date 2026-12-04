@@ -8,6 +8,7 @@ books: [I]
 concepts: [summaries, composition, ports, witness, stand-in, execution]
 relations:
 - {relates: 2026-12-02-fr-counted-direct-path-conditions}
+- {relates: 2026-12-02-n-live-i1-extremal-summaries-under-disjunctive}
 migrated: true
 ---
 
