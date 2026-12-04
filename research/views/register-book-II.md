@@ -27,7 +27,7 @@
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
 - [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 
-## Opportunities (16)
+## Opportunities (17)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -45,6 +45,7 @@
 - [Question resolution with overlapping alternatives](../records/2026-12-01-overlapping-alternatives.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Composing correspondences for partial questions](../records/2026-12-01-partial-correspondence-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Length-aware port summaries for multiple blocks](../records/2026-12-01-port-summary-blocks.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Discriminating tests for redescription claims](../records/2026-12-01-redescription-tests.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (12)
 
