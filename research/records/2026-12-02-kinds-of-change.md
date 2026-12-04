@@ -11,6 +11,7 @@ relations:
 - {relates: 2026-12-01-n-obl-time}
 - {relates: 2026-12-01-n-obl-obs}
 - {relates: 2026-12-02-reach-of-invalidation}
+- {relates: 2026-12-02-b3-pa-e06-objection}
 migrated: true
 ---
 
