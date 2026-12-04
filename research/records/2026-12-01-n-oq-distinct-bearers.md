@@ -7,6 +7,8 @@ author: Version N (open question stated in locked N)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-oq-distinct-bearers.md'
 books: [I, II, III]
 concepts: [counting, bearer, co-reference, presence, existence]
+relations:
+- {relates: 2026-12-01-n-obl-persist}
 migrated: true
 ---
 
