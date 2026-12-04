@@ -3,6 +3,10 @@
 # Research register — Book II
 
 
+## Questions (1)
+
+- [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
+
 ## Opportunities (4)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
