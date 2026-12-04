@@ -111,7 +111,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (65)
+## Obligations (66)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -178,6 +178,7 @@
 - [Interaction, balance and joint dynamics (Book III PA-G02)](../records/2026-12-02-b3-pa-g02-interaction-joint-dynamics-balance.md) — obligation, open, migrated · unreviewed
 - [Location, position and orientation (Book III PA-G03)](../records/2026-12-02-b3-pa-g03-location-position-orientation.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Physical laws, confinement and causal applicability (Book III PA-G04)](../records/2026-12-02-b3-pa-g04-physical-laws-confinement-causal.md) — obligation, open, migrated · unreviewed
+- [Norms, consumers and the series endpoint (Book III PA-G05)](../records/2026-12-02-b3-pa-g05-norms-consumers-series-endpoint.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
