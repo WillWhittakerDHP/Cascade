@@ -7,6 +7,8 @@ author: CL-01 Lab return (MATH_RETURN O-3, T2)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-matching-encoding-hypothesis.md'
 books: [II]
 concepts: [matching, encoding, first-order, execution]
+relations:
+- {relates: 2026-12-02-n-obl-org-edge}
 migrated: true
 ---
 
