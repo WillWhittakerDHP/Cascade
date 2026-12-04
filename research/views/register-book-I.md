@@ -82,7 +82,7 @@
 - [A narrow-frontier representation of links](../records/2026-12-02-fr-narrow-frontier-links.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Route summaries: composition across shared ports and constructive witnesses](../records/2026-12-02-fr-route-summaries-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (18)
+## Obligations (19)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -102,3 +102,4 @@
 - [Conditions of use of the counted bound on the direct path (`runT` / `publicT`)](../records/2026-12-02-fr-counted-direct-path-conditions.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Listed alternative organizations: port count and total budget](../records/2026-12-02-fr-listed-organization-guards.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Pre-grounding dependency reduction with a separate guard](../records/2026-12-02-fr-pre-grounding-reduction.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Separator message passing with exactness for module-local questions](../records/2026-12-02-fr-separator-message-passing.md) — obligation, open, N · unchecked, migrated · unreviewed
