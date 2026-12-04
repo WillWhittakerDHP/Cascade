@@ -7,6 +7,8 @@ author: Will (Owner, via the Gen 9 recovery G9R-A-10, A-19)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-rebuilt-or-preserved.md'
 books: [I, III]
 concepts: [inheritance, warrant, conservative expansion, premise, change, cross-book]
+relations:
+- {relates: 2026-12-02-kinds-of-change}
 migrated: true
 ---
 
