@@ -111,7 +111,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (33)
+## Obligations (34)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -146,6 +146,7 @@
 - [Value types, and coordinates that vary with the organization (Book III PA-C01)](../records/2026-12-02-b3-pa-c01-value-types-coordinates-that.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Criteria on values: equality, thresholds, bands and comparison across dates](../records/2026-12-02-b3-pa-c02-criterion-applied-value-equality.md) — obligation, open, migrated · unreviewed
 - [Temporal scope: instant and side, interval, transition; occurrences sharing an instant (Book III PA-C03)](../records/2026-12-02-b3-pa-c03-temporal-scope-instant-side.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Regimes: scopes given by conditions (Book III PA-C04)](../records/2026-12-02-b3-pa-c04-regime-scope-given-condition.md) — obligation, open, migrated · unreviewed
 
 ## Notes (3)
 
