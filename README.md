@@ -26,9 +26,10 @@ Historical names are kept, not rewritten: tags `historical/N` (Version N, 2026-1
 ```sh
 cd NATIVE && sha256sum -c ../NATIVE_MANIFEST.sha256      # every native file, byte for byte
 sha256sum ../NATIVE_MANIFEST.sha256                       # 1.0.0: 3d348586edf5eb4eb9b4612e385a5260d4c61c40475501bdc74a31bd137239a8
+                                                          # candidate/1.0.1-rc.2: 6f53a6bc28339cb6dfdb2dfb1080c3781a761d2aaaa8073764c6cc751e0e1d66
 ```
 
-`NATIVE/LEAN` is a Lake project (Lean 4.35.0 and its pinned Mathlib, as adopted).
+`NATIVE/LEAN` is a Lake project (Lean 4.35.0 and its pinned Mathlib in 1.0.0, as adopted; Lean 4.36.0 and Mathlib v4.36.0 on the candidate branch `candidate/1.0.1-rc.2`).
 
 ## Experimental and research mathematics
 
