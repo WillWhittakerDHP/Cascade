@@ -3,7 +3,7 @@
 # Research register — Book I
 
 
-## Questions (28)
+## Questions (29)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -33,6 +33,7 @@
 - [Homomorphism preservation at this semantics (N live E1)](../records/2026-12-02-n-live-e1-homomorphism-preservation-this-semantics.md) — question, open, N · unchecked, migrated · unreviewed
 - [Necessity of definable upsets for the "everywhere" half (N live E2)](../records/2026-12-02-n-live-e2-necessity-definable-upsets-everywhere.md) — question, open, N · unchecked, migrated · unreviewed
 - [Beyond implication constraints (N live E3)](../records/2026-12-02-n-live-e3-beyond-implication-constraints.md) — question, open, N · unchecked, migrated · unreviewed
+- [Polarity-oriented ends of an interval of suppliers (N live E4)](../records/2026-12-02-n-live-e4-polarity-oriented-ends-interval.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (5)
 
