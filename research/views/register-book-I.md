@@ -9,7 +9,7 @@
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (7)
+## Opportunities (8)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -18,6 +18,7 @@
 - [Testing conservativity on two-valued questions](../records/2026-12-01-conservative-acts-polar.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Warranting co-reference while leaving the bearer open](../records/2026-12-01-coreference-with-open-identity.md) — opportunity, migrated · unreviewed
 - [Exact summaries of correlated outside routes](../records/2026-12-01-correlated-route-summaries.md) — opportunity, migrated · unreviewed
+- [When a report about one bearer bears on another](../records/2026-12-01-cross-bearer-evidence.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (1)
 

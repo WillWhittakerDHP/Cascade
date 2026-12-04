@@ -12,6 +12,7 @@
 - [Testing conservativity on two-valued questions](../records/2026-12-01-conservative-acts-polar.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Warranting co-reference while leaving the bearer open](../records/2026-12-01-coreference-with-open-identity.md) — opportunity, migrated · unreviewed
 - [Exact summaries of correlated outside routes](../records/2026-12-01-correlated-route-summaries.md) — opportunity, migrated · unreviewed
+- [When a report about one bearer bears on another](../records/2026-12-01-cross-bearer-evidence.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
