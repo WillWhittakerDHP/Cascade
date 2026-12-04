@@ -6,6 +6,8 @@ state: open
 author: Version N return (obligations register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-obl-quant.md'
 concepts: [quantity, measurement, uncertainty, provenance, later subject]
+relations:
+- {relates: 2026-12-02-b3-pa-c02-criterion-applied-value-equality}
 migrated: true
 ---
 
