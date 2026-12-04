@@ -6,6 +6,8 @@ author: Gen 9 planning discussion and consumer baseline (drawing on Will's pract
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-observation-coverage-and-detection.md'
 books: [I, III]
 concepts: [observation, coverage, detection limit, negative evidence, supply]
+relations:
+- {relates: 2026-12-01-n-obl-obs}
 migrated: true
 ---
 
