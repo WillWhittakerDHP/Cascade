@@ -3,7 +3,7 @@
 # Research register — Book I
 
 
-## Questions (25)
+## Questions (26)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -30,6 +30,7 @@
 - [Distinctions in joint organization, and disclosed participants](../records/2026-12-02-g9-joint-distinctions-participants.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Book II questions that test whether Book I primitives are adequate](../records/2026-12-02-g9-reopen-book-i-primitives.md) — question, open, N · unchecked, migrated · unreviewed
 - [Kinds of change: the house, evidence, interpretation, guidance and requirements](../records/2026-12-02-kinds-of-change.md) — question, open, migrated · unreviewed
+- [Homomorphism preservation at this semantics (N live E1)](../records/2026-12-02-n-live-e1-homomorphism-preservation-this-semantics.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (5)
 
