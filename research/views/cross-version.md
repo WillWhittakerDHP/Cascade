@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (169)
+## Unchecked (170)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -176,3 +176,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Necessity of definable upsets for the "everywhere" half (N live E2)](../records/2026-12-02-n-live-e2-necessity-definable-upsets-everywhere.md) — question, open, N · unchecked, migrated · unreviewed
 - [Beyond implication constraints (N live E3)](../records/2026-12-02-n-live-e3-beyond-implication-constraints.md) — question, open, N · unchecked, migrated · unreviewed
 - [Polarity-oriented ends of an interval of suppliers (N live E4)](../records/2026-12-02-n-live-e4-polarity-oriented-ends-interval.md) — question, open, N · unchecked, migrated · unreviewed
+- [Reuse of constructed extremes after a new constraint (N live E5)](../records/2026-12-02-n-live-e5-reuse-constructed-extremes-after.md) — question, open, N · unchecked, migrated · unreviewed
