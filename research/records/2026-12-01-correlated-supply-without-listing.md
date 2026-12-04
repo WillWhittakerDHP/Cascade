@@ -7,6 +7,8 @@ author: Version N return (live mathematics register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-correlated-supply-without-listing.md'
 books: [I, II]
 concepts: [supply, correlation, suppliers, intervals, listing]
+relations:
+- {relates: 2026-12-01-n-oq-edge-element-meaning}
 migrated: true
 ---
 
