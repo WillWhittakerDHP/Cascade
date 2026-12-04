@@ -7,6 +7,8 @@ author: Book II docket after Commission 01
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-oq-q23-interface-incidence.md'
 books: [I, II]
 concepts: [interface, incidence, symmetry, automorphism]
+relations:
+- {relates: 2026-12-02-g9-joint-distinctions-participants}
 migrated: true
 ---
 
