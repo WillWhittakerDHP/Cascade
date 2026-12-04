@@ -8,6 +8,8 @@ author: Gen 9 Steward (generalization findings, via the Gen 9 coverage follow-up
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-consumer-relative-keys.md'
 books: [III]
 concepts: [keys, sufficiency, consumers, state, retention, history]
+relations:
+- {relates: 2026-12-01-formation-transition}
 migrated: true
 ---
 
