@@ -167,7 +167,7 @@
 - [A sharper cell-scope marker (N live P1′)](../records/2026-12-02-n-live-p1-prime-sharper-cell-scope-marker.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Open `Ask` (N live X2)](../records/2026-12-02-n-live-x2-open-ask.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (105)
+## Obligations (106)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -274,6 +274,7 @@
 - [Certified, extensible public execution (N obligation ROUTES)](../records/2026-12-02-n-obl-routes.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Partial acceptance of one source (N obligation SOURCE-SPLIT)](../records/2026-12-02-n-obl-source-split.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Missing domain supply](../records/2026-12-02-n-obl-supply.md) — obligation, open, migrated · unreviewed
+- [Domain types and norms (N obligation TYPE)](../records/2026-12-02-n-obl-type.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (4)
 
