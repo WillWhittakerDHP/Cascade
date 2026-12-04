@@ -9,6 +9,7 @@ books: [I, II, III]
 concepts: [counting, bearer, co-reference, presence, existence]
 relations:
 - {relates: 2026-12-01-n-obl-persist}
+- {relates: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
 migrated: true
 ---
 
