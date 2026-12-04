@@ -13,6 +13,7 @@ relations:
 - {relates: 2026-12-02-b3-pa-b06-which-internal-distinctions-whole}
 - {relates: 2026-12-02-b3-pa-c01-value-types-coordinates-that}
 - {relates: 2026-12-02-b3-pa-c02-criterion-applied-value-equality}
+- {relates: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 migrated: true
 ---
 
