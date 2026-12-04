@@ -7,6 +7,8 @@ author: Gen 9 recovery (G9R-D-24; originator unclear)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-visibility-legibility.md'
 books: [I, III]
 concepts: [visibility, legibility, observation, re-observation, time]
+relations:
+- {relates: 2026-12-02-observation-coverage-and-detection}
 migrated: true
 ---
 
