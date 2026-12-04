@@ -9,6 +9,7 @@ books: [I]
 concepts: [primitives, adequacy, route, membership, account, distinction, cross-book]
 relations:
 - {relates: 2026-12-02-g9-account-distinction-route}
+- {relates: 2026-12-02-g9-adjacency-connection-switch}
 migrated: true
 ---
 
