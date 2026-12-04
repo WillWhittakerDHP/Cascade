@@ -8,6 +8,7 @@ books: [I]
 concepts: [ask, execution, extension]
 relations:
 - {relates: 2026-12-02-n-obl-extension-entry}
+- {relates: 2026-12-02-n-obl-routes}
 migrated: true
 ---
 
