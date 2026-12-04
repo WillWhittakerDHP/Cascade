@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A08 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-b06-which-internal-distinctions-whole.md'
 books: [III, II]
 concepts: [factorization, splitting, coordinates, perspective, whole-level condition]
+relations:
+- {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
 migrated: true
 ---
 
