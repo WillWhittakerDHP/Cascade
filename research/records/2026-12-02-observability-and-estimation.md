@@ -9,6 +9,7 @@ concepts: [observability, estimation, observation, state, recovery, filtering, l
 relations:
 - {relates: 2026-12-02-state-through-interfaces}
 - {relates: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
+- {relates: 2026-12-02-b3-pa-d02-which-observations-suffice-separating}
 migrated: true
 ---
 
