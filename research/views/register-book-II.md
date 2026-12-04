@@ -3,7 +3,7 @@
 # Research register — Book II
 
 
-## Questions (26)
+## Questions (27)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
@@ -31,6 +31,7 @@
 - [Indispensability over law families (N live O2)](../records/2026-12-02-n-live-o2-indispensability-over-law-families.md) — question, open, N · unchecked, migrated · unreviewed
 - [Possible-answer agreement of the rival (N live O3)](../records/2026-12-02-n-live-o3-possible-answer-agreement-rival.md) — question, open, N · unchecked, migrated · unreviewed
 - [Products partitioned below the root (N live O4)](../records/2026-12-02-n-live-o4-products-partitioned-below-root.md) — question, open, N · unchecked, migrated · unreviewed
+- [`WellTagged` necessary in general (N live O5)](../records/2026-12-02-n-live-o5-welltagged-necessary-general.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (3)
 
