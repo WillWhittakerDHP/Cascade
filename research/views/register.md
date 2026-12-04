@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (35)
+## Questions (36)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -40,6 +40,7 @@
 - [Containment of unions from the containment order](../records/2026-12-01-union-containment.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which visibility questions remain after Book I?](../records/2026-12-01-visibility-legibility.md) — question, open, N · unchecked, migrated · unreviewed
 - [Composition of stages, alongside the composition of organization](../records/2026-12-02-b3-stage-composition.md) — question, open, migrated · unreviewed
+- [Claims about a house carry a source and a force: requirement, recommendation, explanation, limit, procedure](../records/2026-12-02-claims-with-force-and-source.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (3)
 
