@@ -6,6 +6,8 @@ author: Gen 9 recovery (G9R-B-08) and the pre-Gen 9 planning discussion
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-correlated-route-summaries.md'
 books: [I, II]
 concepts: [summaries, correlation, routes, interface, compression]
+relations:
+- {relates: 2026-12-01-correlated-supply-without-listing}
 migrated: true
 ---
 
