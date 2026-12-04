@@ -154,7 +154,7 @@ A version difference is not staleness. *Checked* records list the active release
 - [Least-length interface summaries (discarded paper proposal)](../records/2026-12-02-fr-least-length-summaries.md) — hypothesis, conjectured, withdrawn, N · unchecked, migrated · unreviewed
 - [Listed alternative organizations: port count and total budget](../records/2026-12-02-fr-listed-organization-guards.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [A narrow-frontier representation of links](../records/2026-12-02-fr-narrow-frontier-links.md) — opportunity, N · unchecked, migrated · unreviewed
-- [Pre-grounding dependency reduction with a separate guard](../records/2026-12-02-fr-pre-grounding-reduction.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Pre-grounding dependency reduction with a separate guard](../records/2026-12-02-fr-pre-grounding-reduction.md) — obligation, settled, N · unchecked, migrated · unreviewed
 - [Removing redundant routes with a proved warrant](../records/2026-12-02-fr-redundant-route-removal.md) — question, open, N · unchecked, migrated · unreviewed
 - [Route summaries: composition across shared ports and constructive witnesses](../records/2026-12-02-fr-route-summaries-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Separator message passing with exactness for module-local questions](../records/2026-12-02-fr-separator-message-passing.md) — obligation, open, N · unchecked, migrated · unreviewed
