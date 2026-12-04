@@ -9,6 +9,8 @@
   - (unanswered)
 - ["its definitional laws" is narrower than the code](../records/2026-12-01-n-c2-definitional-laws-wording.md) — objection, conjectured, N · unchecked, migrated · unreviewed
   - (unanswered)
+- [Superseded marker wording in Lean docstrings and the generated reference](../records/2026-12-01-n-c3-stale-marker-docstrings.md) — objection, conjectured, N · unchecked, migrated · unreviewed
+  - (unanswered)
 
 ## Book III
 
