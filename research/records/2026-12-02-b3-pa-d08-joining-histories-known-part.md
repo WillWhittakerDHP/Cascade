@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A10 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-d08-joining-histories-known-part.md'
 books: [III]
 concepts: [history, keys, transport, joining, continuation, witness]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c09-scope-audit-inherited-assumptions}
 migrated: true
 ---
 
