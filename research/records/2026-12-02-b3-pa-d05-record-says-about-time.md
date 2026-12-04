@@ -9,6 +9,7 @@ books: [III]
 concepts: [records, time, clause language, entry sorts, episodes]
 relations:
 - {depends_on: 2026-12-02-b3-pa-c05-clocks-several-unanchored-dating}
+- {depends_on: 2026-12-02-b3-pa-f01-frozen-test-anchored-recorder}
 migrated: true
 ---
 
