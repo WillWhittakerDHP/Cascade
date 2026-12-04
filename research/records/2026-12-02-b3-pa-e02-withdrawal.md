@@ -10,6 +10,7 @@ concepts: [withdrawal, support, reinstatement, justification, provenance, affine
 relations:
 - {relates: 2026-12-03-organization-gluing}
 - {depends_on: 2026-12-02-b3-pa-e01-acts-inquiry-their-classes}
+- {depends_on: 2026-12-02-b3-pa-e07-dependence-among-entries-corroboration}
 migrated: true
 ---
 
