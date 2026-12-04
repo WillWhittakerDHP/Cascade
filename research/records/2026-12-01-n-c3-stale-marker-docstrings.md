@@ -7,6 +7,8 @@ author: Version N closeout (finding C3)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-c3-stale-marker-docstrings.md'
 books: [II]
 concepts: [marker, docstrings, documentation]
+relations:
+- {relates: 2026-12-02-n-obl-cell-scope}
 migrated: true
 ---
 
