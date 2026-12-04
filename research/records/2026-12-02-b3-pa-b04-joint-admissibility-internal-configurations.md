@@ -7,6 +7,8 @@ author: Book III preparation (with B3-A04, A08, A10 returns)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-b04-joint-admissibility-internal-configurations.md'
 books: [III, II]
 concepts: [joint admissibility, configuration, alignment, viability, admission]
+relations:
+- {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
 migrated: true
 ---
 
