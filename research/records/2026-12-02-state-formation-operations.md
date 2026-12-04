@@ -9,6 +9,7 @@ books: [III, II, I]
 concepts: [state, operations, formation, viability, whole, harel, cross-book]
 relations:
 - {relates: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
+- {relates: 2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations}
 migrated: true
 ---
 
