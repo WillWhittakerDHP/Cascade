@@ -6,6 +6,8 @@ author: Version N return (live mathematics register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-live-x2-open-ask.md'
 books: [I]
 concepts: [ask, execution, extension]
+relations:
+- {relates: 2026-12-02-n-obl-extension-entry}
 migrated: true
 ---
 
