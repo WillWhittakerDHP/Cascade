@@ -6,6 +6,8 @@ author: Version N (open question stated in locked N)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-oq-necessary-reuse-conditions.md'
 books: [I]
 concepts: [reuse, invalidation, sharp conditions]
+relations:
+- {relates: 2026-12-02-n-obl-reuse}
 migrated: true
 ---
 
