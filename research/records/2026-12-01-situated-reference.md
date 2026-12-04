@@ -7,6 +7,8 @@ author: Will (Owner, via the Gen 9 recovery G9R-A-07, C-04)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-situated-reference.md'
 books: [II, III]
 concepts: [identity, place, role, orientation, replacement, bearer]
+relations:
+- {relates: 2026-12-01-n-obl-persist}
 migrated: true
 ---
 
