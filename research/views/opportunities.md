@@ -36,6 +36,7 @@
 - [Middle exchange for a restricted family](../records/2026-12-01-relative-saturation.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Transport of particular routes across a family](../records/2026-12-01-route-witness-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Minimal repairs, conflicts and complete sets of supports](../records/2026-12-01-supports-and-diagnoses.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Scope of bearer-renaming invariance](../records/2026-12-01-token-renaming.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book II
 
