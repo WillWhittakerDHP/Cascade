@@ -7,6 +7,8 @@ author: Gen 9 Governor (via the Gen 9 recovery G9R-A-21, D-01), with corrections
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-historical-book-architecture.md'
 books: [III, IV, V]
 concepts: [book architecture, history, book plan, laws, cross-book, book vi]
+relations:
+- {relates: 2026-12-01-laws-and-book-placement}
 migrated: true
 ---
 
