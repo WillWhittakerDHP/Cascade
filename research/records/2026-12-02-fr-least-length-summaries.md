@@ -8,6 +8,8 @@ author: Foundation Register (FORM-9 paper proposal), via CL-05
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-least-length-summaries.md'
 books: [I]
 concepts: [summaries, reuse, completeness, interface]
+relations:
+- {relates: 2026-12-01-n-oq-necessary-reuse-conditions}
 migrated: true
 ---
 
