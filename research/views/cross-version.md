@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (108)
+## Unchecked (109)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -115,3 +115,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Identity of a whole when membership is revised](../records/2026-12-01-uncertain-whole-identity.md) — question, open, N · unchecked, migrated · unreviewed
 - [What licenses an observation with an unidentified subject?](../records/2026-12-01-unidentified-subject.md) — question, open, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Containment of unions from the containment order](../records/2026-12-01-union-containment.md) — question, open, N · unchecked, migrated · unreviewed

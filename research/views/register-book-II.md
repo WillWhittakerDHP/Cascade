@@ -3,7 +3,7 @@
 # Research register — Book II
 
 
-## Questions (17)
+## Questions (18)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
@@ -22,6 +22,7 @@
 - [Identity relative to bearer, place, role and orientation](../records/2026-12-01-situated-reference.md) — question, open, N · unchecked, migrated · unreviewed
 - [Identity of a whole when membership is revised](../records/2026-12-01-uncertain-whole-identity.md) — question, open, N · unchecked, migrated · unreviewed
 - [What licenses an observation with an unidentified subject?](../records/2026-12-01-unidentified-subject.md) — question, open, N · unchecked, migrated · unreviewed
+- [Containment of unions from the containment order](../records/2026-12-01-union-containment.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Objections (5)
 
