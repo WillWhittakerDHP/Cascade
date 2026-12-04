@@ -12,6 +12,7 @@ relations:
 - {relates: 2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations}
 - {relates: 2026-12-01-composite-as-whole}
 - {relates: 2026-12-02-state-through-interfaces}
+- {relates: 2026-12-02-observability-and-estimation}
 migrated: true
 ---
 
