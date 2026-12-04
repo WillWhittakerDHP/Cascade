@@ -111,7 +111,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (48)
+## Obligations (49)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -161,6 +161,7 @@
 - [Sufficient records and summaries; growth (Book III PA-D07)](../records/2026-12-02-b3-pa-d07-sufficient-records-summaries-growth.md) — obligation, open, migrated · unreviewed
 - [Joining partially known histories: keys, witnesses and transport (Book III PA-D08)](../records/2026-12-02-b3-pa-d08-joining-histories-known-part.md) — obligation, open, migrated · unreviewed
 - [Loss of warrant over time: staleness and re-observation](../records/2026-12-02-b3-pa-d09-loss-warrant-over-time.md) — obligation, open, migrated · unreviewed
+- [Inquiry acts and the limits of “more records, fewer cases” (Book III PA-E01)](../records/2026-12-02-b3-pa-e01-acts-inquiry-their-classes.md) — obligation, open, migrated · unreviewed
 
 ## Notes (3)
 

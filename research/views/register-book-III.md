@@ -29,7 +29,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (36)
+## Obligations (37)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -67,6 +67,7 @@
 - [Sufficient records and summaries; growth (Book III PA-D07)](../records/2026-12-02-b3-pa-d07-sufficient-records-summaries-growth.md) — obligation, open, migrated · unreviewed
 - [Joining partially known histories: keys, witnesses and transport (Book III PA-D08)](../records/2026-12-02-b3-pa-d08-joining-histories-known-part.md) — obligation, open, migrated · unreviewed
 - [Loss of warrant over time: staleness and re-observation](../records/2026-12-02-b3-pa-d09-loss-warrant-over-time.md) — obligation, open, migrated · unreviewed
+- [Inquiry acts and the limits of “more records, fewer cases” (Book III PA-E01)](../records/2026-12-02-b3-pa-e01-acts-inquiry-their-classes.md) — obligation, open, migrated · unreviewed
 
 ## Notes (1)
 
