@@ -7,6 +7,8 @@ author: Book III preparation (with B3-A09 and B3-A10 returns)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-e07-dependence-among-entries-corroboration.md'
 books: [III, I]
 concepts: [corroboration, dependence, provenance, support, reliability, withdrawal, cross-book]
+relations:
+- {depends_on: 2026-12-02-b3-pa-e01-acts-inquiry-their-classes}
 migrated: true
 ---
 
