@@ -7,6 +7,8 @@ author: Book III preparation (row PA-G03; with Will's location discussion)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-g03-location-position-orientation.md'
 books: [II, III]
 concepts: [location, position, orientation, containment, junction, later subject]
+relations:
+- {relates: 2026-12-02-n-obl-loc}
 migrated: true
 ---
 
