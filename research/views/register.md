@@ -71,7 +71,7 @@
 - [CASES.md Q5 states a marker value the compiled test contradicts](../records/2026-12-01-n-c4-cases-q5-marker.md) — objection, argued, N · unchecked, migrated · unreviewed
 - [OPERATIONS.md omits the fourth marker value](../records/2026-12-01-n-c5-operations-marker-values.md) — objection, conjectured, N · unchecked, migrated · unreviewed
 
-## Opportunities (56)
+## Opportunities (57)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -129,6 +129,7 @@
 - [A fast exact organization check](../records/2026-12-02-fr-fast-organization-check.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
 - [A narrow-frontier representation of links](../records/2026-12-02-fr-narrow-frontier-links.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Route summaries: composition across shared ports and constructive witnesses](../records/2026-12-02-fr-route-summaries-composition.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (72)
 
