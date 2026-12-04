@@ -21,9 +21,12 @@ violation is a build error.
 * `#audit_axioms` — every constant of this library depends only on `propext`, `Classical.choice`
   and `Quot.sound`.
 * `#audit_compiler_substitutions` — every compiler substitution in this library: no
-  `implemented_by`, `extern` or `unsafe` declaration; the `partial` definitions (compiled from the
+  `implemented_by`, `extern` or `unsafe` declaration, apart from the constructor-index pairs Lean
+  generates for inductive types (`T.ctorIdx` implemented by `T.ctorIdx._impl`), each regenerated
+  and compared (`pairDefect`); the `partial` definitions (compiled from the
   unsafe recursive implementation Lean generates) are listed; every `@[csimp]` replacement is listed
-  (each is a theorem `f = g`, checked by the kernel).
+  (each is a theorem `f = g`, checked by the kernel).  Lookalike pairs are rejected
+  (`controls/CtorIdx*.lean`) and genuine ones accepted (`tests/CtorIdxGenuine.lean`).
 -/
 
 namespace Audit
@@ -173,6 +176,107 @@ syntax (name := auditAxioms) "#audit_axioms" : command
   if !bad.isEmpty then throwError m!"non-standard axioms: {bad.toList.take 20}"
   logInfo m!"axiom audit: {mods.size} modules, {n} constants; every constant depends only on propext, Classical.choice, Quot.sound"
 
+/-! ### Lean's generated constructor-index pairs
+
+From Lean 4.36.0 (lean4#15407), every inductive type `T` with at least two constructors (not a
+runtime-builtin type, not eliminating only into `Prop`) carries `T.ctorIdx`, `implemented_by` an
+unsafe `T.ctorIdx._impl` that reads the constructor tag at run time.  Such a pair is exempt from the
+substitution audit only when it is exactly what Lean's generator builds: `expectedPair` rebuilds it
+with the generator's own construction and conditions (`Lean/Meta/Constructions/CtorIdx.lean`), and
+`pairDefect` requires a safe `ctorIdx`, an unsafe `_impl`, the same universe parameters, `ctorIdx`
+`implemented_by` exactly its `_impl` and nothing further, and type, `ctorIdx` value and `_impl`
+value equal to the regenerated ones.  A lookalike is not exempt (`controls/CtorIdx*.lean`); if a
+later Lean changes the generator, genuine pairs stop matching and the audit fails closed.
+(Adopted from Cascade-Development-Environment `CascadeServer/proposals/ctoridx-audit`.) -/
+
+/-- What Lean 4.36's `mkCtorIdx` and `mkCtorIdxImpl` build for `t` (same construction, same
+conditions): universe parameters, type, `ctorIdx` value, `_impl` value; `none` where Lean generates
+no `_impl`. -/
+def expectedPair (t : Name) : MetaM (Option (List Name × Expr × Expr × Expr)) := do
+  let some (.inductInfo info) := (← getEnv).find? t | return none
+  if info.numCtors < 2 || info.isUnsafe || Compiler.LCNF.isRuntimeBuiltinType t then return none
+  if (← isPropFormerType info.type) then return none
+  let casesOnName := mkCasesOnName t
+  let casesOnInfo ← getConstInfo casesOnName
+  unless casesOnInfo.levelParams.length > info.levelParams.length do return none
+  let us := info.levelParams.map mkLevelParam
+  forallBoundedTelescope info.type (info.numParams + info.numIndices) fun xs _ => do
+  withImplicitBinderInfos xs do
+    let params : Array Expr := xs[:info.numParams]
+    let indices : Array Expr := xs[info.numParams:]
+    let indType := mkAppN (mkConst t us) xs
+    let natType := mkConst ``Nat
+    let declType ← mkForallFVars xs (← mkArrow indType natType)
+    let declValue ← withLocalDeclD `x indType fun x => do
+      let motive ← mkLambdaFVars (indices.push x) natType
+      let mut v := mkAppN (mkConst casesOnName (Level.one :: us)) params
+      v := mkAppN (mkApp v motive) indices
+      v := mkApp v x
+      for c in info.ctors do
+        let cInfo ← getConstInfoCtor c
+        let cType ← instantiateForall cInfo.type params
+        let alt ← forallBoundedTelescope cType cInfo.numFields fun ys _ =>
+          mkLambdaFVars ys (mkRawNatLit cInfo.cidx)
+        v := mkApp v alt
+      mkLambdaFVars (xs.push x) v
+    let implValue ← forallTelescope declType fun args _ => do
+      let discr := args[args.size - 1]!
+      let it ← inferType discr
+      mkLambdaFVars args (mkApp2 (mkConst ``getObjTagNat [← getLevel it]) it discr)
+    return some (info.levelParams, declType, declValue, implValue)
+
+/-- `none` if `t.ctorIdx` and `t.ctorIdx._impl` are exactly what Lean generates; otherwise why not. -/
+def pairDefect (t : Name) : MetaM (Option String) := do
+  let env ← getEnv
+  let idx := mkCtorIdxName t
+  let impl := idx ++ `_impl
+  let some (lps, ty, v, iv) ← expectedPair t | return some s!"Lean generates no implementation pair for {t}"
+  let some (.defnInfo d) := env.find? idx | return some "ctorIdx is not a definition"
+  let some (.defnInfo i) := env.find? impl | return some "_impl is not a definition"
+  if d.safety != .safe || i.safety != .unsafe then return some "safety"
+  if d.levelParams != lps || i.levelParams != lps then return some "universe parameters"
+  if Compiler.implementedByAttr.getParam? env idx != some impl then
+    return some "ctorIdx not implemented_by its _impl"
+  if (Compiler.implementedByAttr.getParam? env impl).isSome || isExtern env idx || isExtern env impl then
+    return some "a further substitution"
+  if !(d.type == ty && i.type == ty) then return some "type differs from Lean's"
+  if !(d.value == v) then return some "ctorIdx value differs from Lean's"
+  if !(i.value == iv) then return some "_impl value differs from Lean's tag read"
+  return none
+
+/-- The type whose constructor-index pair `c` would belong to, if `c` is named like one. -/
+def ctorIdxOwner? : Name → Option Name
+  | .str (.str t "ctorIdx") "_impl" => some t
+  | .str t "ctorIdx" => some t
+  | _ => none
+
+/-- The substitution audit over the constants selected by `inScope`: the offending declarations
+(with the defect of any constructor-index lookalike), the exempt generated pairs' declarations, and
+the `partial` definitions. -/
+def substitutionReport (inScope : Name → Bool) :
+    CommandElabM (Array MessageData × Nat × Array Name) := do
+  let env ← getEnv
+  let mut partials : Array Name := #[]
+  let mut bad : Array MessageData := #[]
+  let mut ctorIdx : Nat := 0
+  for (c, ci) in env.constants.toList do
+    if inScope c then
+      let defect? ← match ctorIdxOwner? c with
+        | some t => some <$> liftTermElabM (pairDefect t)
+        | none => pure none
+      if defect? == some none then
+        ctorIdx := ctorIdx + 1
+        continue
+      let why := match defect? with
+        | some (some d) => m!" (not Lean's generated constructor-index pair: {d})"
+        | _ => m!""
+      if ci matches .opaqueInfo _ then
+        if env.contains (c ++ `_unsafe_rec) then partials := partials.push c
+      if (Lean.Compiler.implementedByAttr.getParam? env c).isSome || Lean.isExtern env c then
+        bad := bad.push m!"{c}{why}"
+      if ci.isUnsafe && !(c.toString.endsWith "._unsafe_rec") then bad := bad.push m!"{c}{why}"
+  return (bad, ctorIdx, partials)
+
 syntax (name := auditSubst) "#audit_compiler_substitutions" : command
 
 @[command_elab auditSubst] def elabAuditSubst : CommandElab := fun _ => do
@@ -182,17 +286,18 @@ syntax (name := auditSubst) "#audit_compiler_substitutions" : command
     | none => false
   let csimps := ((Lean.Compiler.CSimp.ext.getState env).map.toList.filter (fun e => inLib e.1)).map
     (fun e => m!"{e.2.fromDeclName} ↦ {e.2.toDeclName} ({e.2.thmName})")
-  let mut partials : Array Name := #[]
-  let mut bad : Array Name := #[]
-  for (c, ci) in env.constants.toList do
-    if inLib c then
-      if ci matches .opaqueInfo _ then
-        if env.contains (c ++ `_unsafe_rec) then partials := partials.push c
-      if (Lean.Compiler.implementedByAttr.getParam? env c).isSome || Lean.isExtern env c then
-        bad := bad.push c
-      if ci.isUnsafe && !(c.toString.endsWith "._unsafe_rec") then bad := bad.push c
+  let (bad, ctorIdx, partials) ← substitutionReport inLib
   if !bad.isEmpty then throwError m!"implemented_by, extern or unsafe in the library: {bad.toList}"
-  logInfo m!"compiler substitutions: no implemented_by, extern or unsafe declaration in the library; partial definitions (compiled from their own unsafe recursive implementation, no theorem about them): {partials.toList}; @[csimp] replacements, each a kernel-checked equality: {csimps}"
+  logInfo m!"compiler substitutions: no implemented_by, extern or unsafe declaration in the library, apart from {ctorIdx} declarations of Lean's generated constructor-index pairs (`T.ctorIdx` implemented_by `T.ctorIdx._impl`), each regenerated and found identical; partial definitions (compiled from their own unsafe recursive implementation, no theorem about them): {partials.toList}; @[csimp] replacements, each a kernel-checked equality: {csimps}"
+
+/-- The same audit over the declarations of the current file only (for the controls). -/
+syntax (name := auditSubstHere) "#audit_compiler_substitutions_here" : command
+
+@[command_elab auditSubstHere] def elabAuditSubstHere : CommandElab := fun _ => do
+  let env ← getEnv
+  let (bad, ctorIdx, _) ← substitutionReport (fun c => (env.getModuleIdxFor? c).isNone)
+  if !bad.isEmpty then throwError m!"implemented_by, extern or unsafe in this file: {bad.toList}"
+  logInfo m!"compiler substitutions in this file: none, apart from {ctorIdx} declarations of Lean's generated constructor-index pairs"
 
 end Audit
 
