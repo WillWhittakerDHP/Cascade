@@ -7,6 +7,8 @@ author: Version N return (obligations register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-obl-org-edge.md'
 books: [II]
 concepts: [organization, lift, whole-level relations, adjacency]
+relations:
+- {relates: 2026-12-02-b3-pa-b05-reach-between-whole-parts}
 migrated: true
 ---
 
