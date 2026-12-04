@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (140)
+## Unchecked (141)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -147,3 +147,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Extending the certified class of the counted direct path](../records/2026-12-02-fr-direct-path-class-extensions.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certificate tightness and a sub-exponential plan for non-unate gates](../records/2026-12-02-fr-direct-path-plan-quality.md) — opportunity, N · unchecked, migrated · unreviewed
 - [A fast exact organization check](../records/2026-12-02-fr-fast-organization-check.md) — opportunity, N · unchecked, migrated · unreviewed
+- [A forward counterpart of the `reaches` atom](../records/2026-12-02-fr-forward-reaches.md) — question, open, N · unchecked, migrated · unreviewed
