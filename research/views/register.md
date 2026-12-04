@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (46)
+## Questions (47)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -51,6 +51,7 @@
 - [Distinctions in joint organization, and disclosed participants](../records/2026-12-02-g9-joint-distinctions-participants.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Book II questions that test whether Book I primitives are adequate](../records/2026-12-02-g9-reopen-book-i-primitives.md) — question, open, N · unchecked, migrated · unreviewed
 - [Kinds of change: the house, evidence, interpretation, guidance and requirements](../records/2026-12-02-kinds-of-change.md) — question, open, migrated · unreviewed
+- [Organization validation cost in all parameters (N live C3)](../records/2026-12-02-n-live-c3-organization-validation-cost-all.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (8)
 
