@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (133)
+## Unchecked (134)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -140,3 +140,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [An operation that adds an omitted participant to an organization](../records/2026-12-02-fr-add-participant-operation.md) — question, open, N · unchecked, migrated · unreviewed
 - [Capped families: edge-cap invariance and the member threshold](../records/2026-12-02-fr-capped-families.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Is the direct path's class check complete?](../records/2026-12-02-fr-class-check-completeness.md) — question, open, N · unchecked, migrated · unreviewed
+- [Conditional bidirectionality as applicability data](../records/2026-12-02-fr-conditional-bidirectionality.md) — obligation, open, N · unchecked, migrated · unreviewed
