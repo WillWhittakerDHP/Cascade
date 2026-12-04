@@ -9,6 +9,7 @@ books: [II]
 concepts: [adjacency, sidedness, incidence, boundary, contact]
 relations:
 - {relates: 2026-12-01-situated-reference}
+- {relates: 2026-12-01-n-oq-edge-element-meaning}
 migrated: true
 ---
 
