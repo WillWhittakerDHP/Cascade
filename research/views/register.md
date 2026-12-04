@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (14)
+## Questions (15)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -19,6 +19,7 @@
 - [From an available connection to a physical response](../records/2026-12-01-interaction-from-organization.md) — question, open, N · unchecked, migrated · unreviewed
 - [What evidence licenses joint bearing?](../records/2026-12-01-joint-bearing.md) — question, open, N · unchecked, migrated · unreviewed
 - [Distinguishing four uses of law in the early book plan](../records/2026-12-01-laws-and-book-placement.md) — question, open, N · unchecked, migrated · unreviewed
+- [Are candidate bearers blobs of a finer organization?](../records/2026-12-01-n-oq-blob-candidate-bearers.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 

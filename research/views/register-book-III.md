@@ -3,12 +3,13 @@
 # Research register — Book III
 
 
-## Questions (4)
+## Questions (5)
 
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which downstream claims first need quantities, interventions or roles?](../records/2026-12-01-downstream-supply.md) — question, open, N · unchecked, migrated · unreviewed
 - [When assembly and temporal evolution commute](../records/2026-12-01-formation-transition.md) — question, open, N · unchecked, migrated · unreviewed
 - [Distinguishing four uses of law in the early book plan](../records/2026-12-01-laws-and-book-placement.md) — question, open, N · unchecked, migrated · unreviewed
+- [Are candidate bearers blobs of a finer organization?](../records/2026-12-01-n-oq-blob-candidate-bearers.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Objections (1)
 
