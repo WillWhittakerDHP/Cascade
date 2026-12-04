@@ -6,6 +6,8 @@ author: Gen 9 Steward (via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-token-renaming.md'
 books: [I]
 concepts: [renaming, bearer, invariance, countermodel]
+relations:
+- {relates: 2026-12-02-fr-input-renaming-theorem}
 migrated: true
 ---
 
