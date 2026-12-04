@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A10 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-e01-acts-inquiry-their-classes.md'
 books: [III]
 concepts: [inquiry acts, revision, withdrawal, correction, objection, inquiry]
+relations:
+- {depends_on: 2026-12-02-b3-pa-d04-overlapping-partial-reports-compatibility}
 migrated: true
 ---
 
