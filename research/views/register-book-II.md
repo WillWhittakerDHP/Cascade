@@ -27,10 +27,11 @@
 - [Supply kinds whose relation needs several participants together](../records/2026-12-02-fr-conjoining-hyperedge-supply.md) — question, open, N · unchecked, migrated · unreviewed
 - [Component membership when a coarsening merges all components](../records/2026-12-02-fr-incomponent-collapse.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Hypotheses (2)
+## Hypotheses (3)
 
 - [What a candidate bearer can bear](../records/2026-12-02-bearer-degrees-of-freedom.md) — hypothesis, conjectured, open, migrated · unreviewed
 - [Four account / distinction / route formulations](../records/2026-12-02-g9-account-distinction-route.md) — hypothesis, conjectured, open, Gen9 · unchecked, migrated · unreviewed
+- [Adjacency, connection and co-membership as readings of one situation](../records/2026-12-02-g9-adjacency-connection-switch.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
 ## Objections (5)
 
