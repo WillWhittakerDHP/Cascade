@@ -10,6 +10,7 @@ concepts: [concerns, transport, intervention, correspondence, consumers, continu
 relations:
 - {relates: 2026-12-01-n-obl-persist}
 - {relates: 2026-12-01-partial-correspondence-composition}
+- {relates: 2026-12-02-consumer-source-standing}
 migrated: true
 ---
 
