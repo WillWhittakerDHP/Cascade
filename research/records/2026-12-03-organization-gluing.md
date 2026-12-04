@@ -9,6 +9,7 @@ books: [III, II, I]
 concepts: [gluing, organization, attribution, state, bearer, separation, cross-book]
 relations:
 - {relates: 2026-12-02-intended-observed-attribution}
+- {relates: 2026-12-02-b3-pa-c06-order-change-recurrence}
 migrated: true
 ---
 
