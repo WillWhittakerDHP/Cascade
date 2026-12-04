@@ -13,6 +13,7 @@ relations:
 - {relates: 2026-12-02-state-formation-operations}
 - {relates: 2026-12-02-n-obl-supply}
 - {relates: 2026-12-02-n-live-s3-question-relative-fidelity-supplied}
+- {relates: 2026-12-03-organization-gluing}
 migrated: true
 ---
 
