@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (22)
+## Questions (23)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -27,6 +27,7 @@
 - [A semantic standard for needs that come from no slot](../records/2026-12-01-n-oq-non-slot-needs.md) — question, open, N · unchecked, migrated · unreviewed
 - [Readings of the unordered product for coinciding entries](../records/2026-12-01-n-oq-unordered-product-readings.md) — question, open, N · unchecked, migrated · unreviewed
 - [When do two shared members determine a whole?](../records/2026-12-01-pair-determines-whole.md) — question, open, N · unchecked, migrated · unreviewed
+- [What a performance or failure claim requires](../records/2026-12-01-performance-norms.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 
