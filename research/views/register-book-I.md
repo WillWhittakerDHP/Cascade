@@ -40,9 +40,10 @@
 - [Which questions survive a non-injective identification?](../records/2026-12-01-merge-bearer-tokens.md) — opportunity, migrated · unreviewed
 - [Minimal sufficient observations as supports](../records/2026-12-01-minimal-resolving-observations.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (4)
+## Obligations (5)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Scope of negative answers when a register can grow](../records/2026-12-01-exhaustiveness-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Finite witnesses for exclusions from infinite catalogues](../records/2026-12-01-finite-premise-support.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Running N's documented checks rewrites a manifest-pinned bytecode cache](../records/2026-12-01-n-f1-pycache-manifest.md) — obligation, open, N · unchecked, migrated · unreviewed
