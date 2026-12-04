@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register XW-3)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-separator-message-passing.md'
 books: [I]
 concepts: [separator, message passing, locality, join trees, tree families]
+relations:
+- {relates: 2026-12-01-n-oq-cyclic-coupling}
 migrated: true
 ---
 
