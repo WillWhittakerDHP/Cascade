@@ -7,6 +7,8 @@ author: Book III preparation (row PA-C03)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-c03-temporal-scope-instant-side.md'
 books: [III]
 concepts: [temporal scope, instant, interval, transition, simultaneity]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c09-scope-audit-inherited-assumptions}
 migrated: true
 ---
 
