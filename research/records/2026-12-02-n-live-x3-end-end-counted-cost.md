@@ -7,6 +7,8 @@ author: Version N return (live mathematics register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-live-x3-end-end-counted-cost.md'
 books: [I]
 concepts: [cost, counters, execution, efficiency]
+relations:
+- {relates: 2026-12-02-n-obl-cost}
 migrated: true
 ---
 
