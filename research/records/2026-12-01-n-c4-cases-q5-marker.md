@@ -7,6 +7,8 @@ author: Version N closeout (finding C4)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-c4-cases-q5-marker.md'
 books: [II]
 concepts: [marker, cases, documentation]
+relations:
+- {relates: 2026-12-02-n-obl-cell-scope}
 migrated: true
 ---
 
