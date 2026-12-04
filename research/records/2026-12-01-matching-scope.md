@@ -7,6 +7,8 @@ author: Will (Gen 9, via the Gen 9 recovery G9R-C-03)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-matching-scope.md'
 books: [II]
 concepts: [matching, hall, lift, injection, bijection]
+relations:
+- {relates: 2026-12-01-matching-encoding-hypothesis}
 migrated: true
 ---
 
