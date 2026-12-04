@@ -87,7 +87,7 @@
 - [Four account / distinction / route formulations](../records/2026-12-02-g9-account-distinction-route.md) — hypothesis, conjectured, open, Gen9 · unchecked, migrated · unreviewed
 - [Adjacency, connection and co-membership as readings of one situation](../records/2026-12-02-g9-adjacency-connection-switch.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Findings (8)
+## Findings (9)
 
 - [Rival log semantics as Book III discriminators](../records/2026-12-01-t3-rival-log-semantics.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [Input-level bearer renaming preserves the semantic verdict](../records/2026-12-02-fr-input-renaming-theorem.md) — finding, argued, N · unchecked, migrated · unreviewed
@@ -97,6 +97,7 @@
 - [One isomorphism for cells over listed bearers](../records/2026-12-02-sa-one-isomorphism-for-cells.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [Polynomial classes beyond polarity](../records/2026-12-02-sa-polynomial-classes-beyond-polarity.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [Product meaning for every classification with one perspective per bearer](../records/2026-12-02-sa-product-meaning-every-classification.md) — finding, argued, N · unchecked, migrated · unreviewed
+- [The bottom half of the sandwich as a homomorphism](../records/2026-12-02-sa-sandwich-bottom-homomorphism.md) — finding, argued, N · unchecked, migrated · unreviewed
 
 ## Objections (5)
 

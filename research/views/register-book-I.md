@@ -57,12 +57,13 @@
 - [Least-length interface summaries (discarded paper proposal)](../records/2026-12-02-fr-least-length-summaries.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Four account / distinction / route formulations](../records/2026-12-02-g9-account-distinction-route.md) — hypothesis, conjectured, open, Gen9 · unchecked, migrated · unreviewed
 
-## Findings (4)
+## Findings (5)
 
 - [Input-level bearer renaming preserves the semantic verdict](../records/2026-12-02-fr-input-renaming-theorem.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [A certified atom supplier, with the reference evaluator over it](../records/2026-12-02-sa-certified-atom-supplier.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [One source for the two-search principle and extremal decision](../records/2026-12-02-sa-common-source-two-search.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [Polynomial classes beyond polarity](../records/2026-12-02-sa-polynomial-classes-beyond-polarity.md) — finding, argued, N · unchecked, migrated · unreviewed
+- [The bottom half of the sandwich as a homomorphism](../records/2026-12-02-sa-sandwich-bottom-homomorphism.md) — finding, argued, N · unchecked, migrated · unreviewed
 
 ## Opportunities (49)
 
