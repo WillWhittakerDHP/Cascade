@@ -7,6 +7,8 @@ author: Gen 9 Governor (launch text) and Steward (counterexample), via the Gen 9
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-readout-coupling.md'
 books: [IV]
 concepts: [readout, coupling, junction, conservation]
+relations:
+- {relates: 2026-12-02-per-state-readings}
 migrated: true
 ---
 
