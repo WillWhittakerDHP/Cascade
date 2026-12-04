@@ -7,6 +7,8 @@ author: Version N return (obligations register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-obl-org-participation.md'
 books: [I, II]
 concepts: [participation, qualification, existence, presupposition]
+relations:
+- {relates: 2026-12-02-b3-pa-a03-unsupplied-meaning-inapplicability-emptiness}
 migrated: true
 ---
 
