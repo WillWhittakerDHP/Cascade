@@ -3,7 +3,7 @@
 # Research register — Book II
 
 
-## Questions (23)
+## Questions (24)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
@@ -28,6 +28,7 @@
 - [Component membership when a coarsening merges all components](../records/2026-12-02-fr-incomponent-collapse.md) — question, open, N · unchecked, migrated · unreviewed
 - [Distinctions in joint organization, and disclosed participants](../records/2026-12-02-g9-joint-distinctions-participants.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Deciding joint conservativity (N live O1)](../records/2026-12-02-n-live-o1-deciding-joint-conservativity.md) — question, open, N · unchecked, migrated · unreviewed
+- [Indispensability over law families (N live O2)](../records/2026-12-02-n-live-o2-indispensability-over-law-families.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (3)
 
