@@ -43,7 +43,7 @@
 
 - [Input-level bearer renaming preserves the semantic verdict](../records/2026-12-02-fr-input-renaming-theorem.md) — finding, argued, N · unchecked, migrated · unreviewed
 
-## Opportunities (43)
+## Opportunities (44)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -88,6 +88,7 @@
 - [Settlement by a counted inference step](../records/2026-12-02-fr-settlement-by-inference.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Summary construction rounds capped at min(ℓ, n)](../records/2026-12-02-fr-summary-round-cap.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
+- [Bounds beyond lists (N live B2)](../records/2026-12-02-n-live-b2-bounds-beyond-lists.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (21)
 
