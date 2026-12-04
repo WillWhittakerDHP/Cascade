@@ -7,6 +7,8 @@ author: Version N (open question stated in locked N)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-oq-unordered-product-readings.md'
 books: [II]
 concepts: [unordered product, multiplicity, organization, higraph]
+relations:
+- {relates: 2026-12-02-n-obl-org-carrier}
 migrated: true
 ---
 
