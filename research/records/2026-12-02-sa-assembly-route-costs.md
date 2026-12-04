@@ -7,6 +7,8 @@ author: Second Assembly docket 9
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-sa-assembly-route-costs.md'
 books: [I]
 concepts: [cost, assembly, execution]
+relations:
+- {relates: 2026-12-02-n-live-x3-end-end-counted-cost}
 migrated: true
 ---
 
