@@ -75,6 +75,7 @@
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
+- [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
@@ -90,6 +91,7 @@
 - [Port hold and slip under series composition](../records/2026-12-01-port-hold-slip.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Which port laws generalize beyond integers?](../records/2026-12-01-port-relation-generality.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When edge differences come from node potentials](../records/2026-12-01-potential-differences.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## No book
 
