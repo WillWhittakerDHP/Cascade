@@ -10,6 +10,7 @@ books: [II, I]
 concepts: [account, distinction, route, sameness]
 relations:
 - {relates: 2026-12-02-b3-pa-b02-comparing-presentations-subject}
+- {relates: 2026-12-02-n-live-v1-identifications-completions}
 migrated: true
 ---
 
