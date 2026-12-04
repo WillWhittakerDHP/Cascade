@@ -45,7 +45,7 @@
 - [Necessary (sharp) reuse and invalidation conditions](../records/2026-12-01-n-oq-necessary-reuse-conditions.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exact procedures for nested and correlated quantifiers](../records/2026-12-01-n-oq-nested-quantifiers.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (6)
+## Obligations (7)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -53,3 +53,4 @@
 - [Finite witnesses for exclusions from infinite catalogues](../records/2026-12-01-finite-premise-support.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Running N's documented checks rewrites a manifest-pinned bytecode cache](../records/2026-12-01-n-f1-pycache-manifest.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Counting distinct bearers](../records/2026-12-01-n-oq-distinct-bearers.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Per-report retraction](../records/2026-12-01-n-oq-per-report-retraction.md) — obligation, open, N · unchecked, migrated · unreviewed

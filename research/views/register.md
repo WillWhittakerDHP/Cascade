@@ -75,7 +75,7 @@
 - [Necessary (sharp) reuse and invalidation conditions](../records/2026-12-01-n-oq-necessary-reuse-conditions.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exact procedures for nested and correlated quantifiers](../records/2026-12-01-n-oq-nested-quantifiers.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (14)
+## Obligations (15)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -91,6 +91,7 @@
 - [State distinct from organization and from its record (N obligation STATE)](../records/2026-12-01-n-obl-state.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Occasions and temporal qualification (N obligation TIME)](../records/2026-12-01-n-obl-time.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Counting distinct bearers](../records/2026-12-01-n-oq-distinct-bearers.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Per-report retraction](../records/2026-12-01-n-oq-per-report-retraction.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
