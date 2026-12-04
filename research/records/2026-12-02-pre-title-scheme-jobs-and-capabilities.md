@@ -10,6 +10,7 @@ books: [III, IV, V]
 concepts: [book architecture, jobs, capabilities, participation, history, cross-book, book vi]
 relations:
 - {relates: 2026-12-01-interaction-from-organization}
+- {relates: 2026-12-01-visibility-legibility}
 migrated: true
 ---
 
