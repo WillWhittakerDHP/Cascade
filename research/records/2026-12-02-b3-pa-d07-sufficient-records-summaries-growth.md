@@ -9,6 +9,7 @@ books: [III, I]
 concepts: [sufficient records, summaries, retention, future answers, records, cross-book]
 relations:
 - {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
+- {depends_on: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 migrated: true
 ---
 
