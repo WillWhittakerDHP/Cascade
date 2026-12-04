@@ -10,6 +10,7 @@ concepts: [distinction, participant, adjacency, membership, witness, record]
 relations:
 - {relates: 2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations}
 - {relates: 2026-12-02-fr-add-participant-operation}
+- {relates: 2026-12-02-fr-conjoining-hyperedge-supply}
 migrated: true
 ---
 
