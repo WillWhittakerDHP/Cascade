@@ -6,6 +6,8 @@ author: CL-05 (over Foundation Register SR-11, OP-8.a)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-hierarchy-reduction.md'
 books: [I, II]
 concepts: [organization, reduction, constituency, nesting, relevance]
+relations:
+- {relates: 2026-12-02-n-obl-org-sufficiency}
 migrated: true
 ---
 
