@@ -17,6 +17,7 @@ relations:
 - {relates: 2026-12-02-consumer-relative-keys}
 - {relates: 2026-12-01-minimal-resolving-observations}
 - {relates: 2026-12-01-supports-and-diagnoses}
+- {relates: 2026-12-02-per-state-readings}
 migrated: true
 ---
 
