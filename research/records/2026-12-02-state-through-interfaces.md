@@ -16,6 +16,7 @@ relations:
 - {relates: 2026-12-02-b3-pa-d01-answer-partition-observation-partition}
 - {relates: 2026-12-02-observation-coverage-and-detection}
 - {relates: 2026-12-02-b3-pa-g01-exercised-role-response-presuppose}
+- {relates: 2026-12-01-correlated-route-summaries}
 migrated: true
 ---
 
