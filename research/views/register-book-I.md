@@ -3,7 +3,7 @@
 # Research register — Book I
 
 
-## Questions (37)
+## Questions (38)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -42,6 +42,7 @@
 - [All supports (N live P2)](../records/2026-12-02-n-live-p2-all-supports.md) — question, open, N · unchecked, migrated · unreviewed
 - [Suppliers beyond finite tables (N live S1)](../records/2026-12-02-n-live-s1-suppliers-beyond-finite-tables.md) — question, open, N · unchecked, migrated · unreviewed
 - [Question-relative fidelity of supplied structural relations (N live S3)](../records/2026-12-02-n-live-s3-question-relative-fidelity-supplied.md) — question, open, N · unchecked, migrated · unreviewed
+- [Intervals without enumeration (N live S4)](../records/2026-12-02-n-live-s4-intervals-without-enumeration.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (5)
 

@@ -3,7 +3,7 @@
 # Research register — Book II
 
 
-## Questions (29)
+## Questions (30)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
@@ -34,6 +34,7 @@
 - [`WellTagged` necessary in general (N live O5)](../records/2026-12-02-n-live-o5-welltagged-necessary-general.md) — question, open, N · unchecked, migrated · unreviewed
 - [Suppliers beyond finite tables (N live S1)](../records/2026-12-02-n-live-s1-suppliers-beyond-finite-tables.md) — question, open, N · unchecked, migrated · unreviewed
 - [Question-relative fidelity of supplied structural relations (N live S3)](../records/2026-12-02-n-live-s3-question-relative-fidelity-supplied.md) — question, open, N · unchecked, migrated · unreviewed
+- [Intervals without enumeration (N live S4)](../records/2026-12-02-n-live-s4-intervals-without-enumeration.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (3)
 
