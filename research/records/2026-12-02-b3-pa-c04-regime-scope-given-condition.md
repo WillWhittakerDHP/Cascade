@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A09 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-c04-regime-scope-given-condition.md'
 books: [III]
 concepts: [regime, scope, identification, parameter, persistence]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 migrated: true
 ---
 
