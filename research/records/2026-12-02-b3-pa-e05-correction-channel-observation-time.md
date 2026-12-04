@@ -9,6 +9,7 @@ books: [III]
 concepts: [correction, channel, observation, time, clocks]
 relations:
 - {depends_on: 2026-12-02-b3-pa-c05-clocks-several-unanchored-dating}
+- {depends_on: 2026-12-02-b3-pa-d06-times-record-locality}
 migrated: true
 ---
 
