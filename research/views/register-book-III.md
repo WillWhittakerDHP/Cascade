@@ -29,7 +29,7 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (13)
+## Obligations (14)
 
 - [Witness strength in downstream uses](../records/2026-12-01-later-consumption-contract.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -44,6 +44,7 @@
 - [Unsupplied meaning, inapplicability, emptiness, underdetermination and refusal](../records/2026-12-02-b3-pa-a03-unsupplied-meaning-inapplicability-emptiness.md) — obligation, open, migrated · unreviewed
 - [The same subject at another time: identity, replacement and continuity (Book III PA-A04)](../records/2026-12-02-b3-pa-a04-same-subject-another-time.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Organization alternatives inside one inquiry](../records/2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry.md) — obligation, open, migrated · unreviewed
+- [Comparing presentations of one subject (Book III PA-B02)](../records/2026-12-02-b3-pa-b02-comparing-presentations-subject.md) — obligation, open, migrated · unreviewed
 
 ## Notes (1)
 
