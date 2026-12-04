@@ -63,6 +63,7 @@
 - [Which routes survive an intervention?](../records/2026-12-01-modular-interventions.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Port hold and slip under series composition](../records/2026-12-01-port-hold-slip.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Which port laws generalize beyond integers?](../records/2026-12-01-port-relation-generality.md) — opportunity, N · unchecked, migrated · unreviewed
+- [When edge differences come from node potentials](../records/2026-12-01-potential-differences.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## No book
 

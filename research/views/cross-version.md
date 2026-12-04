@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (86)
+## Unchecked (87)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -93,3 +93,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Port hold and slip under series composition](../records/2026-12-01-port-hold-slip.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Which port laws generalize beyond integers?](../records/2026-12-01-port-relation-generality.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Length-aware port summaries for multiple blocks](../records/2026-12-01-port-summary-blocks.md) — opportunity, N · unchecked, migrated · unreviewed
+- [When edge differences come from node potentials](../records/2026-12-01-potential-differences.md) — opportunity, N · unchecked, migrated · unreviewed
