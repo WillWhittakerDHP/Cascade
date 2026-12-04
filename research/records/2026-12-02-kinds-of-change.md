@@ -12,6 +12,7 @@ relations:
 - {relates: 2026-12-01-n-obl-obs}
 - {relates: 2026-12-02-reach-of-invalidation}
 - {relates: 2026-12-02-b3-pa-e06-objection}
+- {relates: 2026-12-02-b3-pa-d06-times-record-locality}
 migrated: true
 ---
 
