@@ -9,6 +9,7 @@ concepts: [operating states, observation, organization, aggregate, quantity]
 relations:
 - {relates: 2026-12-01-minimal-resolving-observations}
 - {relates: 2026-12-01-balance-closure}
+- {relates: 2026-12-02-state-formation-operations}
 migrated: true
 ---
 
