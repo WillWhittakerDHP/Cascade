@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register OP-3)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-redundant-route-removal.md'
 books: [I]
 concepts: [routes, redundancy, pivotality, relevance, execution]
+relations:
+- {relates: 2026-12-02-n-live-s5-relevance-closure-over-decider}
 migrated: true
 ---
 
