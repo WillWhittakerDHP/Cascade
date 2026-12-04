@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (208)
+## Unchecked (209)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -215,3 +215,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Faithful organizational carrier and its interpretation (N obligation ORG-CARRIER)](../records/2026-12-02-n-obl-org-carrier.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Whole-level relations do not fix member relations (N obligation ORG-EDGE)](../records/2026-12-02-n-obl-org-edge.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Qualified participation is not existence (N obligation ORG-PARTICIPATION)](../records/2026-12-02-n-obl-org-participation.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Question-relative views with construction, global guard and total cost (N obligation ORG-SUFFICIENCY)](../records/2026-12-02-n-obl-org-sufficiency.md) — obligation, open, N · unchecked, migrated · unreviewed
