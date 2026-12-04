@@ -7,6 +7,8 @@ author: Will and Gen 9 Steward (via the Gen 9 recovery G9R-C-05, C-19, D-31)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-sided-boundary-adjacency.md'
 books: [II]
 concepts: [adjacency, sidedness, incidence, boundary, contact]
+relations:
+- {relates: 2026-12-01-situated-reference}
 migrated: true
 ---
 
