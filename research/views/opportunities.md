@@ -2,3 +2,11 @@
 
 # Opportunities
 
+
+## Book I
+
+- [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
+
+## Book II
+
+- [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed

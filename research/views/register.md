@@ -3,6 +3,10 @@
 # Research register — all records
 
 
+## Opportunities (1)
+
+- [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
+
 ## Notes (1)
 
 - [Dispositions carried over from the earlier register](../records/2026-12-03-earlier-register-dispositions.md) — note, remarked, migrated · unreviewed
