@@ -3,7 +3,7 @@
 # Research register — Book II
 
 
-## Questions (6)
+## Questions (7)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
@@ -11,6 +11,7 @@
 - [Natural home of correspondence transport](../records/2026-12-01-grain-natural-home.md) — question, open, N · unchecked, migrated · unreviewed
 - [What evidence licenses joint bearing?](../records/2026-12-01-joint-bearing.md) — question, open, N · unchecked, migrated · unreviewed
 - [Are candidate bearers blobs of a finer organization?](../records/2026-12-01-n-oq-blob-candidate-bearers.md) — question, open, N · unchecked, migrated · unreviewed
+- [Contract-relative essentiality](../records/2026-12-01-n-oq-contract-relative-essentiality.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Objections (5)
 
