@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register SR-3)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-conjoining-hyperedge-supply.md'
 books: [I, II]
 concepts: [supply, hyperedge, joint admissibility, participant, law]
+relations:
+- {relates: 2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations}
 migrated: true
 ---
 
