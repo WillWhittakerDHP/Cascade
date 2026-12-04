@@ -8,6 +8,7 @@ books: [I]
 concepts: [links, frontier, representation, execution, cost]
 relations:
 - {relates: 2026-12-02-n-live-s5-relevance-closure-over-decider}
+- {relates: 2026-12-02-n-live-x3-end-end-counted-cost}
 migrated: true
 ---
 
