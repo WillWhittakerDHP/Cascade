@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (11)
+## Questions (12)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -16,6 +16,7 @@
 - [When assembly and temporal evolution commute](../records/2026-12-01-formation-transition.md) — question, open, N · unchecked, migrated · unreviewed
 - [Declared, in-use, actual and observed values](../records/2026-12-01-four-value-readings.md) — question, open, N · unchecked, migrated · unreviewed
 - [Natural home of correspondence transport](../records/2026-12-01-grain-natural-home.md) — question, open, N · unchecked, migrated · unreviewed
+- [From an available connection to a physical response](../records/2026-12-01-interaction-from-organization.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 

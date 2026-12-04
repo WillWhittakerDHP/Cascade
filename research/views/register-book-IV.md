@@ -3,11 +3,12 @@
 # Research register — Book IV
 
 
-## Questions (3)
+## Questions (4)
 
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which downstream claims first need quantities, interventions or roles?](../records/2026-12-01-downstream-supply.md) — question, open, N · unchecked, migrated · unreviewed
 - [When assembly and temporal evolution commute](../records/2026-12-01-formation-transition.md) — question, open, N · unchecked, migrated · unreviewed
+- [From an available connection to a physical response](../records/2026-12-01-interaction-from-organization.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (1)
 
