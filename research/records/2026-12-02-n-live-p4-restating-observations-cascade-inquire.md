@@ -7,6 +7,8 @@ author: Version N return (live mathematics register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-live-p4-restating-observations-cascade-inquire.md'
 books: [I]
 concepts: [observation, restatement, inquiry, diagnostic]
+relations:
+- {relates: 2026-12-01-n-obl-obs}
 migrated: true
 ---
 
