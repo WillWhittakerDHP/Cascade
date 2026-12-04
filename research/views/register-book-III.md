@@ -3,7 +3,7 @@
 # Research register — Book III
 
 
-## Questions (14)
+## Questions (15)
 
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 - [Which downstream claims first need quantities, interventions or roles?](../records/2026-12-01-downstream-supply.md) — question, open, N · unchecked, migrated · unreviewed
@@ -19,6 +19,7 @@
 - [Reported is not accepted (N obligation REPORT-POLICY)](../records/2026-12-02-n-obl-report-policy.md) — question, open, N · unchecked, migrated · unreviewed
 - [What operations give state its logic?](../records/2026-12-02-state-formation-operations.md) — question, open, migrated · unreviewed
 - [Exterior evidence and composed conditions of organized wholes](../records/2026-12-02-state-through-interfaces.md) — question, open, migrated · unreviewed
+- [Resolved, handed on, bounded, stopped: statuses of an inquiry are not answers about the house](../records/2026-12-02-status-of-a-line-of-inquiry.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 

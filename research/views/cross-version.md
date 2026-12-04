@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (231)
+## Unchecked (232)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -238,3 +238,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Polynomial classes beyond polarity](../records/2026-12-02-sa-polynomial-classes-beyond-polarity.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [Product meaning for every classification with one perspective per bearer](../records/2026-12-02-sa-product-meaning-every-classification.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [The bottom half of the sandwich as a homomorphism](../records/2026-12-02-sa-sandwich-bottom-homomorphism.md) — finding, argued, N · unchecked, migrated · unreviewed
+- [Resolved, handed on, bounded, stopped: statuses of an inquiry are not answers about the house](../records/2026-12-02-status-of-a-line-of-inquiry.md) — question, open, N · unchecked, migrated · unreviewed

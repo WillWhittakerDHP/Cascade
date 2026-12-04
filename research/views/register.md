@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (72)
+## Questions (73)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -77,6 +77,7 @@
 - [Interface incidence and the 2March08 symmetry obstruction (Book II docket Q23): redirect](../records/2026-12-02-oq-q23-interface-incidence.md) — question, open, N · unchecked, migrated · unreviewed
 - [What operations give state its logic?](../records/2026-12-02-state-formation-operations.md) — question, open, migrated · unreviewed
 - [Exterior evidence and composed conditions of organized wholes](../records/2026-12-02-state-through-interfaces.md) — question, open, migrated · unreviewed
+- [Resolved, handed on, bounded, stopped: statuses of an inquiry are not answers about the house](../records/2026-12-02-status-of-a-line-of-inquiry.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (8)
 
