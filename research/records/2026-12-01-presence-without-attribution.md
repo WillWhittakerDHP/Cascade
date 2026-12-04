@@ -7,6 +7,8 @@ author: Gen 9 reviewer (via the Gen 9 recovery G9R-B-12)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-presence-without-attribution.md'
 books: [I]
 concepts: [presence, bearer, unlisted bearer, attribution]
+relations:
+- {relates: 2026-12-01-unlisted-bearer}
 migrated: true
 ---
 
