@@ -61,7 +61,7 @@
 - [Minimal sufficient observations as supports](../records/2026-12-01-minimal-resolving-observations.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Which routes survive an intervention?](../records/2026-12-01-modular-interventions.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (10)
+## Obligations (11)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -73,6 +73,7 @@
 - [Which matching does the Hall criterion characterize?](../records/2026-12-01-matching-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Running N's documented checks rewrites a manifest-pinned bytecode cache](../records/2026-12-01-n-f1-pycache-manifest.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Observation, acceptance and revision (N obligation OBS)](../records/2026-12-01-n-obl-obs.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Identity over time is not a sameness relation of these books (N obligation PERSIST)](../records/2026-12-01-n-obl-persist.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
