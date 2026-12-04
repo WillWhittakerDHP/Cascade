@@ -7,6 +7,8 @@ author: Book III preparation (row PA-C08)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-c08-law-evidence-silence-which.md'
 books: [III]
 concepts: [law, evidence, silence, admission, history]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 migrated: true
 ---
 
