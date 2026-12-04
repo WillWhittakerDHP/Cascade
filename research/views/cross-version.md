@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (214)
+## Unchecked (215)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -221,3 +221,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Quantities, measurement and uncertainty (N obligation QUANT)](../records/2026-12-02-n-obl-quant.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Reported is not accepted (N obligation REPORT-POLICY)](../records/2026-12-02-n-obl-report-policy.md) — question, open, N · unchecked, migrated · unreviewed
 - [When stored results may be reused (N obligation REUSE)](../records/2026-12-02-n-obl-reuse.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Qualification-relative roles and system membership (N obligation ROLE)](../records/2026-12-02-n-obl-role.md) — obligation, open, N · unchecked, migrated · unreviewed

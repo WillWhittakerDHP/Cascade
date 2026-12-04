@@ -167,7 +167,7 @@
 - [A sharper cell-scope marker (N live P1′)](../records/2026-12-02-n-live-p1-prime-sharper-cell-scope-marker.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Open `Ask` (N live X2)](../records/2026-12-02-n-live-x2-open-ask.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (101)
+## Obligations (102)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -270,6 +270,7 @@
 - [What supply a determined answer rests on (N obligation PROVENANCE)](../records/2026-12-02-n-obl-provenance.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Quantities, measurement and uncertainty (N obligation QUANT)](../records/2026-12-02-n-obl-quant.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [When stored results may be reused (N obligation REUSE)](../records/2026-12-02-n-obl-reuse.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Qualification-relative roles and system membership (N obligation ROLE)](../records/2026-12-02-n-obl-role.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (4)
 
