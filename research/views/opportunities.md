@@ -46,6 +46,10 @@
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Loss of warrant over time and the value of re-observation](../records/2026-12-01-knowledge-deterioration.md) — opportunity, N · unchecked, migrated · unreviewed
 
+## Book IV
+
+- [Which routes survive an intervention?](../records/2026-12-01-modular-interventions.md) — opportunity, N · unchecked, migrated · unreviewed
+
 ## No book
 
 - [When does a bearer-level view lose an interface answer?](../records/2026-12-01-interface-adequacy.md) — opportunity, migrated · unreviewed
