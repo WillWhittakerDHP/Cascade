@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A09 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-g04-physical-laws-confinement-causal.md'
 books: [III]
 concepts: [laws, causation, observability, control, identification, applicability, later subject]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c08-law-evidence-silence-which}
 migrated: true
 ---
 
