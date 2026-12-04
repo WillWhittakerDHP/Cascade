@@ -9,6 +9,7 @@ concepts: [summaries, correlation, routes, interface, compression]
 relations:
 - {relates: 2026-12-01-correlated-supply-without-listing}
 - {relates: 2026-12-01-n-oq-necessary-reuse-conditions}
+- {relates: 2026-12-02-summaries-under-revision}
 migrated: true
 ---
 
