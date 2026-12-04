@@ -7,6 +7,8 @@ author: Version N return (obligations register)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-n-obl-org-carrier.md'
 books: [II]
 concepts: [organization, higraph, supplier, carrier]
+relations:
+- {relates: 2026-12-02-b3-pa-b02-comparing-presentations-subject}
 migrated: true
 ---
 
