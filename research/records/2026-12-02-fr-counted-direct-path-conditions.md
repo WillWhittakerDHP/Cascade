@@ -9,6 +9,7 @@ books: [I]
 concepts: [cost, execution, conditions of use, direct path, counting]
 relations:
 - {relates: 2026-12-02-n-live-x3-end-end-counted-cost}
+- {relates: 2026-12-02-n-obl-cost}
 migrated: true
 ---
 
