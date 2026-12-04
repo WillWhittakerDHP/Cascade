@@ -7,6 +7,8 @@ author: Will (testimony in the consumer baseline), via the Gen 9 coverage follow
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-status-of-a-line-of-inquiry.md'
 books: [III, I]
 concepts: [inquiry status, resolution, coverage, history]
+relations:
+- {relates: 2026-12-01-n-oq-inquiry-progress}
 migrated: true
 ---
 
