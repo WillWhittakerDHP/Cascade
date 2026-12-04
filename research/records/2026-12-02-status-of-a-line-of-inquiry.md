@@ -9,6 +9,7 @@ books: [III, I]
 concepts: [inquiry status, resolution, coverage, history]
 relations:
 - {relates: 2026-12-01-n-oq-inquiry-progress}
+- {relates: 2026-12-01-n-obl-time}
 migrated: true
 ---
 
