@@ -7,6 +7,8 @@ author: CL-05 (over Foundation Register OP-1.f)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-class-check-completeness.md'
 books: [I]
 concepts: [class check, completeness, execution, decidability]
+relations:
+- {relates: 2026-12-01-n-oq-complete-settlement}
 migrated: true
 ---
 
