@@ -6,6 +6,8 @@ author: Will (Gen 9, via the Gen 9 recovery G9R-D-10)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-history-summary-cost.md'
 books: [III]
 concepts: [history, summaries, cost, temporal correlation]
+relations:
+- {relates: 2026-12-02-consumer-relative-keys}
 migrated: true
 ---
 
