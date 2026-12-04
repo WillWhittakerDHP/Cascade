@@ -7,6 +7,8 @@ author: Version N closeout (finding C1)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-n-c1-partial-classification-remedy.md'
 books: [II, III]
 concepts: [classification, partial records, supply]
+relations:
+- {relates: 2026-12-02-n-live-p1-dprime-decided-membership-classification}
 migrated: true
 ---
 
