@@ -7,6 +7,8 @@ author: Will (finding in the consumer baseline, formulated by the consumer-resea
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-reach-of-invalidation.md'
 books: [I, III]
 concepts: [withdrawal, revision, support, invalidation, communication, cross-book]
+relations:
+- {relates: 2026-12-01-supports-and-diagnoses}
 migrated: true
 ---
 
