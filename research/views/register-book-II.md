@@ -3,7 +3,7 @@
 # Research register — Book II
 
 
-## Questions (34)
+## Questions (35)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
@@ -39,6 +39,7 @@
 - [Interface incidence and the 2March08 symmetry obstruction (Book II docket Q23): redirect](../records/2026-12-02-oq-q23-interface-incidence.md) — question, open, N · unchecked, migrated · unreviewed
 - [What operations give state its logic?](../records/2026-12-02-state-formation-operations.md) — question, open, migrated · unreviewed
 - [Exterior evidence and composed conditions of organized wholes](../records/2026-12-02-state-through-interfaces.md) — question, open, migrated · unreviewed
+- [When does state attributed to organizations amount to state of the bearer?](../records/2026-12-03-organization-gluing.md) — question, open, migrated · unreviewed
 
 ## Hypotheses (3)
 

@@ -3,7 +3,7 @@
 # Research register — Book I
 
 
-## Questions (46)
+## Questions (47)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -51,6 +51,7 @@
 - [What operations give state its logic?](../records/2026-12-02-state-formation-operations.md) — question, open, migrated · unreviewed
 - [Exterior evidence and composed conditions of organized wholes](../records/2026-12-02-state-through-interfaces.md) — question, open, migrated · unreviewed
 - [Resolved, handed on, bounded, stopped: statuses of an inquiry are not answers about the house](../records/2026-12-02-status-of-a-line-of-inquiry.md) — question, open, N · unchecked, migrated · unreviewed
+- [When does state attributed to organizations amount to state of the bearer?](../records/2026-12-03-organization-gluing.md) — question, open, migrated · unreviewed
 
 ## Hypotheses (5)
 
