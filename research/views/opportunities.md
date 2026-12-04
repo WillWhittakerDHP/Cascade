@@ -43,6 +43,7 @@
 - [Which relational laws survive merging elements?](../records/2026-12-01-laws-after-merging.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Laws that constrain families of relations](../records/2026-12-01-laws-on-relations.md) — opportunity, N · unchecked, migrated · unreviewed
 - [The cost of joint adequacy](../records/2026-12-01-n-oq-joint-adequacy-cost.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Presentations as higraphs with a proved route correspondence](../records/2026-12-01-n-oq-presentations-as-higraphs.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Book III
 
