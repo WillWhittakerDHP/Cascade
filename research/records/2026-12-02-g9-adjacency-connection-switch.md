@@ -8,6 +8,8 @@ author: Will (Gen 9 intake H, via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-g9-adjacency-connection-switch.md'
 books: [II]
 concepts: [adjacency, connection, membership, reach, route]
+relations:
+- {relates: 2026-12-02-b3-pa-c06-order-change-recurrence}
 migrated: true
 ---
 
