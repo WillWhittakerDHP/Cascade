@@ -9,6 +9,7 @@ books: [III, II]
 concepts: [interaction, joint history, joining, marginals, clocks, correlation]
 relations:
 - {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
+- {depends_on: 2026-12-02-b3-pa-c05-clocks-several-unanchored-dating}
 migrated: true
 ---
 
