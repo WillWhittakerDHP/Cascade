@@ -7,6 +7,8 @@ author: Will (Gen 9 intake J direction, via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-g9-reopen-book-i-primitives.md'
 books: [I]
 concepts: [primitives, adequacy, route, membership, account, distinction, cross-book]
+relations:
+- {relates: 2026-12-02-g9-account-distinction-route}
 migrated: true
 ---
 
