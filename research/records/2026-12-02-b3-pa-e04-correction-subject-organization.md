@@ -10,6 +10,7 @@ concepts: [correction, bearer, organization, attribution, designation, revision]
 relations:
 - {depends_on: 2026-12-02-b3-pa-a01-subject-claim-candidate-referents}
 - {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
+- {depends_on: 2026-12-02-b3-pa-e03-correction-act-changes}
 migrated: true
 ---
 
