@@ -7,6 +7,8 @@ author: Gen 9 reviewer (via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-conclusion-in-premise.md'
 books: [I, II]
 concepts: [premise, warrant, independence, case models]
+relations:
+- {relates: 2026-12-01-n-obl-obs}
 migrated: true
 ---
 
