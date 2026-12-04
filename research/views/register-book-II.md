@@ -3,7 +3,7 @@
 # Research register — Book II
 
 
-## Questions (32)
+## Questions (33)
 
 - [What changes when two wholes are admitted as a single whole?](../records/2026-12-01-composite-as-whole.md) — question, open, N · unchecked, migrated · unreviewed
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
@@ -37,6 +37,7 @@
 - [Intervals without enumeration (N live S4)](../records/2026-12-02-n-live-s4-intervals-without-enumeration.md) — question, open, N · unchecked, migrated · unreviewed
 - [`which` questions and kernel-checked evaluation over a decider (N live S6)](../records/2026-12-02-n-live-s6-which-questions-kernel-checked.md) — question, open, N · unchecked, migrated · unreviewed
 - [Interface incidence and the 2March08 symmetry obstruction (Book II docket Q23): redirect](../records/2026-12-02-oq-q23-interface-incidence.md) — question, open, N · unchecked, migrated · unreviewed
+- [What operations give state its logic?](../records/2026-12-02-state-formation-operations.md) — question, open, migrated · unreviewed
 
 ## Hypotheses (3)
 

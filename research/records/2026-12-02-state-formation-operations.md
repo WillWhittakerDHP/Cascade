@@ -1,0 +1,91 @@
+---
+id: 2026-12-02-state-formation-operations
+kind: question
+version: 1.0.0
+state: open
+author: Will (operations proposal, Book III)
+origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-state-formation-operations.md'
+books: [III, II, I]
+concepts: [state, operations, formation, viability, whole, harel, cross-book]
+migrated: true
+---
+
+# What operations give state its logic?
+
+Will's [operations proposal](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/BOOK_III_OWNER_PROPOSALS.md#operations-families-and-established-mathematics) treats state as a potentially irreducible degree of freedom of an organized bearer and asks whether its logic can be understood through families of operations: forming, qualifying, combining, observing and changing conditions. Products, convolutions, composition, converses and changes of representation are possible resources whose actual meanings and laws matter. Established theories may change the question as well as supply constructions. The inquiry concerns simultaneous conditions, histories, passive persistence and whole-level meaning as well as activity.
+
+Two whole-level questions remain distinct. Several parts and relations may jointly fix a condition that no single part carries. Alternatively, a further whole-level fact might remain after every independently licensed constituent fact and relation is fixed. Omitting a relay can create apparent freedom; adjoining the desired answer as a coordinate can remove it by stipulation. Neither settles whether the attribution and its operations are recoverable from organization. A useful comparison preserves the meanings, compatibility and warranted answers in question.
+
+The formal research described below is provisional on N-r2. The historical preparation retains its own source identity.
+
+## Conditions, formation and continuation
+
+| Notion | What it retains or supplies |
+| --- | --- |
+| Admitted condition | What could be the case, including faults, under supplied local meanings and joint laws. |
+| Enabled response | A response is available at an input; this says neither which response occurs nor what it accomplishes. |
+| Realized contribution | An actual response or history, with the physical or causal interpretation needed for a contribution claim. |
+| Operational state | Distinctions needed by the selected operations; pending events or entry history may matter beyond active configuration. |
+| Inquiry state | Possibilities and grounds for conclusions; answering a question need not change the bearer. |
+
+A common target operator, `Formation.formedTo K x`, retains admitted conditions having a response at input `x` into `K`. The enabled-edge projection uses `K = univ`; admitted-successor formation uses `K = adm`. Their equality requires that each enabled input at an admitted condition have **some admitted successor**, not that every possible successor be admitted (`a08_eq_a10_iff`). This reconciles the relevant A07/A08/A10 distinctions without erasing them. A10 already distinguishes enabled `formed` from repaired `formedAdm`; A07's `Formed Adm Resp u` does not independently require an admitted successor. [Formation comparison](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A11/REVIEW.md)
+
+Preservation of a selected condition-answer field needs only a continuing representative for each realized answer (`field_formed_eq_iff`). Taking the identity question recovers full case coverage. A11's `a10_from_question` rederives this distinction for the all-input formed carrier; it does not originate the distinction. The representation by Book I expansion (`formed_eq_expand`) likewise leaves condition, enabled response and realized contribution separate.
+
+Continuation changes with its quantifiers. A08's existential-continuation chain runs from admission to finite-depth continuation; a fixed-input `formedAt` is a slice whose union over inputs gives the first stage. Its `Viab` greatest fixed point equals the chain intersection for finite state type. Discriminating and universal-preservation notions need not form the same descending chain. An all-response invariant domain may contain a deadlock vacuously; `ainv_live_sub_viab` needs enabledness to obtain viability. The critic's `RViabDomain` instead chooses an enabled input whose **every response** remains in the domain. It lies within existential viability (`rviab_sub_viab`), while `Square.quantifier_square` separates it from A08's every-input/some-response kernel. Who chooses an input and what determines a response are substantive parts of a state account. Passive persistence can be viable. [Continuation and response](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A08/REVIEW.md)
+
+The preparation already offers a richer construction: [CoupledFormation](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/sources/BookIII-preparation/replay/Dynamics18/ASIMath/CoupledFormation.lean) forms an organized present for two relational Moore components from one shared assignment of their readouts. `valid_iff` requires an admitted coupled start, a synchronous step and an admitted successor; `formed_iff_hasSucc` gives formation. Its hiding result needs visible independence from the hidden readout, compatible-partner coverage and accompaniment of every visible step from every compatible joint state. This is stronger than finding unrelated witnesses at separate instants. These Dynamics18/ASI statements were inspected on their historical Cascade 3.0.0 foundation, not replayed or transferred to N-r2 by the A11 review. Their member-law/shared-assignment construction remains a substantive comparison with the generic operators.
+
+## Whole criteria and changes of organization
+
+In the [three-channel construction](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/200581c677d60cc3a467995a7f08328b03035c5f/COMMISSIONS/B3-A01/meaning/StateComposition.lean), a count summarizes two channels when a third combines freely. If the third mirrors a designated channel, all four local configurations are needed to preserve admission and the resulting count in every offered context. Book I factorization and compatible-family mathematics support the result; the state law is supplied.
+
+`Grouping` proves a finest conjunctive splitting of a nonempty criterion over finitely many supplied coordinates and relates it to N-r2 rectangularity. The result is canonical within that presentation. Parity's failure to factor through AND/OR does not make it irreducible when XOR is available. `Sections` supplies faithful membership padding; its loss example erases nested absence tags rather than refuting padding. Free-product regrouping has not yet been shown to preserve admission, wires or changing coordinate meanings. [Operation-relative decomposition](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-b06-which-internal-distinctions-whole.md)
+
+Organization can lose distinctions needed by later operations: a connected chain and triangle have the same component grouping, yet deleting the same edge disconnects only the chain. Links determine the present grouping, and enriched representations remain possible. This is an obstruction to that grouping's operational sufficiency, not a prohibition on representation. A07's identification obstruction and [presentation transport](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-b02-comparing-presentations-subject.md) supply related comparisons.
+
+[Whole conditions and exterior evidence](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-state-through-interfaces.md) connect this to heterogeneous part values, passive conditions, tolerances, feedback and observation coverage. A whole criterion may settle while constituent values remain unknown; acceptable configurations and admitted factual possibilities differ. Static port substitution gives one useful composition law, while state-changing passage, concurrent response and changing organizations remain open.
+
+## Harel configurations and operational meaning
+
+The [reviewed Harel reconstruction](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A04/REVIEW.md) matches N-r2's label-ordered root meaning and Harel's set-of-entries meaning to the six legal configurations of the fixed 1987 Figs. 19–20 presentation, reusing `setMeans_iff_exists_ordMeans`. A supplied map `cond` makes a configuration a condition of an identified bearer. Directly placing one bearer or situation in every simultaneously active atomic blob violates atomic disjointness (`sit_not_disjoint`); `root_entries_ne` does not establish impossibility for every one-bearer interpretation. Separate situation/aspect occurrences admit mixed situations (`occ_mixed_value`); their same-situation diagonal recovers the supplied conditions (`occ_diagonal`). That is an alignment construction, not a uniquely necessary representation.
+
+A static higraph does not determine its transitions. Supplied source, target and guard data let `opT_fire` match configuration and value operations for the stated distinct-sibling basic-state transitions and tested node guards. The result does not establish general presentation correspondence or compound/concurrent-step semantics. The `A`-view preserves factored present questions but loses after-`β` and firing distinctions; adding `in(G)` is sufficient, not proved coarsest. `sufficient_view_separates` forces particular separations of `(C,G)` from `(C,E)` and `(C,F)`, not preservation of every guard distinction. `image_update_iff` exposes the lost survivor update. An unsettled event is additional operation input, not evidence that a full configuration loses a question already determined by it.
+
+A08's `Step` distinguishes active configuration, pending events and retained entry history. Its least consistent emission set is not automatically Esterel constructiveness: the review's self-triggering example is rejected by that semantics. The [primary-source guide](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/COMMISSIONS/B3-A01/preparation/HAREL_READING.md) opens the broader theory; whole-level attribution, alternative organizations and concurrent operations remain live beyond the fixed example.
+
+## Information retained through later operations
+
+Two inquiries can have the same joint state family and different families after source withdrawal (`withdraw_changes_rectangularity`). A content-to-supporting-sources summary suffices for the demonstrated source-wide operation; neither the complete history nor a uniquely minimal representation follows. [Withdrawal](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-e02-withdrawal.md) and candidate identification thus matter to state formation as well as to inquiry itself.
+
+For supplied total deterministic operations, A10's `Fut` is the coarsest operation-stable equivalence preserving the present observation. A11 now proves its correspondence with N-r2 agreement and equality of A09 future-answer maps. The canonical map updates by prefixing an operation to a future query. An arbitrary richer summary can answer every future question yet fail to update its own additional content. Exact updates of one common summary compose across operation classes; mere future-answer adequacy for each class can fail on mixed sequences. [Sufficient records and summaries](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-d07-sufficient-records-summaries-growth.md) preserves the formal bridge, the counterexample correction and computational limits.
+
+This is different from viability: `Fut` universally compares observations under operations, whereas viability existentially retains continuing conditions. The greatest-fixed-point description of `Fut` follows analytically from its returned lemmas; it is not an additional Lean theorem or finite algorithm. Continuation-word and possible-context-blocking equivalences are incomparable; failures refine both and a key simulation can preserve them. The proved comparisons do not establish a lattice of all these notions or choose a universal physical meaning of state.
+
+Quantitative reliability adds another distinction. A supplied model and reading-error bound can put every compatible condition within a tolerance; a settled answer also needs nonempty possibilities. Closeness within ε is not transitive—0, ε and 2ε separate it from equality—so approximate resolution needs appropriate metric or error laws rather than an ordinary quotient formed by replacing equality. Exact settlement of a chosen Boolean criterion remains possible.
+
+## Connected questions still open
+
+The central question is which descriptions preserve attributed meanings and the operations they are meant to support: formation, composition, intervention, observation, response, correction and revision. [Feedback and balance](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-pa-g02-interaction-joint-dynamics-balance.md) already supply scalar existence and robustness results under a positive incremental margin, but no temporal law or complete organized-channel/history transfer. [Stage composition](https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-b3-stage-composition.md) can help clarify state rather than waiting for state to be settled first.
+
+Carrier-plus-derived-views is one architecture to compare with actual attribution operations, dependent or relational presentations, coupled histories and alternative operational accounts. Parity/reset examples do not make it universal or require every original coordinate to remain stored. Recutting, replacement and withdrawal may already belong to a declared operation language. A11's retention module still imports A10, so extracting a common earlier foundation and rebuilding consumers remains prospective. The mathematics may change Books I–II as well as Book III; none of these scoped results settles the broader whole-level hypothesis.
+
+---
+
+*Migrated from the earlier register* (https://github.com/WillWhittakerDHP/Cascade-Development-Environment/blob/698ba9569117/RESEARCH/records/R-20261202-state-formation-operations.md), where it was `idea`, status `open`.
+
+Sources recorded there:
+- Will's operations, Harel and whole-state proposals, RESEARCH/BOOK_III_OWNER_PROPOSALS.md (December 2–3, 2026)
+- B3-A01 state 17674f6ec36a5e15145d09cfbac6229848327cbf; composition 200581c677d60cc3a467995a7f08328b03035c5f, COMMISSIONS/B3-A01/meaning/StateComposition.lean
+- Gen 9 G9R-D-07, G9R-D-08; Book III preparation opening and Dynamics18/ASIMath/CoupledFormation.lean on historical Cascade 3.0.0 (source inspected, not transferred to N-r2)
+- B3-A02 return 599b2a463fcc63cbd3cee33917dac87a3d9702f8 (provisional, N-r2); COMMISSIONS/B3-A03/NOTES.md (A02 review)
+- B3-A04 return 8914598a2a5cd3e448e9df1b2705dffe07111e6a (provisional, N-r2); COMMISSIONS/B3-A04/REVIEW.md
+- B3-A05 return 3559da1cc73d3a95e9812e4c0c7be7614f429560 (provisional, N-r2); COMMISSIONS/B3-A05/REVIEW.md
+- B3-A06 return 2e58251b85232b012d83819e1437f978395d8e93 (provisional, N-r2); COMMISSIONS/B3-A06/REVIEW.md
+- B3-A07 return 889866c907bca42fe451dee24dec5665bdd3e8f1 (provisional, N-r2); COMMISSIONS/B3-A07/REVIEW.md
+- B3-A08 return 5527db8e96987a98d45e7d52a043065be5180bd2 (provisional, N-r2); COMMISSIONS/B3-A08/REVIEW.md
+- B3-A09 return 8546faa9be8b9f79b3d6de5fb8cf73017e8df4bd (provisional, N-r2); COMMISSIONS/B3-A09/REVIEW.md
+- B3-A10 return 166b6d6fe010d55a2608a99d45c5cd3b2bdd877b (provisional, N-r2); COMMISSIONS/B3-A10/REVIEW.md
+- B3-A11 return d35708a54e2d68453a311f4512c5138531eaf393 (provisional, N-r2); COMMISSIONS/B3-A11/REVIEW.md
+
+*Migration note:* Earlier kind was idea; it asks what operations give state its logic, so question. It also bundles many provisional B3-A01-A11 results kept whole. Hypothesis (state as an irreducible degree of freedom) is the alternative.

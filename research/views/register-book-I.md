@@ -3,7 +3,7 @@
 # Research register — Book I
 
 
-## Questions (43)
+## Questions (44)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -48,6 +48,7 @@
 - [Leaf claims beyond the two classes (N live X1)](../records/2026-12-02-n-live-x1-leaf-claims-beyond-two.md) — question, open, N · unchecked, migrated · unreviewed
 - [Reported is not accepted (N obligation REPORT-POLICY)](../records/2026-12-02-n-obl-report-policy.md) — question, open, N · unchecked, migrated · unreviewed
 - [Interface incidence and the 2March08 symmetry obstruction (Book II docket Q23): redirect](../records/2026-12-02-oq-q23-interface-incidence.md) — question, open, N · unchecked, migrated · unreviewed
+- [What operations give state its logic?](../records/2026-12-02-state-formation-operations.md) — question, open, migrated · unreviewed
 
 ## Hypotheses (5)
 
