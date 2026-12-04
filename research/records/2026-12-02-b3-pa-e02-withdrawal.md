@@ -9,6 +9,7 @@ books: [III, I]
 concepts: [withdrawal, support, reinstatement, justification, provenance, affine logic, cross-book]
 relations:
 - {relates: 2026-12-03-organization-gluing}
+- {depends_on: 2026-12-02-b3-pa-e01-acts-inquiry-their-classes}
 migrated: true
 ---
 
