@@ -32,3 +32,7 @@
 - [Iterating a change through an observation](../records/2026-12-01-descent-of-change.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Law-based and evidence-based exclusions of histories](../records/2026-12-01-history-law-and-evidence.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Exact summaries and cost as histories grow](../records/2026-12-01-history-summary-cost.md) — opportunity, N · unchecked, migrated · unreviewed
+
+## No book
+
+- [When does a bearer-level view lose an interface answer?](../records/2026-12-01-interface-adequacy.md) — opportunity, migrated · unreviewed
