@@ -9,6 +9,7 @@ books: [III, IV]
 concepts: [concerns, transport, intervention, correspondence, consumers, continuity, cross-book]
 relations:
 - {relates: 2026-12-01-n-obl-persist}
+- {relates: 2026-12-01-partial-correspondence-composition}
 migrated: true
 ---
 
