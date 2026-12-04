@@ -7,6 +7,8 @@ author: Will (operations proposal, Book III)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-state-formation-operations.md'
 books: [III, II, I]
 concepts: [state, operations, formation, viability, whole, harel, cross-book]
+relations:
+- {relates: 2026-12-02-b3-pa-a02-whole-level-meaning-makes}
 migrated: true
 ---
 
