@@ -3,6 +3,10 @@
 # Research register — Book IV
 
 
+## Questions (1)
+
+- [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
+
 ## Hypotheses (1)
 
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed

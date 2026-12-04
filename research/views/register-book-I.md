@@ -3,9 +3,10 @@
 # Research register — Book I
 
 
-## Questions (1)
+## Questions (2)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
+- [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Opportunities (2)
 
