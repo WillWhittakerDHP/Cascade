@@ -10,6 +10,7 @@ concepts: [state, organization, record, bearer, degrees of freedom, later subjec
 relations:
 - {relates: 2026-12-02-b3-pa-c01-value-types-coordinates-that}
 - {relates: 2026-12-02-bearer-degrees-of-freedom}
+- {relates: 2026-12-02-state-formation-operations}
 migrated: true
 ---
 
