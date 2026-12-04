@@ -7,6 +7,8 @@ author: Will (November 18 historical directive, via the Gen 9 recovery G9R-B-01)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-populated-higraph-directive.md'
 books: [I, II]
 concepts: [higraph, populated, directive, scope]
+relations:
+- {relates: 2026-12-01-finite-premise-support}
 migrated: true
 ---
 
