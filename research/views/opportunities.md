@@ -10,6 +10,7 @@
 - [Possible and forced pairs under a coarse presentation](../records/2026-12-01-coarse-pair-witnesses.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When one cut certifies absence of every possible route](../records/2026-12-01-common-cut.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Testing conservativity on two-valued questions](../records/2026-12-01-conservative-acts-polar.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Warranting co-reference while leaving the bearer open](../records/2026-12-01-coreference-with-open-identity.md) — opportunity, migrated · unreviewed
 
 ## Book II
 
