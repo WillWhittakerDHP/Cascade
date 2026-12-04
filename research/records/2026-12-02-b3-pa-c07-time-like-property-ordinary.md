@@ -7,6 +7,8 @@ author: Book III preparation (with the B3-A10 return)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-c07-time-like-property-ordinary.md'
 books: [III]
 concepts: [temporal property, episode, capacity, worsening, duration]
+relations:
+- {depends_on: 2026-12-02-b3-pa-c02-criterion-applied-value-equality}
 migrated: true
 ---
 
