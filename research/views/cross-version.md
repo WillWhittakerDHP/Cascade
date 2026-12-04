@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (21)
+## Unchecked (22)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -28,3 +28,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Lifting coarse paths with entry-to-exit conditions](../records/2026-12-01-entry-exit-lifting.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Scope of negative answers when a register can grow](../records/2026-12-01-exhaustiveness-scope.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Finite witnesses for exclusions from infinite catalogues](../records/2026-12-01-finite-premise-support.md) — obligation, open, N · unchecked, migrated · unreviewed
