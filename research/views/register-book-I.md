@@ -80,7 +80,7 @@
 - [Reducing the hierarchy the evaluator receives, with constituency preserved](../records/2026-12-02-fr-hierarchy-reduction.md) — opportunity, N · unchecked, migrated · unreviewed
 - [A narrow-frontier representation of links](../records/2026-12-02-fr-narrow-frontier-links.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (17)
+## Obligations (18)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -99,3 +99,4 @@
 - [Conditional bidirectionality as applicability data](../records/2026-12-02-fr-conditional-bidirectionality.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Conditions of use of the counted bound on the direct path (`runT` / `publicT`)](../records/2026-12-02-fr-counted-direct-path-conditions.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Listed alternative organizations: port count and total budget](../records/2026-12-02-fr-listed-organization-guards.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Pre-grounding dependency reduction with a separate guard](../records/2026-12-02-fr-pre-grounding-reduction.md) — obligation, open, N · unchecked, migrated · unreviewed
