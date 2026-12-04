@@ -9,6 +9,7 @@ books: [III, IV]
 concepts: [role, contribution, response, causation, formation, interaction, later subject]
 relations:
 - {relates: 2026-12-02-n-obl-role}
+- {depends_on: 2026-12-02-b3-pa-b04-joint-admissibility-internal-configurations}
 migrated: true
 ---
 
