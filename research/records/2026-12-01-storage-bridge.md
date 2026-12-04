@@ -7,6 +7,8 @@ author: Gen 9 Steward (via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-storage-bridge.md'
 books: [IV, V]
 concepts: [storage, gluing, corridor, interval bounds, time]
+relations:
+- {relates: 2026-12-01-interaction-from-organization}
 migrated: true
 ---
 
