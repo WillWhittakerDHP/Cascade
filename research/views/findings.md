@@ -13,6 +13,7 @@
 
 - [A certified atom supplier, with the reference evaluator over it](../records/2026-12-02-sa-certified-atom-supplier.md) — finding, argued, N · unchecked, migrated · unreviewed
 - [Listed versus general cells, as an equation](../records/2026-12-02-sa-listed-versus-general-cells.md) — finding, argued, N · unchecked, migrated · unreviewed
+- [One isomorphism for cells over listed bearers](../records/2026-12-02-sa-one-isomorphism-for-cells.md) — finding, argued, N · unchecked, migrated · unreviewed
 
 ## Book III
 
