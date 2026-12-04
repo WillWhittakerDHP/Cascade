@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (6)
+## Questions (7)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -11,6 +11,7 @@
 - [Correlated supplier families without listing (N live S2)](../records/2026-12-01-correlated-supply-without-listing.md) — question, open, N · unchecked, migrated · unreviewed
 - [Constructive bounds for a restricted question language](../records/2026-12-01-definable-answer-bounds.md) — question, open, N · unchecked, migrated · unreviewed
 - [Preservation of directness under changes of grain](../records/2026-12-01-directness-at-grain.md) — question, open, N · unchecked, migrated · unreviewed
+- [Historical attribution of a distinction operation K](../records/2026-12-01-distinction-operation-source.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (1)
 

@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (16)
+## Unchecked (17)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -23,3 +23,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Iterating a change through an observation](../records/2026-12-01-descent-of-change.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Direction from a connection or an operating condition](../records/2026-12-01-direction-confinement.md) — note, remarked, N · unchecked, migrated · unreviewed
 - [Preservation of directness under changes of grain](../records/2026-12-01-directness-at-grain.md) — question, open, N · unchecked, migrated · unreviewed
+- [Historical attribution of a distinction operation K](../records/2026-12-01-distinction-operation-source.md) — question, open, N · unchecked, migrated · unreviewed
