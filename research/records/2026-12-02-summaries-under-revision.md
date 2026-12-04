@@ -9,6 +9,7 @@ concepts: [summary, withdrawal, support, revision, interface]
 relations:
 - {relates: 2026-12-01-port-summary-blocks}
 - {relates: 2026-12-02-reach-of-invalidation}
+- {relates: 2026-12-02-b3-pa-e02-withdrawal}
 migrated: true
 ---
 
