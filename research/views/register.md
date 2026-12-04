@@ -141,7 +141,7 @@
 - [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Bounds beyond lists (N live B2)](../records/2026-12-02-n-live-b2-bounds-beyond-lists.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (75)
+## Obligations (76)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -218,6 +218,7 @@
 - [Separator message passing with exactness for module-local questions](../records/2026-12-02-fr-separator-message-passing.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Applicability and malformed declarations for route stand-ins](../records/2026-12-02-fr-standin-applicability.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Bounds from records (N live B1)](../records/2026-12-02-n-live-b1-bounds-from-records.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [What coverage claims (N live C1)](../records/2026-12-02-n-live-c1-coverage-claims.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
