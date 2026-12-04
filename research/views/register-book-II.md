@@ -11,7 +11,7 @@
 - [Natural home of correspondence transport](../records/2026-12-01-grain-natural-home.md) — question, open, N · unchecked, migrated · unreviewed
 - [What evidence licenses joint bearing?](../records/2026-12-01-joint-bearing.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (8)
+## Opportunities (9)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Certifying a forced exit across unseen completions](../records/2026-12-01-boundary-certificate.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -21,6 +21,7 @@
 - [Lifting coarse paths with entry-to-exit conditions](../records/2026-12-01-entry-exit-lifting.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Routes in the incidence relation and its projections](../records/2026-12-01-incidence-projection.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Joint realization from local compatibility](../records/2026-12-01-joint-realization.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Warranting passage through a body with open port identity](../records/2026-12-01-junction-with-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (3)
 
