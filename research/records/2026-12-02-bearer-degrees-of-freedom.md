@@ -8,6 +8,8 @@ author: Will
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-bearer-degrees-of-freedom.md'
 books: [I, II, III]
 concepts: [bearer, degrees of freedom, attribution, existence, identity, organization, state, cross-book]
+relations:
+- {relates: 2026-12-02-intended-observed-attribution}
 migrated: true
 ---
 
