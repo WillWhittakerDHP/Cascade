@@ -9,6 +9,7 @@ books: [I, III]
 concepts: [retraction, withdrawal, revision, source]
 relations:
 - {relates: 2026-12-02-b3-pa-e02-withdrawal}
+- {relates: 2026-12-02-reach-of-invalidation}
 migrated: true
 ---
 
