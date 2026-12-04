@@ -12,6 +12,7 @@ relations:
 - {relates: 2026-12-01-formation-transition}
 - {relates: 2026-12-01-descent-of-change}
 - {relates: 2026-12-02-bearer-degrees-of-freedom}
+- {relates: 2026-12-02-state-formation-operations}
 migrated: true
 ---
 
