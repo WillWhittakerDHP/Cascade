@@ -31,6 +31,7 @@
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 
-## Notes (1)
+## Notes (2)
 
+- [Direction from a connection or an operating condition](../records/2026-12-01-direction-confinement.md) — note, remarked, N · unchecked, migrated · unreviewed
 - [Dispositions carried over from the earlier register](../records/2026-12-03-earlier-register-dispositions.md) — note, remarked, migrated · unreviewed

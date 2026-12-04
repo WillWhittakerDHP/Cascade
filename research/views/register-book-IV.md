@@ -10,3 +10,7 @@
 ## Hypotheses (1)
 
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
+
+## Notes (1)
+
+- [Direction from a connection or an operating condition](../records/2026-12-01-direction-confinement.md) — note, remarked, N · unchecked, migrated · unreviewed
