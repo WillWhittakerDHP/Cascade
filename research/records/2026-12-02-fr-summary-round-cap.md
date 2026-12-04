@@ -6,6 +6,8 @@ author: CL-05 (over Foundation Register SUM-1)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-summary-round-cap.md'
 books: [I]
 concepts: [summary, rounds, execution, reach]
+relations:
+- {relates: 2026-12-02-fr-counted-direct-path-conditions}
 migrated: true
 ---
 
