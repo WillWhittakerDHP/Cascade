@@ -6,6 +6,8 @@ author: CL-05 (over Foundation Register SR-4, OP-1.b)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-settlement-by-inference.md'
 books: [I]
 concepts: [settlement, inference, execution, cost]
+relations:
+- {relates: 2026-12-01-n-oq-complete-settlement}
 migrated: true
 ---
 
