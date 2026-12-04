@@ -6,6 +6,8 @@ author: CL-05 (over Foundation Register SR-6)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-fr-narrow-frontier-links.md'
 books: [I]
 concepts: [links, frontier, representation, execution, cost]
+relations:
+- {relates: 2026-12-02-n-live-s5-relevance-closure-over-decider}
 migrated: true
 ---
 
