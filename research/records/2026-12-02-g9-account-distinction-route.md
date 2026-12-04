@@ -8,6 +8,8 @@ author: Will (Gen 9 intake I, via the Gen 9 recovery)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-g9-account-distinction-route.md'
 books: [II, I]
 concepts: [account, distinction, route, sameness]
+relations:
+- {relates: 2026-12-02-b3-pa-b02-comparing-presentations-subject}
 migrated: true
 ---
 
