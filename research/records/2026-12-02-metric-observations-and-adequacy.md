@@ -8,6 +8,7 @@ books: [II, IV]
 concepts: [quantity, threshold, measurement, adequacy, bearer, cross-book]
 relations:
 - {relates: 2026-12-01-interface-adequacy}
+- {relates: 2026-12-01-sided-boundary-adjacency}
 migrated: true
 ---
 
