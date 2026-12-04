@@ -7,6 +7,8 @@ author: Book III preparation (row PA-C01)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-b3-pa-c01-value-types-coordinates-that.md'
 books: [III]
 concepts: [value types, coordinates, units, grades, ranges, organization]
+relations:
+- {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
 migrated: true
 ---
 
