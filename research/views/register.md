@@ -44,12 +44,13 @@
 - [Carrying a concern across an intervention: function continuity against bearer continuity](../records/2026-12-02-concern-transport.md) — question, open, N · unchecked, migrated · unreviewed
 - [An operation that adds an omitted participant to an organization](../records/2026-12-02-fr-add-participant-operation.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Hypotheses (4)
+## Hypotheses (5)
 
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [What a candidate bearer can bear](../records/2026-12-02-bearer-degrees-of-freedom.md) — hypothesis, conjectured, open, migrated · unreviewed
 - [What a retained key must keep depends on who consumes it](../records/2026-12-02-consumer-relative-keys.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
+- [Capped families: edge-cap invariance and the member threshold](../records/2026-12-02-fr-capped-families.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
 ## Findings (1)
 

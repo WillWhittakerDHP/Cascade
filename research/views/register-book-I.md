@@ -23,10 +23,11 @@
 - [Claims about a house carry a source and a force: requirement, recommendation, explanation, limit, procedure](../records/2026-12-02-claims-with-force-and-source.md) — question, open, N · unchecked, migrated · unreviewed
 - [An operation that adds an omitted participant to an organization](../records/2026-12-02-fr-add-participant-operation.md) — question, open, N · unchecked, migrated · unreviewed
 
-## Hypotheses (2)
+## Hypotheses (3)
 
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [What a candidate bearer can bear](../records/2026-12-02-bearer-degrees-of-freedom.md) — hypothesis, conjectured, open, migrated · unreviewed
+- [Capped families: edge-cap invariance and the member threshold](../records/2026-12-02-fr-capped-families.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
 ## Opportunities (34)
 
