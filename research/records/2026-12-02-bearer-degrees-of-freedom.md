@@ -12,6 +12,7 @@ relations:
 - {relates: 2026-12-02-intended-observed-attribution}
 - {relates: 2026-12-02-state-formation-operations}
 - {relates: 2026-12-02-n-obl-supply}
+- {relates: 2026-12-02-n-live-s3-question-relative-fidelity-supplied}
 migrated: true
 ---
 
