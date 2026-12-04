@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (220)
+## Unchecked (221)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -227,3 +227,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Domain types and norms (N obligation TYPE)](../records/2026-12-02-n-obl-type.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [A negative observation with coverage and a detection limit](../records/2026-12-02-observation-coverage-and-detection.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Interface incidence and the 2March08 symmetry obstruction (Book II docket Q23): redirect](../records/2026-12-02-oq-q23-interface-incidence.md) — question, open, N · unchecked, migrated · unreviewed
+- [One-source-at-a-time readings separate what an aggregate reading pools](../records/2026-12-02-per-state-readings.md) — opportunity, N · unchecked, migrated · unreviewed

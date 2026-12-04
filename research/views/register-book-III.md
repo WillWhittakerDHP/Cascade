@@ -31,7 +31,7 @@
 
 - [Book II §3.3 remedy is not faithful for several bearers](../records/2026-12-01-n-c1-partial-classification-remedy.md) — objection, argued, N · unchecked, migrated · unreviewed
 
-## Opportunities (7)
+## Opportunities (8)
 
 - [Iterating a change through an observation](../records/2026-12-01-descent-of-change.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Law-based and evidence-based exclusions of histories](../records/2026-12-01-history-law-and-evidence.md) — opportunity, N · unchecked, migrated · unreviewed
@@ -40,6 +40,7 @@
 - [Comparing intended and observed attributions to one bearer](../records/2026-12-02-intended-observed-attribution.md) — opportunity, migrated · unreviewed
 - [Observability and estimation as mathematical resources](../records/2026-12-02-observability-and-estimation.md) — opportunity, migrated · unreviewed
 - [A negative observation with coverage and a detection limit](../records/2026-12-02-observation-coverage-and-detection.md) — opportunity, N · unchecked, migrated · unreviewed
+- [One-source-at-a-time readings separate what an aggregate reading pools](../records/2026-12-02-per-state-readings.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (54)
 

@@ -17,13 +17,14 @@
 
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
-## Opportunities (5)
+## Opportunities (6)
 
 - [Which routes survive an intervention?](../records/2026-12-01-modular-interventions.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Port hold and slip under series composition](../records/2026-12-01-port-hold-slip.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Which port laws generalize beyond integers?](../records/2026-12-01-port-relation-generality.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When edge differences come from node potentials](../records/2026-12-01-potential-differences.md) — opportunity, N · unchecked, migrated · unreviewed
 - [Do measured quantities force more than named threshold facts?](../records/2026-12-02-metric-observations-and-adequacy.md) — opportunity, N · unchecked, migrated · unreviewed
+- [One-source-at-a-time readings separate what an aggregate reading pools](../records/2026-12-02-per-state-readings.md) — opportunity, N · unchecked, migrated · unreviewed
 
 ## Obligations (1)
 
