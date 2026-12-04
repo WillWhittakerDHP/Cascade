@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (102)
+## Unchecked (103)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -109,3 +109,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Gluing stored quantities across time](../records/2026-12-01-storage-bridge.md) — question, open, N · unchecked, migrated · unreviewed
 - [Minimal repairs, conflicts and complete sets of supports](../records/2026-12-01-supports-and-diagnoses.md) — opportunity, N · unchecked, migrated · unreviewed
 - [An automorphism test for claimed organizational relations](../records/2026-12-01-symmetry-obstruction.md) — opportunity, N · unchecked, migrated · unreviewed
+- [Rival log semantics as Book III discriminators](../records/2026-12-01-t3-rival-log-semantics.md) — finding, argued, N · unchecked, migrated · unreviewed

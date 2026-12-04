@@ -41,6 +41,10 @@
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 - [Encoding non-Horn conditions using complement tokens](../records/2026-12-01-horn-complements.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
 
+## Findings (1)
+
+- [Rival log semantics as Book III discriminators](../records/2026-12-01-t3-rival-log-semantics.md) — finding, argued, N · unchecked, migrated · unreviewed
+
 ## Objections (5)
 
 - [Book II §3.3 remedy is not faithful for several bearers](../records/2026-12-01-n-c1-partial-classification-remedy.md) — objection, argued, N · unchecked, migrated · unreviewed

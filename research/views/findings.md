@@ -2,3 +2,7 @@
 
 # Findings
 
+
+## Book III
+
+- [Rival log semantics as Book III discriminators](../records/2026-12-01-t3-rival-log-semantics.md) — finding, argued, N · unchecked, migrated · unreviewed
