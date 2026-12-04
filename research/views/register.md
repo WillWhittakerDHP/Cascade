@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (66)
+## Questions (67)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -71,6 +71,7 @@
 - [Question-relative fidelity of supplied structural relations (N live S3)](../records/2026-12-02-n-live-s3-question-relative-fidelity-supplied.md) — question, open, N · unchecked, migrated · unreviewed
 - [Intervals without enumeration (N live S4)](../records/2026-12-02-n-live-s4-intervals-without-enumeration.md) — question, open, N · unchecked, migrated · unreviewed
 - [`which` questions and kernel-checked evaluation over a decider (N live S6)](../records/2026-12-02-n-live-s6-which-questions-kernel-checked.md) — question, open, N · unchecked, migrated · unreviewed
+- [Identifications of completions (N live V1)](../records/2026-12-02-n-live-v1-identifications-completions.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (8)
 
