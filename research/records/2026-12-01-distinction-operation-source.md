@@ -7,6 +7,8 @@ author: Gen 9 recovery (G9R-E-01; attribution disputed)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-distinction-operation-source.md'
 books: [I]
 concepts: [distinction, attribution, history, operation k]
+relations:
+- {relates: 2026-12-01-candidate-meanings}
 migrated: true
 ---
 
