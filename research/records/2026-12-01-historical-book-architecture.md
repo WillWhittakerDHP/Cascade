@@ -10,6 +10,7 @@ concepts: [book architecture, history, book plan, laws, cross-book, book vi]
 relations:
 - {relates: 2026-12-01-laws-and-book-placement}
 - {relates: 2026-12-01-running-correspondence}
+- {relates: 2026-12-02-pre-title-scheme-jobs-and-capabilities}
 migrated: true
 ---
 
