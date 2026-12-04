@@ -9,6 +9,7 @@ books: [III]
 concepts: [answer partition, observation partition, resolution, settlement, observation]
 relations:
 - {depends_on: 2026-12-02-b3-pa-b01-organization-alternatives-inside-inquiry}
+- {depends_on: 2026-12-02-b3-pa-c03-temporal-scope-instant-side}
 migrated: true
 ---
 
