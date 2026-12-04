@@ -7,6 +7,8 @@ author: Gen 9 Steward and reviewer (via the Gen 9 recovery G9R-B-15, E-05)
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261201-provenance-and-defeasibility.md'
 books: [I, II]
 concepts: [provenance, defeasibility, withdrawal, report policies]
+relations:
+- {relates: 2026-12-02-reach-of-invalidation}
 migrated: true
 ---
 
