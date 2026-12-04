@@ -6,6 +6,8 @@ author: Gen 9 Book II development record (a reader's proposal reported by the St
 origin: 'earlier register 698ba9569117: RESEARCH/records/R-20261202-per-state-readings.md'
 books: [III, IV]
 concepts: [operating states, observation, organization, aggregate, quantity]
+relations:
+- {relates: 2026-12-01-minimal-resolving-observations}
 migrated: true
 ---
 
