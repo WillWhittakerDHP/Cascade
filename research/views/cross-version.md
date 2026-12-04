@@ -5,7 +5,7 @@
 A version difference is not staleness. *Checked* records list the active release in `checked_against`; *unchecked* ones have not been looked at under it.
 
 
-## Unchecked (116)
+## Unchecked (117)
 
 - [Transporting a whole-level claim to members](../records/2026-12-01-aggregate-transport.md) — opportunity, N · unchecked, migrated · unreviewed
 - [What a balance residual warrants about missing branches](../records/2026-12-01-balance-closure.md) — hypothesis, conjectured, open, N · unchecked, migrated · unreviewed
@@ -123,3 +123,4 @@ A version difference is not staleness. *Checked* records list the active release
 - [Value types, and coordinates that vary with the organization (Book III PA-C01)](../records/2026-12-02-b3-pa-c01-value-types-coordinates-that.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Temporal scope: instant and side, interval, transition; occurrences sharing an instant (Book III PA-C03)](../records/2026-12-02-b3-pa-c03-temporal-scope-instant-side.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [Law, evidence and silence: which restricts what (Book III PA-C08)](../records/2026-12-02-b3-pa-c08-law-evidence-silence-which.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Scope audit of inherited assumptions in the history carrier (Book III PA-C09)](../records/2026-12-02-b3-pa-c09-scope-audit-inherited-assumptions.md) — obligation, open, N · unchecked, migrated · unreviewed

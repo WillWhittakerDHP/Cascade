@@ -111,7 +111,7 @@
 - [Open identity under alternative-dependent changes of grain](../records/2026-12-01-transport-open-identity.md) — opportunity, N · unchecked, migrated · unreviewed
 - [When a reading commutes across a class of families](../records/2026-12-01-uniform-correspondence.md) — opportunity, N · unchecked, migrated · unreviewed
 
-## Obligations (38)
+## Obligations (39)
 
 - [Independent warrant for a decisive premise](../records/2026-12-01-conclusion-in-premise.md) — obligation, open, N · unchecked, migrated · unreviewed
 - [An end-to-end check from observations to the premises of an answer](../records/2026-12-01-end-to-end-warrant.md) — obligation, open, N · unchecked, migrated · unreviewed
@@ -151,6 +151,7 @@
 - [Order, change and recurrence](../records/2026-12-02-b3-pa-c06-order-change-recurrence.md) — obligation, open, migrated · unreviewed
 - [The temporal property expressed by an ordinary condition word](../records/2026-12-02-b3-pa-c07-time-like-property-ordinary.md) — obligation, open, migrated · unreviewed
 - [Law, evidence and silence: which restricts what (Book III PA-C08)](../records/2026-12-02-b3-pa-c08-law-evidence-silence-which.md) — obligation, open, N · unchecked, migrated · unreviewed
+- [Scope audit of inherited assumptions in the history carrier (Book III PA-C09)](../records/2026-12-02-b3-pa-c09-scope-audit-inherited-assumptions.md) — obligation, open, N · unchecked, migrated · unreviewed
 
 ## Notes (3)
 
