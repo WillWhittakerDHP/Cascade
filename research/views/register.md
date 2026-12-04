@@ -3,7 +3,7 @@
 # Research register — all records
 
 
-## Questions (17)
+## Questions (18)
 
 - [Candidate meanings of account, witness, record, question and distinction](../records/2026-12-01-candidate-meanings.md) — question, open, Gen9 · unchecked, migrated · unreviewed
 - [Participants relative to a pair, interface or interval](../records/2026-12-01-candidate-participants.md) — question, open, N · unchecked, migrated · unreviewed
@@ -22,6 +22,7 @@
 - [Are candidate bearers blobs of a finer organization?](../records/2026-12-01-n-oq-blob-candidate-bearers.md) — question, open, N · unchecked, migrated · unreviewed
 - [Contract-relative essentiality](../records/2026-12-01-n-oq-contract-relative-essentiality.md) — question, open, N · unchecked, migrated · unreviewed
 - [A directional refinement of organizations](../records/2026-12-01-n-oq-directional-refinement.md) — question, open, N · unchecked, migrated · unreviewed
+- [What an edge `E` says about elements](../records/2026-12-01-n-oq-edge-element-meaning.md) — question, open, N · unchecked, migrated · unreviewed
 
 ## Hypotheses (2)
 
