@@ -10,6 +10,7 @@ Cascade is versioned as one continuously developed mathematical system. Books re
 | --- | --- | --- | --- |
 | **1.0.0** | `v1.0.0` | Books I–II exactly as **N-r2** (the bounded repair of Version N locked for Book III) | adopted |
 | 1.0.1-rc.2 | — (branch `candidate/1.0.1-rc.2`) | 1.0.0 carried to Lean 4.36.0 / Mathlib v4.36.0: six proof-level adaptations, `Question.field` marked `noncomputable`, the build audit admitting Lean's generated constructor-index pairs; every statement unchanged | prerelease, not adopted |
+| 1.0.2-rc.1 | — (branch `candidate/1.0.2-rc.1`) | 1.0.1 with one bounded correction to Book I §10.3 (the sentence on one arbitrary question about the inside), sustained by the Owner on the RR-14 objection; prose only, no `.lean` file changed | prerelease, not adopted |
 
 - **Major**: a consequential incompatible change to existing foundations, meanings or capabilities.
 - **Minor**: a compatible extension or new capability.
