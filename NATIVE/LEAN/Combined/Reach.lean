@@ -224,13 +224,13 @@ def reachPlain (n : Nat) (es : List GEdge) (ℓ : Nat) (S : List Nat) : List Nat
 /-- Overlapping endpoints: blob 0 does not reach itself without a walk; the 2-cycle reaches it in
 two steps; capping at `n = 2` keeps both answers; a loop reaches in one step. -/
 theorem cap_controls :
-    reachPlain 2 [ge 0 1] 5 [0] = [1] ∧
-    reachPlain 2 [ge 0 1, ge 1 0] 1 [0] = [1] ∧
-    reachPlain 2 [ge 0 1, ge 1 0] 2 [0] = [0, 1] ∧
-    reachPlain 2 [ge 0 1, ge 1 0] (min 100 2) [0] = [0, 1] ∧
-    reachPlain 1 [ge 0 0] 1 [0] = [0] ∧
-    reachPlain 1 [ge 0 0] 0 [0] = [] ∧
-    reachPlain 0 [ge 0 0] 3 [0] = [] ∧
-    reachPlain 2 [ge 0 5, ge 5 1] 4 [0] = [] := by decide
+    reachPlain 2 [GEdge.ungated 0 1] 5 [0] = [1] ∧
+    reachPlain 2 [GEdge.ungated 0 1, GEdge.ungated 1 0] 1 [0] = [1] ∧
+    reachPlain 2 [GEdge.ungated 0 1, GEdge.ungated 1 0] 2 [0] = [0, 1] ∧
+    reachPlain 2 [GEdge.ungated 0 1, GEdge.ungated 1 0] (min 100 2) [0] = [0, 1] ∧
+    reachPlain 1 [GEdge.ungated 0 0] 1 [0] = [0] ∧
+    reachPlain 1 [GEdge.ungated 0 0] 0 [0] = [] ∧
+    reachPlain 0 [GEdge.ungated 0 0] 3 [0] = [] ∧
+    reachPlain 2 [GEdge.ungated 0 5, GEdge.ungated 5 1] 4 [0] = [] := by decide
 
 end Combined

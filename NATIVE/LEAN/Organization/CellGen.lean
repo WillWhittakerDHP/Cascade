@@ -1,4 +1,6 @@
 import Organization.Perspectives
+import Mathlib.Data.List.GetD
+import Mathlib.Data.List.MinMax
 
 /-!
 # Organization.CellGen — an executable generator of cell organizations, and product meaning
@@ -84,9 +86,6 @@ structure Spec where
 def toFin (m : Nat) (l : List Nat) : List (Fin m) :=
   l.filterMap (fun v => if h : v < m then some ⟨v, h⟩ else none)
 
-theorem getD_eq' {α : Type} {l : List α} {i : Nat} (h : i < l.length) (d : α) : l.getD i d = l[i] :=
-  (List.getElem_eq_getD d).symm
-
 theorem len_le_one : ∀ {l : List Nat}, l.Nodup → (∀ x ∈ l, x = 0) → l.length ≤ 1
   | [], _, _ => by simp
   | [_], _, _ => by simp
@@ -95,14 +94,6 @@ theorem len_le_one : ∀ {l : List Nat}, l.Nodup → (∀ x ∈ l, x = 0) → l.
     have hab := (List.nodup_cons.1 hn).1
     apply hab
     rw [h a (by simp), ← h b (by simp)]; simp
-
-theorem le_foldr_max : ∀ {l : List Nat} {x : Nat}, x ∈ l → x ≤ l.foldr max 0
-  | [], _, hx => by simp at hx
-  | a :: t, x, hx => by
-    simp only [List.mem_cons] at hx; simp only [List.foldr_cons]
-    rcases hx with rfl | hx
-    · exact le_max_left _ _
-    · exact le_trans (le_foldr_max hx) (le_max_right _ _)
 
 theorem mem_toFin {m : Nat} {l : List Nat} {y : Fin m} : y ∈ toFin m l ↔ y.val ∈ l := by
   simp only [toFin, List.mem_filterMap]
@@ -180,7 +171,7 @@ theorem rank_sub (x y : Nat) (hy : y ∈ S.subN x) : S.rankN y < S.rankN x := by
 theorem rankOK : S.H.RankOK (fun x => S.rankN x.val) :=
   fun x y hy => S.rank_sub x.val y.val (S.mem_sub.1 hy)
 
-theorem acyclic : S.H.acyclicCheck = true := S.H.check_of_acyclic (S.H.acyclic_of_rank S.rankOK)
+theorem acyclic : S.H.acyclicCheck = true := S.H.acyclicCheck_iff.2 (S.H.acyclic_of_rank S.rankOK)
 
 theorem disjointSource : S.H.disjointSource = true := by
   unfold FinHigraph.disjointSource
@@ -199,7 +190,7 @@ theorem μN_disjoint {x y : Nat} (hx : x < S.n) (hy : y < S.n) {b : Nat} (hbx : 
       hbx.2.symm.trans hby.2
     have hxl : x - 1 - S.np - S.K < S.sigs.length := by unfold n nS at *; omega
     have hyl : y - 1 - S.np - S.K < S.sigs.length := by unfold n nS at *; omega
-    rw [getD_eq'  hxl, getD_eq'  hyl] at e
+    rw [List.getD_eq_getElem _ _ hxl, List.getD_eq_getElem _ _ hyl] at e
     have := (List.Nodup.getElem_inj S.sigs_nodup).mp e
     omega
   all_goals simp at hbx hby
@@ -289,7 +280,7 @@ theorem μN_cell (j : Nat) :
   unfold μN cellB; rw [if_pos (by omega)]; congr 2; funext b; congr 2; omega
 
 theorem sigOf_getD {b k : Nat} (hk : k < S.K) : (S.sigOf b).getD k false = S.cls k b := by
-  unfold sigOf; rw [getD_eq'  (by simpa using hk)]; simp
+  unfold sigOf; rw [List.getD_eq_getElem _ _ (by simpa using hk)]; simp
 
 theorem mem_sigs_iff {s : List Bool} : s ∈ S.sigs ↔ ∃ b ∈ S.bs, S.sigOf b = s := by
   simp [sigs, List.mem_dedup]
@@ -298,7 +289,7 @@ theorem mem_sigs_iff {s : List Bool} : s ∈ S.sigs ↔ ∃ b ∈ S.bs, S.sigOf 
 theorem sig_index {b : Nat} (hb : b ∈ S.bs) : ∃ j < S.nS, S.sigs.getD j [] = S.sigOf b := by
   have hm : S.sigOf b ∈ S.sigs := S.mem_sigs_iff.2 ⟨b, hb, rfl⟩
   obtain ⟨j, hj, he⟩ := List.mem_iff_getElem.1 hm
-  exact ⟨j, hj, by rw [getD_eq'  hj, he]⟩
+  exact ⟨j, hj, by rw [List.getD_eq_getElem _ _ hj, he]⟩
 
 /-! ### Constituency -/
 
@@ -407,7 +398,7 @@ theorem below_both_iff {k k' : Nat} (hk : k < S.K) (hk' : k' < S.K) :
   · rintro ⟨j, hj, h1, h2⟩
     rw [key hk hj] at h1; rw [key hk' hj] at h2
     have hm : S.sigs.getD j [] ∈ S.sigs := by
-      rw [getD_eq'  hj]; exact List.getElem_mem _
+      rw [List.getD_eq_getElem _ _ hj]; exact List.getElem_mem _
     obtain ⟨b, hb, he⟩ := S.mem_sigs_iff.1 hm
     refine ⟨b, hb, ?_, ?_⟩
     · rw [← S.sigOf_getD hk, he]; exact h1
@@ -476,7 +467,7 @@ theorem cellOrg_empty_cell : ∃ s : Perspectives.RSig S.toCls, ∀ p, s.1 p = �
   ext c
   simp only [Perspectives.sig, toCls, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
   intro h
-  have : ∀ x ∈ S.bs, x ≤ S.bs.foldr max 0 := fun x hx => le_foldr_max hx
+  have : ∀ x ∈ S.bs, x ≤ S.bs.foldr max 0 := fun x hx => List.le_max_of_le hx le_rfl
   have := this _ h; omega
 
 /-! ### Listed bearers: the correspondence is cell for cell
@@ -516,7 +507,7 @@ theorem sig_eq_iff (hT : S.WellTagged) (b b' : {b // b ∈ S.bs}) :
     rw [h c.1.1 c.1.2]
 
 theorem getD_mem_sigs {j : Nat} (hj : j < S.nS) : S.sigs.getD j [] ∈ S.sigs := by
-  rw [getD_eq' hj]; exact List.getElem_mem _
+  rw [List.getD_eq_getElem _ _ hj]; exact List.getElem_mem _
 
 /-- A listed bearer carrying the `j`-th realized signature. -/
 noncomputable def cellBearer (j : Fin S.nS) : {b // b ∈ S.bs} :=
@@ -534,7 +525,7 @@ theorem cellSig_injective (hT : S.WellTagged) : Function.Injective S.cellSig := 
   intro j j' h
   have h1 : Perspectives.sig S.toClsL (S.cellBearer j) =
       Perspectives.sig S.toClsL (S.cellBearer j') := congrArg Subtype.val h
-  rw [S.sig_eq_iff hT, S.sigOf_cellBearer, S.sigOf_cellBearer, getD_eq' j.2, getD_eq' j'.2] at h1
+  rw [S.sig_eq_iff hT, S.sigOf_cellBearer, S.sigOf_cellBearer, List.getD_eq_getElem _ _ j.2, List.getD_eq_getElem _ _ j'.2] at h1
   exact Fin.ext ((List.Nodup.getElem_inj S.sigs_nodup).mp h1)
 
 /-- Every cell of `CellOrg` over the listed bearers is a generated cell (no hypothesis needed). -/
@@ -618,7 +609,7 @@ def prodH : FinHigraph S.n :=
 def prodOrg : Cascade.Org := ⟨S.n, S.prodH, fun x => S.μN x.val⟩
 
 theorem prod_acyclic : S.prodH.acyclicCheck = true :=
-  S.prodH.check_of_acyclic (S.prodH.acyclic_of_rank (fun x y hy => S.rank_sub x.val y.val (mem_toFin.1 hy)))
+  S.prodH.acyclicCheck_iff.2 (S.prodH.acyclic_of_rank (fun x y hy => S.rank_sub x.val y.val (mem_toFin.1 hy)))
 
 /-- **Overlapping perspectives are not orthogonal components**: if a listed bearer is classified
 in classes of two different perspectives, the product organization fails Harel's printed σ⁺

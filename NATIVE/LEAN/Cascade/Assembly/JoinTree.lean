@@ -10,7 +10,7 @@ value as interface value, the parts on either side of the node amalgamate (`Tree
 (`Tree.cut_image`), so the field equation of `Cascade.Assembly.fieldEq_iff_amalg` holds for every
 inside and outside evidence (`Tree.fieldEq_cut`).  An edge cuts the family into two halves that share
 no node and are joined by the edge's compatibility (`Tree.fits_edge_join`); a single interface value
-at an edge would require that compatibility to be difunctional (`Cascade.Assembly.eqRep_iff_difunctional`).
+at an edge would require that compatibility to be difunctional (`Cascade.Assembly.difunctional_iff_readouts`).
 
 **Join trees of relations.**  Relations (lists of tuples `K → V` over named coordinates, with a
 schema) are placed at the nodes of a tree (`RelTree`); neighbours must agree on their shared
@@ -60,6 +60,7 @@ def Tree.cut (T : Tree α) (n : ℕ) : PreSurgery {s | T.Fits s} (α × Labels �
 groups: an inside part and an outside part with the same root value occur together. -/
 theorem Tree.amalg_cut (vals : List α) (F G : Forest α) :
     Amalg (Tree.cut ⟨vals, F.append G⟩ F.len) := by
+  rw [amalg_iff]
   rintro ⟨a, L⟩ ⟨ha, hL⟩ ⟨a', L'⟩ ⟨-, hL'⟩ he
   change a = a' at he
   subst he

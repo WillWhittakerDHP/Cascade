@@ -1,5 +1,6 @@
 import Cascade.Assembly
 import Organization.Grain
+import Organization.Indispensable
 import Mathlib.Tactic.FinCases
 
 /-!
@@ -36,7 +37,7 @@ outside records `(readout, sbit)`; assembly is compatible, not a product.
    `fine_cowitness_open`, `coarse_cowitness_of_lic`).
 6. Zones: `zone_landing_determined` and `zone_drop_*`; `no_isurgery_zone`,
    `zone_no_uniform_locality` (the genuine limit: uniformity over evidences); the inference itself
-   does not use the overlap (`zΓ_eq_alt`, `zone_field_via_isurgery`, `alt_agrees_at_one`,
+   does not use the overlap (`zΓ_eq_alt`, `zone_field_via_isurgery`,
    `alt_wrong_at_zero`).  An inference that **does** need the overlap is in
    `Organization.Indispensable`.
 7. `order_fails`, `order_back_fails`: redescribing before assembling loses a determined answer.
@@ -85,7 +86,7 @@ def Γ : Set Sit := {s | Lic s ∧ Compat s ∧ OutEv s ∧ Persp s ∧ Interior
 
 def stdCls (x : ℕ) : AClass := if x = 0 ∨ x = 1 then .body else if x = 3 then .ext else .liner
 def bodyAt (n : ℕ) (x : ℕ) : AClass := if x = n then .body else stdCls x
-def sOf (l : List ℕ) (x : ℕ) : Bool := decide (x ∈ l)
+open Organization.Indispensable (sOf)
 def mk (land readout : ℕ) (sbit : Bool) (inS : ℕ → Bool) (cls : ℕ → AClass) : Sit :=
   ⟨land, readout, sbit, inS, cls, fun _ => false⟩
 
@@ -431,8 +432,6 @@ theorem zone_not_difunctional : ¬ Difunctional zoneK := by
     · exact h2 (Or.inl rfl)
   · exact absurd h1 (by decide)
 
-theorem zone_not_eqRep : ¬ EqRep zoneK := fun h => zone_not_difunctional ((eqRep_iff_difunctional _).1 h)
-
 /-- The zone family of pairs (landing, recorded zone). -/
 def Γz : Set (ℕ × Fin 3) := {p | zoneK p.1 p.2}
 
@@ -475,7 +474,11 @@ abbrev OutEvZ (s : ZSit) : Prop := s.sbit = true
 abbrev InteriorZ (s : ZSit) : Prop := ∀ n, ¬ Named n → s.cls n = .liner
 abbrev CrossZ (s : ZSit) : Prop := ∀ x, Cross (s.cls x) (s.inS x)
 
-def ZΓ : Set ZSit := {s | CompatZ s ∧ ZoneEv s ∧ OutEvZ s ∧ InteriorZ s ∧ CrossZ s}
+/-- The zone family for a zone relation `K` under the evidence "the recorded zone is `e`".  The
+inference of this section runs at the overlapping zones `zoneK` and the evidence `1` (the
+defaults); §6b compares it with the difunctional alternative `zoneK'` and with other evidences. -/
+def ZΓ (K : ℕ → Fin 3 → Prop := zoneK) (e : Fin 3 := 1) : Set ZSit :=
+  {s | (K s.land s.zone ∧ s.sbit = s.inS s.land) ∧ s.zone = e ∧ OutEvZ s ∧ InteriorZ s ∧ CrossZ s}
 
 def zmk (land : ℕ) (zone : Fin 3) (sbit : Bool) (inS : ℕ → Bool) (cls : ℕ → AClass) : ZSit :=
   ⟨land, zone, sbit, inS, cls⟩
@@ -563,17 +566,14 @@ theorem zoneK'_iff (x : ℕ) (z : Fin 3) : zoneK' x z ↔ zoneOf x = z := by
       · subst h1; fin_cases z <;> simp
       · fin_cases z <;> simp [h0, h1, h3]
 
-theorem alt_eqRep : EqRep zoneK' := ⟨Fin 3, zoneOf, id, fun x z => zoneK'_iff x z⟩
+theorem alt_difunctional : Difunctional zoneK' :=
+  (difunctional_iff_readouts _).2 ⟨Fin 3, zoneOf, id, fun x z => zoneK'_iff x z⟩
 
-theorem alt_difunctional : Difunctional zoneK' := (eqRep_iff_difunctional _).1 alt_eqRep
-
-def ZΓ' : Set ZSit :=
-  {s | (zoneK' s.land s.zone ∧ s.sbit = s.inS s.land) ∧ ZoneEv s ∧ OutEvZ s ∧ InteriorZ s ∧ CrossZ s}
-
-/-- **The inference's family does not see the overlap**: `ZΓ = ZΓ'`. -/
-theorem zΓ_eq_alt : ZΓ = ZΓ' := by
+/-- **The inference's family does not see the overlap**: at the evidence the inference uses, the
+family of the overlapping zones is the family of the difunctional alternative. -/
+theorem zΓ_eq_alt : ZΓ = ZΓ zoneK' := by
   ext s
-  simp only [ZΓ, ZΓ', Set.mem_setOf_eq]
+  simp only [ZΓ, Set.mem_setOf_eq]
   constructor
   · rintro ⟨⟨hk, hc⟩, hz, rest⟩
     refine ⟨⟨?_, hc⟩, hz, rest⟩
@@ -646,18 +646,10 @@ theorem zone_field_via_isurgery : Field ZΓ ZSit.land = {1} := by
       exact ⟨this.1, this.2.2.2.1, this.2.2.2.2⟩
     exact ⟨((1 : Fin 3), true), ⟨zbase, hb, ⟨rfl, rfl⟩, rfl⟩, zbase, ⟨hb, trivial, rfl⟩, rfl⟩
 
-/-- The zone family under evidence "the recorded zone is `e`", with the overlapping zones, and with
-the difunctional alternative. -/
-def ZΓe (e : Fin 3) : Set ZSit := {s | CompatZ s ∧ s.zone = e ∧ OutEvZ s ∧ InteriorZ s ∧ CrossZ s}
-def ZΓe' (e : Fin 3) : Set ZSit :=
-  {s | (zoneK' s.land s.zone ∧ s.sbit = s.inS s.land) ∧ s.zone = e ∧ OutEvZ s ∧ InteriorZ s ∧ CrossZ s}
-
-/-- The difunctional alternative agrees at the evidence the inference uses… -/
-theorem alt_agrees_at_one : ZΓe 1 = ZΓe' 1 := zΓ_eq_alt
-
-/-- …and is wrong at zone `0`, where `p₂` is a possible landing that it excludes. -/
+/-- The difunctional alternative agrees at the evidence the inference uses (`zΓ_eq_alt`) and is
+wrong at zone `0`, where `p₂` is a possible landing that it excludes. -/
 theorem alt_wrong_at_zero :
-    (1 : ℕ) ∈ Field (ZΓe 0) ZSit.land ∧ (1 : ℕ) ∉ Field (ZΓe' 0) ZSit.land := by
+    (1 : ℕ) ∈ Field (ZΓ zoneK 0) ZSit.land ∧ (1 : ℕ) ∉ Field (ZΓ zoneK' 0) ZSit.land := by
   refine ⟨⟨zmk 1 0 true (sOf [1, 3]) stdCls, ⟨⟨Or.inl ⟨rfl, Or.inr rfl⟩, rfl⟩, rfl, rfl,
     interior_std, cross_std _ (by decide) (by decide)⟩, rfl⟩, ?_⟩
   rintro ⟨s, ⟨⟨hk, -⟩, hz, -⟩, hl⟩
@@ -678,7 +670,7 @@ theorem zone_no_uniform_locality {I : Type} :
     have := S.compat (x, z) h; rw [hin, hout] at this; exact this
   have bwd : ∀ x z x₀ z₀, zoneK x z₀ → zoneK x₀ z → S.ι x = S.κ z → zoneK x z := by
     intro x z x₀ z₀ h₁ h₂ he
-    obtain ⟨m'', hm'', e1, e2⟩ := hA (x, z₀) h₁ (x₀, z) h₂ (by rw [hin, hout]; exact he)
+    obtain ⟨m'', hm'', e1, e2⟩ := (amalg_iff S).1 hA (x, z₀) h₁ (x₀, z) h₂ (by rw [hin, hout]; exact he)
     simp only [hin] at e1; simp only [hout] at e2
     have : m'' = (x, z) := Prod.ext e1 e2
     rw [this] at hm''; exact hm''

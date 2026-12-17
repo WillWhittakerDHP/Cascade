@@ -21,7 +21,7 @@ constant sorts.  Four routes, tried in order:
   chain crosses: the forced and excluded tuples, the guard, three evaluations at constructed upper
   tables; its counted work is bounded in the number of implications alone; never declines in its
   class (`relationalImplication_answers`), and answers *no admissible situation* exactly when the
-  guard fails (`relationalImplication_noAdmissible`);
+  guard fails (`relationalImplication_noAdmissible_iff`);
 * `relational/enumerated` — every interval supply: one evaluation per subset of the open tuples
   (`2 ^ n` for `n` open tuples), declining at the open-tuple allowance of the policy
   (`relationalEnumerated_declines_resource`) and answering within it (`relationalEnumerated_answers`).
@@ -245,7 +245,7 @@ def RelationalRoute.info : RelationalRoute → RouteInfo
       agreement := ``Cascade.Answer.relationalImplication_agree
       classTest := "interval supply, every constraint an implication between ground atoms whose constants denote, each answer condition with an orientation no implication chain crosses (Cascade.Language.IntervalSpec.implicationApplies)"
       procedure := "Cascade.Language.IntervalSpec.implicationVerdict: forced and excluded tuples by counted reachability, the guard, three evaluations at constructed upper tables; counted work at most 5k(k+1)+2k for k implications, independent of the number of open tuples"
-      declines := "never in its class (relationalImplication_answers); no admissible situation is an answer (relationalImplication_noAdmissible)" }
+      declines := "never in its class (relationalImplication_answers); no admissible situation is an answer (relationalImplication_noAdmissible_iff)" }
   | .enumerated =>
     { label := "relational/enumerated"
       question := "polar question over interval supply with constraint sentences"

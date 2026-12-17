@@ -2,6 +2,7 @@ import Organization.Supplier
 import Organization.CellGen
 import Organization.Indispensable
 import Cascade.Ask
+import Cascade.Examples.Supplied
 
 /-!
 # Cascade.Examples.SuppliedLanding — where an occurrence lands, over cell organizations that vary
@@ -77,6 +78,7 @@ general theorem.
 
 namespace Cascade.Examples.SuppliedLanding
 open Cascade Cascade.Reference Cascade.Supplied Cascade.Answer
+open Cascade.Examples.Supplied (verdict_of verdictOver_of)
 
 /-! ## The case -/
 
@@ -392,17 +394,6 @@ theorem not_inapplicable (A : Atoms) (P : Premises) :
   rintro ⟨W, -, h⟩
   rw [answerOf_qLand] at h
   split at h <;> cases h
-
-/-! ## Verdicts from possible answers -/
-
-theorem verdict_of {A : Atoms} {I : InputA} {q : Question} (p : Poss)
-    (h : ∀ a, p.has a = true ↔ PossibleAnsA A I q a) : semanticAnswerA A I q = Verdict.ofPoss p :=
-  ofPoss_eq_of_has fun a => by rw [possSemA_has, h a]
-
-theorem verdictOver_of {𝒜 : Set Atoms} {I : InputA} {q : Question} (p : Poss)
-    (h : ∀ a, p.has a = true ↔ PossibleAnsOver 𝒜 I q a) :
-    semanticAnswerOver 𝒜 I q = Verdict.ofPoss p :=
-  ofPoss_eq_of_has fun a => by rw [possSemOver_has, h a]
 
 /-! ## The inference -/
 
@@ -1380,19 +1371,15 @@ def orgsReply : Reply → Option (Out OrgsRoute Verdict)
   | .orgs o => some o
   | _ => none
 
-/-- The reply of the public entry over one organization. -/
-def polarReply : Reply → Option (Out PolarRoute Verdict)
-  | .polar o => some o
-  | _ => none
-
 /- The listed organizations through the public entry (executed). -/
 #guard orgsReply (ask (.orgs (orgsAsk .full))) == some (.answered (.determined .yes) .listed)
 
 /- One organization through the public entry (executed): the base cell organization is answered by
 the relevance closure; its product presentation is refused by validation. -/
-#guard polarReply (ask (.polar ⟨inputOrg .full baseOrg, qLand⟩)) ==
+#guard (match ask (.polar ⟨inputOrg .full baseOrg, qLand⟩) with | .polar o => some o | _ => none) ==
   some (.answered (.determined .yes) .closure)
-#guard polarReply (ask (.polar ⟨inputOrg .full (spec [0, 1] [1, 2]).prodOrg, qLand⟩)) ==
+#guard (match ask (.polar ⟨inputOrg .full (spec [0, 1] [1, 2]).prodOrg, qLand⟩) with
+    | .polar o => some o | _ => none) ==
   some (.refused (.invalid (.malformed "input not well formed (Cascade.Input.checkWF)")))
 
 /- The combination family through the public entry (executed); `432` listed tables. -/

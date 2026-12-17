@@ -48,7 +48,7 @@ def replyStr : Reply → String
   | .polar (.answered v r) => s!"{reprStr v} by {reprStr r}"
   | .polar (.refused rf) => s!"refused {reprStr rf}"
   | .which (.answered st r) =>
-      s!"which[{st.length}] yes-possible={(st.filter (fun e => e.2.poss.has .yes)).length} statuses-hash={hash (reprStr st)} by {reprStr r}"
+      s!"which[{st.length}] yes-possible={(st.filter (fun e => e.2.toPoss.has .yes)).length} statuses-hash={hash (reprStr st)} by {reprStr r}"
   | .which (.refused rf) => s!"refused {reprStr rf}"
   | _ => "other"
 

@@ -40,9 +40,9 @@ pools, so an answer possible at one member may be forced only at another (`invar
 If at some member of the stratum no reading lies within the contract, there is no relative reading
 at all: invariance then holds vacuously, and so does every `Forced a`.  An adequacy standard built
 on invariance must therefore also ask that some reading — in Cascade, the supplied one — be
-relative (`Form.Joint.JInput.SuppliedRelative`).  A verdict shared by every relative reading is
+relative (`(J.crSpace q).Relative J.slotSem` in `Form.JointPotential`).  A verdict shared by every relative reading is
 invariance (`invariant_of_verdicts`), since a polar verdict determines its field
-(`field_eq_of_verdict_eq`).
+(`verdict_eq_iff`).
 
 ## Inclusions and separations
 
@@ -230,18 +230,19 @@ noncomputable def verdict (S : Space X Sig Ans) (M : X → Sig) : Verdict :=
   Verdict.ofPoss ⟨decide (.yes ∈ S.field M), decide (.no ∈ S.field M),
     decide (.inapplicable ∈ S.field M)⟩
 
+/-- **Completion-relative adequacy of a verdict**: every completion-relative reading gives the
+verdict `v`. -/
+def Adequate (S : Space X Sig Ans) (v : Verdict) : Prop := ∀ M, S.Relative M → S.verdict M = v
+
 open Classical in
 /-- The verdict of the possible answers. -/
 noncomputable def possibleVerdict (S : Space X Sig Ans) : Verdict :=
   Verdict.ofPoss ⟨decide (S.Possible .yes), decide (S.Possible .no), decide (S.Possible .inapplicable)⟩
 
-theorem verdict_congr {S : Space X Sig Ans} {M M' : X → Sig} (h : S.field M = S.field M') :
-    S.verdict M = S.verdict M' := by
-  unfold verdict; rw [h]
-
-/-- **A polar verdict determines its field**: `Verdict.ofPoss` forgets nothing. -/
-theorem field_eq_of_verdict_eq {S : Space X Sig Ans} {M M' : X → Sig}
-    (h : S.verdict M = S.verdict M') : S.field M = S.field M' := by
+/-- **A polar verdict determines its field, and conversely**: `Verdict.ofPoss` forgets nothing. -/
+theorem verdict_eq_iff {S : Space X Sig Ans} {M M' : X → Sig} :
+    S.verdict M = S.verdict M' ↔ S.field M = S.field M' := by
+  refine ⟨fun h => ?_, fun h => by unfold verdict; rw [h]⟩
   have hinj : ∀ p q : Poss, Verdict.ofPoss p = Verdict.ofPoss q → p = q := by
     rintro ⟨a, b, c⟩ ⟨d, e, f⟩ h
     cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
@@ -259,7 +260,7 @@ theorem field_eq_of_verdict_eq {S : Space X Sig Ans} {M M' : X → Sig}
 /-- **A verdict shared by every relative reading is invariance.** -/
 theorem invariant_of_verdicts {S : Space X Sig Ans} {v : Verdict}
     (h : ∀ M, S.Relative M → S.verdict M = v) : S.Invariant :=
-  fun M M' hM hM' => field_eq_of_verdict_eq ((h M hM).trans (h M' hM').symm)
+  fun M M' hM hM' => verdict_eq_iff.1 ((h M hM).trans (h M' hM').symm)
 
 /-- **Under invariance every relative reading has the verdict of the possible answers.** -/
 theorem verdict_of_invariant {S : Space X Sig Ans} (hi : S.Invariant) {M : X → Sig}

@@ -667,27 +667,39 @@ theorem typingOK_congr {J' : JInput} (hp : J'.pres = J.pres) (hi : J'.interp = J
     intro e; simp only [suffLf, suffSF, tdefOf, hd]
   simp only [typingOK, ht, hx, hg, hn, hs, hp]
 
-/-- **Joint admissibility** (declarative). -/
-structure JAdm (s : JSit) : Prop where
+/-- **Joint admissibility** (declarative), with the constraints read under the slot reading `σ`: the
+supplied meanings unless a reading is given. -/
+structure JAdm (s : JSit) (σ : String → List Nat → Prop := J.slotSem s) : Prop where
   dom : ∀ d, s.ref d ∈ J.candOf d
   exist : ∀ d x, s.ref d = some x → J.pres.Exists s.G x
   comp : J.pres.Completes s.G
   rep : ∀ r ∈ J.reports, J.reportOK s r
-  cons : ∀ c ∈ J.constraints, J.jholds s c
+  cons : ∀ c ∈ J.constraints, J.jholdsS s σ c
   typ : J.typingOK s
 
 open Classical in
-/-- The answer of a question in one joint situation. -/
-noncomputable def jAns (s : JSit) (q : JQ) : Cascade.Ans :=
-  if J.jholds s q.pre then (if J.jholds s q.body then .yes else .no) else .inapplicable
-
-def JPossible (q : JQ) (a : Cascade.Ans) : Prop := ∃ s, J.JAdm s ∧ J.jAns s q = a
+/-- The answer of a question in one joint situation, with the slot instances read from `σ`: the
+supplied meanings unless a reading is given. -/
+noncomputable def jAns (s : JSit) (q : JQ) (σ : String → List Nat → Prop := J.slotSem s) : Cascade.Ans :=
+  if J.jholdsS s σ q.pre then (if J.jholdsS s σ q.body then .yes else .no) else .inapplicable
 
 open Classical in
-/-- **The joint semantic verdict.** -/
-noncomputable def jVerdict (q : JQ) : Cascade.Verdict :=
-  Cascade.Verdict.ofPoss ⟨decide (J.JPossible q .yes), decide (J.JPossible q .no),
-    decide (J.JPossible q .inapplicable)⟩
+/-- The answer under the supplied meanings, in terms of `jholds`. -/
+theorem jAns_eq (s : JSit) (q : JQ) :
+    J.jAns s q = if J.jholds s q.pre then (if J.jholds s q.body then .yes else .no) else .inapplicable :=
+  rfl
+
+/-- `a` is the answer in some admissible joint situation, the slot instances of the question read from
+the interpretation `M` (the supplied meanings unless one is given). -/
+def JPossible (q : JQ) (a : Cascade.Ans) (M : JSit → String → List Nat → Prop := J.slotSem) : Prop :=
+  ∃ s, J.JAdm s ∧ J.jAns s q (M s) = a
+
+open Classical in
+/-- **The joint semantic verdict**, the slot instances of the question read from the interpretation
+`M`: the supplied meanings unless one is given. -/
+noncomputable def jVerdict (q : JQ) (M : JSit → String → List Nat → Prop := J.slotSem) : Cascade.Verdict :=
+  Cascade.Verdict.ofPoss ⟨decide (J.JPossible q .yes M), decide (J.JPossible q .no M),
+    decide (J.JPossible q .inapplicable M)⟩
 
 /-! ## Translation for one reference assignment -/
 
@@ -967,10 +979,10 @@ theorem rhoOf_dom {l : List (Option Nat)} (hl : l ∈ J.refChoices) : ∀ d, rho
   · have := (List.forall₂_iff_get.1 hl).2 d (by omega) (by simp; omega)
     simp only [List.get_eq_getElem, List.getElem_map, List.getElem_range] at this
     simp only [rhoOf]
-    rw [Pres.getD_in (by omega)]; exact this
+    rw [List.getD_eq_getElem _ _ (by omega)]; exact this
   · rw [J.candOf_out (by omega)]
     simp only [rhoOf, List.mem_singleton]
-    exact Pres.getD_out (by omega)
+    exact List.getD_eq_default _ _ (by omega)
 
 theorem rho_mem {ρ : Nat → Option Nat} (hρ : ∀ d, ρ d ∈ J.candOf d) :
     (List.range J.nDesc).map ρ ∈ J.refChoices ∧ rhoOf ((List.range J.nDesc).map ρ) = ρ := by
@@ -979,11 +991,11 @@ theorem rho_mem {ρ : Nat → Option Nat} (hρ : ∀ d, ρ d ∈ J.candOf d) :
     exact List.forall₂_map_right_iff.2 (List.forall₂_map_left_iff.2
       (List.forall₂_same.2 (fun d _ => hρ d)))
   · by_cases hd : d < J.nDesc
-    · simp only [rhoOf]; rw [Pres.getD_in (by simpa using hd)]; simp
+    · simp only [rhoOf]; rw [List.getD_eq_getElem _ _ (by simpa using hd)]; simp
     · have := hρ d
       rw [J.candOf_out (by omega), List.mem_singleton] at this
       simp only [rhoOf, this]
-      exact Pres.getD_out (by simp; omega)
+      exact List.getD_eq_default _ _ (by simp; omega)
 
 /-! ## The procedure -/
 
@@ -1040,7 +1052,7 @@ theorem jPossible_iff (hs : J.pres.struct = true) (q : JQ) (a : Cascade.Ans) :
     obtain ⟨hl, hρ⟩ := J.rho_mem hdom
     refine ⟨_, hl, ?_⟩
     simp only [possRho, hρ]
-    unfold jAns at ha
+    rw [J.jAns_eq] at ha
     have hp := J.trF_supplied ρ G v q.pre
     have hb := J.trF_supplied ρ G v q.body
     cases a with
@@ -1070,18 +1082,18 @@ theorem jPossible_iff (hs : J.pres.struct = true) (q : JQ) (a : Cascade.Ans) :
     | yes =>
       obtain ⟨G, v, hG, hC, hp, hb⟩ := (J.pres.sat_iff hs _).1 h
       refine ⟨⟨rhoOf l, G, v⟩, (J.JAdm_iff _ G v).2 ⟨hdom, hG, hC⟩, ?_⟩
-      unfold jAns
+      rw [J.jAns_eq]
       rw [ite_eq_left ((J.trF_supplied _ G v q.pre).2 hp), ite_eq_left ((J.trF_supplied _ G v q.body).2 hb)]
     | no =>
       obtain ⟨G, v, hG, hC, hp, hb⟩ := (J.pres.sat_iff hs _).1 h
       refine ⟨⟨rhoOf l, G, v⟩, (J.JAdm_iff _ G v).2 ⟨hdom, hG, hC⟩, ?_⟩
-      unfold jAns
+      rw [J.jAns_eq]
       rw [ite_eq_left ((J.trF_supplied _ G v q.pre).2 hp),
         ite_eq_right (fun h' => hb ((J.trF_supplied _ G v q.body).1 h'))]
     | inapplicable =>
       obtain ⟨G, v, hG, hC, hp⟩ := (J.pres.sat_iff hs _).1 h
       refine ⟨⟨rhoOf l, G, v⟩, (J.JAdm_iff _ G v).2 ⟨hdom, hG, hC⟩, ?_⟩
-      unfold jAns
+      rw [J.jAns_eq]
       rw [ite_eq_right (fun h' => hp ((J.trF_supplied _ G v q.pre).1 h'))]
 
 /-! ## Needs: what must be supplied before the question is answered -/

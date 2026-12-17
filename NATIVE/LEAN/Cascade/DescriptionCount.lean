@@ -323,7 +323,7 @@ theorem mem_canon {n : Nat} {mem : Nat → Bool} {k : Nat} : k ∈ canon n mem �
 
 /-- The interval procedure: the global guard, then the canonical list of `[countLo, countHi]`. -/
 def intervalCounts (a : CountQuestion) : RouteOut CountAnswer :=
-  if globalGuardFast a.I then
+  if globalGuard a.I then
     let lo := countLo a.I a.φ
     let hi := countHi a.I a.φ
     .answer (.possible (canon a.I.nDesc (fun k => decide (lo ≤ k ∧ k ≤ hi))))
@@ -334,7 +334,6 @@ theorem intervalCounts_exact (a : CountQuestion) (v : CountAnswer)
     (h : intervalCounts a = .answer v) : Exact a v := by
   obtain ⟨hf, hc, hu⟩ := hp
   unfold intervalCounts at h
-  rw [globalGuardFast_eq] at h
   cases hg : globalGuard a.I with
   | false =>
     simp only [hg, Bool.false_eq_true, ↓reduceIte, RouteOut.answer.injEq] at h

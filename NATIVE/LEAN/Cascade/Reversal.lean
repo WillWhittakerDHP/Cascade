@@ -41,7 +41,7 @@ theorem fwdSet_eq_backSet_rev (n : Nat) (es : List GEdge) (S : List (Fin n)) (k 
 
 /-- Reachability is not an inverse: two edge lists with the same forward set. -/
 theorem fwdSet_not_injective :
-    fwdSet 2 [] [0] 1 = fwdSet 2 [Combined.ge 1 0] [0] 1 ∧ ([] : List GEdge) ≠ [Combined.ge 1 0] := by
+    fwdSet 2 [] [0] 1 = fwdSet 2 [GEdge.ungated 1 0] [0] 1 ∧ ([] : List GEdge) ≠ [GEdge.ungated 1 0] := by
   decide
 
 /-- **The route cone `C` commutes with reversal** (as lists): reversing every edge and
@@ -65,19 +65,18 @@ theorem gwalk_snoc {W : World} {n : Nat} {es : List GEdge} {e : GEdge} (he : e �
   | nil a => intro hs; exact GWalk.cons e he hs hd hg (GWalk.nil z)
   | cons e' he' hs' hd' hg' _ ih => intro hs; exact GWalk.cons e' he' hs' hd' hg' (ih hs)
 
-theorem gwalk_rev {W : World} {n : Nat} {es : List GEdge} :
-    ∀ {k : Nat} {a b : Fin n}, GWalk W n es k a b → GWalk W n (es.map GEdge.rev) k b a := by
-  intro k a b h
-  induction h with
-  | nil a => exact GWalk.nil a
-  | cons e he hs hd hg _ ih =>
-    exact gwalk_snoc (e := e.rev) (List.mem_map.mpr ⟨e, he, rfl⟩) hs hg ih hd
-
 theorem gwalk_rev_iff {W : World} {n : Nat} {es : List GEdge} {k : Nat} {a b : Fin n} :
     GWalk W n (es.map GEdge.rev) k b a ↔ GWalk W n es k a b := by
+  have rev : ∀ {es : List GEdge} {k : Nat} {a b : Fin n},
+      GWalk W n es k a b → GWalk W n (es.map GEdge.rev) k b a := by
+    intro es k a b h
+    induction h with
+    | nil a => exact GWalk.nil a
+    | cons e he hs hd hg _ ih =>
+      exact gwalk_snoc (e := e.rev) (List.mem_map.mpr ⟨e, he, rfl⟩) hs hg ih hd
   constructor
-  · intro h; have := gwalk_rev h; rwa [Combined.map_rev_rev] at this
-  · exact gwalk_rev
+  · intro h; have := rev h; rwa [Combined.map_rev_rev] at this
+  · exact rev
 
 /-- **Relational converse of the bounded gated route question**, in every interpretation. -/
 theorem linkQ_rev (W : World) (n ℓ : Nat) (S T : List (Fin n)) (es : List GEdge) :
@@ -90,9 +89,9 @@ theorem linkQ_rev (W : World) (n ℓ : Nat) (S T : List (Fin n)) (es : List GEdg
 /-- **The converse is a different question.**  Swapping the endpoints without
 reversing the edges changes the answer (one ungated edge `0 → 1`, bound 1, every world). -/
 theorem linkQ_not_symmetric (W : World) :
-    LinkQ W 2 1 [0] [1] [Combined.ge 0 1] ∧ ¬ LinkQ W 2 1 [1] [0] [Combined.ge 0 1] := by
+    LinkQ W 2 1 [0] [1] [GEdge.ungated 0 1] ∧ ¬ LinkQ W 2 1 [1] [0] [GEdge.ungated 0 1] := by
   refine ⟨⟨0, by simp, 1, by simp, 1, le_refl _, le_refl _,
-    GWalk.cons (Combined.ge 0 1) (by simp) rfl rfl trivial (GWalk.nil _)⟩, ?_⟩
+    GWalk.cons (GEdge.ungated 0 1) (by simp) rfl rfl trivial (GWalk.nil _)⟩, ?_⟩
   rintro ⟨a, ha, z, hz, k, hk1, hk2, hw⟩
   simp only [List.mem_singleton] at ha hz
   subst ha hz
@@ -100,7 +99,7 @@ theorem linkQ_not_symmetric (W : World) :
   | cons e he hs _ _ _ =>
     simp only [List.mem_singleton] at he
     subst he
-    simp [Combined.ge] at hs
+    simp [GEdge.ungated] at hs
 
 /-! ### The counted closures: the backward closure is the forward closure on reversed edges,
 with the same counted work -/

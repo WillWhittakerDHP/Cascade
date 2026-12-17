@@ -399,7 +399,7 @@ theorem jointLeaf_none {cs : List Req} {q : Req} {A : Pres} (hy : (jointLeaf cs 
       exfalso
       simp only [Bool.or_eq_true, Bool.not_eq_true'] at h5
       rcases h5 with h5 | h5
-      · exact hq (A.bot_ans h2.1 h2.2 hG ((A.ans_bot_iff _ _ _).2 h5))
+      · exact hq (A.bot_ans h2.1 hG ((A.ans_bot_iff _ _ _).2 h5))
       · rw [List.all_eq_false] at h5
         obtain ⟨c, hcm, hct⟩ := h5
         exact absurd ((A.ans_top_iff _ _ _).1 (A.ans_top hG (hc c hcm))) (by simpa [topHolds] using hct)
@@ -420,7 +420,7 @@ theorem jointLeaf_y_certain {cs : List Req} {q : Req} {A : Pres} (h : (jointLeaf
   · rename_i h3
     simp only [Bool.and_eq_true, List.all_eq_true] at h3
     left; intro G hG c hc
-    exact A.bot_ans h2.1 h2.2 hG ((A.ans_bot_iff _ _ _).2 (h3.1 c hc))
+    exact A.bot_ans h2.1 hG ((A.ans_bot_iff _ _ _).2 (h3.1 c hc))
   · split at h
     · rename_i _ h4
       simp only [Bool.and_eq_true, Bool.not_eq_true'] at h4

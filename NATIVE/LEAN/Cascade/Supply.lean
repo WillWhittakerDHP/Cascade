@@ -21,7 +21,7 @@ their characterizations quantify over every question (§8).
    `shadow_not_exposure`.
 3. **Withdrawal needs provenance.**  `no_withdraw_on_families`; premise records `famOf`,
    `famOf_perm`, `withdraw_field_sup`.
-4. **Candidates are not filters.**  `introduce_field`, `introduce_reopens`, `introduce_from_empty`.
+4. **Candidates are not filters.**  `Field.union` (the field after introducing candidates is the union of the fields), `introduce_reopens`, `introduce_from_empty`.
 5. **Record versus admission.**  `Frame`, `record_fam`, `admit_field_sub`,
    `same_record_two_readings`, `disputed_recorded`, `disputed_admitted`; a report read both ways
    (`Frame.accepted`, `Frame.rejected`, `record_field_cases`); a report matters when either reading changes
@@ -181,9 +181,6 @@ theorem withdraw_field_sup [DecidableEq (M → Prop)] (base : Set M) (ps : List 
     (fun _ hm => ⟨hm.1, fun r hr => hm.2 r ((List.erase_sublist).subset hr)⟩) q
 
 /-! ## 4. Candidates are not filters -/
-
-theorem introduce_field (Γ N : Set M) (q : M → A) : Field (Γ ∪ N) q = Field Γ q ∪ Field N q :=
-  Field.union Γ N q
 
 theorem restrict_empty (e : M → Prop) : restrict (∅ : Set M) e = ∅ := by
   ext m; simp [restrict]

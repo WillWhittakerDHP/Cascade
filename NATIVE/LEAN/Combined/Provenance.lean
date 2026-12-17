@@ -11,7 +11,7 @@ Two retained objects must be distinguished:
 
 Proved here:
 
-* `raw_view_any_context` — from the raw view, **any** context `K'` gives the same result as
+* `tcone_settle_absorb` (of `Combined.Semantics`) — from the raw view, **any** context `K'` gives the same result as
   recomputing from the source: `T(settle K' (T E)) = T(settle K' E)`.
 * `specialised_view_refine` — a **sufficient incremental condition** for the specialised view:
   if `K'` refines `K` (every literal value `K` settles, `K'` settles the same way), then
@@ -21,7 +21,7 @@ Proved here:
   `g` false is empty, recomputation from the source under `g` true keeps two edges, and *no*
   per-edge map of the specialised view can recover them.
 * `retraction_needs_erased_gate` — **retraction** (`g` true → no premise) is not safe either, even though no
-  edge is deleted: in the world `W0`, where `g` fails, the view specialised to `g` true (its gate
+  edge is deleted: in the world `Cascade.World.empty`, where `g` fails, the view specialised to `g` true (its gate
   erased) has a bounded route and the source has none.
 * `refines_fail_*` — both failing changes violate the refinement premise (it is not vacuous).
 
@@ -34,10 +34,6 @@ namespace Combined
 open Cascade Prep Reduce Ops
 
 /-! ## Raw view -/
-
-theorem raw_view_any_context {n : Nat} (K' : List Lit) (es : List GEdge) (S T : List (Fin n)) (ℓ : Nat) :
-    tcone n (ctxEdges K' (tcone n es S T ℓ)) S T ℓ = tcone n (ctxEdges K' es) S T ℓ :=
-  tcone_settle_absorb K' es S T ℓ
 
 /-! ## Refinement of settlement premises -/
 
@@ -112,7 +108,7 @@ def kTrue : List Lit := [⟨0, 0, true, true⟩]
 /-- **Revision deletes what is needed later.** -/
 theorem revision_deletes_needed_edge :
     tcone 3 (ctxEdges kFalse settleChain) [0] [2] 2 = [] ∧
-    tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [ge 0 1, ge 1 2] ∧
+    tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [GEdge.ungated 0 1, GEdge.ungated 1 2] ∧
     ∀ d : GEdge → Option GEdge,
       tcone 3 ((tcone 3 (ctxEdges kFalse settleChain) [0] [2] 2).filterMap d) [0] [2] 2 = [] := by
   refine ⟨by decide, by decide, fun d => ?_⟩
@@ -128,10 +124,7 @@ theorem linkQ_tcone_iff {W : World} {n ℓ : Nat} {S T : List (Fin n)} {es : Lis
   · rintro ⟨a, ha, z, hz, k, h1, h2, hw⟩
     exact ⟨a, ha, z, hz, k, h1, h2, (gwalk_tcone_iff ha hz h2).mpr hw⟩
 
-/-- The world where nothing is referred to: every attribute gate fails. -/
-def W0 : World := ⟨fun _ => none, fun _ => false, fun _ _ => false⟩
-
-theorem not_linkQ_settleChain : ¬ LinkQ W0 3 2 [0] [2] settleChain := by
+theorem not_linkQ_settleChain : ¬ LinkQ World.empty 3 2 [0] [2] settleChain := by
   rintro ⟨a, ha, z, hz, k, hk1, hk2, hw⟩
   simp only [List.mem_singleton] at ha hz
   subst ha; subst hz
@@ -139,21 +132,21 @@ theorem not_linkQ_settleChain : ¬ LinkQ W0 3 2 [0] [2] settleChain := by
   | cons e he hs hd hg _ =>
     simp only [settleChain, List.mem_cons, List.not_mem_nil, or_false] at he
     rcases he with rfl | rfl
-    · simp [gG', Gate.Holds, W0] at hg
-    · simp [ge] at hs
+    · simp [gG, Gate.Holds, World.empty] at hg
+    · simp [GEdge.ungated] at hs
 
 /-- **Retraction needs the erased gate.** -/
 theorem retraction_needs_erased_gate :
-    tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [ge 0 1, ge 1 2] ∧
+    tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [GEdge.ungated 0 1, GEdge.ungated 1 2] ∧
     ctxEdges [] settleChain = settleChain ∧
-    LinkQ W0 3 2 [0] [2] (tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2) ∧
-    ¬ LinkQ W0 3 2 [0] [2] (tcone 3 (ctxEdges [] settleChain) [0] [2] 2) := by
+    LinkQ World.empty 3 2 [0] [2] (tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2) ∧
+    ¬ LinkQ World.empty 3 2 [0] [2] (tcone 3 (ctxEdges [] settleChain) [0] [2] 2) := by
   refine ⟨by decide, by decide, ?_, ?_⟩
   · rw [show tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2 =
-      [ge 0 1, ge 1 2] by decide]
+      [GEdge.ungated 0 1, GEdge.ungated 1 2] by decide]
     exact ⟨0, by simp, 2, by simp, 2, by omega, le_refl _,
-      GWalk.cons (m := 1) (ge 0 1) (by simp [ge]) rfl rfl trivial
-        (GWalk.cons (ge 1 2) (by simp [ge]) rfl rfl trivial (GWalk.nil _))⟩
+      GWalk.cons (m := 1) (GEdge.ungated 0 1) (by simp [GEdge.ungated]) rfl rfl trivial
+        (GWalk.cons (GEdge.ungated 1 2) (by simp [GEdge.ungated]) rfl rfl trivial (GWalk.nil _))⟩
   · rw [show ctxEdges [] settleChain = settleChain by decide]
     intro h
     exact not_linkQ_settleChain (linkQ_tcone_iff.mp h)

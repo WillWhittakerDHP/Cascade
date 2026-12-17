@@ -97,7 +97,7 @@ theorem exists_true_sound {φ : JF} (h : J.exists_ φ = some true) : ∃ s, J.JA
       | underdetermined p => intro h; exact Or.inl ⟨p, rfl, h⟩
     obtain ⟨s, hs, ha⟩ := hp
     refine ⟨s, hs, ?_⟩
-    unfold jAns at ha
+    rw [J.jAns_eq] at ha
     split at ha
     · assumption
     · cases ha
@@ -112,7 +112,7 @@ theorem exists_false_sound {φ : JF} (h : J.exists_ φ = some false) : ¬ ∃ s,
     simp only [Option.some.injEq] at h
     rintro ⟨s, hs, hφ⟩
     have hp : J.JPossible ⟨φ, .tt⟩ .yes := ⟨s, hs, by
-      simp only [jAns]; rw [ite_eq_left hφ, ite_eq_left (by simp [jholds, jholdsS])]⟩
+      rw [J.jAns_eq]; rw [ite_eq_left hφ, ite_eq_left (by simp [jholds, jholdsS])]⟩
     rw [← J.jVerdict_yes_iff] at hp
     rcases hp with ⟨p, hp, hy⟩ | hp <;> rw [hp] at h <;> simp_all
   · cases h

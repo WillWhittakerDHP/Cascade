@@ -63,21 +63,27 @@ theorem allPresent_mono {P Q E : List (Fin n)} (h : ∀ u ∈ P, u ∈ Q) (hp : 
     AllPresent Q E := fun x hx => h x (hp x hx)
 
 open Classical in
-/-- **The route question with its presupposition**, in one completion `c` and one world `W`. -/
-noncomputable def answerAt (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World) :
-    Ans :=
-  if AllPresent c.1 (S ++ T) then (if Ops.LinkQ W n ℓ S T c.2 then .yes else .no) else .inapplicable
+/-- **The route question with its presupposition**, in one completion `c` and one world `W`.
+The presupposition `pre` is read on the slots present.  By default it asks that every named
+endpoint be present; `Cascade.Standin.CandidatesPresent · S T` (some source candidate and some
+target candidate present) gives the candidate-set question of `Cascade.Standin.Candidates`. -/
+noncomputable def answerAt (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World)
+    (pre : List (Fin n) → Prop := fun P => AllPresent P (S ++ T)) : Ans :=
+  if pre c.1 then (if Ops.LinkQ W n ℓ S T c.2 then .yes else .no) else .inapplicable
 
-theorem answerAt_yes {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World} :
-    answerAt S T ℓ c W = .yes ↔ AllPresent c.1 (S ++ T) ∧ Ops.LinkQ W n ℓ S T c.2 := by
+theorem answerAt_yes {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World}
+    {pre : List (Fin n) → Prop} :
+    answerAt S T ℓ c W pre = .yes ↔ pre c.1 ∧ Ops.LinkQ W n ℓ S T c.2 := by
   unfold answerAt; split <;> (try split) <;> simp_all
 
-theorem answerAt_no {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World} :
-    answerAt S T ℓ c W = .no ↔ AllPresent c.1 (S ++ T) ∧ ¬ Ops.LinkQ W n ℓ S T c.2 := by
+theorem answerAt_no {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World}
+    {pre : List (Fin n) → Prop} :
+    answerAt S T ℓ c W pre = .no ↔ pre c.1 ∧ ¬ Ops.LinkQ W n ℓ S T c.2 := by
   unfold answerAt; split <;> (try split) <;> simp_all
 
-theorem answerAt_inap {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World} :
-    answerAt S T ℓ c W = .inapplicable ↔ ¬ AllPresent c.1 (S ++ T) := by
+theorem answerAt_inap {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World}
+    {pre : List (Fin n) → Prop} :
+    answerAt S T ℓ c W pre = .inapplicable ↔ ¬ pre c.1 := by
   unfold answerAt; split <;> (try split) <;> simp_all
 
 /-! ## The three named completions -/
@@ -184,9 +190,11 @@ theorem presenceInap_iff (p : Standin n) (Wok : World → Prop) (S T : List (Fin
     exact ⟨((p.minSlots, p.known), W), ⟨bot_mem p hok, hW⟩, answerAt_inap.mpr hp⟩
 
 /-- A member's answer is one of three. -/
-theorem answerAt_cases (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World) :
-    answerAt S T ℓ c W = .yes ∨ answerAt S T ℓ c W = .no ∨ answerAt S T ℓ c W = .inapplicable := by
-  cases answerAt S T ℓ c W <;> simp
+theorem answerAt_cases (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World)
+    (pre : List (Fin n) → Prop := fun P => AllPresent P (S ++ T)) :
+    answerAt S T ℓ c W pre = .yes ∨ answerAt S T ℓ c W pre = .no ∨
+      answerAt S T ℓ c W pre = .inapplicable := by
+  cases answerAt S T ℓ c W pre <;> simp
 
 /-! ## Conservativity on the supported class -/
 
@@ -495,13 +503,13 @@ def worldPart (w : Option Worlds) (k : Nat) (p : Standin n) (S T : List (Fin n))
     if p.ungated then
       match Inquiry.closureRun wd.I ⟨wd.cond k, .tt⟩ (some b) with
       | .verdict v =>
-        let ne := v.poss.yes
+        let ne := v.toPoss.yes
         .ok (ne && routeB n p.hiN S T ℓ, ne && !routeB n p.known S T ℓ, ne)
       | _ => .error "world search (does a world of the alternative exist?)"
     else
       match Inquiry.closureRun wd.I (worldQ n ℓ S T (wd.cond k) p.hiN) (some b),
           Inquiry.closureRun wd.I (worldQ n ℓ S T (wd.cond k) p.known) (some b) with
-      | .verdict vh, .verdict vk => .ok (vh.poss.yes, vk.poss.no, vh.poss.yes || vh.poss.no)
+      | .verdict vh, .verdict vk => .ok (vh.toPoss.yes, vk.toPoss.no, vh.toPoss.yes || vh.toPoss.no)
       | _, _ => .error "world search (gated route on the top or the known edges)"
 
 theorem linkQ_iff_ulinkQ_of_ungated {W : World} {p : Standin n} (hu : p.ungated = true)
@@ -533,7 +541,7 @@ theorem worldPart_spec {w : Option Worlds} {k : Nat} {p : Standin n} {S T : List
       (ne = true ↔ ∃ W, worldOK w k W) := by
   have hhi : ∀ e ∈ p.hiN, e ∈ p.hiN := fun e he => he
   have hkn : ∀ e ∈ p.known, e ∈ p.hiN := known_sub_hiN p hp
-  let W0 : World := ⟨fun _ => none, fun _ => false, fun _ _ => false⟩
+  let W0 : World := World.empty
   cases w with
   | none =>
     simp only [worldPart] at h
@@ -558,7 +566,7 @@ theorem worldPart_spec {w : Option Worlds} {k : Nat} {p : Standin n} {S T : List
       split at h
       · rename_i v hv
         have hsem := Inquiry.closureRun_sound wd.I _ _ hac hv
-        have hne : v.poss.yes = true ↔ ∃ W, WorldsOf wd.I (wd.cond k) W := by
+        have hne : v.toPoss.yes = true ↔ ∃ W, WorldsOf wd.I (wd.cond k) W := by
           have := Inquiry.semanticAnswer_poss_has wd.I ⟨wd.cond k, .tt⟩ .yes
           rw [← hsem] at this
           exact this.trans (possYes_tt_iff wd.I _)

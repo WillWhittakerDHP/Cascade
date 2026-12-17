@@ -13,7 +13,7 @@ situation of `Γ` (`PreSurgery`).
 ## Contents
 
 * **Single interface values are exactly the difunctional compatibilities**
-  (`eqRep_iff_difunctional`; prior art Riguet 1948).  **Shared witnesses represent every
+  (`difunctional_iff_readouts`; prior art Riguet 1948).  **Shared witnesses represent every
   compatibility** (`setRep_always`).
 * **Interface-indexed rectangularity** (`irect_iff`) and its one-point case, the product theorem
   (`rect_iff_product`).
@@ -61,14 +61,14 @@ variable {X Y : Type}
 
 /-! ## Single interface value versus difunctional relations -/
 
-/-- `K` is equality of two single-valued interface readouts. -/
-def EqRep (K : X → Y → Prop) : Prop := ∃ (I : Type) (ι : X → I) (κ : Y → I), ∀ x y, K x y ↔ ι x = κ y
-
 /-- Riguet's difunctionality. -/
 def Difunctional (K : X → Y → Prop) : Prop := ∀ x x' y y', K x y → K x' y → K x' y' → K x y'
 
-/-- **Equality of single interface values represents exactly the difunctional relations.** -/
-theorem eqRep_iff_difunctional (K : X → Y → Prop) : EqRep K ↔ Difunctional K := by
+/-- **Equality of single interface values represents exactly the difunctional relations**: `K` is
+difunctional iff it is equality of two single-valued interface readouts. -/
+theorem difunctional_iff_readouts (K : X → Y → Prop) :
+    Difunctional K ↔ ∃ (I : Type) (ι : X → I) (κ : Y → I), ∀ x y, K x y ↔ ι x = κ y := by
+  refine Iff.symm ?_
   constructor
   · rintro ⟨I, ι, κ, h⟩ x x' y y' h1 h2 h3
     rw [h] at h1 h2 h3 ⊢
@@ -106,12 +106,13 @@ theorem setRep_always (K : X → Y → Prop) :
   · intro h; exact ⟨(x, y), ⟨rfl, h⟩, rfl⟩
   · rintro ⟨⟨x', y'⟩, ⟨rfl, h⟩, rfl⟩; exact h
 
-/-- The empty and the complete relation are single-interface compatibilities. -/
-theorem eqRep_empty : EqRep (fun (_ : X) (_ : Y) => False) :=
-  (eqRep_iff_difunctional _).2 (fun _ _ _ _ h _ _ => h.elim)
+/-- The empty and the complete relation are difunctional: single-interface compatibilities
+(`difunctional_iff_readouts`). -/
+theorem difunctional_empty : Difunctional (fun (_ : X) (_ : Y) => False) :=
+  fun _ _ _ _ h _ _ => h.elim
 
-theorem eqRep_full : EqRep (fun (_ : X) (_ : Y) => True) :=
-  (eqRep_iff_difunctional _).2 (fun _ _ _ _ _ _ _ => trivial)
+theorem difunctional_full : Difunctional (fun (_ : X) (_ : Y) => True) :=
+  fun _ _ _ _ _ _ _ => trivial
 
 /-! ## Compatible joins and interface-indexed rectangularity -/
 
@@ -160,20 +161,53 @@ structure PreSurgery (Γ : Set M) (X Y I : Type) where
   κ : Y → I
   compat : ∀ m ∈ Γ, ι (ins m) = κ (out m)
 
-/-- The field equation for the identity question and given evidences. -/
-def FieldEq {Γ : Set M} (S : PreSurgery Γ X Y I) (i : X → Prop) (o : Y → Prop) : Prop :=
-  Field (restrict Γ (fun m => i (S.ins m) ∧ o (S.out m))) S.ins =
+/-- The field equation for the question `q` of inside parts and given evidences: the field of
+`q ∘ ins` under inside evidence `i` and outside evidence `o` is the union, over the interface
+values the outside evidence allows, of its fields at each value. -/
+def FieldEqQ {Γ : Set M} (S : PreSurgery Γ X Y I) (q : X → A) (i : X → Prop) (o : Y → Prop) : Prop :=
+  Field (restrict Γ (fun m => i (S.ins m) ∧ o (S.out m))) (q ∘ S.ins) =
     ⋃ v ∈ {v | ∃ m ∈ Γ, o (S.out m) ∧ S.κ (S.out m) = v},
-      Field (restrict Γ (fun m => i (S.ins m) ∧ S.ι (S.ins m) = v)) S.ins
+      Field (restrict Γ (fun m => i (S.ins m) ∧ S.ι (S.ins m) = v)) (q ∘ S.ins)
 
-/-- Amalgamation along matching interface values. -/
-def Amalg {Γ : Set M} (S : PreSurgery Γ X Y I) : Prop :=
-  ∀ m ∈ Γ, ∀ m' ∈ Γ, S.ι (S.ins m) = S.κ (S.out m') →
-    ∃ m'' ∈ Γ, S.ins m'' = S.ins m ∧ S.out m'' = S.out m'
+/-- The field equation for the identity question and given evidences: `FieldEqQ` at `id`. -/
+def FieldEq {Γ : Set M} (S : PreSurgery Γ X Y I) (i : X → Prop) (o : Y → Prop) : Prop :=
+  FieldEqQ S id i o
+
+theorem fieldEq_iff {Γ : Set M} (S : PreSurgery Γ X Y I) (i : X → Prop) (o : Y → Prop) :
+    FieldEq S i o ↔
+      Field (restrict Γ (fun m => i (S.ins m) ∧ o (S.out m))) S.ins =
+        ⋃ v ∈ {v | ∃ m ∈ Γ, o (S.out m) ∧ S.κ (S.out m) = v},
+          Field (restrict Γ (fun m => i (S.ins m) ∧ S.ι (S.ins m) = v)) S.ins := Iff.rfl
+
+/-- **Local amalgamation** for a question `q` of inside parts and a class `𝓘` of inside
+evidences: an inside part satisfying an evidence of the class and an outside part that meet at a
+common interface value occur together in a situation with that outside part, whose inside part
+satisfies the same evidence and gives `q` the same value. -/
+def LocalAmalg {Γ : Set M} (S : PreSurgery Γ X Y I) (q : X → A) (𝓘 : Set (X → Prop)) : Prop :=
+  ∀ m ∈ Γ, ∀ m' ∈ Γ, S.ι (S.ins m) = S.κ (S.out m') → ∀ i ∈ 𝓘, i (S.ins m) →
+    ∃ m'' ∈ Γ, S.out m'' = S.out m' ∧ i (S.ins m'') ∧ q (S.ins m'') = q (S.ins m)
+
+/-- Amalgamation along matching interface values: local amalgamation for the identity question
+with no inside evidence (`amalg_iff` unfolds it). -/
+def Amalg {Γ : Set M} (S : PreSurgery Γ X Y I) : Prop := LocalAmalg S id {fun _ => True}
+
+/-- Amalgamation, unfolded: an inside part and an outside part with matching interface values
+occur together in one situation. -/
+theorem amalg_iff {Γ : Set M} (S : PreSurgery Γ X Y I) :
+    Amalg S ↔ ∀ m ∈ Γ, ∀ m' ∈ Γ, S.ι (S.ins m) = S.κ (S.out m') →
+      ∃ m'' ∈ Γ, S.ins m'' = S.ins m ∧ S.out m'' = S.out m' := by
+  constructor
+  · intro h m hm m' hm' he
+    obtain ⟨m'', hm'', ho, -, e⟩ := h m hm m' hm' he _ rfl trivial
+    exact ⟨m'', hm'', e, ho⟩
+  · rintro h m hm m' hm' he i rfl -
+    obtain ⟨m'', hm'', e1, e2⟩ := h m hm m' hm' he
+    exact ⟨m'', hm'', e2, trivial, e1⟩
 
 /-- **Interface-indexed field locality, for all evidences, is equivalent to amalgamation.** -/
 theorem fieldEq_iff_amalg {Γ : Set M} (S : PreSurgery Γ X Y I) :
     (∀ i o, FieldEq S i o) ↔ Amalg S := by
+  rw [amalg_iff]
   constructor
   · intro h m hm m' hm' he
     have key := h (fun x => x = S.ins m) (fun y => y = S.out m')
@@ -181,11 +215,12 @@ theorem fieldEq_iff_amalg {Γ : Set M} (S : PreSurgery Γ X Y I) :
         Field (restrict Γ (fun m₀ => S.ins m₀ = S.ins m ∧ S.ι (S.ins m₀) = v)) S.ins := by
       simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
       exact ⟨S.κ (S.out m'), ⟨m', hm', rfl, rfl⟩, m, ⟨hm, rfl, he⟩, rfl⟩
-    rw [FieldEq] at key
+    rw [fieldEq_iff] at key
     rw [← key] at hin
     obtain ⟨m'', ⟨hm'', h1, h2⟩, -⟩ := hin
     exact ⟨m'', hm'', h1, h2⟩
   · intro hA i o
+    rw [fieldEq_iff]
     ext a
     simp only [Field, Set.mem_image, Set.mem_iUnion, restrict, Set.mem_setOf_eq, exists_prop]
     constructor
@@ -210,6 +245,7 @@ interface value meet in a common situation.  This places interface locality and 
 exactness under one relational law (`Cascade.Relational.MiddleExchange`). -/
 theorem amalg_iff_exchange {Γ : Set M} (S : PreSurgery Γ X Y I) :
     Amalg S ↔ Cascade.Relational.MiddleExchange (insRel S) (val S) (outRel S) := by
+  rw [amalg_iff]
   constructor
   · rintro hA x y ⟨v, ⟨m, ⟨hm, rfl⟩, rfl⟩, ⟨m', hv, ⟨hm', rfl⟩⟩⟩
     have he : S.ι (S.ins m) = S.κ (S.out m') := by
@@ -240,8 +276,8 @@ def ISurgery.pre {Γ : Set M} (S : ISurgery Γ X Y I) : PreSurgery Γ X Y I :=
   ⟨S.ins, S.out, S.ι, S.κ, S.compat⟩
 
 theorem ISurgery.amalg' {Γ : Set M} (S : ISurgery Γ X Y I) : Amalg S.pre :=
-  fun m hm m' hm' he => ⟨S.glue (S.ins m) (S.out m'), S.amalg m hm m' hm' he, S.ins_glue _ _,
-    S.out_glue _ _⟩
+  (amalg_iff _).2 fun m hm m' hm' he =>
+    ⟨S.glue (S.ins m) (S.out m'), S.amalg m hm m' hm' he, S.ins_glue _ _, S.out_glue _ _⟩
 
 /-- **The inside field under outside evidence, by interface values, for any question.** -/
 theorem isurgery_field {Γ : Set M} (S : ISurgery Γ X Y I) (q : X → A) (i : X → Prop)
@@ -271,20 +307,19 @@ theorem field_of_amalg {Γ : Set M} (S : PreSurgery Γ X Y I) (hA : Amalg S) (q 
   · rintro ⟨m, ⟨hm, hi, ho⟩, rfl⟩
     exact ⟨S.κ (S.out m), ⟨m, hm, ho, rfl⟩, m, ⟨hm, hi, S.compat m hm⟩, rfl⟩
   · rintro ⟨v, ⟨m', hm', ho, hv⟩, m, ⟨hm, hi, hιv⟩, rfl⟩
-    obtain ⟨m'', hm'', e1, e2⟩ := hA m hm m' hm' (hιv.trans hv.symm)
+    obtain ⟨m'', hm'', e1, e2⟩ := (amalg_iff S).1 hA m hm m' hm' (hιv.trans hv.symm)
     exact ⟨m'', ⟨hm'', by rw [e1]; exact hi, by rw [e2]; exact ho⟩, by
       simp only [Function.comp, e1]⟩
 
 /-- Without amalgamation the field equation is false: the diagonal of `Bool × Bool` with a
 one-point interface. -/
-def diag : Set (Bool × Bool) := {p | p.1 = p.2}
-
-def diagS : PreSurgery diag Bool Bool Unit :=
+def diagS : PreSurgery (Set.diagonal Bool) Bool Bool Unit :=
   ⟨Prod.fst, Prod.snd, fun _ => (), fun _ => (), fun _ _ => rfl⟩
 
 theorem diag_not_fieldEq : ¬ FieldEq diagS (fun _ => True) (fun y => y = true) := by
   intro h
-  have : false ∈ Field (restrict diag (fun m => True ∧ diagS.out m = true)) diagS.ins := by
+  rw [fieldEq_iff] at h
+  have : false ∈ Field (restrict (Set.diagonal Bool) (fun m => True ∧ diagS.out m = true)) diagS.ins := by
     rw [h]
     refine Set.mem_iUnion.2 ⟨(), Set.mem_iUnion.2 ⟨⟨(true, true), rfl, rfl, rfl⟩, ?_⟩⟩
     exact ⟨(false, false), ⟨rfl, trivial, rfl⟩, rfl⟩
@@ -591,7 +626,7 @@ theorem serves_points_iff_difunctional {X Y : Type} [DecidableEq Y] (xs : List X
     let K' : {x // x ∈ xs} → {y // y ∈ ys} → Prop := fun x y => K x.1 y.1
     have hd' : Difunctional K' := fun x x' y y' h1 h2 h3 =>
       hd x.1 x.2 x'.1 x'.2 y.1 y.2 y'.1 y'.2 h1 h2 h3
-    obtain ⟨J, ι, κ, hJ⟩ := (eqRep_iff_difunctional K').2 hd'
+    obtain ⟨J, ι, κ, hJ⟩ := (difunctional_iff_readouts K').1 hd'
     refine ⟨Option J, inferInstance, fun x => if hx : x ∈ xs then some (ι ⟨x, hx⟩) else none,
       fun y => if hy : y ∈ ys then some (κ ⟨y, hy⟩) else none, fun r hr x hx => ?_⟩
     rw [mem_survivors_point xs ys _ _ hr x]
@@ -606,8 +641,6 @@ def K : Bool → Bool → Prop := fun x y => ¬ (x = true ∧ y = false)
 
 theorem not_difunctional : ¬ Difunctional K := fun h =>
   absurd (h true false true false (by simp [K]) (by simp [K]) (by simp [K])) (by simp [K])
-
-theorem not_eqRep : ¬ EqRep K := fun h => not_difunctional ((eqRep_iff_difunctional K).1 h)
 
 /-- The same compatibility through shared witnesses. -/
 theorem setRep : ∃ (I : Type) (ι : Bool → Set I) (κ : Bool → Set I),
@@ -640,7 +673,7 @@ not in the family. -/
 theorem amalg_without_saturation :
     Amalg S ∧ ¬ Cascade.Relational.RightSat (val S) (outRel S) ∧
       ¬ Cascade.Relational.LeftSat (insRel S) (val S) := by
-  refine ⟨fun m hm _ _ _ => ⟨m, hm, rfl, rfl⟩, fun h => ?_, fun h => ?_⟩
+  refine ⟨(amalg_iff _).2 fun m hm _ _ _ => ⟨m, hm, rfl, rfl⟩, fun h => ?_, fun h => ?_⟩
   · have := h false true () rfl ⟨rfl, rfl⟩
     exact absurd this.1 (by simp)
   · have := h () true false ⟨rfl, rfl⟩ rfl

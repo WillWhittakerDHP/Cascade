@@ -1,4 +1,5 @@
 import Organization.Incidence
+import Cascade.Relational
 import Cascade.PriorArt.Harel
 import Mathlib.Combinatorics.Hall.Finite
 
@@ -72,6 +73,7 @@ A typed relation `R : A → B → Prop` is lifted to independently specified sel
 
 namespace Organization.Lift
 open Organization.Incidence
+open Cascade.Relational (comp)
 
 
 section General
@@ -87,10 +89,8 @@ def Cov (U : Set A) (V : Set B) : Prop := ∀ a ∈ U, ∃ b ∈ V, R a b
 def CovR (U : Set A) (V : Set B) : Prop := ∀ b ∈ V, ∃ a ∈ U, R a b
 /-- Exactly one target in `V` for every element of `U`. -/
 def Func (U : Set A) (V : Set B) : Prop := ∀ a ∈ U, ∃ b ∈ V, R a b ∧ ∀ b' ∈ V, R a b' → b' = b
-/-- The converse relation. -/
-def conv : B → A → Prop := fun b a => R a b
 /-- The restriction of `R` to `U × V` is the graph of a bijection. -/
-def RelBij (U : Set A) (V : Set B) : Prop := Func R U V ∧ Func (conv R) V U
+def RelBij (U : Set A) (V : Set B) : Prop := Func R U V ∧ Func (dual R) V U
 /-- `R` contains a bijective matching of `U` onto `V`. -/
 def Matching (U : Set A) (V : Set B) : Prop :=
   ∃ f : U → V, Function.Bijective f ∧ ∀ a, R a.1 (f a).1
@@ -109,13 +109,13 @@ theorem all_anti (hU : U' ⊆ U) (hV : V' ⊆ V) : All R U V → All R U' V' :=
 theorem cov_mono (hU : U' ⊆ U) (hV : V ⊆ V') : Cov R U V → Cov R U' V' :=
   fun h a ha => let ⟨b, hb, h⟩ := h a (hU ha); ⟨b, hV hb, h⟩
 
-theorem ex_conv : Ex (conv R) V U ↔ Ex R U V :=
+theorem ex_conv : Ex (dual R) V U ↔ Ex R U V :=
   ⟨fun ⟨b, hb, a, ha, h⟩ => ⟨a, ha, b, hb, h⟩, fun ⟨a, ha, b, hb, h⟩ => ⟨b, hb, a, ha, h⟩⟩
 
-theorem all_conv : All (conv R) V U ↔ All R U V :=
+theorem all_conv : All (dual R) V U ↔ All R U V :=
   ⟨fun h a ha b hb => h b hb a ha, fun h b hb a ha => h a ha b hb⟩
 
-theorem covR_iff_cov_conv : CovR R U V ↔ Cov (conv R) V U := Iff.rfl
+theorem covR_iff_cov_conv : CovR R U V ↔ Cov (dual R) V U := Iff.rfl
 
 theorem not_ex_iff : ¬ Ex R U V ↔ All (fun a b => ¬ R a b) U V :=
   ⟨fun h a ha b hb hr => h ⟨a, ha, b, hb, hr⟩, fun h ⟨a, ha, b, hb, hr⟩ => h a ha b hb hr⟩
@@ -179,7 +179,7 @@ theorem cov_union_not :
 theorem ex_iff_exImg : Ex R U V ↔ (exImg R U ∩ V).Nonempty :=
   ⟨fun ⟨a, ha, b, hb, h⟩ => ⟨b, ⟨a, ha, h⟩, hb⟩, fun ⟨b, ⟨a, ha, h⟩, hb⟩ => ⟨a, ha, b, hb, h⟩⟩
 
-theorem cov_iff_subset : Cov R U V ↔ U ⊆ exImg (conv R) V :=
+theorem cov_iff_subset : Cov R U V ↔ U ⊆ exImg (dual R) V :=
   ⟨fun h a ha => let ⟨b, hb, h⟩ := h a ha; ⟨b, hb, h⟩, fun h a ha => let ⟨b, hb, h⟩ := h ha; ⟨b, hb, h⟩⟩
 
 /-! ## Vacuity -/
@@ -244,9 +244,6 @@ end Hall
 section Comp
 variable (R) (S : B → C → Prop)
 
-/-- Relational composition. -/
-def comp (a : A) (c : C) : Prop := ∃ b, R a b ∧ S b c
-
 /-- Composition through the middle region `V`. -/
 def compVia (V : Set B) (a : A) (c : C) : Prop := ∃ b ∈ V, R a b ∧ S b c
 
@@ -255,7 +252,7 @@ variable {R S}
 /-- **The meeting theorem**: an existential lift of a composite through `V` is the nonempty
 intersection of the forward witnesses of `U`, the region, and the backward witnesses of `W`. -/
 theorem ex_compVia_iff {W : Set C} :
-    Ex (compVia R S V) U W ↔ (exImg R U ∩ V ∩ exImg (conv S) W).Nonempty := by
+    Ex (compVia R S V) U W ↔ (exImg R U ∩ V ∩ exImg (dual S) W).Nonempty := by
   constructor
   · rintro ⟨a, ha, c, hc, b, hb, hr, hs⟩; exact ⟨b, ⟨⟨a, ha, hr⟩, hb⟩, c, hc, hs⟩
   · rintro ⟨b, ⟨⟨a, ha, hr⟩, hb⟩, c, hc, hs⟩; exact ⟨a, ha, c, hc, b, hb, hr, hs⟩
@@ -540,7 +537,7 @@ end Bicover
 namespace ConverseRoute
 def R : Fin 3 → Fin 3 → Prop := fun x y => (x = 0 ∧ y = 1) ∨ (x = 0 ∧ y = 2) ∨ (x = 2 ∧ y = 1)
 
-theorem converse_not_symmetric : conv R 1 0 ∧ ¬ R 1 0 := by
+theorem converse_not_symmetric : dual R 1 0 ∧ ¬ R 1 0 := by
   refine ⟨Or.inl ⟨rfl, rfl⟩, ?_⟩
   rintro (⟨h, -⟩ | ⟨h, -⟩ | ⟨h, -⟩) <;> exact absurd h (by decide)
 

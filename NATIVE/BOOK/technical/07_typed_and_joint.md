@@ -509,13 +509,13 @@ member only through its completion and valuation, never through reference (`rule
 
 #### Locality and the slot-free conditions
 
-A joint formula reads the reading only at its own instances (`jholdsS_local`); a slot-free formula
+A joint formula reads the reading only at its own instances (`jholdsS_congr_insts`); a slot-free formula
 reads none (`jholdsS_slotFree`).  `Base` is the conjunction of the conditions of joint
 admissibility that read no slot as written — reference from the candidate lists,
 denotation-implies-existence, completion, reports under their treatments, type content, and the
 constraints without `.slot`; it mentions no meaning and no contract (`base_supply`).  Admissibility
-is `Base` together with the constraints that read a slot (`JAdm_iff_base`), and under any reading
-(`base_cons_iff`).  When two constraint lists hold together under every reading, the admissible
+under any reading is `Base` together with the constraints that read a slot (`base_cons_iff`; `JAdm s` is
+the case of the supplied meanings).  When two constraint lists hold together under every reading, the admissible
 family and the answers under every reading are the same, and so is the joint verdict
 (`listed_repackage_family`, `listed_repackage_field`, `repackage_jVerdict`).
 
@@ -523,8 +523,8 @@ family and the answers under every reading are the same, and so is the joint ver
 
 `listedSpace J q` takes `Base` as the stratum and asks a reading to lie within its contracts at
 every slot instance read there, by the question or by a constraint (`readInsts`).
-`ListedSuppliedRelative q`: the supplied reading is one of its relative readings;
-`ListedAdequate q v`: every relative reading gives `v`.  Both are needed: `ListedAdequate` alone
+`(J.listedSpace q).Relative J.slotSem`: the supplied reading is one of its relative readings;
+`(J.listedSpace q).Adequate v`: every relative reading gives `v`.  Both are needed: adequacy alone
 holds for every `v` when no reading is relative, and an invariant space can still give the supplied
 reading, when it is not relative, a verdict no relative reading gives
 (`Form.JointSlotsDemo.self_filtering_rejected`).  With the supplied reading relative, some verdict
@@ -592,7 +592,7 @@ verdict certified on it need not be the supplied verdict
 conditions (`Frame`) gives the same faithful readings and the same answer fields
 (`stratum_insensitive`): at a member no reading admits, no instance is essential and nothing is
 admitted.  The choice that separates this standard from the listed one of `Form.JointSlots` is where
-faithfulness is required — at the instances essential at a member (`WithinEss`), not at the
+faithfulness is required — at the instances essential at a member (`Within` at `Essential`), not at the
 instances the constraints read as written.  The potential stratum is the least base for which this
 holds.
 
@@ -603,13 +603,13 @@ An instance `p` is **essential** at a member `s` (`Essential`) when two readings
 different answers (`SameOut`).  Readings that agree at every essential instance give the same
 contribution (`sameOut_of_agree_essential`); an essential instance is read by the question or a
 constraint (`essential_mem`).  A reading is **within the contracts** at `s` when it lies between its
-contract's bounds at every instance essential there (`WithinEss`).
+contract's bounds at every instance essential there (`Within` at `Essential`).
 
 #### The reading space and the guarantee
 
 `crSpace J q` (`Cascade.Answer.Readings.Space`): the stratum, within-the-contracts at the essential
-instances, the constraints, the answer.  `SuppliedRelative q`: the supplied meaning is within its
-contracts wherever it matters on the stratum.  `CRAdequate q v`: every completion-relative reading
+instances, the constraints, the answer.  `(J.crSpace q).Relative J.slotSem`: the supplied meaning is within its
+contracts wherever it matters on the stratum.  `(J.crSpace q).Adequate v`: every completion-relative reading
 gives `v`.  The supplied reading's verdict is the joint verdict (`jVerdict_eq`); with it relative,
 some verdict is adequate iff the space is invariant, and that verdict is the joint verdict
 (`exists_adequate_iff`, `jVerdict_of_adequate`).
@@ -625,7 +625,7 @@ space (`crSpace_repackage`).  The readings of the space range over all valuation
 and equivalence is required under all of them.
 
 **Conservativity.**  Wherever the supplied meaning is faithful on the listed stratum of
-`Form.JointSlots` (`ListedSuppliedRelative`), the two standards certify exactly the same verdicts
+`Form.JointSlots` (`(J.listedSpace q).Relative J.slotSem`), the two standards certify exactly the same verdicts
 (`crAdequate_iff_listed`); in particular every verdict the listed contract certifies is certified
 here (`listed_conservative`).  The standards differ only where the listed contract reports the
 supplied meaning unfaithful: at members no reading can admit (`Form.JointSlotsDemo.packaging_listed`), or at

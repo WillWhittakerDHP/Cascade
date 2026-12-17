@@ -19,17 +19,20 @@ The family is nonempty exactly when the closure stays among the possible tuples 
 fails the family is empty and every question has *no admissible situation*
 (`verdict_of_not_guard`).
 
-For an orientation `pol` of the symbols, `upper pol` takes the interior of the symbols with
-`pol = true` and the closure of the others; `lower pol` the reverse.  Every member lies between
+For an orientation `pol` of the symbols, the **upper member** is the extreme member
+(`Cascade.Language.extreme`) between the closure of the known extent and the interior of the
+possible one: `extreme base (closure K lo) (interior K up) pol` takes the interior of the symbols
+with `pol = true` and the closure of the others.  The **lower member** is the same construction at
+the opposite orientation `fun r => !pol r`.  Every member lies between
 them along the polarity order of `sat_polarity` (`le_upper`, `lower_le`), with no hypothesis on the
 implications.  Under the guard they are themselves members in the direction the implications
 allow:
 
-* `upper pol` is a member when **no implication leads from a symbol with `pol = true` to one with
+* the upper member is a member when **no implication leads from a symbol with `pol = true` to one with
   `pol = false`** (`Upward pol K`, `upper_mem`); possibility of a formula oriented by `pol` is then
-  decided at `upper pol` (`exists_iff`);
-* `lower pol` is a member when no implication leads from `pol = false` to `pol = true`
-  (`lower_mem`); necessity is decided at `lower pol` (`forall_iff`).
+  decided at the upper member (`exists_iff`);
+* the lower member is a member when no implication leads from `pol = false` to `pol = true`
+  (`lower_mem`); necessity is decided at the lower member (`forall_iff`).
 
 When every implication links symbols of one polarity (`Homogeneous`), both hold, the family is a
 sublattice of the interval in the polarity order (`polInf_mem`, `polSup_mem`), and a polar question
@@ -144,22 +147,6 @@ theorem homogeneous_iff {pol : σ.rel → Bool} :
 
 variable {base : Interp σ E}
 
-/-- The member that is greatest along `pol`: the interior for the symbols with `pol = true`, the
-closure for the others. -/
-def upper (base : Interp σ E) (lo up : σ.rel → List E → Prop) (K : Set (Implication σ E))
-    (pol : σ.rel → Bool) : Interp σ E :=
-  { base with holds := fun r es => if pol r then interior K up r es else closure K lo r es }
-
-/-- The member that is least along `pol`: the closure for the symbols with `pol = true`, the
-interior for the others. -/
-def lower (base : Interp σ E) (lo up : σ.rel → List E → Prop) (K : Set (Implication σ E))
-    (pol : σ.rel → Bool) : Interp σ E :=
-  upper base lo up K (fun r => !pol r)
-
-theorem lower_holds {pol : σ.rel → Bool} (r : σ.rel) (es : List E) :
-    (lower base lo up K pol).holds r es ↔ if pol r then closure K lo r es else interior K up r es := by
-  cases h : pol r <;> simp [lower, upper, h]
-
 /-! ## The guard -/
 
 /-- **Nonemptiness is decided by the guard.** -/
@@ -198,47 +185,47 @@ theorem family_eq_empty (hg : ¬ Guard K lo up) : family base lo up K = ∅ := b
 
 /-- **Every member lies below the upper member** along `pol`. -/
 theorem le_upper {J : Interp σ E} (hJ : J ∈ family base lo up K) (pol : σ.rel → Bool) :
-    PolLE pol J (upper base lo up K pol) where
+    PolLE pol J (extreme base (closure K lo) (interior K up) pol) where
   dom := hJ.1.1
   const := hJ.1.2.1
   up r hr es h := by
-    simp only [upper, hr, ite_true]
+    simp only [extreme, hr, ite_true]
     exact le_interior hJ.2 hJ.1.2.2.2 h
   down r hr es h := by
-    simp only [upper, hr] at h
+    simp only [extreme, hr] at h
     exact closure_le hJ.2 hJ.1.2.2.1 (by simpa using h)
 
 /-- **Every member lies above the lower member** along `pol`. -/
 theorem lower_le {J : Interp σ E} (hJ : J ∈ family base lo up K) (pol : σ.rel → Bool) :
-    PolLE pol (lower base lo up K pol) J :=
+    PolLE pol (extreme base (closure K lo) (interior K up) (fun r => !pol r)) J :=
   (le_upper hJ (fun r => !pol r)).flip (fun _ => rfl)
 
 /-- **Under the guard the lower member lies below the upper one**, for every orientation. -/
 theorem lower_le_upper (hg : Guard K lo up) (pol : σ.rel → Bool) :
-    PolLE pol (lower base lo up K pol) (upper base lo up K pol) where
+    PolLE pol (extreme base (closure K lo) (interior K up) (fun r => !pol r)) (extreme base (closure K lo) (interior K up) pol) where
   dom := rfl
   const := rfl
   up r hr es h := by
-    rw [lower_holds] at h; simp only [hr, ite_true] at h
-    simp only [upper, hr, ite_true]; exact closure_le_interior hg h
+    simp only [extreme, hr, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at h ⊢
+    exact closure_le_interior hg h
   down r hr es h := by
-    rw [lower_holds]; simp only [hr, Bool.false_eq_true, ite_false]
-    simp only [upper, hr, Bool.false_eq_true, ite_false] at h; exact closure_le_interior hg h
+    simp only [extreme, hr, Bool.not_false, Bool.false_eq_true, ↓reduceIte] at h ⊢
+    exact closure_le_interior hg h
 
 /-- **The upper member is admissible** when no implication leads from `pol = true` to
 `pol = false`, under the guard. -/
 theorem upper_mem {pol : σ.rel → Bool} (hK : Upward pol K) (hg : Guard K lo up) :
-    upper base lo up K pol ∈ family base lo up K := by
+    extreme base (closure K lo) (interior K up) pol ∈ family base lo up K := by
   refine ⟨⟨rfl, rfl, fun r es h => ?_, fun r es h => ?_⟩, fun i hi h => ?_⟩
-  · simp only [upper]
+  · simp only [extreme]
     split
     · exact guard_iff_le_interior.1 hg r es h
     · exact le_closure h
-  · simp only [upper] at h
+  · simp only [extreme] at h
     split at h
     · exact interior_le h
     · exact hg r es h
-  · simp only [upper] at h ⊢
+  · simp only [extreme] at h ⊢
     by_cases hp : pol i.prem.1 = true
     · simp only [hp, ite_true] at h
       simp only [hK i hi hp, ite_true]
@@ -252,7 +239,7 @@ theorem upper_mem {pol : σ.rel → Bool} (hK : Upward pol K) (hg : Guard K lo u
 /-- **The lower member is admissible** when no implication leads from `pol = false` to
 `pol = true`, under the guard. -/
 theorem lower_mem {pol : σ.rel → Bool} (hK : Upward (fun r => !pol r) K) (hg : Guard K lo up) :
-    lower base lo up K pol ∈ family base lo up K :=
+    extreme base (closure K lo) (interior K up) (fun r => !pol r) ∈ family base lo up K :=
   upper_mem hK hg
 
 /-! ## Decision -/
@@ -260,14 +247,14 @@ theorem lower_mem {pol : σ.rel → Bool} (hK : Upward (fun r => !pol r) K) (hg 
 /-- **Possibility is decided at the upper member.** -/
 theorem exists_iff {pol : σ.rel → Bool} (hK : Upward pol K) (hg : Guard K lo up) {φ : Formula σ}
     (ho : φ.Oriented pol) (ρ : Assign E) :
-    (∃ J ∈ family base lo up K, sat J ρ φ) ↔ sat (upper base lo up K pol) ρ φ :=
+    (∃ J ∈ family base lo up K, sat J ρ φ) ↔ sat (extreme base (closure K lo) (interior K up) pol) ρ φ :=
   Cascade.Bracket.exists_iff
     (Cascade.Bracket.tops_of_mem (upper_mem hK hg) fun _ hJ => le_upper hJ pol) (oriented_mono ho ρ)
 
 /-- **Necessity is decided at the lower member.** -/
 theorem forall_iff {pol : σ.rel → Bool} (hK : Upward (fun r => !pol r) K) (hg : Guard K lo up)
     {φ : Formula σ} (ho : φ.Oriented pol) (ρ : Assign E) :
-    (∀ J ∈ family base lo up K, sat J ρ φ) ↔ sat (lower base lo up K pol) ρ φ :=
+    (∀ J ∈ family base lo up K, sat J ρ φ) ↔ sat (extreme base (closure K lo) (interior K up) (fun r => !pol r)) ρ φ :=
   Cascade.Bracket.forall_iff
     (Cascade.Bracket.bottoms_of_mem (lower_mem hK hg) fun _ hJ => lower_le hJ pol) (oriented_mono ho ρ)
 
@@ -279,9 +266,9 @@ theorem verdict_eq (q : Question σ) (hg : Guard K lo up) {py pn pi : σ.rel →
     (hy : q.yesCond.Oriented py) (hn : q.noCond.Oriented pn) (hi : q.inapCond.Oriented pi)
     (hKy : Upward py K) (hKn : Upward pn K) (hKi : Upward pi K) :
     q.verdict (family base lo up K) = Cascade.Verdict.ofPoss
-      ⟨decide (sat (upper base lo up K py) Assign.empty q.yesCond),
-       decide (sat (upper base lo up K pn) Assign.empty q.noCond),
-       decide (sat (upper base lo up K pi) Assign.empty q.inapCond)⟩ := by
+      ⟨decide (sat (extreme base (closure K lo) (interior K up) py) Assign.empty q.yesCond),
+       decide (sat (extreme base (closure K lo) (interior K up) pn) Assign.empty q.noCond),
+       decide (sat (extreme base (closure K lo) (interior K up) pi) Assign.empty q.inapCond)⟩ := by
   apply Question.verdict_eq_ofPoss
   have hf := q.mem_field_iff_cond (family base lo up K)
   intro a; cases a
@@ -298,9 +285,9 @@ theorem verdict_eq_of_homogeneous [DecidableEq σ.rel] (q : Question σ) (hg : G
     (hi : q.inapCond.PolarityConsistent) (hKy : Homogeneous q.yesCond.polOf K)
     (hKn : Homogeneous q.noCond.polOf K) (hKi : Homogeneous q.inapCond.polOf K) :
     q.verdict (family base lo up K) = Cascade.Verdict.ofPoss
-      ⟨decide (sat (upper base lo up K q.yesCond.polOf) Assign.empty q.yesCond),
-       decide (sat (upper base lo up K q.noCond.polOf) Assign.empty q.noCond),
-       decide (sat (upper base lo up K q.inapCond.polOf) Assign.empty q.inapCond)⟩ :=
+      ⟨decide (sat (extreme base (closure K lo) (interior K up) q.yesCond.polOf) Assign.empty q.yesCond),
+       decide (sat (extreme base (closure K lo) (interior K up) q.noCond.polOf) Assign.empty q.noCond),
+       decide (sat (extreme base (closure K lo) (interior K up) q.inapCond.polOf) Assign.empty q.inapCond)⟩ :=
   verdict_eq q hg (Formula.oriented_polOf hy) (Formula.oriented_polOf hn) (Formula.oriented_polOf hi)
     (homogeneous_iff.1 hKy).1 (homogeneous_iff.1 hKn).1 (homogeneous_iff.1 hKi).1
 
@@ -380,8 +367,8 @@ theorem polSup_mem {pol : σ.rel → Bool} (hK : Upward pol K) {I J : Interp σ 
 two constructed members are the extremes of the unconstrained interval. -/
 theorem upper_eq_extreme (hc : ∀ r es, closure K lo r es → lo r es)
     (hi : ∀ r es, up r es → interior K up r es) (pol : σ.rel → Bool) :
-    upper base lo up K pol = extreme base lo up pol := by
-  simp only [upper, extreme]
+    extreme base (closure K lo) (interior K up) pol = extreme base lo up pol := by
+  simp only [extreme]
   congr 1
   funext r es
   apply propext

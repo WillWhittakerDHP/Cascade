@@ -117,7 +117,7 @@ theorem field_iff_cond (I : Input) (q : Question) (m : Obs) (a : Ans) {o : Nat}
 /-- Possible-answer set of a procedure outcome (`⊥` for non-verdicts; used only when all are
 verdicts). -/
 def outPoss : Outcome → Poss
-  | .verdict v => v.poss
+  | .verdict v => v.toPoss
   | _ => ⟨false, false, false⟩
 
 def isVerdict : Outcome → Bool
@@ -174,7 +174,7 @@ theorem slice_sound {σ : Solver} (hσ : σ.Sound) {I : Input} {q : Question} {m
     (hr : Ready I q m) {b : Option Nat}
     {o : Nat} (ho : o < m.outs.length) {v : Verdict}
     (hv : σ (cond I (m.out o)) q b = .verdict v) (a : Ans) :
-    v.poss.has a = true ↔ Field I q m a o := by
+    v.toPoss.has a = true ↔ Field I q m a o := by
   have h := hσ _ q b v (ready_cond hr o).1 (ready_cond hr o).2 hv
   rw [h, semanticAnswer_poss_has, field_iff_cond I q m a ho]
 

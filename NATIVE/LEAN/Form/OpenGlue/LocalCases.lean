@@ -95,7 +95,7 @@ namespace Remote
 /-- `RAB` with an outside closed point `8` known to connect to `4` without any declared scope. -/
 def R : Pres := ⟨[1, 2, 3, 4, 5, 6, 7, 8], [], [], [1, 2, 3, 4, 5, 6, 7, 8], [],
   Alternatives.base ++ [(8, 4)], Alternatives.base ++ [(4, 5), (6, 7)], []⟩
-def σ : Split := ⟨[1, 2, 3], [4, 5, 6, 7]⟩
+open Sequence (σ)
 
 /-- **No admissible situation**, from the global guard, although the local top search finds the
 route. -/
@@ -109,7 +109,7 @@ namespace Incompatible
 /-- The inside knows `1 → 4`; a declaration excludes it. -/
 def R : Pres := ⟨[1, 2, 3, 4, 5, 6, 7], [], [], [1, 2, 3, 4, 5, 6, 7], [], Alternatives.base,
   Alternatives.base ++ [(4, 5), (6, 7)], [(1, 4)]⟩
-def σ : Split := ⟨[1, 2, 3], [4, 5, 6, 7]⟩
+open Sequence (σ)
 
 theorem no_admissible : σ.askLocal R [1] [3] 6 = .noAdmissible ∧ R.ask [1] [3] 6 = .noAdmissible := by
   decide
@@ -140,7 +140,7 @@ end Unsealed
 namespace Straddle
 /-- `Form.Pres.Open.Straddle.R` with the known connection attached to the moved part `3`. -/
 def R : Pres := ⟨[1, 2, 3, 4], [(2, 1), (3, 1)], [], [2, 4], [], [(3, 4)], [(2, 4), (3, 4)], []⟩
-def σ : Split := ⟨[1, 2, 3], [4]⟩
+open Form.Pres.Open.Straddle (σ)
 
 theorem not_a_cut : ¬ ∃ C : Cut R, ∀ h ∈ R.holders, C.side h = σ.sside R h := by
   rintro ⟨C, hC⟩
@@ -199,21 +199,21 @@ theorem guard_rechecked :
 summary reusable but makes a stored bottom summary give the wrong answer. -/
 theorem stale_bottom :
     σ.outsideAgreeB R0 R2 = true ∧ σ.askLocal R2 [1] [2] 4 = .determined true ∧
-      σ.askWith R2 (σ.topSumm R0 4) (σ.botSumm R0 4) [1] [2] 4 = .underdetermined := by decide
+      σ.askLocal R2 [1] [2] 4 (σ.topSumm R0 4) (σ.botSumm R0 4) = .underdetermined := by decide
 
 /-- **The top summary depends on the outside scope**: after a scope change the agreement check
 fails, and a stored top summary gives the wrong answer. -/
 theorem stale_top :
     σ.outsideAgreeB R0 R3 = false ∧ σ.askLocal R3 [1] [2] 4 = .determined false ∧
-      σ.askWith R3 (σ.topSumm R0 4) (σ.botSumm R3 4) [1] [2] 4 = .underdetermined := by decide
+      σ.askLocal R3 [1] [2] 4 (σ.topSumm R0 4) (σ.botSumm R3 4) = .underdetermined := by decide
 
 /-- **Safe reuse for a new inside**: the outsides agree although the exterior hubs differ, and the
-stored top summary answers the new question (`Split.askWith_reuse_top`). -/
+stored top summary answers the new question (`Split.askLocal_reuse_top`). -/
 theorem top_reused :
     σ.outsideAgreeB R0 R4 = true ∧ R0.hub ≠ R4.hub ∧
-      σ.askWith R4 (σ.topSumm R0 5) (σ.botSumm R4 5) [1] [10] 5 = σ.askLocal R4 [1] [10] 5 ∧
+      σ.askLocal R4 [1] [10] 5 (σ.topSumm R0 5) (σ.botSumm R4 5) = σ.askLocal R4 [1] [10] 5 ∧
       σ.askLocal R4 [1] [10] 5 = R4.ask [1] [10] 5 :=
-  ⟨by decide, by decide, σ.askWith_reuse_top R0 (by decide), by decide⟩
+  ⟨by decide, by decide, σ.askLocal_reuse_top R0 (by decide), by decide⟩
 
 /-- The counted sizes on `R0` with bound `4`: four inner holders and four outer leaves (two
 interface holders, the outside point and the exterior hub) against six leaves of the top; the

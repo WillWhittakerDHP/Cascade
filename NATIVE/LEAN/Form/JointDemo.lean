@@ -112,8 +112,6 @@ The base presentation of `Form.TypedChecks` / `Form.ContractChecks`: two settled
 whose necessary criterion and conformance requirement are both "`1` reaches `2` in one
 connection".  A nameplate is classification evidence, under the policy of its source. -/
 
-def qT : RReq := TypedChecks.q
-
 /-! ### The evidence policy is not membership -/
 
 -- the nameplate makes the evidence policy `assessType` return `supported` …
@@ -137,8 +135,8 @@ example : (JT .strict true).rawOf.memAssess 0 "T" = .status .unresolved := by de
 example : (JT .strict true).clsWarrant = [(⟨0, .cls 0 "T" true⟩, .constrains)] := by decide
 -- … and it is visible: a situation in which the criterion fails is admissible in the recorded
 -- (raw) reading and not in the trusted one
-example : (JT .strict true).exists_ (.not (.role 0 "T" (rreqSF qT))) = some false ∧
-    (JT .record true).exists_ (.not (.role 0 "T" (rreqSF qT))) = some true := by decide
+example : (JT .strict true).exists_ (.not (.role 0 "T" (rreqSF TypedChecks.q))) = some false ∧
+    (JT .record true).exists_ (.not (.role 0 "T" (rreqSF TypedChecks.q))) = some true := by decide
 
 theorem trusted_nameplate_establishes :
     (∃ s, (JT .strict true).JAdm s ∧ ∃ b, s.ref 0 = some b) ∧
@@ -340,8 +338,8 @@ theorem JA_entry_exact : (JA 2 2 2).Entry qOut := by
 /-- **Sufficiency**: every interpretation within the adequate contract — any predicate on
 situations — gives the same verdict. -/
 theorem any_faithful_meaning_same_verdict (M : JSit → String → List Nat → Prop)
-    (hM : ∀ s, (JA 2 2 2).JAdm s → (JA 2 2 2).Within s qOut (M s)) :
-    (JA 2 2 2).jVerdictM qOut M = (JA 2 2 2).jVerdict qOut := by
+    (hM : ∀ s, (JA 2 2 2).JAdm s → (JA 2 2 2).Within s (· ∈ insts s.ref qOut) (M s)) :
+    (JA 2 2 2).jVerdict qOut M = (JA 2 2 2).jVerdict qOut := by
   obtain ⟨hf, hi, -⟩ := (JA 2 2 2).adequacy_sound (q := qOut) (v := .determined .yes) (by decide)
   exact (JA 2 2 2).meaning_independent hf hi M hM
 
@@ -759,10 +757,9 @@ theorem interp_relation_misnamed_malformed :
 /-- A declared supertype's content applies to a bearer that has no entry for it only once that
 entry is supplied — until then its absence is named; with it, trusted evidence contradicting the
 supertype's criterion empties the family (it is never `established`). -/
-def EA : TypeSpec := ⟨"A", [], [], []⟩
 def EB : TypeSpec := ⟨"B", [], [⟨"to 4", [.bearer], [.ext 4], 1⟩], []⟩
 def JE (typ : List (Nat × String × List (Nat × Nat))) : JInput :=
-  { pres := PA, nDesc := 1, cands := [[some 2]], interp := ⟨[EA, EB], [], [("A", "B", [])]⟩, typing := typ,
+  { pres := PA, nDesc := 1, cands := [[some 2]], interp := ⟨[TA, EB], [], [("A", "B", [])]⟩, typing := typ,
     reports := [⟨0, .cls 0 "A" true⟩], policy := [(0, .strict)] }
 theorem supertype_entry_needed :
     (JE [(2, "A", [])]).memAssess 0 "A" = .blocked [.typeContent 2 "B"] ∧
@@ -923,10 +920,7 @@ namespace Joint
 
 /-! ## The core testimony example, recovered -/
 
-/-- One settled point `0`, the candidate bearer of the core example. -/
-def Ptriv : Pres := ⟨[0], [], [], [], [], [], [], []⟩
-
-theorem Ptriv_realizable (p : Cascade.Policy) : Realizable (Cascade.Examples.Inference.Itest p) Ptriv := by
+theorem Pone_realizable (p : Cascade.Policy) : Realizable (Cascade.Examples.Inference.Itest p) JointSlotsDemo.Pone := by
   refine ⟨by decide, by decide, fun d b hb => ?_⟩
   unfold Cascade.Input.candOf at hb
   by_cases hd : d < (Cascade.Examples.Inference.Itest p).nDesc
@@ -941,16 +935,16 @@ def qT' : JQ := ⟨.denotes 0, .attrIs 0 0 true⟩
 /-- **Recovered**: reference + testimony under `record`, `ifDenotes` and `strict` — the joint
 procedure, the joint semantics, the core semantics and `Cascade.Reference.run` agree. -/
 theorem testimony_recovered (p : Cascade.Policy) :
-    (ofCore (Cascade.Examples.Inference.Itest p) Ptriv).jVerdict qT' =
+    (ofCore (Cascade.Examples.Inference.Itest p) JointSlotsDemo.Pone).jVerdict qT' =
       Cascade.semanticAnswer (Cascade.Examples.Inference.Itest p) Cascade.Examples.Inference.qT ∧
     Cascade.Reference.run (Cascade.Examples.Inference.Itest p) (.polar Cascade.Examples.Inference.qT) none =
-      .verdict ((ofCore (Cascade.Examples.Inference.Itest p) Ptriv).jVerdict qT') :=
-  ⟨core_bridge _ _ (Ptriv_realizable p) rfl _ _ rfl rfl,
-   core_bridge_run _ _ (Ptriv_realizable p) rfl _ _ rfl rfl (by cases p <;> decide) (by cases p <;> decide)⟩
+      .verdict ((ofCore (Cascade.Examples.Inference.Itest p) JointSlotsDemo.Pone).jVerdict qT') :=
+  ⟨core_bridge _ _ (Pone_realizable p) rfl _ _ rfl rfl,
+   core_bridge_run _ _ (Pone_realizable p) rfl _ _ rfl rfl (by cases p <;> decide) (by cases p <;> decide)⟩
 
-example : (ofCore (Cascade.Examples.Inference.Itest .record) Ptriv).jointAsk qT' = .verdict (.underdetermined ⟨true, true, true⟩) ∧
-    (ofCore (Cascade.Examples.Inference.Itest .ifDenotes) Ptriv).jointAsk qT' = .verdict (.underdetermined ⟨true, false, true⟩) ∧
-    (ofCore (Cascade.Examples.Inference.Itest .strict) Ptriv).jointAsk qT' = .verdict (.determined .yes) := by decide
+example : (ofCore (Cascade.Examples.Inference.Itest .record) JointSlotsDemo.Pone).jointAsk qT' = .verdict (.underdetermined ⟨true, true, true⟩) ∧
+    (ofCore (Cascade.Examples.Inference.Itest .ifDenotes) JointSlotsDemo.Pone).jointAsk qT' = .verdict (.underdetermined ⟨true, false, true⟩) ∧
+    (ofCore (Cascade.Examples.Inference.Itest .strict) JointSlotsDemo.Pone).jointAsk qT' = .verdict (.determined .yes) := by decide
 
 end Joint
 end Form

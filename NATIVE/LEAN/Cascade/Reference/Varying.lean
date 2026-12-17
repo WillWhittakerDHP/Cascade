@@ -37,20 +37,6 @@ admissible interpretations.  Here the structural relations may differ between me
 
 namespace Cascade
 
-/-- The possible answers a verdict records (verdicts are lossless). -/
-def Verdict.toPoss : Verdict → Poss
-  | .noAdmissible => ⟨false, false, false⟩
-  | .determined .yes => ⟨true, false, false⟩
-  | .determined .no => ⟨false, true, false⟩
-  | .determined .inapplicable => ⟨false, false, true⟩
-  | .underdetermined p => p
-
-theorem Verdict.toPoss_ofPoss (p : Poss) : (Verdict.ofPoss p).toPoss = p := by
-  rcases p with ⟨_ | _, _ | _, _ | _⟩ <;> rfl
-
-theorem Poss.has_join (p q : Poss) (a : Ans) : (Poss.join p q).has a = (p.has a || q.has a) := by
-  cases a <;> rfl
-
 namespace Reference
 
 /-! ## The semantics over a family of suppliers -/

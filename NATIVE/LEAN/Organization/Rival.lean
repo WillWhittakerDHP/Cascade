@@ -57,6 +57,7 @@ exclusion is semantically necessary (`rival_cross_needed`).
 
 namespace Organization.Rival
 open Form Form.Pres Organization.Integrated Cascade.Answer Cascade.Family
+open Organization.Indispensable (sOf)
 
 /-! ## The rival presentation -/
 

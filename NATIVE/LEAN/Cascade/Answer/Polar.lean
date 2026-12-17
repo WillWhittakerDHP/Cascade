@@ -171,7 +171,7 @@ def oneDescriptionExec (a : PolarAsk) : RouteOut Verdict :=
   match unaryForm a.q.body with
   | none => .decline (.outsideClass "body is not a unary formula about one description")
   | some (d, φ) =>
-    if globalGuardFast a.I then .answer (Verdict.ofPoss (regionPoss a.I d φ)) else .answer .noAdmissible
+    if globalGuard a.I then .answer (Verdict.ofPoss (regionPoss a.I d φ)) else .answer .noAdmissible
 
 theorem oneDescription_agree (a : PolarAsk) (v : Verdict) (hp : oneDescriptionCls a = true)
     (h : oneDescriptionExec a = .answer v) : PolarCorrect a v := by
@@ -181,7 +181,6 @@ theorem oneDescription_agree (a : PolarAsk) (v : Verdict) (hp : oneDescriptionCl
   have hq : a.q.presup = .tt := by
     revert hpre; cases a.q.presup <;> simp
   unfold oneDescriptionExec at h
-  simp only [globalGuardFast_eq] at h
   unfold PolarCorrect
   split at h
   · cases h
@@ -243,7 +242,7 @@ def unaryQuantifierExec (a : PolarAsk) : RouteOut Verdict :=
   match quantShape a.q with
   | none => .decline (.outsideClass "not ⟨tt, someQ tt φ⟩ or ⟨tt, allQ tt φ⟩")
   | some (s, φ) =>
-    if globalGuardFast a.I then .answer (Verdict.ofPoss (unaryQuantifierPoss a.I s φ)) else .answer .noAdmissible
+    if globalGuard a.I then .answer (Verdict.ofPoss (unaryQuantifierPoss a.I s φ)) else .answer .noAdmissible
 
 theorem quantShape_spec {q : Question} {s : Bool} {φ : Fml} (h : quantShape q = some (s, φ)) :
     q = (if s then ⟨.tt, .someQ .tt φ⟩ else ⟨.tt, .allQ .tt φ⟩) := by
@@ -335,7 +334,6 @@ theorem unaryQuantifier_agree (a : PolarAsk) (v : Verdict) (hp : unaryQuantifier
   simp only [Bool.and_eq_true] at hp
   obtain ⟨⟨hf, hc⟩, hs⟩ := hp
   unfold unaryQuantifierExec at h
-  simp only [globalGuardFast_eq] at h
   unfold PolarCorrect
   split at h
   · cases h
@@ -454,7 +452,7 @@ def qualifiedExec (a : PolarAsk) : RouteOut Verdict :=
   match qualKind a.q with
   | none => .decline (.outsideClass "not ⟨tt, someQ κ φ⟩ or ⟨tt, allQ κ φ⟩")
   | some (s, κ, φ) =>
-    if globalGuardFast a.I then .answer (Verdict.ofPoss (unaryQuantifierPoss a.I s (qualPred s κ φ)))
+    if globalGuard a.I then .answer (Verdict.ofPoss (unaryQuantifierPoss a.I s (qualPred s κ φ)))
     else .answer .noAdmissible
 
 theorem uf_qualPred (s : Bool) {κ φ : Fml} (h1 : uf κ = true) (h2 : uf φ = true) :
@@ -467,7 +465,6 @@ theorem qualified_agree (a : PolarAsk) (v : Verdict) (hp : qualifiedCls a = true
   simp only [Bool.and_eq_true] at hp
   obtain ⟨⟨hf, hc⟩, hk⟩ := hp
   unfold qualifiedExec at h
-  simp only [globalGuardFast_eq] at h
   unfold PolarCorrect
   split at h
   · cases h
@@ -514,7 +511,7 @@ def qualifiedRoute : Route PolarRoute PolarAsk Verdict PolarCorrect where
 
 /-- The mentioned-descriptions procedure, with state allowance `n` for the search on the view. -/
 def mentionedExec (n : Nat) (a : PolarAsk) : RouteOut Verdict :=
-  if globalGuardFast a.I then
+  if globalGuard a.I then
     ofOutcome "reference search on the mention view" (Reference.run (mentionView a.I a.q) (.polar a.q) (some n))
   else .answer .noAdmissible
 
@@ -528,7 +525,6 @@ theorem mentioned_agree (n : Nat) (a : PolarAsk) (v : Verdict)
     (hp : freeFamily a.I = true ∧ qfQ a.q = true) (h : mentionedExec n a = .answer v) :
     PolarCorrect a v := by
   unfold mentionedExec at h
-  rw [globalGuardFast_eq] at h
   unfold PolarCorrect
   cases hg : globalGuard a.I with
   | true =>

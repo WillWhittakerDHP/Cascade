@@ -2075,16 +2075,9 @@ theorem problems_length (I : Input) (name : Nat) (edges : List GEdge) (ℓ : Nat
     split <;> simp
   omega
 
-theorem gSize_eq : ∀ g : Gate, gSize g = g.gsize
-  | .always => rfl
-  | .attr _ _ _ => rfl
-  | .not g => by simp only [gSize, Gate.gsize, gSize_eq g]
-  | .and g h => by simp only [gSize, Gate.gsize, gSize_eq g, gSize_eq h]
-  | .or g h => by simp only [gSize, Gate.gsize, gSize_eq g, gSize_eq h]
-
 theorem totalGate_eq : ∀ es : List GEdge, totalGate es = (es.map (fun e => e.gate.gsize)).sum
   | [] => rfl
-  | e :: es => by simp only [totalGate, List.map_cons, List.sum_cons, gSize_eq, totalGate_eq es]
+  | e :: es => by simp only [totalGate, List.map_cons, List.sum_cons, totalGate_eq es]
 
 /-- The admission certificate: validity, supply problems (exact), need-list append, tests. -/
 def admE (n s M cl R nC consT nL lawT E hE GT GM : Nat) : NE :=

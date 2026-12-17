@@ -72,17 +72,17 @@ def WhichCorrect (a : WhichAsk) (st : WhichStatus) : Prop :=
 theorem whichCorrect_functional : ∀ a s t, WhichCorrect a s → WhichCorrect a t → s = t := by
   intro a s t h1 h2; rw [h1, h2]
 
-theorem ofPoss_noInap (y z : Bool) : (Verdict.ofPoss ⟨y, z, false⟩).poss.has .inapplicable = false := by
+theorem ofPoss_noInap (y z : Bool) : (Verdict.ofPoss ⟨y, z, false⟩).toPoss.has .inapplicable = false := by
   cases y <;> cases z <;> rfl
 
 /-- `statusSem` never allows `inapplicable`. -/
 theorem statusSem_inapplicable (I : Input) (κ p : Fml) (x : Nat) :
-    (statusSem I κ p x).poss.has .inapplicable = false := ofPoss_noInap _ _
+    (statusSem I κ p x).toPoss.has .inapplicable = false := ofPoss_noInap _ _
 
 /-- **No bogus `inapplicable`.**  A status list in which some description is reported with an
 `inapplicable` possibility is not a correct `which` answer. -/
 theorem whichCorrect_rejects_inapplicable {a : WhichAsk} {st : WhichStatus} {x : Nat} {v : Verdict}
-    (hm : (x, v) ∈ st) (hv : v.poss.has .inapplicable = true) : ¬ WhichCorrect a st := by
+    (hm : (x, v) ∈ st) (hv : v.toPoss.has .inapplicable = true) : ¬ WhichCorrect a st := by
   intro h
   rw [h] at hm
   obtain ⟨y, -, hy⟩ := List.mem_map.mp hm

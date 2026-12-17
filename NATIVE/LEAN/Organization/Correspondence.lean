@@ -33,7 +33,7 @@ lets a fine element participate in several coarse elements (seams, overlap) or i
   condition** `CBack` (`transR_comp_eq_of_cback`).  For the graph of a map, co-participation is the
   kernel and `CBack` is exactly Book I's `Back` (`cback_graph_iff`), so `transR_comp_eq_of_cback`
   specializes to `Cascade.Relational.push_comp_eq_of_back`
-  (`push_comp_eq_of_back_via_graph`, derived through the graph).  A **seam defeats the back
+  (derived through the graph in the example after `cback_graph_iff`).  A **seam defeats the back
   condition** even for the identity relation (`Seam.seam_not_cback`).
 * `transR_tc_le`: over a covering correspondence, transporting a closure is below the closure of
   the transport; the converse holds under `CBack` (`transR_tc_eq_of_cback`).
@@ -152,8 +152,9 @@ theorem cback_graph_iff (f : A → B) (R' : A → A → Prop) :
     obtain ⟨c', hc', hr'⟩ := h b b' c (hb.trans hb'.symm) hr
     exact ⟨c', hr', hc'⟩
 
-/-- **Book I's `push_comp_eq_of_back` is the graph instance** of `transR_comp_eq_of_cback`. -/
-theorem push_comp_eq_of_back_via_graph {f : A → B} {R R' : A → A → Prop} (hb : Back f R')
+/-- **Book I's `push_comp_eq_of_back` is the graph instance** of `transR_comp_eq_of_cback`: its statement,
+derived here through the graph of the map (a second derivation, not a second theorem). -/
+example {f : A → B} {R R' : A → A → Prop} (hb : Back f R')
     (x z : B) : push f (fun a c => comp R R' a c) x z ↔ comp (push f R) (push f R') x z := by
   have hc : Organization.Grain.Covers (fun a b => f a = b) := fun a => ⟨f a, rfl⟩
   rw [← transR_graph f, transR_comp_eq_of_cback hc ((cback_graph_iff f R').2 hb)]

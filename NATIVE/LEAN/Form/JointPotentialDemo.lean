@@ -130,7 +130,7 @@ theorem idle_inessential (s : JSit) (args : List Nat) : ¬ (JpackT cIdle).Essent
     split
     · simp_all; tauto
     · simp_all
-  · unfold jAnsS
+  · unfold jAns
     simp [qAttr, jholdsS]
 
 /-! ## §4 — One instance written at two descriptions -/
@@ -207,9 +207,9 @@ trivial question, gives the verdict every faithful reading gives, a faithful rea
 input is still refused, because the supplied meaning leaves its contract on the stratum. -/
 theorem agreement_not_faithfulness :
     (Jself mAttr).jVerdict ⟨.tt, .tt⟩ = .determined .yes ∧
-    (Jself mAttr).CRAdequate ⟨.tt, .tt⟩ (.determined .yes) ∧
+    ((Jself mAttr).crSpace ⟨.tt, .tt⟩).Adequate (.determined .yes) ∧
     (∃ M, ((Jself mAttr).crSpace ⟨.tt, .tt⟩).Relative M) ∧
-    ¬ (Jself mAttr).SuppliedRelative ⟨.tt, .tt⟩ ∧
+    ¬ ((Jself mAttr).crSpace ⟨.tt, .tt⟩).Relative (Jself mAttr).slotSem ∧
     (Jself mAttr).slotAdequacy ⟨.tt, .tt⟩ = .unfaithful [("S", [0])] := by
   have hr : (Jself mAttr).jointAsk ⟨.tt, .tt⟩ = .verdict (.determined .yes) ∧
       (Jself mAttr).slotAdequacy ⟨.tt, .tt⟩ = .unfaithful [("S", [0])] ∧

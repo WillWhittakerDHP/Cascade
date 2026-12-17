@@ -1,12 +1,14 @@
 import Organization.Incidence
 import Cascade.Language.Preservation
 import Cascade.Agreement
+import Cascade.Language.Examples
 
 /-!
 # Organization.Language.Incidence — incidences as interpretations of the general language
 
 The general language of inquiry (`Cascade.Language`) reads any structure through a signature.  An
-incidence `I : M → W → Prop` interprets the two-sorted signature `incSig` (participants, wholes; one
+incidence `I : M → W → Prop` interprets the two-sorted signature
+`Cascade.Language.Examples.Incidence.sig` (participants, wholes; one
 binary symbol `inc`) in the sum `M ⊕ W` (`incInterp`), and the facts proved about incidences are
 instances of the general theorems on preservation and on agreement relative to a question language.
 
@@ -33,19 +35,9 @@ open Cascade.Language
 
 /-! ## Incidences -/
 
-/-- The sorts of an incidence. -/
-inductive IncSort where
-  | participant
-  | whole
-  deriving DecidableEq, Repr
-
-/-- The single symbol of an incidence. -/
-inductive IncRel where
-  | inc
-  deriving DecidableEq, Repr
-
-/-- **The incidence signature**: `inc` relates a participant to a whole. -/
-def incSig : Signature := ⟨IncSort, IncRel, fun _ => [.participant, .whole]⟩
+-- The incidence signature is `Cascade.Language.Examples.Incidence.sig`: sorts `Srt` (participant,
+-- whole) and the single symbol `Sym.inc`, which relates a participant to a whole.
+open Cascade.Language.Examples.Incidence (Srt Sym)
 
 /-- The extent of `inc` in the interpretation of an incidence. -/
 def incHolds {M W : Type} (I : M → W → Prop) : List (M ⊕ W) → Prop
@@ -53,7 +45,7 @@ def incHolds {M W : Type} (I : M → W → Prop) : List (M ⊕ W) → Prop
   | _ => False
 
 /-- **An incidence as an interpretation** of the incidence signature, in `M ⊕ W`. -/
-def incInterp {M W : Type} (I : M → W → Prop) : Interp incSig (M ⊕ W) where
+def incInterp {M W : Type} (I : M → W → Prop) : Interp Examples.Incidence.sig (M ⊕ W) where
   dom s := match s with
     | .participant => Set.range Sum.inl
     | .whole => Set.range Sum.inr
@@ -65,9 +57,9 @@ def wholes {M W : Type} (w w' : W) : Assign (M ⊕ W) := fun x =>
   if x = 0 then some (.inr w) else if x = 1 then some (.inr w') else none
 
 /-- **Overlap** of the wholes named by variables `0` and `1`. -/
-def overlapFml : Formula incSig :=
-  .ex 2 (IncSort.participant : incSig.sort)
-    (.and (.rel (IncRel.inc : incSig.rel) [.var 2, .var 0]) (.rel (IncRel.inc : incSig.rel) [.var 2, .var 1]))
+def overlapFml : Formula Examples.Incidence.sig :=
+  .ex 2 (Srt.participant : Examples.Incidence.sig.sort)
+    (.and (.rel (Sym.inc : Examples.Incidence.sig.rel) [.var 2, .var 0]) (.rel (Sym.inc : Examples.Incidence.sig.rel) [.var 2, .var 1]))
 
 theorem overlapFml_posEx : overlapFml.PosEx := by
   simp [overlapFml, Formula.PosEx]
@@ -170,7 +162,7 @@ theorem addWhole_homEquiv {M W : Type} (I : M → W → Prop) (w₀ : W) :
       | some w => exact h⟩ : IncHom (addWhole I) I).toHom⟩⟩
 
 /-- **No positive existential sentence sees an added empty whole.** -/
-theorem addWhole_posEx_iff {M W : Type} (I : M → W → Prop) (w₀ : W) {φ : Formula incSig}
+theorem addWhole_posEx_iff {M W : Type} (I : M → W → Prop) (w₀ : W) {φ : Formula Examples.Incidence.sig}
     (hφ : φ.PosEx) :
     sat (incInterp I) Assign.empty φ ↔ sat (incInterp (addWhole I)) Assign.empty φ :=
   posEx_sat_iff_of_homEquiv (addWhole_homEquiv I w₀) hφ
@@ -187,14 +179,14 @@ theorem addWhole_shareM_iff {M W : Type} (I : M → W → Prop) (w w' : W) :
 
 /-- **Two distinct wholes with the same contents** — a sentence with negation and a universal
 quantifier: `∃ v w. v ≠ w ∧ ∀ p. (inc(p,v) → inc(p,w)) ∧ (inc(p,w) → inc(p,v))`. -/
-def sameContentsTwice : Formula incSig :=
-  .ex 0 (IncSort.whole : incSig.sort) (.ex 1 (IncSort.whole : incSig.sort)
+def sameContentsTwice : Formula Examples.Incidence.sig :=
+  .ex 0 (Srt.whole : Examples.Incidence.sig.sort) (.ex 1 (Srt.whole : Examples.Incidence.sig.sort)
     (.and (.not (.eq (.var 0) (.var 1)))
-      (.all 2 (IncSort.participant : incSig.sort)
-        (.and (.or (.not (.rel (IncRel.inc : incSig.rel) [.var 2, .var 0]))
-                    (.rel (IncRel.inc : incSig.rel) [.var 2, .var 1]))
-              (.or (.not (.rel (IncRel.inc : incSig.rel) [.var 2, .var 1]))
-                    (.rel (IncRel.inc : incSig.rel) [.var 2, .var 0]))))))
+      (.all 2 (Srt.participant : Examples.Incidence.sig.sort)
+        (.and (.or (.not (.rel (Sym.inc : Examples.Incidence.sig.rel) [.var 2, .var 0]))
+                    (.rel (Sym.inc : Examples.Incidence.sig.rel) [.var 2, .var 1]))
+              (.or (.not (.rel (Sym.inc : Examples.Incidence.sig.rel) [.var 2, .var 1]))
+                    (.rel (Sym.inc : Examples.Incidence.sig.rel) [.var 2, .var 0]))))))
 
 theorem sameContentsTwice_not_posEx : ¬ sameContentsTwice.PosEx := by
   simp [sameContentsTwice, Formula.PosEx]

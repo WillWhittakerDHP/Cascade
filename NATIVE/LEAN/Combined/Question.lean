@@ -31,19 +31,18 @@ theorem map_rev_rev (es : List GEdge) : (es.map GEdge.rev).map GEdge.rev = es :=
   conv_rhs => rw [← List.map_id es]
   rfl
 
-theorem uwalk_rev {n : Nat} {es : List GEdge} :
-    ∀ {k : Nat} {a b : Fin n}, UWalk n es k a b → UWalk n (es.map GEdge.rev) k b a := by
-  intro k a b h
-  induction h with
-  | nil a => exact UWalk.nil a
-  | @cons k a m z e he hs hd _ ih =>
-    exact UWalk.snoc (List.mem_map.mpr ⟨e, he, rfl⟩) hs ih hd
-
 theorem uwalk_rev_iff {n : Nat} {es : List GEdge} {k : Nat} {a b : Fin n} :
     UWalk n (es.map GEdge.rev) k b a ↔ UWalk n es k a b := by
+  have rev : ∀ {es : List GEdge} {k : Nat} {a b : Fin n},
+      UWalk n es k a b → UWalk n (es.map GEdge.rev) k b a := by
+    intro es k a b h
+    induction h with
+    | nil a => exact UWalk.nil a
+    | @cons k a m z e he hs hd _ ih =>
+      exact UWalk.snoc (List.mem_map.mpr ⟨e, he, rfl⟩) hs ih hd
   constructor
-  · intro h; have := uwalk_rev h; rwa [map_rev_rev] at this
-  · exact uwalk_rev
+  · intro h; have := rev h; rwa [map_rev_rev] at this
+  · exact rev
 
 theorem supported_rev_iff {n : Nat} (es : List GEdge) (S T : List (Fin n)) (ℓ : Nat) (e : GEdge) :
     Supported n (es.map GEdge.rev) T S ℓ e.rev ↔ Supported n es S T ℓ e := by
@@ -125,8 +124,8 @@ theorem tcone_bound_comm {n : Nat} (es : List GEdge) (S T : List (Fin n)) (ℓ �
 
 /-- **Widening the question is not reusable.** -/
 theorem widen_not_reusable :
-    tcone 3 (tcone 3 [ge 0 1, ge 1 2] [0] [2] 1) [0] [2] 2 = [] ∧
-      tcone 3 [ge 0 1, ge 1 2] [0] [2] 2 = [ge 0 1, ge 1 2] := by decide
+    tcone 3 (tcone 3 [GEdge.ungated 0 1, GEdge.ungated 1 2] [0] [2] 1) [0] [2] 2 = [] ∧
+      tcone 3 [GEdge.ungated 0 1, GEdge.ungated 1 2] [0] [2] 2 = [GEdge.ungated 0 1, GEdge.ungated 1 2] := by decide
 
 /-! ## Hidden route length in a unit-length stand-in -/
 
@@ -134,10 +133,10 @@ theorem widen_not_reusable :
 connected hidden pair `{1, 2}` into blob `1` (relabel `2 ↦ 1`) with unit-length edges gives a
 two-step route.  Connectivity inside the stand-in is genuine; only its length is lost. -/
 theorem quotient_hidden_length (I : Input) (W : World) :
-    ¬ LinkQ W 4 2 [0] [3] chain4 ∧ LinkQ W 4 2 [0] [3] [ge 0 1, ge 1 3] := by
+    ¬ LinkQ W 4 2 [0] [3] chain4 ∧ LinkQ W 4 2 [0] [3] [GEdge.ungated 0 1, GEdge.ungated 1 3] := by
   refine ⟨chain4_no_route I W, ⟨0, by simp, 3, by simp, 2, by omega, le_refl _, ?_⟩⟩
-  exact GWalk.cons (m := 1) (ge 0 1) (by simp [ge]) rfl rfl trivial
-    (GWalk.cons (ge 1 3) (by simp [ge]) rfl rfl trivial (GWalk.nil _))
+  exact GWalk.cons (m := 1) (GEdge.ungated 0 1) (by simp [GEdge.ungated]) rfl rfl trivial
+    (GWalk.cons (GEdge.ungated 1 3) (by simp [GEdge.ungated]) rfl rfl trivial (GWalk.nil _))
 
 
 /-! ## Which distances survive

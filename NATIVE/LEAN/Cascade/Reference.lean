@@ -26,6 +26,10 @@ structure World where
   ex : Nat → Bool
   val : Nat → Nat → Bool
 
+/-- **The empty world**: no description refers, nothing exists and every attribute is false.  The
+interpretation to use where any one serves. -/
+def World.empty : World := ⟨fun _ => none, fun _ => false, fun _ _ => false⟩
+
 /-- What a report, under a policy, requires of an interpretation. -/
 def reportHolds (W : World) (r : Report) : Policy → Prop
   | .record => True
@@ -44,6 +48,9 @@ structure Atoms where
   member : Nat → Nat → Prop
   inComponent : Nat → Nat → Nat → Prop
   reaches : Nat → Nat → Nat → Prop
+
+/-- **The empty supplier**: no structural atom holds. -/
+def Atoms.empty : Atoms := ⟨fun _ _ => False, fun _ _ => False, fun _ _ _ => False, fun _ _ _ => False⟩
 
 /-- **Declarative meaning of formulas under an atom supplier**: the four structural atom families
 are read from `A`; `nDesc` bounds quantification over descriptions. -/

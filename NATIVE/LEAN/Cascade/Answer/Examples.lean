@@ -17,6 +17,7 @@ import Form.LeafClaimCases
 import Form.LeafClaimJointCases
 import Form.OpenGlue.LocalCases
 import Cascade.Examples.Supplied
+import Cascade.Checked
 
 /-!
 # Cascade.Answer.Examples — witnesses, worked questions and adverse controls for `Cascade.ask`
@@ -49,22 +50,15 @@ def qHeater : Question := ⟨.tt, .constituent 0 (.d 0)⟩
 /-- A fragment question that is not about a single description in the unary sense (`coref`). -/
 def qEitherCoref : Question := ⟨.tt, .or (.constituent 1 (.d 0)) (.coref (.d 0) (.d 0))⟩
 
-/-- `K` atomic blobs `1 … K` under a whole `0`; blob `i+1` holds bearer `i`. -/
-def fanOrg (K : Nat) : Org :=
-  ⟨K + 1, ⟨fun x => if x.val = 0 then (List.range K).filterMap (fun i =>
-      if h : i + 1 < K + 1 then some ⟨i + 1, h⟩ else none) else [], fun _ _ => 0, []⟩,
-    fun x => if x.val = 0 then [] else [x.val - 1]⟩
-
 /-- `N` descriptions, each referring to nothing or to one of `K` shared bearers. -/
 def freeFan (N K : Nat) : Input :=
-  ⟨N, List.replicate N (none :: (List.range K).map some), fanOrg K, [], [], [], []⟩
+  ⟨N, List.replicate N (none :: (List.range K).map some), flatOrg K, [], [], [], []⟩
 
 /-- The same family with one constraint coupling descriptions 0 and 1. -/
 def coupledFan (N K : Nat) : Input :=
   { freeFan N K with constraints := [.not (.coref (.d 0) (.d 1))] }
 
 def qRegion : Question := ⟨.tt, .constituent 1 (.d 0)⟩
-def qCoref01 : Question := ⟨.tt, .coref (.d 0) (.d 1)⟩
 
 def qSomeIn1 : Question := ⟨.tt, .someQ .tt (.constituent 1 (.v 0))⟩
 def qSomeQualified : Question := ⟨.tt, .someQ (.denotes (.v 0)) (.constituent 1 (.v 0))⟩
@@ -98,7 +92,6 @@ def chainEdgesG (k : Nat) (both : Bool) : List Prep.GEdge :=
 def chainCatalogue (k ℓ : Nat) (both : Bool) : Prep.Catalogue :=
   [(0, .link (chainEdgesG k both) ℓ .atomic)]
 
-def linkReq : Prep.Request := ⟨.base .tt, .slot 0 [.d 0, .d 1]⟩
 def linkReqNeg : Prep.Request := ⟨.base .tt, .not (.slot 0 [.d 0, .d 1])⟩
 
 def emptyPres : Form.Pres := ⟨[], [], [], [], [], [], [], []⟩
@@ -122,12 +115,9 @@ def anonAsk : StandinAsk Cascade.Examples.Standin.N :=
   ⟨[Cascade.Examples.Standin.p0], [Cascade.Examples.Standin.s 4], Cascade.Examples.Standin.R, 3, none⟩
 def standinAnon : Ask := .standins _ anonAsk
 
-/-- The concealed circuit with junction 3 individuated (named) but of unsettled existence. -/
-def pMaybe : Cascade.Standin Cascade.Examples.Standin.N := { Cascade.Examples.Standin.p0 with named := [Cascade.Examples.Standin.s 2, Cascade.Examples.Standin.s 3] }
-
 /-- "Does the breaker reach junction 3 within two segments?" — junction 3 may not exist. -/
 def maybeAsk : StandinAsk Cascade.Examples.Standin.N :=
-  ⟨[pMaybe], Cascade.Examples.Standin.B, [Cascade.Examples.Standin.s 3], 2, none⟩
+  ⟨[Cascade.Examples.Standin.pNamedMaybe], Cascade.Examples.Standin.B, [Cascade.Examples.Standin.s 3], 2, none⟩
 def standinMaybe : Ask := .standins _ maybeAsk
 
 /-- Relational witnesses: one sort, one unary symbol `0`, constants `0`, `1` of sort `0`. -/
@@ -173,7 +163,7 @@ def witnesses : List Ask := [
   wWhich IheaterCons (.constituent 1 (.v 0)),
   wWhich IheaterCons (.coref (.v 0) (.d 0)),
   .request ⟨chainCatalogue 6 6 true, chainIn 6, ⟨.base .tt, .slot 0 [.d 0, .d 7]⟩⟩,
-  .request ⟨chainCatalogue 6 6 true, chainIn 6, linkReq⟩,
+  .request ⟨chainCatalogue 6 6 true, chainIn 6, Cascade.Standin.HandoffExec.linkReq⟩,
   .request ⟨chainCatalogue 6 6 true, chainIn 6, linkReqNeg⟩,
   standinAnon,
   presentAsk,
@@ -189,7 +179,7 @@ def witnesses : List Ask := [
     Form.LeafClaimCases.Supply.shared⟩,
   .leafClaim ⟨Form.LeafClaimCases.Idle.P, [], Form.LeafClaimCases.Idle.allReach⟩,
   .leafClaim ⟨Form.LeafClaimCases.Mislead.P, [], .not Form.LeafClaimCases.Mislead.partReaches⟩,
-  splitAsk Form.Pres.Open.LocalCases.Remote.R Form.Pres.Open.LocalCases.Remote.σ [1] [99] 6,
+  splitAsk Form.Pres.Open.LocalCases.Remote.R Form.Pres.Open.LocalCases.Sequence.σ [1] [99] 6,
   splitAsk Form.Pres.Open.LocalCases.Sequence.RK Form.Pres.Open.LocalCases.Sequence.σ [1] [3] 6,
   splitAsk Form.Pres.Open.Unresolved.R ⟨[1, 2, 3], [4, 5, 6]⟩ [1] [2, 3] 4,
   splitAsk Form.Pres.Open.Reentry.R ⟨[1], [3]⟩ [1] [4] 4,
@@ -278,7 +268,7 @@ thousands of states. -/
   some (.answered (.underdetermined ⟨true, true, false⟩) .oneDescription)
 
 /- [executed] W3.  Co-reference among many descriptions: the mention route. -/
-#guard polarOut (ask (wPolar (freeFan 30 3) qCoref01)) ==
+#guard polarOut (ask (wPolar (freeFan 30 3) Cascade.Examples.Inference.qCo)) ==
   some (.answered (.underdetermined ⟨true, true, false⟩) .mentioned)
 
 /- [executed] W4.  "Is some description in region 1?" — the unary-quantifier route. -/
@@ -297,7 +287,7 @@ answers; the strict policy, which has no fallback, gives the same answer by the 
   some (.answered [(0, .underdetermined ⟨true, true, false⟩)] .status)
 
 /- [executed] W7.  A request through the admitted direct route. -/
-#guard requestOut (ask (.request ⟨chainCatalogue 6 6 true, chainIn 6, linkReq⟩)) ==
+#guard requestOut (ask (.request ⟨chainCatalogue 6 6 true, chainIn 6, Cascade.Standin.HandoffExec.linkReq⟩)) ==
   some (.answered (.determined .yes) .direct)
 
 /- [executed] W8.  A negated request — outside the direct shape — through the prepared closure. -/
@@ -344,9 +334,8 @@ each with its own witness completion. -/
 
 def s2 (i : Nat) (h : i < 2 := by decide) : Fin 2 := ⟨i, h⟩
 /-- "The valve is open": attribute 0 of description 0's bearer. -/
-def gValve : Prep.Gate := .attr 0 0 true
 def fValveOpen : Fml := .attrIs 0 (.d 0) true
-def eValve : Prep.GEdge := ⟨0, 1, gValve⟩
+def eValve : Prep.GEdge := ⟨0, 1, Ops.gG⟩
 /-- Two ports joined by a known edge through the valve. -/
 def pThrough : Cascade.Standin 2 := ⟨[s2 0, s2 1], [], [s2 0, s2 1], [], [eValve], [], []⟩
 /-- The same ports, the edge through the valve of unknown presence. -/
@@ -467,7 +456,7 @@ def reqNoneReach : Prep.Request :=
 def closureMatchesReference (S : Prep.Catalogue) (I : Input) (r : Prep.Request) : Bool :=
   sameGen (preparedClosureRun S I r none) (Combined.Public.generalT S I r none)
 
-#guard [true, false].all fun both => [linkReq, linkReqNeg, reqSomeReach, reqNoneReach].all fun r =>
+#guard [true, false].all fun both => [Cascade.Standin.HandoffExec.linkReq, linkReqNeg, reqSomeReach, reqNoneReach].all fun r =>
   closureMatchesReference (chainCatalogue 6 6 both) (chainIn 6) r &&
   closureMatchesReference (chainCatalogue 6 6 both) (fanIn 6 2 false) r &&
   closureMatchesReference (chainCatalogue 6 6 both) (fanIn 6 3 true) r
@@ -567,7 +556,7 @@ def IheaterPlus : Input := ⟨2, [[some 0, some 1], [none, some 0]], heaterOrg, 
 
 theorem reuse_after_new_description : semanticAnswer IheaterPlus qGas = semanticAnswer Iheater qGas :=
   semanticAnswer_reuse (by decide) (by decide) (by decide) (by decide) (by decide) rfl
-    (fun d hd => by simp [menQ, qGas, men, tmDesc] at hd; subst hd; decide)
+    (fun d hd => by simp [menQ, qGas, men, Tm.eval] at hd; subst hd; decide)
 
 /-- [kernel] **Retraction can open the cheap routes.**  Two reports under `strict` couple the
 descriptions; retracting both sources makes the input a free family. -/
@@ -606,7 +595,7 @@ theorem bogus_inapplicable_rejected :
 /- [executed] **Missing meaning is a refusal, not a `no`**: a transposed supply is blocked by
 preparation. -/
 #guard match requestOut (ask (.request ⟨[(0, .link ((chainEdgesG 6 true).map Prep.GEdge.rev) 6 .atomic)],
-    chainIn 6, linkReq⟩)) with
+    chainIn 6, Cascade.Standin.HandoffExec.linkReq⟩)) with
   | some (.refused (.allDeclined tried)) =>
       tried.all fun (_, d) => match d with | .missingMeaning _ => true | _ => false
   | _ => false
@@ -653,7 +642,7 @@ could not. -/
 /- [executed] **The conditional claim is not a coverage claim**: a question of class `request true` on
 which the direct route declines outside its class. -/
 def reqOutside : RequestAsk := ⟨chainCatalogue 6 6 true, { chainIn 6 with
-  constraints := [.or (.attrIs 0 (.d 2) true) (.attrIs 0 (.d 2) false)] }, linkReq⟩
+  constraints := [.or (.attrIs 0 (.d 2) true) (.attrIs 0 (.d 2) false)] }, Cascade.Standin.HandoffExec.linkReq⟩
 #guard Setting.Account.request.classify reqOutside == some true
 #guard match Setting.request.declineOf SearchPolicy.default .direct reqOutside with
   | some (.outsideClass _) => true | _ => false
@@ -669,20 +658,18 @@ descriptions are guarded separately. -/
   some (.answered (.underdetermined ⟨true, true, false⟩) .closure)
 
 /-- One description that refers to nothing or to bearer 0. -/
-def IexOpen : Input := ⟨1, [[none, some 0]], fanOrg 1, [], [], [], []⟩
-/-- "Does bearer 0 exist?" -/
-def qEx0 : Question := ⟨.tt, .exists_ 0⟩
+def IexOpen : Input := ⟨1, [[none, some 0]], flatOrg 1, [], [], [], []⟩
 /-- Every existence bit fixed to 1, the certificate not consulted. -/
 def allExist : Inquiry.Fixing := fun u => match u with | .ex _ => some 1 | _ => none
 
 /- [executed] **A coupling the question reads is genuine.**  Fixing the existence bit of bearer 0
 would make the answer `yes`; the question reads that bit with both polarities, the certificate
 refuses the fixing, and the answer is `underdetermined` (bearer 0 may exist unreferred, or not). -/
-#guard !(IexOpen.constraintsG2 qEx0).all (Inquiry.monoOK allExist true)
-#guard (Inquiry.closureCore allExist (Inquiry.reduceG allExist (IexOpen.constraintsG2 qEx0)) (fun _ => true)
-    (Inquiry.varsOf IexOpen (Inquiry.reduceG allExist (IexOpen.constraintsG2 qEx0))) IexOpen.gdom none).1 ==
+#guard !(IexOpen.constraintsG2 qExists0).all (Inquiry.monoOK allExist true)
+#guard (Inquiry.closureCore allExist (Inquiry.reduceG allExist (IexOpen.constraintsG2 qExists0)) (fun _ => true)
+    (Inquiry.varsOf IexOpen (Inquiry.reduceG allExist (IexOpen.constraintsG2 qExists0))) IexOpen.gdom none).1 ==
   .verdict (.determined .yes)
-#guard polarOut (ask (wPolar IexOpen qEx0)) ==
+#guard polarOut (ask (wPolar IexOpen qExists0)) ==
   some (.answered (.underdetermined ⟨true, true, false⟩) .closure)
 
 /-- A contradiction about description 1 that no constant folding removes: it would have to
@@ -745,43 +732,40 @@ open Cascade.Alternatives Cascade.Examples.Alternatives
 /-- The three listed organizations of the concealed splice (`Cascade.Examples.Alternatives`). -/
 def spliceOrgs : List Org := [OA, OB, OC]
 
-/-- An interpretation in which the splice refers to its bearer and is energized. -/
-def wSplice : World := ⟨fun d => if d = 0 then some 0 else none, fun _ => true, fun _ _ => true⟩
-
-theorem wSplice_admissible (O : Org) : Admissible (withOrg Cascade.Examples.Alternatives.I0 O) wSplice := by
-  refine ⟨fun d => ?_, fun _ _ _ _ => rfl, fun c hc => by simp [withOrg, Cascade.Examples.Alternatives.I0] at hc, fun r hr => ?_⟩
+theorem wTri_admissible (O : Org) : Admissible (Cascade.Examples.Alternatives.I0.withOrg O) Ops.wTri := by
+  refine ⟨fun d => ?_, fun _ _ _ _ => rfl, fun c hc => by simp [Input.withOrg, Cascade.Examples.Alternatives.I0] at hc, fun r hr => ?_⟩
   · unfold Input.candOf
     by_cases hd : d = 0
-    · subst hd; simp [withOrg, Cascade.Examples.Alternatives.I0, wSplice]
+    · subst hd; simp [Input.withOrg, Cascade.Examples.Alternatives.I0, Ops.wTri]
     · have : ¬ d < 1 := by omega
-      simp [withOrg, Cascade.Examples.Alternatives.I0, wSplice, hd, this]
-  · simp only [withOrg, Cascade.Examples.Alternatives.I0, List.mem_singleton] at hr
+      simp [Input.withOrg, Cascade.Examples.Alternatives.I0, Ops.wTri, hd, this]
+  · simp only [Input.withOrg, Cascade.Examples.Alternatives.I0, List.mem_singleton] at hr
     subst hr
     exact ⟨0, rfl, rfl⟩
 
 /-- In every admissible interpretation the strict report makes the splice refer and be energized. -/
-theorem splice_reported {O : Org} {W : World} (hW : Admissible (withOrg Cascade.Examples.Alternatives.I0 O) W) :
+theorem splice_reported {O : Org} {W : World} (hW : Admissible (Cascade.Examples.Alternatives.I0.withOrg O) W) :
     ∃ b, W.ref 0 = some b ∧ W.val 0 b = true := by
-  have := hW.rep ⟨0, 0, 0, true⟩ (by simp [withOrg, Cascade.Examples.Alternatives.I0])
-  simpa [Input.policyOf, withOrg, Cascade.Examples.Alternatives.I0, reportHolds] using this
+  have := hW.rep ⟨0, 0, 0, true⟩ (by simp [Input.withOrg, Cascade.Examples.Alternatives.I0])
+  simpa [Input.policyOf, Input.withOrg, Cascade.Examples.Alternatives.I0, reportHolds] using this
 
 /-- [kernel] **"Is the splice energized?" over the listed organizations: determined yes.** -/
 theorem splice_energized_listed : semanticAnswerF Cascade.Examples.Alternatives.I0 spliceOrgs Cascade.Examples.Alternatives.qEn = .determined .yes := by
   rw [semanticAnswerF_determined_iff]
-  refine ⟨⟨OA, by simp [spliceOrgs], wSplice, wSplice_admissible OA⟩, fun O _ W hW => ?_⟩
+  refine ⟨⟨OA, by simp [spliceOrgs], Ops.wTri, wTri_admissible OA⟩, fun O _ W hW => ?_⟩
   obtain ⟨b, hb, hv⟩ := splice_reported hW
-  have hp : fsem (withOrg Cascade.Examples.Alternatives.I0 O) W (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qEn.presup := by
-    simp only [Cascade.Examples.Alternatives.qEn, Cascade.Examples.Alternatives.d0]; rw [fsem]; simp [Tm.eval, hb]
-  have hq : fsem (withOrg Cascade.Examples.Alternatives.I0 O) W (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qEn.body := by
-    simp only [Cascade.Examples.Alternatives.qEn, Cascade.Examples.Alternatives.d0]; rw [fsem]; exact ⟨b, by simpa [Tm.eval] using hb, hv⟩
+  have hp : fsem (Cascade.Examples.Alternatives.I0.withOrg O) W (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qEn.presup := by
+    simp only [Cascade.Examples.Alternatives.qEn, Inquiry.Examples.d0]; rw [fsem]; simp [Tm.eval, hb]
+  have hq : fsem (Cascade.Examples.Alternatives.I0.withOrg O) W (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qEn.body := by
+    simp only [Cascade.Examples.Alternatives.qEn, Inquiry.Examples.d0]; rw [fsem]; exact ⟨b, by simpa [Tm.eval] using hb, hv⟩
   simp [answerOf, hp, hq]
 
 /-- Whether the splice is a constituent of the wall cavity, in one listed organization. -/
 theorem splice_inside_iff (O : Org) (hc : O.H.acyclicCheck = true) (h0 : 0 < O.n) (W : World)
     (hb : W.ref 0 = some 0) :
-    fsem (withOrg Cascade.Examples.Alternatives.I0 O) W (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qIn.body ↔ 0 ∈ O.constSet ⟨0, h0⟩ := by
-  simp only [Cascade.Examples.Alternatives.qIn, Cascade.Examples.Alternatives.d0]; rw [fsem]
-  simp only [Tm.eval, hb, withOrg, Option.some.injEq, exists_eq_left']
+    fsem (Cascade.Examples.Alternatives.I0.withOrg O) W (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qIn.body ↔ 0 ∈ O.constSet ⟨0, h0⟩ := by
+  simp only [Cascade.Examples.Alternatives.qIn, Inquiry.Examples.d0]; rw [fsem]
+  simp only [Tm.eval, hb, Input.withOrg, Option.some.injEq, exists_eq_left']
   constructor
   · rintro ⟨h, hx⟩; exact (Org.mem_constSet O hc ⟨0, h⟩ 0).mpr hx
   · intro hx; exact ⟨h0, (Org.mem_constSet O hc ⟨0, h0⟩ 0).mp hx⟩
@@ -790,25 +774,25 @@ theorem splice_inside_iff (O : Org) (hc : O.H.acyclicCheck = true) (h0 : 0 < O.n
 underdetermined** — yes in `OA` and `OC`, no in `OB`, never inapplicable. -/
 theorem splice_inside_listed :
     semanticAnswerF Cascade.Examples.Alternatives.I0 spliceOrgs Cascade.Examples.Alternatives.qIn = .underdetermined ⟨true, true, false⟩ := by
-  have hpre : ∀ O W, Admissible (withOrg Cascade.Examples.Alternatives.I0 O) W → fsem (withOrg Cascade.Examples.Alternatives.I0 O) W (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qIn.presup := by
+  have hpre : ∀ O W, Admissible (Cascade.Examples.Alternatives.I0.withOrg O) W → fsem (Cascade.Examples.Alternatives.I0.withOrg O) W (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qIn.presup := by
     intro O W hW
     obtain ⟨b, hb, _⟩ := splice_reported hW
-    simp only [Cascade.Examples.Alternatives.qIn, Cascade.Examples.Alternatives.d0]; rw [fsem]; simp [Tm.eval, hb]
+    simp only [Cascade.Examples.Alternatives.qIn, Inquiry.Examples.d0]; rw [fsem]; simp [Tm.eval, hb]
   have hans : ∀ O, O.H.acyclicCheck = true → ∀ h0 : 0 < O.n,
-      answerOf (withOrg Cascade.Examples.Alternatives.I0 O) Cascade.Examples.Alternatives.qIn wSplice = if 0 ∈ O.constSet ⟨0, h0⟩ then .yes else .no := by
+      answerOf (Cascade.Examples.Alternatives.I0.withOrg O) Cascade.Examples.Alternatives.qIn Ops.wTri = if 0 ∈ O.constSet ⟨0, h0⟩ then .yes else .no := by
     intro O hc h0
-    have hp := hpre O wSplice (wSplice_admissible O)
-    have hi := splice_inside_iff O hc h0 wSplice rfl
+    have hp := hpre O Ops.wTri (wTri_admissible O)
+    have hi := splice_inside_iff O hc h0 Ops.wTri rfl
     by_cases hm : 0 ∈ O.constSet ⟨0, h0⟩
     · simp [answerOf, hp, hi.mpr hm, hm]
-    · have : ¬ fsem (withOrg Cascade.Examples.Alternatives.I0 O) wSplice (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qIn.body := fun h => hm (hi.mp h)
+    · have : ¬ fsem (Cascade.Examples.Alternatives.I0.withOrg O) Ops.wTri (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qIn.body := fun h => hm (hi.mp h)
       simp [answerOf, hp, this, hm]
   have hy : (possSemF Cascade.Examples.Alternatives.I0 Cascade.Examples.Alternatives.qIn spliceOrgs).has .yes = true :=
-    (possSemF_has Cascade.Examples.Alternatives.I0 Cascade.Examples.Alternatives.qIn .yes spliceOrgs).mpr ⟨OA, by simp [spliceOrgs], wSplice,
-      wSplice_admissible OA, by rw [hans OA (by decide) (by decide)]; decide⟩
+    (possSemF_has Cascade.Examples.Alternatives.I0 Cascade.Examples.Alternatives.qIn .yes spliceOrgs).mpr ⟨OA, by simp [spliceOrgs], Ops.wTri,
+      wTri_admissible OA, by rw [hans OA (by decide) (by decide)]; decide⟩
   have hn : (possSemF Cascade.Examples.Alternatives.I0 Cascade.Examples.Alternatives.qIn spliceOrgs).has .no = true :=
-    (possSemF_has Cascade.Examples.Alternatives.I0 Cascade.Examples.Alternatives.qIn .no spliceOrgs).mpr ⟨OB, by simp [spliceOrgs], wSplice,
-      wSplice_admissible OB, by rw [hans OB (by decide) (by decide)]; decide⟩
+    (possSemF_has Cascade.Examples.Alternatives.I0 Cascade.Examples.Alternatives.qIn .no spliceOrgs).mpr ⟨OB, by simp [spliceOrgs], Ops.wTri,
+      wTri_admissible OB, by rw [hans OB (by decide) (by decide)]; decide⟩
   have hi : (possSemF Cascade.Examples.Alternatives.I0 Cascade.Examples.Alternatives.qIn spliceOrgs).has .inapplicable = false := by
     rw [Bool.eq_false_iff]
     intro h
@@ -826,24 +810,25 @@ theorem splice_inside_listed :
   rintro rfl rfl rfl
   rfl
 
-/-- The open presentation `Form.ContractChecks.Pd`: a whole realized by part 5 or part 6, neither of
-which is settled to exist. -/
-abbrev Pd : Form.Pres := Form.ContractChecks.Pd
-
-/-- [kernel] **"Does 2 reach 2 in one step?" over every completion of `Pd`: underdetermined.** -/
+/-- [kernel] **"Does 2 reach 2 in one step?" over every completion of `Form.ContractChecks.Pd`
+(a whole realized by part 5 or part 6, neither of which is settled to exist): underdetermined.** -/
 theorem Pd_route_verdict :
-    Pd.qVerdict .tt (.atom (.route [2] [2] 1)) = .underdetermined ⟨true, true, false⟩ := by
-  have h : Pd.askQ .tt (.atom (.route [2] [2] 1)) = some (.underdetermined ⟨true, true, false⟩) := by
+    Form.ContractChecks.Pd.qVerdict .tt (.atom (.route [2] [2] 1)) =
+      .underdetermined ⟨true, true, false⟩ := by
+  have h : Form.ContractChecks.Pd.askQ .tt (.atom (.route [2] [2] 1)) =
+      some (.underdetermined ⟨true, true, false⟩) := by
     decide
   rw [Form.JointDemo.Pd_exact] at h
   exact Option.some.inj h
 
-/-- [kernel] **"Does part 5 or part 6 exist?" over every completion of `Pd`: determined yes**,
+/-- [kernel] **"Does part 5 or part 6 exist?" over every completion of `Form.ContractChecks.Pd`:
+determined yes**,
 though neither part alone is settled. -/
 theorem Pd_either_verdict :
-    Pd.qVerdict .tt (.or (.atom (.ex 5)) (.atom (.ex 6))) = .determined .yes := by
-  have h : Pd.askQ .tt (.or (.atom (.ex 5)) (.atom (.ex 6))) = some (.determined .yes) := by decide
-  rw [Pd.askQ_eq (by decide) (by decide) (by decide)] at h
+    Form.ContractChecks.Pd.qVerdict .tt (.or (.atom (.ex 5)) (.atom (.ex 6))) = .determined .yes := by
+  have h : Form.ContractChecks.Pd.askQ .tt (.or (.atom (.ex 5)) (.atom (.ex 6))) =
+      some (.determined .yes) := by decide
+  rw [Form.ContractChecks.Pd.askQ_eq (by decide) (by decide) (by decide)] at h
   exact Option.some.inj h
 
 end EntrySettings

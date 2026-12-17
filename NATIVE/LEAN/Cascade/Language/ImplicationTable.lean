@@ -484,8 +484,8 @@ def upperTable (K : List (Implication σ ℕ)) (pol : σ.rel → Bool) : Table �
     else V.known.holds r ++ ((V.forced K).filter (fun t => t.1 == r)).map Prod.snd
 
 theorem upperTable_eq (K : List (Implication σ ℕ)) (pol : σ.rel → Bool) :
-    (V.upperTable K pol).toInterp = Implication.upper V.known.toInterp V.lo V.up {i | i ∈ K} pol := by
-  simp only [Table.toInterp, Implication.upper, upperTable, Interp.mk.injEq, true_and]
+    (V.upperTable K pol).toInterp = extreme V.known.toInterp (Implication.closure {i | i ∈ K} V.lo) (Implication.interior {i | i ∈ K} V.up) pol := by
+  simp only [Table.toInterp, extreme, upperTable, Interp.mk.injEq, true_and]
   funext r es
   apply propext
   by_cases hp : pol r = true

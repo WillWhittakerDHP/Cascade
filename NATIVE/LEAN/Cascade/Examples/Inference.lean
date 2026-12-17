@@ -48,15 +48,12 @@ theorem adm_of {I : Input} {W : World}
   · simp only [hd, ↓reduceIte]; exact hdom d hd
   · simp only [hd, ↓reduceIte]; rw [hout d (by omega)]; simp
 
-/-- The organization with no blobs. -/
-abbrev O0 : Org := Inquiry.Examples.O0
-
 /-! ## Conflicting testimony and identity -/
 
 /-- Two descriptions: d0 refers to bearer 0, d1 to bearer 0 or 1.  Sources 0 and 1 report
 attribute 0 of d0 true and of d1 false, both under policy `p`. -/
 def Iconf (p : Policy) : Input :=
-  ⟨2, [[some 0], [some 0, some 1]], O0, [⟨0, 0, 0, true⟩, ⟨1, 1, 0, false⟩], [(0, p), (1, p)],
+  ⟨2, [[some 0], [some 0, some 1]], Inquiry.Examples.O0, [⟨0, 0, 0, true⟩, ⟨1, 1, 0, false⟩], [(0, p), (1, p)],
    [], []⟩
 
 /-- Do d0 and d1 co-refer? -/
@@ -178,7 +175,7 @@ def allOrNoneF : Fml :=
     (.and (.not (co 0 1)) (.and (.not (co 1 2)) (.not (co 0 2))))
 
 def Ijoint (c : Fml) : Input :=
-  ⟨3, [[some 0, some 1, some 2], [some 0, some 1, some 2], [some 0, some 1, some 2]], O0, [], [],
+  ⟨3, [[some 0, some 1, some 2], [some 0, some 1, some 2], [some 0, some 1, some 2]], Inquiry.Examples.O0, [], [],
    [c], []⟩
 
 /-- Family F1 (exactly one pair co-refers) and F2 (all or none), as world-restricting
@@ -331,12 +328,11 @@ theorem pairwise_joint_run :
 /-- Description 0 may fail to refer or refer to bearer 0; source 0 reports attribute 0 of its
 bearer true, under policy `p`. -/
 def Itest (p : Policy) : Input :=
-  ⟨1, [[none, some 0]], O0, [⟨0, 0, 0, true⟩], [(0, p)], [], []⟩
+  ⟨1, [[none, some 0]], Inquiry.Examples.O0, [⟨0, 0, 0, true⟩], [(0, p)], [], []⟩
 
 /-- "Does attribute 0 hold of d0's bearer?", presupposing that d0 refers. -/
 def qT : Question := ⟨.denotes (.d 0), .attrIs 0 (.d 0) true⟩
 
-def wN : World := ⟨fun _ => none, fun _ => true, fun _ _ => false⟩
 def wV (v : Bool) : World := ⟨fun d => if d = 0 then some 0 else none, fun _ => true, fun _ _ => v⟩
 
 theorem answer_qT (I : Input) (W : World) :
@@ -379,7 +375,7 @@ theorem wV_out (v : Bool) : ∀ d, 1 ≤ d → (wV v).ref d = none := by
 
 theorem testimony_record :
     semanticAnswer (Itest .record) qT = .underdetermined ⟨true, true, true⟩ := by
-  have ex : AnswerExact (Itest .record) qT [wN, wV true, wV false] :=
+  have ex : AnswerExact (Itest .record) qT [wNone, wV true, wV false] :=
     { adm := by
         intro W hW
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hW
@@ -390,32 +386,32 @@ theorem testimony_record :
       cover := by
         intro W hW
         rcases itest_dom hW with h | h
-        · exact ⟨wN, by simp, by rw [answer_qT, answer_qT, h]; rfl⟩
+        · exact ⟨wNone, by simp, by rw [answer_qT, answer_qT, h]; rfl⟩
         · cases hv : W.val 0 0
           · exact ⟨wV false, by simp, by rw [answer_qT, answer_qT, h]; simp [wV, hv]⟩
           · exact ⟨wV true, by simp, by rw [answer_qT, answer_qT, h]; simp [wV, hv]⟩ }
   rw [semanticAnswer_of_exact ex]
-  simp only [List.map_cons, List.map_nil, answer_qT, wN, wV]
+  simp only [List.map_cons, List.map_nil, answer_qT, wNone, wV]
   decide
 
 theorem testimony_ifDenotes :
     semanticAnswer (Itest .ifDenotes) qT = .underdetermined ⟨true, false, true⟩ := by
-  have ex : AnswerExact (Itest .ifDenotes) qT [wN, wV true] :=
+  have ex : AnswerExact (Itest .ifDenotes) qT [wNone, wV true] :=
     { adm := by
         intro W hW
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hW
         rcases hW with rfl | rfl
         · exact adm_itest _ _ (Or.inl rfl) (fun _ _ => rfl) (fun _ => rfl)
-            (fun b hb => by simp [wN] at hb)
+            (fun b hb => by simp [wNone] at hb)
         · exact adm_itest _ _ (Or.inr rfl) (wV_out _) (fun _ => rfl) (fun b _ => rfl)
       cover := by
         intro W hW
         rcases itest_dom hW with h | h
-        · exact ⟨wN, by simp, by rw [answer_qT, answer_qT, h]; rfl⟩
+        · exact ⟨wNone, by simp, by rw [answer_qT, answer_qT, h]; rfl⟩
         · have hv : W.val 0 0 = true := itest_rep hW 0 h
           exact ⟨wV true, by simp, by rw [answer_qT, answer_qT, h]; simp [wV, hv]⟩ }
   rw [semanticAnswer_of_exact ex]
-  simp only [List.map_cons, List.map_nil, answer_qT, wN, wV]
+  simp only [List.map_cons, List.map_nil, answer_qT, wNone, wV]
   decide
 
 theorem testimony_strict : semanticAnswer (Itest .strict) qT = .determined .yes := by
@@ -450,7 +446,7 @@ theorem testimony_run :
 /-- Three descriptions over two bearers; adjacent ones may not co-refer; `closed` adds the
 closing pair (an odd cycle). -/
 def Icyc (closed : Bool) : Input :=
-  ⟨3, [[some 0, some 1], [some 0, some 1], [some 0, some 1]], O0, [], [],
+  ⟨3, [[some 0, some 1], [some 0, some 1], [some 0, some 1]], Inquiry.Examples.O0, [], [],
    [.not (co 0 1), .not (co 1 2)] ++ (if closed then [.not (co 0 2)] else []), []⟩
 
 def qc0 : Question := ⟨.tt, .refIs (.d 0) 0⟩
@@ -772,21 +768,17 @@ theorem annihilation_run :
 
 /-- Two descriptions, each referring to bearer 0 or bearer 1, constrained to co-refer. -/
 def Isame : Input :=
-  ⟨2, [[some 0, some 1], [some 0, some 1]], O0, [], [], [.coref (.d 0) (.d 1)], []⟩
+  ⟨2, [[some 0, some 1], [some 0, some 1]], Inquiry.Examples.O0, [], [], [.coref (.d 0) (.d 1)], []⟩
 
-/-- Both descriptions refer to bearer `b`. -/
-def wBoth (b : Nat) : World := ⟨fun d => if d < 2 then some b else none, fun _ => true,
-  fun _ _ => false⟩
-
-theorem adm_wBoth (b : Nat) (hb : b < 2) : Admissible Isame (wBoth b) :=
+theorem adm_corefW (b : Nat) (hb : b < 2) : Admissible Isame (Reference.CorefOpen.W b) :=
   adm_of (fun d hd => by
       simp only [Isame] at hd
-      interval_cases d <;> interval_cases b <;> simp [Isame, wBoth])
-    (fun d hd => by simp only [Isame] at hd; simp [wBoth]; omega)
+      interval_cases d <;> interval_cases b <;> simp [Isame, Reference.CorefOpen.W])
+    (fun d hd => by simp only [Isame] at hd; simp [Reference.CorefOpen.W]; omega)
     (fun _ => rfl)
     (fun c hc => by
       simp only [Isame, List.mem_singleton] at hc; subst hc
-      rw [fsem]; exact ⟨b, by simp [wBoth, Tm.eval], by simp [wBoth, Tm.eval]⟩)
+      rw [fsem]; exact ⟨b, by simp [Reference.CorefOpen.W, Tm.eval], by simp [Reference.CorefOpen.W, Tm.eval]⟩)
     (fun r hr => by simp [Isame] at hr)
 
 /-- **Certainty of co-reference without a selected bearer.**  That the two descriptions co-refer
@@ -796,26 +788,26 @@ theorem coref_certain_bearer_open :
       ∃ p, semanticAnswer Isame ⟨.tt, .refIs (.d 0) 0⟩ = .underdetermined p := by
   constructor
   · rw [semanticAnswer_determined_iff]
-    refine ⟨⟨wBoth 0, adm_wBoth 0 (by decide)⟩, fun W hW => answerOf_tt_of _ _ _ true ?_⟩
+    refine ⟨⟨Reference.CorefOpen.W 0, adm_corefW 0 (by decide)⟩, fun W hW => answerOf_tt_of _ _ _ true ?_⟩
     simp only [iff_true]
     exact hW.cons _ (by simp [Isame])
-  · have h0 : fsem Isame (wBoth 0) Isame.laws [] (.refIs (.d 0) 0) := by
-      rw [fsem]; simp [wBoth, Tm.eval]
-    have h1 : ¬ fsem Isame (wBoth 1) Isame.laws [] (.refIs (.d 0) 0) := by
-      rw [fsem]; simp [wBoth, Tm.eval]
-    have ex : AnswerExact Isame ⟨.tt, .refIs (.d 0) 0⟩ [wBoth 0, wBoth 1] :=
+  · have h0 : fsem Isame (Reference.CorefOpen.W 0) Isame.laws [] (.refIs (.d 0) 0) := by
+      rw [fsem]; simp [Reference.CorefOpen.W, Tm.eval]
+    have h1 : ¬ fsem Isame (Reference.CorefOpen.W 1) Isame.laws [] (.refIs (.d 0) 0) := by
+      rw [fsem]; simp [Reference.CorefOpen.W, Tm.eval]
+    have ex : AnswerExact Isame ⟨.tt, .refIs (.d 0) 0⟩ [Reference.CorefOpen.W 0, Reference.CorefOpen.W 1] :=
       { adm := by
           intro W hW
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hW
           rcases hW with rfl | rfl
-          · exact adm_wBoth 0 (by decide)
-          · exact adm_wBoth 1 (by decide)
-        cover := cover_tt ⟨wBoth 0, by simp, h0⟩ ⟨wBoth 1, by simp, h1⟩ }
+          · exact adm_corefW 0 (by decide)
+          · exact adm_corefW 1 (by decide)
+        cover := cover_tt ⟨Reference.CorefOpen.W 0, by simp, h0⟩ ⟨Reference.CorefOpen.W 1, by simp, h1⟩ }
     refine ⟨⟨true, true, false⟩, ?_⟩
     rw [semanticAnswer_of_exact ex]
     simp only [List.map_cons, List.map_nil]
-    rw [answerOf_tt_of _ _ (wBoth 0) true (by simp [h0]),
-      answerOf_tt_of _ _ (wBoth 1) false (by simp [h1])]
+    rw [answerOf_tt_of _ _ (Reference.CorefOpen.W 0) true (by simp [h0]),
+      answerOf_tt_of _ _ (Reference.CorefOpen.W 1) false (by simp [h1])]
     decide
 
 /-! ## Supplied response laws as definitional laws -/

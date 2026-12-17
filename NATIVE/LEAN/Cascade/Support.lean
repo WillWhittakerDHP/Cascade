@@ -418,11 +418,49 @@ theorem shrink_sound [DecidableEq P] {test : List P → Bool} (hm : Mono test) {
   have := shrink_spec hm C [] (by simpa using h)
   exact ⟨this.2.1, fun x hx => (this.1 x hx).resolve_left (List.not_mem_nil)⟩
 
-/-- **No premise of the result can be dropped.** -/
-theorem shrink_minimal [DecidableEq P] {test : List P → Bool} (hm : Mono test) {C : List P}
-    (h : test C = true) : ∀ x ∈ shrink test [] C, test ((shrink test [] C).filter (· ≠ x)) = false := by
-  have := shrink_spec hm C [] (by simpa using h)
-  exact fun x hx => this.2.2.2 x hx List.not_mem_nil
+/-- When the test fails on every list drawn from `kept` and `rest`, the filter drops nothing. -/
+theorem shrink_all_false {test : List P → Bool} :
+    ∀ (rest kept : List P), (∀ L : List P, (∀ y ∈ L, y ∈ kept ∨ y ∈ rest) → test L = false) →
+      shrink test kept rest = kept ++ rest
+  | [], kept, _ => by simp [shrink]
+  | p :: rest, kept, h => by
+    have hf : test (kept ++ rest) = false := h _ (fun y hy => by
+      rcases List.mem_append.1 hy with h1 | h1
+      · exact Or.inl h1
+      · exact Or.inr (List.mem_cons_of_mem _ h1))
+    have h' : ∀ L : List P, (∀ y ∈ L, y ∈ kept ++ [p] ∨ y ∈ rest) → test L = false := by
+      intro L hL
+      apply h L
+      intro y hy
+      rcases hL y hy with h1 | h1
+      · rcases List.mem_append.1 h1 with h2 | h2
+        · exact Or.inl h2
+        · have : y = p := by simpa using h2
+          exact Or.inr (this ▸ List.mem_cons_self)
+      · exact Or.inr (List.mem_cons_of_mem _ h1)
+    have ih := shrink_all_false rest (kept ++ [p]) h'
+    simp only [shrink, hf, Bool.false_eq_true, ite_false, ih]
+    simp
+
+/-- **No premise of the result can be dropped**, for every monotone test and every catalogue: when the
+test holds of the catalogue this is the minimality clause of `shrink_spec`; when it fails, it fails on
+every sublist, the filter keeps everything (`shrink_all_false`), and every deletion still fails. -/
+theorem shrink_minimal [DecidableEq P] {test : List P → Bool} (hm : Mono test) (C : List P) :
+    ∀ x ∈ shrink test [] C, test ((shrink test [] C).filter (· ≠ x)) = false := by
+  cases hC : test C
+  · have hall : ∀ L : List P, (∀ y ∈ L, y ∈ ([] : List P) ∨ y ∈ C) → test L = false := by
+      intro L hL
+      cases hL' : test L
+      · rfl
+      · have := hm L C (fun y hy => (hL y hy).resolve_left (List.not_mem_nil)) hL'
+        rw [hC] at this; exact absurd this (by decide)
+    rw [shrink_all_false C [] hall]
+    intro x _
+    apply hall
+    intro y hy
+    exact Or.inr (by simpa using (List.mem_filter.1 hy).1)
+  · have := shrink_spec hm C [] (by simpa using hC)
+    exact fun x hx => this.2.2.2 x hx List.not_mem_nil
 
 /-- **The counted twin of the filter**: the same result, together with the number of tests it runs. -/
 def shrinkC (test : List P → Bool) : List P → List P → List P × Nat
@@ -485,7 +523,7 @@ theorem shrink_isSupport [DecidableEq P] (bs : List M) (prem : P → M → Bool)
   have hm := excludesB_mono bs prem q X
   obtain ⟨hs, hsub⟩ := shrink_sound hm h
   refine (isSupport_iff_single (fun p hp => hsub p hp) ((excludesB_iff ..).1 hs)).2 fun p hp hx => ?_
-  have := shrink_minimal hm h p hp
+  have := shrink_minimal hm _ p hp
   rw [← Bool.not_eq_true, excludesB_iff] at this
   apply this
   refine hx.mono fun r hr => ?_

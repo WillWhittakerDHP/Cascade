@@ -400,7 +400,7 @@ theorem alternatives_eq_over (I : Input) (Os : List Org) (q : Question) :
     exact ⟨O.atoms, ⟨O, hO, rfl⟩, W, (Organization.Atoms.admissible_iff _ W).1 hW,
       (Organization.Atoms.answerOf_eq _ q W).symm.trans h⟩
   · rintro ⟨_, ⟨O, hO, rfl⟩, W, hW, h⟩
-    exact ⟨O, hO, W, (Organization.Atoms.admissible_iff (Alternatives.withOrg I O) W).2 hW,
+    exact ⟨O, hO, W, (Organization.Atoms.admissible_iff (I.withOrg O) W).2 hW,
       (Organization.Atoms.answerOf_eq _ q W).trans h⟩
 
 end Organization.Supplier

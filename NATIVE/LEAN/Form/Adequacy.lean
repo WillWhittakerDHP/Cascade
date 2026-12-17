@@ -87,40 +87,30 @@ def occs (q : JQ) : List (String × List Nat) := q.pre.slotOccs ++ q.body.slotOc
 def insts (ρ : Nat → Option Nat) (q : JQ) : List (String × List Nat) :=
   (occs q).filterMap (fun p => (p.2.mapM ρ).map (fun a => (p.1, a)))
 
-/-- A slot valuation is within the contracts at the question's instances in `s`. -/
-def Within (s : JSit) (q : JQ) (σ : String → List Nat → Prop) : Prop :=
-  ∀ p ∈ insts s.ref q, ∀ lo hi, J.contractLf p.1 p.2 = some (lo, hi) →
+/-- A slot valuation is within the contracts at the instances `K` in `s`: wherever such an instance
+has a contract, the valuation lies between the contract's lower and upper bound.  The class of
+instances is the argument: the question's own (`· ∈ insts s.ref q`), every instance read
+(`· ∈ J.readInsts s.ref q`, `Form.JointSlots`), or the essential ones (`J.Essential s q`,
+`Form.JointPotential`). -/
+def Within (s : JSit) (K : String × List Nat → Prop) (σ : String → List Nat → Prop) : Prop :=
+  ∀ p, K p → ∀ lo hi, J.contractLf p.1 p.2 = some (lo, hi) →
     (lo.holds J.pres s.G s.v → σ p.1 p.2) ∧ (σ p.1 p.2 → hi.holds J.pres s.G s.v)
 
-open Classical in
-/-- The answer with the slot instances read from `σ`. -/
-noncomputable def jAnsS (s : JSit) (q : JQ) (σ : String → List Nat → Prop) : Cascade.Ans :=
-  if J.jholdsS s σ q.pre then (if J.jholdsS s σ q.body then .yes else .no) else .inapplicable
-
 /-- **Faithfulness** of the supplied meanings for the inquiry. -/
-def Faithful (q : JQ) : Prop := ∀ s, J.JAdm s → J.Within s q (J.slotSem s)
+def Faithful (q : JQ) : Prop := ∀ s, J.JAdm s → J.Within s (· ∈ insts s.ref q) (J.slotSem s)
 
 /-- **Meaning-invariance** of the inquiry under its contracts. -/
 def MeaningInvariant (q : JQ) : Prop :=
-  ∀ s, J.JAdm s → ∀ σ σ', J.Within s q σ → J.Within s q σ' → J.jAnsS s q σ = J.jAnsS s q σ'
-
-theorem jAnsS_slotSem (s : JSit) (q : JQ) : J.jAnsS s q (J.slotSem s) = J.jAns s q := rfl
-
-open Classical in
-/-- The verdict with the slot instances read from an arbitrary interpretation `M`. -/
-noncomputable def jVerdictM (q : JQ) (M : JSit → String → List Nat → Prop) : Cascade.Verdict :=
-  Cascade.Verdict.ofPoss ⟨decide (∃ s, J.JAdm s ∧ J.jAnsS s q (M s) = .yes),
-    decide (∃ s, J.JAdm s ∧ J.jAnsS s q (M s) = .no),
-    decide (∃ s, J.JAdm s ∧ J.jAnsS s q (M s) = .inapplicable)⟩
+  ∀ s, J.JAdm s → ∀ σ σ', J.Within s (· ∈ insts s.ref q) σ → J.Within s (· ∈ insts s.ref q) σ' → J.jAns s q σ = J.jAns s q σ'
 
 /-- **Sufficiency of a meaning-invariant inquiry**: every interpretation within the contracts gives
 the verdict of the supplied meanings, provided those are faithful. -/
 theorem meaning_independent {q : JQ} (hf : J.Faithful q) (hi : J.MeaningInvariant q)
-    (M : JSit → String → List Nat → Prop) (hM : ∀ s, J.JAdm s → J.Within s q (M s)) :
-    J.jVerdictM q M = J.jVerdict q := by
-  have key : ∀ s, J.JAdm s → J.jAnsS s q (M s) = J.jAns s q := fun s hs =>
-    (hi s hs _ _ (hM s hs) (hf s hs)).trans (J.jAnsS_slotSem s q)
-  unfold jVerdictM jVerdict JPossible
+    (M : JSit → String → List Nat → Prop) (hM : ∀ s, J.JAdm s → J.Within s (· ∈ insts s.ref q) (M s)) :
+    J.jVerdict q M = J.jVerdict q := by
+  have key : ∀ s, J.JAdm s → J.jAns s q (M s) = J.jAns s q := fun s hs =>
+    hi s hs _ _ (hM s hs) (hf s hs)
+  unfold jVerdict JPossible
   congr 2 <;> (rw [decide_eq_decide]; constructor <;> rintro ⟨s, hs, h⟩ <;>
     exact ⟨s, hs, by rw [← h]; first | exact (key s hs).symm | exact key s hs⟩)
 
@@ -269,7 +259,7 @@ theorem trF_copy (ρ : Nat → Option Nat) (G : Comp) (v : Val) (c : Nat) (φ : 
   J.trF_correct ρ G v _ _ (fun n args => by simp [slotA, Lf.holds, Pres.AHolds, σc]) φ
 
 theorem boundsLf_iff (c : Nat) (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) :
-    (J.boundsLf c ρ q).holds J.pres G v ↔ J.Within ⟨ρ, G, v⟩ q (σc v c) := by
+    (J.boundsLf c ρ q).holds J.pres G v ↔ J.Within ⟨ρ, G, v⟩ (· ∈ insts ρ q) (σc v c) := by
   simp only [boundsLf, Lf.holds_conj, List.mem_map, Within]
   constructor
   · intro h p hp lo hi hc
@@ -288,7 +278,7 @@ theorem boundsLf_iff (c : Nat) (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q
         fun hs => this.2 (by simpa [slotA, Lf.holds, Pres.AHolds, σc] using hs)⟩
 
 theorem badLf_iff (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) :
-    (Lf.disj ((insts ρ q).map J.badLf)).holds J.pres G v ↔ ¬ J.Within ⟨ρ, G, v⟩ q (J.slotSem ⟨ρ, G, v⟩) := by
+    (Lf.disj ((insts ρ q).map J.badLf)).holds J.pres G v ↔ ¬ J.Within ⟨ρ, G, v⟩ (· ∈ insts ρ q) (J.slotSem ⟨ρ, G, v⟩) := by
   simp only [Lf.holds_disj, List.mem_map, Within, not_forall]
   constructor
   · rintro ⟨_, ⟨p, hp, rfl⟩, hb⟩
@@ -322,10 +312,10 @@ theorem ansCode_inj {i j : Nat} (hi : i < 3) (hj : j < 3) (h : ansCode i = ansCo
   first | rfl | (simp [ansCode] at h)
 
 theorem ansLf_iff (c : Nat) (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) (i : Nat) (hi : i < 3) :
-    ((J.ansLf c ρ q).getD i .ff).holds J.pres G v ↔ J.jAnsS ⟨ρ, G, v⟩ q (σc v c) = ansCode i := by
+    ((J.ansLf c ρ q).getD i .ff).holds J.pres G v ↔ J.jAns ⟨ρ, G, v⟩ q (σc v c) = ansCode i := by
   have hp := J.trF_copy ρ G v c q.pre
   have hb := J.trF_copy ρ G v c q.body
-  unfold jAnsS
+  unfold jAns
   obtain rfl | rfl | rfl : i = 0 ∨ i = 1 ∨ i = 2 := by omega
   · simp only [ansLf, List.getD_cons_zero, Lf.holds, ← hp, ← hb, ansCode]
     by_cases h1 : J.jholdsS ⟨ρ, G, v⟩ (σc v c) q.pre <;> by_cases h2 : J.jholdsS ⟨ρ, G, v⟩ (σc v c) q.body <;>
@@ -339,7 +329,7 @@ theorem ansLf_iff (c : Nat) (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : 
     · simp [h1]
 
 theorem differLf_iff (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) :
-    (J.differLf ρ q).holds J.pres G v ↔ J.jAnsS ⟨ρ, G, v⟩ q (σc v 0) ≠ J.jAnsS ⟨ρ, G, v⟩ q (σc v 1) := by
+    (J.differLf ρ q).holds J.pres G v ↔ J.jAns ⟨ρ, G, v⟩ q (σc v 0) ≠ J.jAns ⟨ρ, G, v⟩ q (σc v 1) := by
   simp only [differLf, Lf.holds_disj, List.mem_flatMap, List.mem_range, List.mem_filterMap]
   have code : ∀ a : Cascade.Ans, ∃ i < 3, a = ansCode i := by
     intro a; cases a
@@ -357,8 +347,8 @@ theorem differLf_iff (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) :
       rw [hh.1, hh.2]
       exact fun e => hij (ansCode_inj hi hj e)
   · intro hne
-    obtain ⟨i, hi, ei⟩ := code (J.jAnsS ⟨ρ, G, v⟩ q (σc v 0))
-    obtain ⟨j, hj, ej⟩ := code (J.jAnsS ⟨ρ, G, v⟩ q (σc v 1))
+    obtain ⟨i, hi, ei⟩ := code (J.jAns ⟨ρ, G, v⟩ q (σc v 0))
+    obtain ⟨j, hj, ej⟩ := code (J.jAns ⟨ρ, G, v⟩ q (σc v 1))
     have hij : i ≠ j := by
       rintro rfl; exact hne (ei.trans ej.symm)
     refine ⟨.and ((J.ansLf 0 ρ q).getD i .ff) ((J.ansLf 1 ρ q).getD j .ff),
@@ -369,7 +359,7 @@ theorem differLf_iff (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) :
 /-! ## Soundness and completeness of the check -/
 
 theorem unfaithfulAt_iff (hs : J.pres.struct = true) (q : JQ) (l : List (Option Nat)) (hl : l ∈ J.refChoices) :
-    J.unfaithfulAt q l = true ↔ ∃ G v, J.JAdm ⟨rhoOf l, G, v⟩ ∧ ¬ J.Within ⟨rhoOf l, G, v⟩ q (J.slotSem ⟨rhoOf l, G, v⟩) := by
+    J.unfaithfulAt q l = true ↔ ∃ G v, J.JAdm ⟨rhoOf l, G, v⟩ ∧ ¬ J.Within ⟨rhoOf l, G, v⟩ (· ∈ insts (rhoOf l) q) (J.slotSem ⟨rhoOf l, G, v⟩) := by
   unfold unfaithfulAt
   rw [J.pres.sat_iff hs]
   simp only [Lf.holds, J.badLf_iff]
@@ -428,9 +418,9 @@ theorem slotFree_iff : (J.constraints.flatMap JF.slots).isEmpty = true ↔ J.slo
   simp [slotFree, List.flatMap_eq_nil_iff]
 
 theorem variesAt_iff (hs : J.pres.struct = true) (q : JQ) (l : List (Option Nat)) (hl : l ∈ J.refChoices) :
-    J.variesAt q l = true ↔ ∃ G v, J.JAdm ⟨rhoOf l, G, v⟩ ∧ J.Within ⟨rhoOf l, G, v⟩ q (σc v 0) ∧
-      J.Within ⟨rhoOf l, G, v⟩ q (σc v 1) ∧
-      J.jAnsS ⟨rhoOf l, G, v⟩ q (σc v 0) ≠ J.jAnsS ⟨rhoOf l, G, v⟩ q (σc v 1) := by
+    J.variesAt q l = true ↔ ∃ G v, J.JAdm ⟨rhoOf l, G, v⟩ ∧ J.Within ⟨rhoOf l, G, v⟩ (· ∈ insts (rhoOf l) q) (σc v 0) ∧
+      J.Within ⟨rhoOf l, G, v⟩ (· ∈ insts (rhoOf l) q) (σc v 1) ∧
+      J.jAns ⟨rhoOf l, G, v⟩ q (σc v 0) ≠ J.jAns ⟨rhoOf l, G, v⟩ q (σc v 1) := by
   unfold variesAt
   rw [J.pres.sat_iff hs]
   simp only [Lf.holds, J.boundsLf_iff, J.differLf_iff]
@@ -569,12 +559,12 @@ theorem JAdm_slot (s : JSit) (sl : String → List Nat → Nat → Bool) :
       fun c hc => (J.jholds_slot s sl c).2 (h.cons c hc), htyp.2 h.typ⟩
 
 theorem jAnsS_congr (s : JSit) (q : JQ) {σ σ' : String → List Nat → Prop} (h : ∀ n a, σ n a ↔ σ' n a) :
-    J.jAnsS s q σ = J.jAnsS s q σ' := by
+    J.jAns s q σ = J.jAns s q σ' := by
   have : σ = σ' := funext fun n => funext fun a => propext (h n a)
   rw [this]
 
 theorem Within_congr (s : JSit) (q : JQ) {σ σ' : String → List Nat → Prop} (h : ∀ n a, σ n a ↔ σ' n a) :
-    J.Within s q σ ↔ J.Within s q σ' := by
+    J.Within s (· ∈ insts s.ref q) σ ↔ J.Within s (· ∈ insts s.ref q) σ' := by
   have : σ = σ' := funext fun n => funext fun a => propext (h n a)
   rw [this]
 
@@ -594,7 +584,7 @@ theorem contractLf_slot {n : String} {a : List Nat} {lo hi : Lf} (h : J.contract
 
 theorem Within_slot (ρ : Nat → Option Nat) (G : Comp) (w : Val) (sl : String → List Nat → Nat → Bool)
     (q : JQ) (σ : String → List Nat → Prop) :
-    J.Within ⟨ρ, G, w⟩ q σ ↔ J.Within ⟨ρ, G, { w with slot := sl }⟩ q σ := by
+    J.Within ⟨ρ, G, w⟩ (· ∈ insts ρ q) σ ↔ J.Within ⟨ρ, G, { w with slot := sl }⟩ (· ∈ insts ρ q) σ := by
   unfold Within
   constructor
   · intro h p hp lo hi hc
@@ -605,8 +595,8 @@ theorem Within_slot (ρ : Nat → Option Nat) (G : Comp) (w : Val) (sl : String 
     exact ⟨fun hl => (h p hp lo hi hc).1 (e1.1 hl), fun hs => e2.2 ((h p hp lo hi hc).2 hs)⟩
 
 theorem jAnsS_slot (s : JSit) (sl : String → List Nat → Nat → Bool) (q : JQ) (σ : String → List Nat → Prop) :
-    J.jAnsS s q σ = J.jAnsS ⟨s.ref, s.G, { s.v with slot := sl }⟩ q σ := by
-  unfold jAnsS
+    J.jAns s q σ = J.jAns ⟨s.ref, s.G, { s.v with slot := sl }⟩ q σ := by
+  unfold jAns
   have e1 := J.jholdsS_slot s sl σ q.pre
   have e2 := J.jholdsS_slot s sl σ q.body
   by_cases h1 : J.jholdsS s σ q.pre <;> by_cases h2 : J.jholdsS s σ q.body
@@ -728,12 +718,12 @@ theorem adequacy_sound {q : JQ} {v : Cascade.Verdict} (h : J.adequacy q = .adequ
     have hA' : J.JAdm ⟨ρ, G, w'⟩ := (J.JAdm_slot ⟨ρ, G, w⟩ sl).1 hA
     have e0 : ∀ n a, σc w' 0 n a ↔ σ n a := fun n a => by simp [σc, w', sl]
     have e1 : ∀ n a, σc w' 1 n a ↔ σ' n a := fun n a => by simp [σc, w', sl]
-    have hw0 : J.Within ⟨ρ, G, w'⟩ q (σc w' 0) := by
+    have hw0 : J.Within ⟨ρ, G, w'⟩ (· ∈ insts ρ q) (σc w' 0) := by
       rw [J.Within_congr _ q e0]; exact (J.Within_slot ρ G w sl q σ).1 h0
-    have hw1 : J.Within ⟨ρ, G, w'⟩ q (σc w' 1) := by
+    have hw1 : J.Within ⟨ρ, G, w'⟩ (· ∈ insts ρ q) (σc w' 1) := by
       rw [J.Within_congr _ q e1]; exact (J.Within_slot ρ G w sl q σ').1 h1
     by_contra hd
-    have hd' : J.jAnsS ⟨ρ, G, w'⟩ q (σc w' 0) ≠ J.jAnsS ⟨ρ, G, w'⟩ q (σc w' 1) := by
+    have hd' : J.jAns ⟨ρ, G, w'⟩ q (σc w' 0) ≠ J.jAns ⟨ρ, G, w'⟩ q (σc w' 1) := by
       rw [J.jAnsS_congr _ q e0, J.jAnsS_congr _ q e1]
       rw [← J.jAnsS_slot ⟨ρ, G, w⟩ sl q σ, ← J.jAnsS_slot ⟨ρ, G, w⟩ sl q σ']
       exact hd
@@ -799,12 +789,12 @@ theorem insts_eq (ρ : Nat → Option Nat) (q : JQ) : insts ρ q = instsF ρ q.p
 
 /-- The answer depends on the slot interpretation only at the question's instances. -/
 theorem jAnsS_congr_insts (s : JSit) (q : JQ) {σ σ' : String → List Nat → Prop}
-    (h : ∀ p ∈ insts s.ref q, (σ p.1 p.2 ↔ σ' p.1 p.2)) : J.jAnsS s q σ = J.jAnsS s q σ' := by
+    (h : ∀ p ∈ insts s.ref q, (σ p.1 p.2 ↔ σ' p.1 p.2)) : J.jAns s q σ = J.jAns s q σ' := by
   rw [insts_eq] at h
   have hp := J.jholdsS_congr_insts s q.pre (fun x hx => h x (List.mem_append_left _ hx))
   have hb := J.jholdsS_congr_insts s q.body (fun x hx => h x (List.mem_append_right _ hx))
   classical
-  unfold jAnsS
+  unfold jAns
   by_cases h1 : J.jholdsS s σ q.pre
   · have h1' := hp.1 h1
     by_cases h2 : J.jholdsS s σ q.body

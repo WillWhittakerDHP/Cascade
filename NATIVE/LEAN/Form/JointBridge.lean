@@ -56,9 +56,9 @@ def rho0 (xs : List Nat) (d : Nat) : Option Nat := if d < xs.length then some (x
 theorem candOf_ofPres_in {P : Pres} {xs : List Nat} {d : Nat} (hd : d < xs.length) :
     (ofPres P xs).candOf d = [some (xsOf xs d)] := by
   simp only [JInput.candOf, ofPres, hd, ite_true]
-  rw [Pres.getD_in (by simpa using hd)]
+  rw [List.getD_eq_getElem _ _ (by simpa using hd)]
   simp only [List.getElem_map, List.cons.injEq, Option.some.injEq, and_true]
-  unfold xsOf; rw [Pres.getD_in hd]
+  unfold xsOf; rw [List.getD_eq_getElem _ _ hd]
 
 theorem candOf_ofPres_out {P : Pres} {xs : List Nat} {d : Nat} (hd : ¬ d < xs.length) :
     (ofPres P xs).candOf d = [none] := by
@@ -93,7 +93,7 @@ theorem ans_ofPres (P : Pres) (xs : List Nat) (ds es : List Nat) (hd : ∀ d ∈
     show P.Ans G (ds.filterMap (rho0 xs)) (es.filterMap (rho0 xs)) ℓ ↔
       P.Ans G (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ
     rw [filterMap_rho0 hd, filterMap_rho0 he]
-  unfold JInput.jAns Pres.qAns
+  rw [JInput.jAns_eq]; unfold Pres.qAns
   rw [ite_eq_left h1, ite_eq_left h2]
   by_cases hx : Lf.holds P G v (.atom (.route (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ))
   · rw [ite_eq_left (h3.2 hx), ite_eq_left hx]
@@ -126,7 +126,7 @@ theorem form_overlap (P : Pres) (xs : List Nat) (hx : ∀ x ∈ xs, x ∈ P.refs
         split at hdx
         · rename_i h
           simp only [Option.some.injEq] at hdx; subst hdx
-          have hm : xsOf xs d ∈ xs := by unfold xsOf; rw [Pres.getD_in h]; exact List.getElem_mem h
+          have hm : xsOf xs d ∈ xs := by unfold xsOf; rw [List.getD_eq_getElem _ _ h]; exact List.getElem_mem h
           obtain ⟨hr, hu⟩ := hx _ hm
           exact hG.pres _ hr hu
         · cases hdx
@@ -298,7 +298,7 @@ theorem core_bridge (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I
       · have := hA.rep ⟨r.source, .attr r.desc r.attr r.claim⟩ (List.mem_map.2 ⟨r, hr, rfl⟩)
         exact (report_frag I P W G v rfl r).2 this
       · rw [← ha]
-        unfold Cascade.answerOf JInput.jAns
+        rw [JInput.jAns_eq]; unfold Cascade.answerOf
         have e1 : Cascade.fsem I W I.laws [] q.presup ↔ (ofCore I P).jholds ⟨ρ, G, v⟩ q'.pre :=
           fsem_frag I P W G v rfl _ _ hpre
         have e2 : Cascade.fsem I W I.laws [] q.body ↔ (ofCore I P).jholds ⟨ρ, G, v⟩ q'.body :=
@@ -319,7 +319,7 @@ theorem core_bridge (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I
       · obtain ⟨r, hr, rfl⟩ := List.mem_map.1 hr'
         exact (report_frag I P W P.top v rfl r).1 (hW.rep r hr)
       · rw [← ha]
-        unfold Cascade.answerOf JInput.jAns
+        rw [JInput.jAns_eq]; unfold Cascade.answerOf
         have e1 : Cascade.fsem I W I.laws [] q.presup ↔ (ofCore I P).jholds ⟨W.ref, P.top, v⟩ q'.pre :=
           fsem_frag I P W P.top v rfl _ _ hpre
         have e2 : Cascade.fsem I W I.laws [] q.body ↔ (ofCore I P).jholds ⟨W.ref, P.top, v⟩ q'.body :=
