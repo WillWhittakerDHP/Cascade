@@ -10,14 +10,14 @@ Four *different* relations, on four different carriers:
 | relation                    | carrier                          | here                              |
 |-----------------------------|----------------------------------|-----------------------------------|
 | π(x) (orthogonal components)| immediate subblobs `σ(x)` of one blob | `FinHigraph.piRel`           |
-| co-reference in `W`         | descriptions, one world          | `corefIn` (a partial equivalence) |
+| co-reference in `W`         | descriptions, one world          | `Reference.corefA` (a partial equivalence) |
 | qualification κ in `W`      | descriptions, one world (subset) | the restrictor of `allQ`/`someQ`  |
 | answer equivalence of `q`   | admissible worlds                | `answerSetoid`                    |
 
 Proved connections (no identity between them is claimed):
 
 * co-reference is a partial equivalence on descriptions, reflexive exactly on the denoting ones
-  (`corefIn_symm`, `corefIn_trans`, `corefIn_refl_iff`), and it does not depend on the
+  (`Reference.corefA_symm`, `Reference.corefA_trans`, `Reference.corefA_refl_iff`), and it does not depend on the
   organization (`coref_org_independent`);
 * constituency is π-blind (`constituent_pi_blind`) while meaning membership is π-sensitive
   (`member_pi_sensitive`, a countermodel);
@@ -32,11 +32,11 @@ Proved connections (no identity between them is claimed):
   different input that changes the answer (`filter_changes_answer`);
 * reports constrain worlds only through their policy (`record_reports_inert`, proved here for the
   organization semantics); `strict` implies `ifDenotes` and is strictly stronger
-  (`strict_imp_ifDenotes`, `ifDenotes_not_strict`); `strict` forces denotation
-  (`strict_forces_denotation`) and turns conflicting testimony into distinct bearers
-  (`strict_conflict_forbids_coref`).  These, and the co-reference lemmas above, restate results of the
-  reference language for every atom supplier (`Cascade.Reference.Consequences`) and are derived from
-  them; the two `strict_*` lemmas are their instances for admissible inputs carrying an organization.
+  (`Reference.reportHolds_strict_imp_ifDenotes`, `Reference.reportHolds_ifDenotes_not_strict`); `strict` forces
+  denotation (`strict_forces_denotation`) and turns conflicting testimony into distinct bearers
+  (`strict_conflict_forbids_coref`).  Co-reference and the two policy comparisons are those of the reference
+  language (`Cascade.Reference.Consequences`), stated once there; the two `strict_*` lemmas are instances of its
+  results for admissible inputs carrying an organization.
 -/
 
 namespace Cascade
@@ -44,20 +44,8 @@ open FinHigraph
 
 /-! ## Co-reference -/
 
-def corefIn (W : World) (d e : Nat) : Prop := ∃ b, W.ref d = some b ∧ W.ref e = some b
-
-theorem corefIn_symm {W : World} {d e : Nat} (h : corefIn W d e) : corefIn W e d :=
-  Reference.corefA_symm h
-
-theorem corefIn_trans {W : World} {d e f : Nat} (h1 : corefIn W d e) (h2 : corefIn W e f) :
-    corefIn W d f :=
-  Reference.corefA_trans h1 h2
-
-theorem corefIn_refl_iff (W : World) (d : Nat) : corefIn W d d ↔ W.ref d ≠ none :=
-  Reference.corefA_refl_iff W d
-
 theorem fsem_coref_iff (I W L env t u) :
-    fsem I W L env (.coref t u) ↔ corefIn W (t.eval env) (u.eval env) := by rw [fsem]; rfl
+    fsem I W L env (.coref t u) ↔ Reference.corefA W (t.eval env) (u.eval env) := by rw [fsem]; rfl
 
 /-- Co-reference has the same meaning under *any* organization, laws or other input data. -/
 theorem coref_org_independent (I I' : Input) (W : World) (L L' : List Law) (env : List Nat)
@@ -203,19 +191,8 @@ theorem strict_forces_denotation {I : Input} {W : World} (hW : Admissible I W) {
 theorem strict_conflict_forbids_coref {I : Input} {W : World} (hW : Admissible I W)
     {r s : Report} (hr : r ∈ I.reports) (hs : s ∈ I.reports)
     (pr : I.policyOf r.source = .strict) (ps : I.policyOf s.source = .strict)
-    (ha : r.attr = s.attr) (hc : r.claim ≠ s.claim) : ¬ corefIn W r.desc s.desc :=
+    (ha : r.attr = s.attr) (hc : r.claim ≠ s.claim) : ¬ Reference.corefA W r.desc s.desc :=
   Reference.reportHolds_strict_conflict (pr ▸ hW.rep r hr) (ps ▸ hW.rep s hs) ha hc
-
-/-! ## Report policies -/
-
-theorem strict_imp_ifDenotes (W : World) (r : Report) (h : reportHolds W r .strict) :
-    reportHolds W r .ifDenotes :=
-  Reference.reportHolds_strict_imp_ifDenotes W r h
-
-/-- `ifDenotes` is strictly weaker: it holds of a non-denoting description, `strict` does not. -/
-theorem ifDenotes_not_strict :
-    ∃ (W : World) (r : Report), reportHolds W r .ifDenotes ∧ ¬ reportHolds W r .strict :=
-  Reference.reportHolds_ifDenotes_not_strict
 
 /-! ## Kernel algebra -/
 

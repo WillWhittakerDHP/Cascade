@@ -147,20 +147,9 @@ theorem run_eq_runPolar (I : Input) (q : Question) (b : Option Nat) (hwf : I.che
 
 /-! ## Possible-answer sets of verdicts -/
 
-/-- The possible-answer set a verdict reports. -/
-def _root_.Cascade.Verdict.poss : Verdict → Poss
-  | .noAdmissible => ⟨false, false, false⟩
-  | .determined .yes => ⟨true, false, false⟩
-  | .determined .no => ⟨false, true, false⟩
-  | .determined .inapplicable => ⟨false, false, true⟩
-  | .underdetermined p => p
-
-theorem poss_ofPoss (p : Poss) : (Verdict.ofPoss p).poss = p := by
-  rcases p with ⟨_ | _, _ | _, _ | _⟩ <;> rfl
-
 theorem semanticAnswer_poss_has (I : Input) (q : Question) (a : Ans) :
-    (semanticAnswer I q).poss.has a = true ↔ PossibleAns I q a := by
-  rw [semanticAnswer, poss_ofPoss, possSem_has]
+    (semanticAnswer I q).toPoss.has a = true ↔ PossibleAns I q a := by
+  rw [semanticAnswer, Verdict.toPoss_ofPoss, possSem_has]
 
 /-- Number of possible answers. -/
 def _root_.Cascade.Poss.card (p : Poss) : Nat := p.yes.toNat + p.no.toNat + p.inap.toNat

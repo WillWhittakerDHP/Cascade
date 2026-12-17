@@ -495,13 +495,13 @@ def worldPart (w : Option Worlds) (k : Nat) (p : Standin n) (S T : List (Fin n))
     if p.ungated then
       match Inquiry.closureRun wd.I ⟨wd.cond k, .tt⟩ (some b) with
       | .verdict v =>
-        let ne := v.poss.yes
+        let ne := v.toPoss.yes
         .ok (ne && routeB n p.hiN S T ℓ, ne && !routeB n p.known S T ℓ, ne)
       | _ => .error "world search (does a world of the alternative exist?)"
     else
       match Inquiry.closureRun wd.I (worldQ n ℓ S T (wd.cond k) p.hiN) (some b),
           Inquiry.closureRun wd.I (worldQ n ℓ S T (wd.cond k) p.known) (some b) with
-      | .verdict vh, .verdict vk => .ok (vh.poss.yes, vk.poss.no, vh.poss.yes || vh.poss.no)
+      | .verdict vh, .verdict vk => .ok (vh.toPoss.yes, vk.toPoss.no, vh.toPoss.yes || vh.toPoss.no)
       | _, _ => .error "world search (gated route on the top or the known edges)"
 
 theorem linkQ_iff_ulinkQ_of_ungated {W : World} {p : Standin n} (hu : p.ungated = true)
@@ -558,7 +558,7 @@ theorem worldPart_spec {w : Option Worlds} {k : Nat} {p : Standin n} {S T : List
       split at h
       · rename_i v hv
         have hsem := Inquiry.closureRun_sound wd.I _ _ hac hv
-        have hne : v.poss.yes = true ↔ ∃ W, WorldsOf wd.I (wd.cond k) W := by
+        have hne : v.toPoss.yes = true ↔ ∃ W, WorldsOf wd.I (wd.cond k) W := by
           have := Inquiry.semanticAnswer_poss_has wd.I ⟨wd.cond k, .tt⟩ .yes
           rw [← hsem] at this
           exact this.trans (possYes_tt_iff wd.I _)

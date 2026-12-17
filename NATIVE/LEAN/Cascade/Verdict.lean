@@ -7,6 +7,7 @@
 * `Poss` — which answers occur over the admissible family (three Booleans).
 * `Verdict` — the *semantic* classification of a `Poss`: `noAdmissible` (empty family, a
   guard, never an answer), `determined a`, or `underdetermined p` (≥ 2 answers occur).
+  `Verdict.ofPoss` classifies; `Verdict.toPoss` reads the possible answers back (`Verdict.toPoss_ofPoss`).
 * `Outcome` — what a *procedure* returned: a verdict, or `unsupported` / `exhausted`, which
   carry no semantic claim (distinct constructors from `verdict`).
 -/
@@ -70,6 +71,20 @@ theorem Verdict.ofPoss_determined_iff (p : Poss) (a : Ans) :
     Verdict.ofPoss p = .determined a ↔ (∀ b, p.has b = true ↔ b = a) := by
   rw [Ans.forall_iff]
   rcases p with ⟨_ | _, _ | _, _ | _⟩ <;> cases a <;> simp [Verdict.ofPoss, Poss.has]
+
+/-- The possible answers a verdict records (verdicts are lossless). -/
+def Verdict.toPoss : Verdict → Poss
+  | .noAdmissible => ⟨false, false, false⟩
+  | .determined .yes => ⟨true, false, false⟩
+  | .determined .no => ⟨false, true, false⟩
+  | .determined .inapplicable => ⟨false, false, true⟩
+  | .underdetermined p => p
+
+theorem Verdict.toPoss_ofPoss (p : Poss) : (Verdict.ofPoss p).toPoss = p := by
+  rcases p with ⟨_ | _, _ | _, _ | _⟩ <;> rfl
+
+theorem Poss.has_join (p q : Poss) (a : Ans) : (Poss.join p q).has a = (p.has a || q.has a) := by
+  cases a <;> rfl
 
 /-- Why the procedure declined to answer. -/
 inductive Reason where

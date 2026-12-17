@@ -30,7 +30,7 @@ Proved here:
   every constraint (`blobsIn`), and every alternative must contain the declared ports;
 * `semanticAnswerF_determined_iff` / `_noAdmissible_iff` and `field_bridge` — that answer is the
   generic `Cascade.Answer.Field` of the family of (alternative, admissible world) pairs;
-* `toPoss_ofPoss` — the core's verdicts lose no possibility information.
+* `Verdict.toPoss_ofPoss` (in `Cascade.Verdict`) — the core's verdicts lose no possibility information.
 
 The family is **listed** (finite, explicitly enumerated).  This is the declared scope: it does
 not represent an open-world unbounded topology (see `Cascade.Standin` for the compact interval form
@@ -182,20 +182,6 @@ theorem semanticAnswer_orgIndep (I : Input) (O : Org) (hI : InputOrgFree I) (q :
 
 /-! ## Listed families of alternative organizations -/
 
-/-- The verdict's possibility set (the core's verdicts are lossless). -/
-def toPoss : Verdict → Poss
-  | .noAdmissible => ⟨false, false, false⟩
-  | .determined .yes => ⟨true, false, false⟩
-  | .determined .no => ⟨false, true, false⟩
-  | .determined .inapplicable => ⟨false, false, true⟩
-  | .underdetermined p => p
-
-theorem toPoss_ofPoss (p : Poss) : toPoss (Verdict.ofPoss p) = p := by
-  rcases p with ⟨_ | _, _ | _, _ | _⟩ <;> rfl
-
-theorem has_join (p q : Poss) (a : Ans) : (Poss.join p q).has a = (p.has a || q.has a) := by
-  cases a <;> rfl
-
 def possNone : Poss := ⟨false, false, false⟩
 
 /-- Possibility set of the family (semantic). -/
@@ -211,7 +197,7 @@ theorem possSemF_has (I : Input) (q : Question) (a : Ans) :
     ∀ Os : List Org, (possSemF I q Os).has a = true ↔ PossibleF I Os q a
   | [] => by cases a <;> simp [possSemF, possNone, Poss.has, PossibleF]
   | O :: Os => by
-    rw [possSemF, has_join, Bool.or_eq_true, possSem_has, possSemF_has I q a Os]
+    rw [possSemF, Poss.has_join, Bool.or_eq_true, possSem_has, possSemF_has I q a Os]
     simp only [PossibleF, List.mem_cons, exists_eq_or_imp]
 
 /-- **The stand-in's semantic answer.** -/
@@ -327,7 +313,7 @@ def combine (os : List Outcome) : Outcome :=
     match os.find? isExhausted with
     | some o => o
     | none => .verdict (Verdict.ofPoss (os.foldr (fun o acc => match o with
-        | .verdict v => Poss.join (toPoss v) acc
+        | .verdict v => Poss.join v.toPoss acc
         | _ => acc) possNone))
 
 /-- **The stand-in procedure at the general-core level.**  `k` is the declared number of port
@@ -343,15 +329,15 @@ def runF (I : Input) (Os : List Org) (k : Nat) (q : Question) (budget : Option N
 
 theorem foldr_map_verdict (vs : List Verdict) :
     (vs.map Outcome.verdict).foldr (fun o acc => match o with
-        | .verdict v => Poss.join (toPoss v) acc
-        | _ => acc) possNone = vs.foldr (fun v acc => Poss.join (toPoss v) acc) possNone := by
+        | .verdict v => Poss.join v.toPoss acc
+        | _ => acc) possNone = vs.foldr (fun v acc => Poss.join v.toPoss acc) possNone := by
   induction vs with
   | nil => rfl
   | cons v vs ih => rw [List.map_cons, List.foldr_cons, List.foldr_cons, ih]
 
 theorem combine_verdicts (vs : List Verdict) :
     combine (vs.map .verdict) =
-      .verdict (Verdict.ofPoss (vs.foldr (fun v acc => Poss.join (toPoss v) acc) possNone)) := by
+      .verdict (Verdict.ofPoss (vs.foldr (fun v acc => Poss.join v.toPoss acc) possNone)) := by
   have h1 : (vs.map Outcome.verdict).find? isUnsupported = none := by
     rw [List.find?_eq_none]; intro o ho; obtain ⟨v, _, rfl⟩ := List.mem_map.mp ho
     simp [isUnsupported]
@@ -363,11 +349,11 @@ theorem combine_verdicts (vs : List Verdict) :
 
 theorem foldr_semantic (I : Input) (q : Question) : ∀ Os : List Org,
     (Os.map (fun O => semanticAnswer (withOrg I O) q)).foldr
-      (fun v acc => Poss.join (toPoss v) acc) possNone = possSemF I q Os
+      (fun v acc => Poss.join v.toPoss acc) possNone = possSemF I q Os
   | [] => rfl
   | O :: Os => by
     rw [List.map_cons, List.foldr_cons, foldr_semantic I q Os, possSemF, semanticAnswer,
-      toPoss_ofPoss]
+      Verdict.toPoss_ofPoss]
 
 /-- **Exactness of the executable stand-in procedure** (unbudgeted, well-formed alternatives,
 port-only question, laws and constraints; every alternative contains the declared ports). -/

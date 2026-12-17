@@ -314,9 +314,9 @@ def whichStatus (I : Input) (κ p : Fml) (b : Option Nat) : List (Nat × Outcome
 theorem whichStatus_sound (I : Input) (κ p : Fml) (hwf : I.checkWF = true)
     (hw : whichOK I κ p = true) {b : Option Nat} {x : Nat} (hx : x < I.nDesc) {v : Verdict}
     (hv : (Reference.runPolar (withWhich I κ p) (whichQ I x) b).1 = .verdict v) :
-    (v.poss.has .yes = true ↔ ∃ W, Admissible I W ∧ WhichHolds I κ p W x) ∧
-    (v.poss.has .no = true ↔ ∃ W, Admissible I W ∧ ¬ WhichHolds I κ p W x) ∧
-    v.poss.has .inapplicable = false := by
+    (v.toPoss.has .yes = true ↔ ∃ W, Admissible I W ∧ WhichHolds I κ p W x) ∧
+    (v.toPoss.has .no = true ↔ ∃ W, Admissible I W ∧ ¬ WhichHolds I κ p W x) ∧
+    v.toPoss.has .inapplicable = false := by
   have hrun : Reference.run (withWhich I κ p) (.polar (whichQ I x)) b = .verdict v := by
     rw [run_eq_runPolar _ _ _ (checkWF_withWhich I κ p hwf hw) (checkQ_whichQ I κ p hx)]
     exact hv

@@ -49,7 +49,7 @@ restricted to them). -/
 def corefSetoid (W : World) : Setoid (Denoting W) := Setoid.ker (fun d => W.ref d.1)
 
 theorem corefSetoid_iff (W : World) (d e : Denoting W) :
-    corefSetoid W d e ↔ corefIn W d.1 e.1 := by
+    corefSetoid W d e ↔ Reference.corefA W d.1 e.1 := by
   change W.ref d.1 = W.ref e.1 ↔ ∃ b, W.ref d.1 = some b ∧ W.ref e.1 = some b
   constructor
   · intro h
@@ -66,7 +66,7 @@ theorem coref_isPartition (W : World) : Setoid.IsPartition (corefSetoid W).class
 reference map puts two non-denoting descriptions together (both have reference `none`), but they
 do not co-refer — a non-denoting description co-refers with nothing, not even itself. -/
 theorem ker_ref_not_coref :
-    ∃ (W : World) (d e : Nat), Setoid.ker W.ref d e ∧ ¬ corefIn W d e ∧ ¬ corefIn W d d := by
+    ∃ (W : World) (d e : Nat), Setoid.ker W.ref d e ∧ ¬ Reference.corefA W d e ∧ ¬ Reference.corefA W d d := by
   refine ⟨⟨fun _ => none, fun _ => false, fun _ _ => false⟩, 0, 1, ?_, ?_, ?_⟩
   · exact Setoid.ker_def.mpr rfl
   · rintro ⟨b, h, -⟩; simp at h

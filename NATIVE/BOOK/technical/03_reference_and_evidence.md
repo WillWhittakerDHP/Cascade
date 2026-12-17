@@ -560,8 +560,8 @@ A report "this pipe leaks" can exist whether or not the pipe is the leaking one.
 * `strict` — the description denotes *and* the claim holds.
 
 The policies have exactly their stated logical effect.  Recorded reports are inert
-(`Cascade.record_reports_inert`).  `strict` implies `ifDenotes` (`Cascade.strict_imp_ifDenotes`)
-and is strictly stronger (`Cascade.ifDenotes_not_strict`).  Strict reports force denotation
+(`Cascade.record_reports_inert`).  `strict` implies `ifDenotes` (`Cascade.Reference.reportHolds_strict_imp_ifDenotes`)
+and is strictly stronger (`Cascade.Reference.reportHolds_ifDenotes_not_strict`).  Strict reports force denotation
 (`Cascade.strict_forces_denotation`), and two strict reports with conflicting values about one
 attribute forbid co-reference of their descriptions (`Cascade.strict_conflict_forbids_coref`).
 The last is a consequence *of the strict policy*, not evidence that two observers saw different

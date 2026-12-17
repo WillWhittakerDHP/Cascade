@@ -104,7 +104,7 @@ theorem probe_no_iff (I : Input) (φ : Fml) :
 theorem probe_sound {σ : Solver} (hσ : σ.Sound) {I : Input} {φ : Fml} {b : Option Nat}
     (hwf : I.checkWF = true) (hφ : I.fmlOK I.laws.length 0 φ = true) {v : Verdict}
     (h : σ I (probeQ φ) b = .verdict v) :
-    v.poss.has .no = true ↔ ∃ W, Admissible I W ∧ ¬ fsem I W I.laws [] φ := by
+    v.toPoss.has .no = true ↔ ∃ W, Admissible I W ∧ ¬ fsem I W I.laws [] φ := by
   have hq : I.checkQ (probeQ φ) = true := by simp [Input.checkQ, probeQ, Input.fmlOK, hφ]
   rw [hσ I _ b v hwf hq h, semanticAnswer_poss_has, probe_no_iff]
 
@@ -134,7 +134,7 @@ theorem probe_yes_iff (I : Input) (φ : Fml) :
 theorem refField_sound {σ : Solver} (hσ : σ.Sound) {I : Input} {d : Nat} {b : Option Nat}
     (hwf : I.checkWF = true) (hd : d < I.nDesc) {c : Option Nat} {v : Verdict}
     (h : σ I (probeQ (refFml d c)) b = .verdict v) :
-    v.poss.has .yes = true ↔ ∃ W, Admissible I W ∧ W.ref d = c := by
+    v.toPoss.has .yes = true ↔ ∃ W, Admissible I W ∧ W.ref d = c := by
   have hq : I.checkQ (probeQ (refFml d c)) = true := by
     cases c <;> simp [Input.checkQ, probeQ, refFml, Input.fmlOK, Input.tmOK, hd]
   rw [hσ I _ b v hwf hq h, semanticAnswer_poss_has, probe_yes_iff]
