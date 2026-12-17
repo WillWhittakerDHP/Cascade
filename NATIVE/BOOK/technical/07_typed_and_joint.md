@@ -509,7 +509,7 @@ member only through its completion and valuation, never through reference (`rule
 
 #### Locality and the slot-free conditions
 
-A joint formula reads the reading only at its own instances (`jholdsS_local`); a slot-free formula
+A joint formula reads the reading only at its own instances (`jholdsS_congr_insts`); a slot-free formula
 reads none (`jholdsS_slotFree`).  `Base` is the conjunction of the conditions of joint
 admissibility that read no slot as written — reference from the candidate lists,
 denotation-implies-existence, completion, reports under their treatments, type content, and the

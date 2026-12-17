@@ -181,13 +181,11 @@ theorem prepareRS_then_run {sel : Selector} {S : Catalogue} {I : Input} {r : Req
 
 /-! ## The candidate selectors and the bounded search -/
 
-/-- The size-minimizing choice `Reduce.choosePlan`, as a selector. -/
-def sizeSel : Selector := fun O V => choosePlan O V
 def fixedSel (p : Plan) : Selector := fun _ _ => p
 
 /-- The candidate selectors `assessSelect` considers, by name. -/
 def candidates : List (String × Selector) :=
-  [("size-minimising (inherited choosePlan)", sizeSel), ("frontier", fixedSel .frontier),
+  [("size-minimising (inherited choosePlan)", choosePlan), ("frontier", fixedSel .frontier),
    ("unrolled", fixedSel .unrolled), ("valuation", fixedSel .valuation)]
 
 /-- One grounded candidate: its name, certified representation size and frontier bound. -/
@@ -261,7 +259,7 @@ def assessSelect (S : Catalogue) (I : Input) (r : Request) (B₁ B₂ K : Nat) :
   let all := candidates.map (fun c => (c.1, c.2, questionBoundS c.2 S I r))
   let fit := sortByRep (all.filter (fun c => decide (c.2.2 ≤ B₁)))
   match fit with
-  | [] => (.repNotCertified ((all.map (·.2.2)).foldl min (all.headD ("", sizeSel, 0)).2.2) B₁, [])
+  | [] => (.repNotCertified ((all.map (·.2.2)).foldl min (all.headD ("", choosePlan, 0)).2.2) B₁, [])
   | _ => tryCands S I r B₁ B₂ K fit []
 
 theorem tryCands_sound {S : Catalogue} {I : Input} {r : Request} {B₁ B₂ : Nat} :

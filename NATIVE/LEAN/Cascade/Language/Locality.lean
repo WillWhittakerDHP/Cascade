@@ -363,9 +363,8 @@ end OddCycle
 /-! ## The infinite ray above the finite paths -/
 
 namespace Ray
-
-/-- One sort and one binary symbol. -/
-def sig : Signature := ⟨Unit, Unit, fun _ => [(), ()]⟩
+-- The signature is `OddCycle.sig`: one sort and one binary symbol.
+open OddCycle (sig)
 
 /-- **The directed path** `0 → 1 → ⋯ → n`. -/
 def path (n : ℕ) : Table sig :=

@@ -150,6 +150,29 @@ def foldlC (f : β → α → Costed β) : β → List α → Costed β
     let r := foldlC f y.val l
     ⟨r.val, y.work + r.work + 1⟩
 
+/-- `foldlC` with the state taken apart before the next step: the form the compiler runs
+(`foldlC_eq_impl`).  It has the same value and the same count. -/
+def foldlCImpl (f : β → α → Costed β) : β → List α → Costed β
+  | b, [] => ⟨b, 1⟩
+  | b, a :: l => match f b a with
+    | ⟨v, w⟩ => match foldlCImpl f v l with
+      | ⟨v', w'⟩ => ⟨v', w + w' + 1⟩
+
+theorem foldlCImpl_eq (f : β → α → Costed β) : ∀ (b : β) (l : List α), foldlCImpl f b l = foldlC f b l
+  | b, [] => rfl
+  | b, a :: l => by
+    show (match f b a with
+      | ⟨v, w⟩ => match foldlCImpl f v l with
+        | ⟨v', w'⟩ => (⟨v', w + w' + 1⟩ : Costed β)) = _
+    rw [foldlC]
+    rcases f b a with ⟨v, w⟩
+    show (match foldlCImpl f v l with | ⟨v', w'⟩ => (⟨v', w + w' + 1⟩ : Costed β)) = _
+    rw [foldlCImpl_eq f v l]
+
+/-- Compiled code runs `foldlCImpl` wherever `foldlC` is written. -/
+@[csimp] theorem foldlC_eq_impl : @foldlC = @foldlCImpl := by
+  funext α β f b l; exact (foldlCImpl_eq f b l).symm
+
 @[simp] theorem foldlC_val (f : β → α → Costed β) :
     ∀ (b : β) (l : List α), (foldlC f b l).val = l.foldl (fun s a => (f s a).val) b
   | b, [] => rfl

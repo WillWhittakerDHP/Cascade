@@ -1,4 +1,5 @@
 import Cascade.Language.ImplicationTable
+import Cascade.Language.Horn
 
 /-!
 # Cascade.Language.ImplicationExamples — correlated open tuples, decided exactly
@@ -36,8 +37,9 @@ about the semantic verdict of the declared family (`IntervalSpec.implicationVerd
 namespace Cascade.Language.Examples.Implication
 open Cascade Cascade.Language
 
-/-- One sort; `R` (`true`) and `S` (`false`), unary. -/
-abbrev sig : Signature := ⟨Unit, Bool, fun _ => [()]⟩
+-- The signature is `Cascade.Language.Boundary.sig`: one sort; two unary symbols, `R` (`true`) and
+-- `S` (`false`).
+open Cascade.Language.Boundary (sig)
 
 def R (c : ℕ) : Formula sig := .rel true [.const c]
 def S (c : ℕ) : Formula sig := .rel false [.const c]
@@ -192,9 +194,8 @@ theorem answered :
 end OneSided
 
 namespace Crossing
-
-/-- `R(0)`, `S(1)` open; `R(0) → S(1)`. -/
-def V : IntervalSpec sig := spec nothing [(true, [0]), (false, [1])] [imp (R 0) (S 1)]
+-- The supply is `OneSided.V`: `R(0)`, `S(1)` open; `R(0) → S(1)`.
+open OneSided (V)
 
 /-- "`R(0)` and not `S(1)`?" -/
 def q : Question sig := ask (.and (R 0) (.not (S 1)))

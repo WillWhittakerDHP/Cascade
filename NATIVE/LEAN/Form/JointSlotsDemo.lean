@@ -81,19 +81,18 @@ theorem jc_empty_vs_nonempty : ∃ M M', ((JC 2 1 3).crSpace qFlue).Relative M �
 
 
 /-- Is the collar labelled?  Does the collar reach the flue in one connection? -/
-def qLabel : JQ := ⟨.tt, .attrIs 0 0 true⟩
 def qDirect : JQ := ⟨.tt, .route [0] [1] 1⟩
 
 theorem jb_routes :
-    JB.progress qLabel = .constraintSlots ["vents"] ∧
-    JB.slotAdequacy qLabel = .adequate (.underdetermined ⟨true, true, false⟩) ∧
+    JB.progress qAttr = .constraintSlots ["vents"] ∧
+    JB.slotAdequacy qAttr = .adequate (.underdetermined ⟨true, true, false⟩) ∧
     JB.slotAdequacy qDirect = .unresolvedMeaning [("vents", [2])] [.no] ∧
     JB.jointAsk qDirect = .verdict (.underdetermined ⟨true, true, false⟩) := by decide
 
 /-- **Adequate although not pointwise**: at a member where the pipe reaches the flue but the collar
 does not reach it directly, both readings are within the contract, and only one satisfies the
 constraint. -/
-theorem jb_not_pointwise : ¬ (JB.crSpace qLabel).Pointwise := by
+theorem jb_not_pointwise : ¬ (JB.crSpace qAttr).Pointwise := by
   intro hp
   have hs : PB.struct = true := by decide
   have hsat : PB.sat (Lf.conj [.atom (.route [2] [4] 2), .not (.atom (.route [2] [4] 1)),
@@ -111,10 +110,10 @@ theorem jb_not_pointwise : ¬ (JB.crSpace qLabel).Pointwise := by
       · simp [ρ, rhoOf] at hx; subst hx; exact he4
       · simp [ρ, rhoOf] at hx
     · simp [freeCons, JB, JF.slots] at hc
-  have hri : JB.readInsts ρ qLabel = [("vents", [2])] := by decide
+  have hri : JB.readInsts ρ qAttr = [("vents", [2])] := by decide
   have hk : JB.contractLf "vents" [2] =
       some (.atom (.route [2] [4] 1), .atom (.route [2] [4] 2)) := by decide
-  have hw : ∀ b : Bool, JB.WithinAll ⟨ρ, G, v⟩ qLabel (fun _ _ => b = true) := by
+  have hw : ∀ b : Bool, JB.WithinAll ⟨ρ, G, v⟩ qAttr (fun _ _ => b = true) := by
     intro b p hp lo hi hc
     rw [hri, List.mem_singleton] at hp
     subst hp
@@ -126,7 +125,7 @@ theorem jb_not_pointwise : ¬ (JB.crSpace qLabel).Pointwise := by
   have hpot : JB.Potential ⟨ρ, G, v⟩ :=
     (JB.potential_iff _).mpr ⟨hb, fun _ _ => True, fun c hc => by
       simp only [JB, List.mem_singleton] at hc; subst hc; simp [jholdsS, h0]⟩
-  have hw' : ∀ b : Bool, JB.WithinEss ⟨ρ, G, v⟩ qLabel (fun _ _ => b = true) :=
+  have hw' : ∀ b : Bool, JB.WithinEss ⟨ρ, G, v⟩ qAttr (fun _ _ => b = true) :=
     fun b p he lo hi hc => hw b p (JB.essential_mem he) lo hi hc
   have := (hp ⟨ρ, G, v⟩ hpot (fun _ _ => true = true) (fun _ _ => false = true) (hw' true) (hw' false)).1
   simp [crSpace, ConsUnder, JB, jholdsS, h0] at this
@@ -193,13 +192,12 @@ def cRV : JF := .or (.and (.slot "S" [0]) (.refIs 1 1)) (.and (.not (.slot "S" [
 def Jrv : JInput :=
   { pres := Prv, nDesc := 2, cands := [[some 0], [some 1, some 2]], meanings := [⟨"S", .tt⟩],
     contracts := [⟨"S", .ff, .tt⟩], constraints := [cRV] }
-def qTT : JQ := ⟨.tt, .tt⟩
 
-theorem rv_routes : Jrv.slotAdequacy qTT = .unresolvedMeaning [("S", [0])] [.yes] := by decide
+theorem rv_routes : Jrv.slotAdequacy JointPotentialDemo.qTT = .unresolvedMeaning [("S", [0])] [.yes] := by decide
 
 /-- The field of every rule, on the listed stratum. -/
 theorem rv_rules_agree_listed (Φ : String → Option (SF Arg)) :
-    (Jrv.listedSpace qTT).field (Jrv.ruleReading Φ) = {.yes} := by
+    (Jrv.listedSpace JointPotentialDemo.qTT).field (Jrv.ruleReading Φ) = {.yes} := by
   have hs : Prv.struct = true := by decide
   obtain ⟨G, v, hG, hh⟩ := (Prv.sat_iff hs (Lf.conj [.atom (.ex 0), .atom (.ex 1), .atom (.ex 2)])).mp
     (by decide)
@@ -225,12 +223,12 @@ theorem rv_rules_agree_listed (Φ : String → Option (SF Arg)) :
   simp only [Set.mem_singleton_iff, Space.field_mem_iff]
   constructor
   · rintro ⟨x, -, -, rfl⟩
-    simp [listedSpace, jAnsS, qTT, jholdsS]
+    simp [listedSpace, jAnsS, JointPotentialDemo.qTT, jholdsS]
   · rintro rfl
     let x1 : JSit := ⟨rhoOf [some 0, some 1], G, v⟩
     let x2 : JSit := ⟨rhoOf [some 0, some 2], G, v⟩
-    have hans : ∀ x, (Jrv.listedSpace qTT).ans x (Jrv.ruleReading Φ x) = .yes := by
-      intro x; simp [listedSpace, jAnsS, qTT, jholdsS]
+    have hans : ∀ x, (Jrv.listedSpace JointPotentialDemo.qTT).ans x (Jrv.ruleReading Φ x) = .yes := by
+      intro x; simp [listedSpace, jAnsS, JointPotentialDemo.qTT, jholdsS]
     by_cases t : Jrv.ruleReading Φ x1 "S" [0]
     · refine ⟨x1, hb _ (by decide), ?_, hans x1⟩
       simp only [listedSpace, hsc, List.mem_singleton, forall_eq, cRV, jholdsS]
@@ -244,16 +242,16 @@ the valuation, not the reference, so it reads the slot the same way whichever ca
 `1` refers to, and exactly one of the two reference choices satisfies the constraint.  (The field of
 a reading is the same on either stratum, `Form.Joint.JInput.field_listed`.) -/
 theorem rv_rules_agree (Φ : String → Option (SF Arg)) :
-    (Jrv.crSpace qTT).field (Jrv.ruleReading Φ) = {.yes} :=
-  (Jrv.field_listed qTT _).symm.trans (rv_rules_agree_listed Φ)
+    (Jrv.crSpace JointPotentialDemo.qTT).field (Jrv.ruleReading Φ) = {.yes} :=
+  (Jrv.field_listed JointPotentialDemo.qTT _).symm.trans (rv_rules_agree_listed Φ)
 
 /-- **A conservative refusal**: the analysis refuses, completion-relative invariance fails, and
 every faithful assignment of rules gives the same field. -/
 theorem rv_conservative :
-    Jrv.slotAdequacy qTT = .unresolvedMeaning [("S", [0])] [.yes] ∧ ¬ Jrv.CRInvariant qTT ∧
-    ∀ Φ Φ', (Jrv.crSpace qTT).Relative (Jrv.ruleReading Φ) →
-      (Jrv.crSpace qTT).Relative (Jrv.ruleReading Φ') →
-      (Jrv.crSpace qTT).field (Jrv.ruleReading Φ) = (Jrv.crSpace qTT).field (Jrv.ruleReading Φ') :=
+    Jrv.slotAdequacy JointPotentialDemo.qTT = .unresolvedMeaning [("S", [0])] [.yes] ∧ ¬ Jrv.CRInvariant JointPotentialDemo.qTT ∧
+    ∀ Φ Φ', (Jrv.crSpace JointPotentialDemo.qTT).Relative (Jrv.ruleReading Φ) →
+      (Jrv.crSpace JointPotentialDemo.qTT).Relative (Jrv.ruleReading Φ') →
+      (Jrv.crSpace JointPotentialDemo.qTT).field (Jrv.ruleReading Φ) = (Jrv.crSpace JointPotentialDemo.qTT).field (Jrv.ruleReading Φ') :=
   ⟨rv_routes, (Jrv.slotAdequacy_unresolved rv_routes).2.1,
     fun Φ Φ' _ _ => (rv_rules_agree Φ).trans (rv_rules_agree Φ').symm⟩
 

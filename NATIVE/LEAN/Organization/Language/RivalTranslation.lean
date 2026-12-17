@@ -47,6 +47,7 @@ interpretation (`rivalFam`).  Attributes are invisible to the shared vocabulary 
 
 namespace Organization.Language.RivalTranslation
 open Cascade.Language Cascade.Language.Completions Form Organization.Rival Organization.Integrated
+open Organization.Indispensable (sOf)
 
 /-- The owner of the landing's leaf in the translated structure. -/
 theorem Gl_owner_leaf (n : ℕ) : (Gl (leafOf n) (refOf n)).owner (leafOf n) = some (refOf n) := by

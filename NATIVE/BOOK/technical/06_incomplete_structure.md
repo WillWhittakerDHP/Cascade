@@ -24,10 +24,10 @@ by a question (`runF` returns `unsupported`).
 
 Proved here:
 
-* `fsem_orgIndep`, `semanticAnswer_orgIndep` — **undecomposed bearer**: a question whose
-  formulas (and whose input's constraints and laws) never consult the organization has the same
-  semantic answer under every organization; `orgFree_family` — such a question is answered by the
-  stand-in without shaping it at all.  `OrgFree` is a sufficient syntactic condition, not a
+* **undecomposed bearer**: a question whose formulas (and whose input's constraints and laws) never consult the
+  organization has the same semantic answer under every organization (`fsem_orgFree` and
+  `semanticAnswer_withOrg` of `Cascade.Reorganization`); `orgFree_family` — such a question is answered by the
+  stand-in without shaping it at all.  `Fml.orgFree` is a sufficient syntactic condition, not a
   characterization; and the family varies only the organization (candidate bearers, existence
   options and reports are shared), so a stand-in whose alternatives change which bearers exist
   needs a family of whole inputs (not built here);
@@ -38,7 +38,7 @@ Proved here:
   every constraint (`blobsIn`), and every alternative must contain the declared ports;
 * `semanticAnswerF_determined_iff` / `_noAdmissible_iff` and `field_bridge` — that answer is the
   generic `Cascade.Answer.Field` of the family of (alternative, admissible world) pairs;
-* `toPoss_ofPoss` — the core's verdicts lose no possibility information.
+* `Verdict.toPoss_ofPoss` (in `Cascade.Verdict`) — the core's verdicts lose no possibility information.
 
 The family is **listed** (finite, explicitly enumerated).  This is the declared scope: it does
 not represent an open-world unbounded topology (see `Cascade.Standin` for the compact interval form
@@ -283,8 +283,8 @@ For a completion `(P, es)` of a stand-in `p : Standin n` the adapter builds
 two descriptions naming the endpoint slots' bearers, and as organization edges **exactly** `es`
 (`complOrg_hasEdge`).  This is the **hypothetical organization of that completion**: it exists only
 conditionally on the completion, and it is not an edit of any physical organization.  The
-adapter uses only two completions, both members of the family (`top_mem`: `(upSlots, hiN) ∈ Γ`,
-`bottom_mem`: `(upSlots, known) ∈ Γ`).  Slots absent in a completion remain blobs of the
+adapter uses only two completions, both members of the family (`Cascade.Standin.top_mem`: `(upSlots, hiN) ∈ Γ`,
+`Cascade.Standin.mid_mem`: `(upSlots, known) ∈ Γ`; both in `Cascade.Standin.Presence`).  Slots absent in a completion remain blobs of the
 hypothetical organization but carry none of its edges, so no walk of positive length touches them.
 
 * **Conditional** (per completion): on `complInput n es s t` the request-level semantics is
@@ -1021,7 +1021,7 @@ Forgetting slot presence is a sufficient view for route questions of a given fam
 
 #### Handoff to the admitted public route
 
-Over a stand-in's family, the link relation's possible answers reduce to two fixed edge lists, upper for *yes* and known for *no* (`Cascade.Standin.Handoff.standin_linkSem_possYes`, `Cascade.Standin.Handoff.standin_linkSem_possNo`). Admission would refuse these lists as edits of a physical organization, so each extremal completion is submitted as the **hypothetical organization of that completion** (slots as atomic blobs, edges exactly that list), which preparation admits when the list is nonempty, in range and ungated (`Cascade.Standin.HandoffExec.compl_admitted`); both completions are members of the family (`Cascade.Standin.HandoffExec.top_mem`, `Cascade.Standin.HandoffExec.bottom_mem`). An empty list or ℓ = 0 is a semantic *no*, decided without submission. Every answer of `Cascade.Standin.HandoffExec.handoffAsk` is the class of `ask`'s outcome (`Cascade.Standin.HandoffExec.handoffAsk_exact`), and the refusals coincide (`Cascade.Standin.HandoffExec.handoffAsk_unsupported`, `Cascade.Standin.HandoffExec.handoffAsk_noAdmissible`). Gated stand-ins stay at the semantic reduction.
+Over a stand-in's family, the link relation's possible answers reduce to two fixed edge lists, upper for *yes* and known for *no* (`Cascade.Standin.Handoff.standin_linkSem_possYes`, `Cascade.Standin.Handoff.standin_linkSem_possNo`). Admission would refuse these lists as edits of a physical organization, so each extremal completion is submitted as the **hypothetical organization of that completion** (slots as atomic blobs, edges exactly that list), which preparation admits when the list is nonempty, in range and ungated (`Cascade.Standin.HandoffExec.compl_admitted`); both completions are members of the family (`Cascade.Standin.top_mem`, `Cascade.Standin.mid_mem`). An empty list or ℓ = 0 is a semantic *no*, decided without submission. Every answer of `Cascade.Standin.HandoffExec.handoffAsk` is the class of `ask`'s outcome (`Cascade.Standin.HandoffExec.handoffAsk_exact`), and the refusals coincide (`Cascade.Standin.HandoffExec.handoffAsk_unsupported`, `Cascade.Standin.HandoffExec.handoffAsk_noAdmissible`). Gated stand-ins stay at the semantic reduction.
 
 #### Converses, inverses and restoration
 

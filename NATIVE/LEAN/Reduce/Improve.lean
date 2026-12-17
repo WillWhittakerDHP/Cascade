@@ -5,10 +5,9 @@ import Reduce.Prepare
 
 **`linkRBound_le_compile`**: for every supplied link, the size the reduced path certifies
 (and then builds) is **never larger** than the exact size of the unreduced construction
-(`Prep.Supply.compile`, which is `Prep.linkFml`) for the same slot on the same input.  The gated
-case is `linkRBound_le_compile_gated`; the ungated case is `linkRBound_le_compile_ungated` (with
-`ctxEdges_allAlways`, `cone_allAlways`, `back1_mono_static`, `compile_link_ungated_size`).  The gated
-proof is structural:
+(`Prep.Supply.compile`, which is `Prep.linkFml`) for the same slot on the same input.  The ungated
+case uses `ctxEdges_allAlways`, `cone_allAlways`, `back1_mono_static` and
+`compile_link_ungated_size`.  The gated case is structural:
 
 * `Shrinks es' es` — `es'` is obtained from `es` by deleting edges and replacing the remaining
   edges by edges with the same endpoints and a gate whose formula is no larger.  Context resolution
@@ -249,24 +248,6 @@ theorem region_sublist (I : Input) (dm : Descent) : ∀ t : Tm, (region I dm t).
   | .d _ => List.filter_sublist
   | .v _ => List.Sublist.refl _
 
-/-- **The reduced path's certified slot size never exceeds the unreduced construction's exact
-size**, for every gated link, input and pair of arguments. -/
-theorem linkRBound_le_compile_gated (I : Input) (edges : List GEdge) (ℓ : Nat) (dm : Descent)
-    (t u : Tm) (h : allAlways (dm.edgesOf I.org edges) = false) :
-    linkRBound I edges ℓ dm t u ≤ ((Supply.link edges ℓ dm).compile I [t, u]).size := by
-  rw [compile_link_gated_size I edges ℓ dm t u h]
-  unfold linkRBound
-  simp only
-  refine (planBound_choose_le_unrolled _ _).trans ?_
-  apply unrolledSize_mono
-  · show Shrinks (cone I.org.n (ctxEdges (known I) (dm.edgesOf I.org edges)) _ _ ℓ)
-      (dm.edgesOf I.org edges)
-    unfold cone
-    exact Shrinks.filter (shrinks_ctxEdges _ _) _
-  · rfl
-  · exact region_sublist I dm t
-  · exact region_sublist I dm u
-
 /-! ## The ungated case -/
 
 theorem ctxEdges_allAlways (K : List Lit) (es : List GEdge) (h : allAlways es = true) :
@@ -292,7 +273,8 @@ theorem cone_allAlways (n : Nat) (es : List GEdge) (S T : List (Fin n)) (ℓ : N
   intro e he
   exact h e (cone_sub n es S T ℓ e he)
 
-/-- An arbitrary interpretation, used only to instantiate `mem_back1` for ungated edges. -/
+/-- The interpretation in which nothing is referred to and every attribute gate fails; used to
+instantiate `mem_back1` for ungated edges, where any interpretation serves. -/
 def worldAny : World := ⟨fun _ => none, fun _ => false, fun _ _ => false⟩
 
 theorem back1_mono_static {n : Nat} {es' es : List GEdge} (hsub : ∀ e ∈ es', e ∈ es)
@@ -337,49 +319,58 @@ theorem ctxEdges_sub_of_allAlways (K : List Lit) (es : List GEdge) (h : allAlway
   have : e0 = ⟨e0.src, e0.dst, .always⟩ := by cases e0; simp_all
   rw [← this]; exact he0
 
-/-- The ungated case: the reduced path takes the frontier plan, whose joined pairs are a
-duplicate-free sub-selection of the unreduced construction's pairs. -/
-theorem linkRBound_le_compile_ungated (I : Input) (edges : List GEdge) (ℓ : Nat) (dm : Descent)
-    (t u : Tm) (h : allAlways (dm.edgesOf I.org edges) = true) :
-    linkRBound I edges ℓ dm t u ≤ ((Supply.link edges ℓ dm).compile I [t, u]).size := by
-  rw [compile_link_ungated_size I edges ℓ dm t u h]
-  have hr : allAlways (reduceView I edges ℓ dm t u).es = true :=
-    cone_allAlways _ _ _ _ _ (ctxEdges_allAlways _ _ h)
-  have hsub : ∀ e ∈ (reduceView I edges ℓ dm t u).es, e ∈ dm.edgesOf I.org edges := fun e he =>
-    ctxEdges_sub_of_allAlways _ _ h e (cone_sub _ _ _ _ _ e he)
-  unfold linkRBound
-  simp only
-  unfold choosePlan
-  rw [if_pos hr]
-  simp only [planBound]
-  suffices hp : (frontierPairs I.org (reduceView I edges ℓ dm t u)).length ≤
-      (linkPairs I.org (dm.edgesOf I.org edges) ℓ dm).length by omega
-  unfold frontierPairs
-  rw [linkPairs_static h, List.length_flatMap, List.length_flatMap]
-  simp only [List.length_map]
-  have key : ∀ z : Fin I.org.n,
-      ((reduceView I edges ℓ dm t u).src.filter
-        (fun a => decide (a ∈ back1 I.org.n (reduceView I edges ℓ dm t u).es z
-          (reduceView I edges ℓ dm t u).ℓ))).length ≤
-      ((back1 I.org.n (dm.edgesOf I.org edges) z ℓ).filter (dm.allows I.org)).length := by
-    intro z
-    apply List.Subperm.length_le
-    apply List.subperm_of_subset ((region_nodup I dm t).filter _)
-    intro a ha
-    rw [List.mem_filter] at ha ⊢
-    obtain ⟨haS, haB⟩ := ha
-    simp only [decide_eq_true_eq] at haB
-    exact ⟨back1_mono_static hsub hr h z ℓ a haB,
-      (Descent.allows_iff I.org dm a).mpr (allows_of_mem_region haS)⟩
-  exact sum_sublist_le (region_sublist I dm u) _ _ key
-
-/-- **The scoped improvement theorem, with no scope hypothesis**: for every supplied link, the
-reduced path's certified slot size never exceeds the unreduced construction's exact size. -/
+/-- **The scoped improvement theorem, with no scope hypothesis**: for every supplied link, input
+and pair of arguments, the reduced path's certified slot size never exceeds the unreduced
+construction's exact size.  In the gated case the proof is structural; in the ungated case the
+reduced path takes the frontier plan, whose joined pairs are a duplicate-free sub-selection of the
+unreduced construction's pairs. -/
 theorem linkRBound_le_compile (I : Input) (edges : List GEdge) (ℓ : Nat) (dm : Descent)
     (t u : Tm) :
     linkRBound I edges ℓ dm t u ≤ ((Supply.link edges ℓ dm).compile I [t, u]).size := by
   cases h : allAlways (dm.edgesOf I.org edges)
-  · exact linkRBound_le_compile_gated I edges ℓ dm t u h
-  · exact linkRBound_le_compile_ungated I edges ℓ dm t u h
+  · -- gated
+    rw [compile_link_gated_size I edges ℓ dm t u h]
+    unfold linkRBound
+    simp only
+    refine (planBound_choose_le_unrolled _ _).trans ?_
+    apply unrolledSize_mono
+    · show Shrinks (cone I.org.n (ctxEdges (known I) (dm.edgesOf I.org edges)) _ _ ℓ)
+        (dm.edgesOf I.org edges)
+      unfold cone
+      exact Shrinks.filter (shrinks_ctxEdges _ _) _
+    · rfl
+    · exact region_sublist I dm t
+    · exact region_sublist I dm u
+  · -- ungated
+    rw [compile_link_ungated_size I edges ℓ dm t u h]
+    have hr : allAlways (reduceView I edges ℓ dm t u).es = true :=
+      cone_allAlways _ _ _ _ _ (ctxEdges_allAlways _ _ h)
+    have hsub : ∀ e ∈ (reduceView I edges ℓ dm t u).es, e ∈ dm.edgesOf I.org edges := fun e he =>
+      ctxEdges_sub_of_allAlways _ _ h e (cone_sub _ _ _ _ _ e he)
+    unfold linkRBound
+    simp only
+    unfold choosePlan
+    rw [if_pos hr]
+    simp only [planBound]
+    suffices hp : (frontierPairs I.org (reduceView I edges ℓ dm t u)).length ≤
+        (linkPairs I.org (dm.edgesOf I.org edges) ℓ dm).length by omega
+    unfold frontierPairs
+    rw [linkPairs_static h, List.length_flatMap, List.length_flatMap]
+    simp only [List.length_map]
+    have key : ∀ z : Fin I.org.n,
+        ((reduceView I edges ℓ dm t u).src.filter
+          (fun a => decide (a ∈ back1 I.org.n (reduceView I edges ℓ dm t u).es z
+            (reduceView I edges ℓ dm t u).ℓ))).length ≤
+        ((back1 I.org.n (dm.edgesOf I.org edges) z ℓ).filter (dm.allows I.org)).length := by
+      intro z
+      apply List.Subperm.length_le
+      apply List.subperm_of_subset ((region_nodup I dm t).filter _)
+      intro a ha
+      rw [List.mem_filter] at ha ⊢
+      obtain ⟨haS, haB⟩ := ha
+      simp only [decide_eq_true_eq] at haB
+      exact ⟨back1_mono_static hsub hr h z ℓ a haB,
+        (Descent.allows_iff I.org dm a).mpr (allows_of_mem_region haS)⟩
+    exact sum_sublist_le (region_sublist I dm u) _ _ key
 
 end Reduce

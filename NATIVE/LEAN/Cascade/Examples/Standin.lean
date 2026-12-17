@@ -191,7 +191,6 @@ example : askUngated [corr1, corr2] 2 B R 1 = .underdetermined corr1.hiN corr2.k
 namespace Presence
 open Cascade Prep Combined
 
-def ed (a b : Nat) : GEdge := ⟨a, b, .always⟩
 
 /-- Known-present endpoints `s = 0`, `t = 1`; a hidden member `h = 2` of unsettled existence;
 possible connections `s → h`, `h → t`. -/

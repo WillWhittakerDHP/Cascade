@@ -1065,9 +1065,6 @@ def Pc2 : Pres := ⟨[1, 2, 3], [], [2], [1, 2, 3], [3], [(1, 2)], [(1, 2), (2, 
 def Ps2 : Pres :=
   ⟨[1, 2, 3, 5, 6], [(5, 2), (6, 2)], [5, 6], [1, 2, 3], [3], [(1, 2)], [(1, 2), (2, 3)], [(3, 1)]⟩
 
-def cmap2 (o : Nat) : Nat := if o = 5 ∨ o = 6 then 2 else o
-def sec2 (o : Nat) : Nat := if o = 2 then 5 else o
-
 theorem wd2 : Pc2.wellDeclared = true ∧ Ps2.wellDeclared = true := by decide
 
 /-- The licensing is non-trivial: some connections are refused at each grain. -/
@@ -1076,8 +1073,8 @@ theorem lic_nontrivial :
       Pc2.lic (some 1) none = false ∧ Ps2.lic (some 1) (some 3) = false ∧
       Pc2.lic (some 1) (some 2) = true ∧ Ps2.lic (some 1) (some 5) = true := by decide
 
-def K2 : Coarsening Ps2 Pc2 := Coarsening.ofCheck cmap2 (by decide)
-def S2 : Section K2 := Section.ofCheck K2 sec2 [6] (by decide)
+def K2 : Coarsening Ps2 Pc2 := Coarsening.ofCheck Organization.Redescription.cmap (by decide)
+def S2 : Section K2 := Section.ofCheck K2 Organization.Redescription.sw [6] (by decide)
 
 /-- **Route-conservativity survives this licensing.** -/
 theorem route_fields_equal2 {S T : List Nat} (hS : ∀ x ∈ S, x ∈ Pc2.refs)
@@ -1091,7 +1088,7 @@ theorem settled2 : ExtrasSettled S2 := by
   have : h = 6 := by simpa [S2, Section.ofCheck] using hh
   subst this
   have : x = 2 := by
-    simpa [K2, Coarsening.ofCheck, cmap2, Pres.ups, Pres.upsF, Pres.parentOf, Pc2] using hx
+    simpa [K2, Coarsening.ofCheck, Organization.Redescription.cmap, Pres.ups, Pres.upsF, Pres.parentOf, Pc2] using hx
   subst this; decide
 
 end Licensed
@@ -1134,7 +1131,7 @@ def Pe2 : Pres :=
 
 theorem wd_e2 : Pe2.wellDeclared = true := by decide
 
-def Ke2 : Coarsening Pe2 Pc2 := Coarsening.ofCheck cmap2 (by decide)
+def Ke2 : Coarsening Pe2 Pc2 := Coarsening.ofCheck Organization.Redescription.cmap (by decide)
 def Se2 : Section Ke2 := Section.ofCheck Ke2 id [] (by decide)
 
 theorem exposure_fields2 {S T : List Nat} (hS : ∀ x ∈ S, x ∈ Pc2.refs) (hT : ∀ y ∈ T, y ∈ Pc2.refs)
@@ -1158,12 +1155,10 @@ namespace PartScope
 def Pc3 : Pres := ⟨[1, 2, 3], [], [2], [1, 3], [], [], [(1, 2), (2, 3)], []⟩
 def Ps3 : Pres := ⟨[1, 2, 3, 5, 6], [(5, 2), (6, 2)], [5, 6], [1, 3, 5, 6], [], [], [(1, 5), (6, 3)], []⟩
 
-def cmap3 (o : Nat) : Nat := if o = 5 ∨ o = 6 then 2 else o
-
 theorem wd3 : Pc3.wellDeclared = true ∧ Ps3.wellDeclared = true := by decide
 
 /-- The coarsening is sound: every fine completion coarsens to a coarse one. -/
-def K3 : Coarsening Ps3 Pc3 := Coarsening.ofCheck cmap3 (by decide)
+def K3 : Coarsening Ps3 Pc3 := Coarsening.ofCheck Organization.Redescription.cmap (by decide)
 
 /-- A coarse completion with the route `1 → 7 → 3`. -/
 def Groute : Comp := ⟨[1, 7, 3], fun a => if a = 1 then some 1 else if a = 7 then some 2 else

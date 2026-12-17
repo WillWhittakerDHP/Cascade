@@ -42,7 +42,7 @@ at all: invariance then holds vacuously, and so does every `Forced a`.  An adequ
 on invariance must therefore also ask that some reading — in Cascade, the supplied one — be
 relative (`Form.Joint.JInput.SuppliedRelative`).  A verdict shared by every relative reading is
 invariance (`invariant_of_verdicts`), since a polar verdict determines its field
-(`field_eq_of_verdict_eq`).
+(`verdict_eq_iff`).
 
 ## Inclusions and separations
 
@@ -235,13 +235,10 @@ open Classical in
 noncomputable def possibleVerdict (S : Space X Sig Ans) : Verdict :=
   Verdict.ofPoss ⟨decide (S.Possible .yes), decide (S.Possible .no), decide (S.Possible .inapplicable)⟩
 
-theorem verdict_congr {S : Space X Sig Ans} {M M' : X → Sig} (h : S.field M = S.field M') :
-    S.verdict M = S.verdict M' := by
-  unfold verdict; rw [h]
-
-/-- **A polar verdict determines its field**: `Verdict.ofPoss` forgets nothing. -/
-theorem field_eq_of_verdict_eq {S : Space X Sig Ans} {M M' : X → Sig}
-    (h : S.verdict M = S.verdict M') : S.field M = S.field M' := by
+/-- **A polar verdict determines its field, and conversely**: `Verdict.ofPoss` forgets nothing. -/
+theorem verdict_eq_iff {S : Space X Sig Ans} {M M' : X → Sig} :
+    S.verdict M = S.verdict M' ↔ S.field M = S.field M' := by
+  refine ⟨fun h => ?_, fun h => by unfold verdict; rw [h]⟩
   have hinj : ∀ p q : Poss, Verdict.ofPoss p = Verdict.ofPoss q → p = q := by
     rintro ⟨a, b, c⟩ ⟨d, e, f⟩ h
     cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
@@ -259,7 +256,7 @@ theorem field_eq_of_verdict_eq {S : Space X Sig Ans} {M M' : X → Sig}
 /-- **A verdict shared by every relative reading is invariance.** -/
 theorem invariant_of_verdicts {S : Space X Sig Ans} {v : Verdict}
     (h : ∀ M, S.Relative M → S.verdict M = v) : S.Invariant :=
-  fun M M' hM hM' => field_eq_of_verdict_eq ((h M hM).trans (h M' hM').symm)
+  fun M M' hM hM' => verdict_eq_iff.1 ((h M hM).trans (h M' hM').symm)
 
 /-- **Under invariance every relative reading has the verdict of the possible answers.** -/
 theorem verdict_of_invariant {S : Space X Sig Ans} (hi : S.Invariant) {M : X → Sig}

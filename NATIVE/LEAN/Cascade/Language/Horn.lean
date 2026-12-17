@@ -388,9 +388,6 @@ def base : Interp sig ℕ := ⟨fun _ => Set.univ, fun c => some c, fun _ _ => F
 /-- Nothing is known. -/
 def none₀ : sig.rel → List ℕ → Prop := fun _ _ => False
 
-def R (c : ℕ) : Formula sig := .rel true [.const c]
-def S (c : ℕ) : Formula sig := .rel false [.const c]
-
 /-- `R` positive, `S` negative. -/
 def pol : sig.rel → Bool := fun b => b
 

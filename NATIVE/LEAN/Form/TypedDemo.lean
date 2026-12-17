@@ -13,10 +13,6 @@ typing is claimed: typing supplies role names and requirement questions, not a f
 namespace Form.TypedDemo
 open Form Form.Pres Form.Demo
 
-/-- Generic observations: the furnace body `1`, ducts `2`, `3`, flue `4`, wall vent `5`;
-nothing recorded about exhaust (= `Form.Demo.PA`). -/
-def O : Pres := PA
-
 /-! ## Supplied type interpretation (every type's content lives here, not in a hypothesis) -/
 
 def rCollarFlue : RReq := ⟨"exhaust collar to flue", [.role 0], [.ext 4], 1⟩
@@ -41,7 +37,7 @@ def Hdv : Hyp := ⟨1, "direct-vent", [(0, 12)]⟩
 /-- The generic hypothesis. -/
 def Hgas : Hyp := ⟨1, "gas-furnace", [(0, 12)]⟩
 
-def A0 : Account := ⟨O, [], []⟩
+def A0 : Account := ⟨PA, [], []⟩
 
 /-! ## 1. Generic → typed: the role is exposed, not invented -/
 
@@ -49,7 +45,7 @@ def A1 : Account := A0.specialize Hatm
 
 example : (Hatm.viewC I A1.obs).map (fun V => V.unsettled) = some [12] := by decide
 -- the view adds no observation (`viewC_fieldA`): observation questions keep their answers
-example : (Hatm.viewC I O).map (fun V => V.ask [2] [3] 2) = some (O.ask [2] [3] 2) := by decide
+example : (Hatm.viewC I PA).map (fun V => V.ask [2] [3] 2) = some (PA.ask [2] [3] 2) := by decide
 -- before role evidence the requirement on the role cannot be evaluated (inability, not falsity)
 example : assessConf I A1.obs Hatm 3 4 rCollarFlue =
     .unassessed "the existence of an endpoint is unsettled: supply existence evidence (establish / normalize)" := by
@@ -59,13 +55,13 @@ example : assessConf I A1.obs Hatm 3 4 rCollarFlue =
 would be an interior revision, so the view is refused and every view-based assessment is
 `unassessed`; role adoption *inside* the bearer is refused; adoption as a fresh top-level referent
 (containment not claimed) is allowed. -/
-def Opt : Pres := { O with openI := [] }
+def Opt : Pres := { PA with openI := [] }
 
 example : Hatm.viewC I Opt = none := by decide
 set_option maxRecDepth 4000 in
 example : assessConf I Opt Hatm 3 4 rCollarFlue = .unassessed msgNoView := by decide
 -- a hypothesis naming a type outside the interpretation has no view and no classification verdict
-example : (Hyp.viewC ⟨1, "direct-vent-lax", [(0, 12)]⟩ I O).isNone = true := by decide
+example : (Hyp.viewC ⟨1, "direct-vent-lax", [(0, 12)]⟩ I PA).isNone = true := by decide
 example : (Opt.observeRole Hatm 0 true [.exists_ 12]).isNone = true := by decide
 example : (Opt.observeRole Hatm 0 false [.exists_ 12]).map (fun Q => Q.ask [2] [3] 2) =
     some (Opt.ask [2] [3] 2) := by decide
@@ -167,7 +163,7 @@ example : assessType I A6 Hdv 3 0 = .unassessed "node budget exhausted while ass
   decide
 
 /-- Contradictory observations: no classification verdict and no explanation is reported. -/
-def Ae : Account := ⟨{ O with known := [(2, 1)], excluded := [(2, 1)] }, [Hatm], []⟩
+def Ae : Account := ⟨{ PA with known := [(2, 1)], excluded := [(2, 1)] }, [Hatm], []⟩
 
 example : assessType I Ae Hatm 3 4 = .emptyFamily := by decide
 example : explMisclassified I Ae Hatm [Hdv] 3 4 = .emptyFamily ∧ explConformingAlt I Ae Hdv = .emptyFamily := by

@@ -17,6 +17,7 @@ paired operation entries — each operation with its counterpart, its standing a
 * `Poss` — which answers occur over the admissible family (three Booleans).
 * `Verdict` — the *semantic* classification of a `Poss`: `noAdmissible` (empty family, a
   guard, never an answer), `determined a`, or `underdetermined p` (≥ 2 answers occur).
+  `Verdict.ofPoss` classifies; `Verdict.toPoss` reads the possible answers back (`Verdict.toPoss_ofPoss`).
 * `Outcome` — what a *procedure* returned: a verdict, or `unsupported` / `exhausted`, which
   carry no semantic claim (distinct constructors from `verdict`).
 <!-- END GENERATED: moduledoc Cascade.Verdict -->
@@ -301,7 +302,7 @@ Four distinctions about answering a question through a coarser description:
    (`marginals_not_sufficient`).  A question about one factor of a product family keeps its local
    verdict only when the other factor is nonempty; an empty factor leaves no admissible
    situation, never a certain answer (`local_needs_global_guard`).
-3. **Zooming a graph** along a map of its nodes (the quotient relation `zoomRel`) is sound for
+3. **Zooming a graph** along a map of its nodes (the quotient relation `Cascade.Relational.push`) is sound for
    non-reachability (`zoom_sound_unreachable`), exact for reachability when every fibre is
    internally connected (`zoom_exact`), and can invent passage otherwise (`zoom_spurious_path`).
    A view that is sufficient for the current family need not remain sufficient after an update
@@ -355,7 +356,7 @@ at all: invariance then holds vacuously, and so does every `Forced a`.  An adequ
 on invariance must therefore also ask that some reading — in Cascade, the supplied one — be
 relative (`Form.Joint.JInput.SuppliedRelative`).  A verdict shared by every relative reading is
 invariance (`invariant_of_verdicts`), since a polar verdict determines its field
-(`field_eq_of_verdict_eq`).
+(`verdict_eq_iff`).
 
 #### Inclusions and separations
 

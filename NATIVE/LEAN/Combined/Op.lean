@@ -169,12 +169,11 @@ theorem overlap :
 
 /-- Parallel edges with different gates and a duplicate are all retained with their own gates
 and order; edges naming a blob `≥ n` are dropped (admission must catch them first). -/
-def gG' : Gate := .attr 0 0 true
 def parallel : List GEdge :=
-  [⟨0, 1, gG'⟩, ⟨0, 1, .not gG'⟩, ⟨0, 1, gG'⟩, ⟨0, 5, .always⟩, ⟨5, 1, .always⟩]
+  [⟨0, 1, gG⟩, ⟨0, 1, .not gG⟩, ⟨0, 1, gG⟩, ⟨0, 5, .always⟩, ⟨5, 1, .always⟩]
 
 theorem parallel_tcone :
-    tcone 2 parallel [0] [1] 1 = [⟨0, 1, gG'⟩, ⟨0, 1, .not gG'⟩, ⟨0, 1, gG'⟩] := by decide
+    tcone 2 parallel [0] [1] 1 = [⟨0, 1, gG⟩, ⟨0, 1, .not gG⟩, ⟨0, 1, gG⟩] := by decide
 
 /-- **Ungated support is not joint gated feasibility.** -/
 theorem gated_support_not_feasible :
@@ -184,7 +183,7 @@ theorem gated_support_not_feasible :
 
 /-- **Settlement and `T` do not commute**; `T ∘ D ∘ T = T ∘ D` still holds. -/
 def kFalse : List Lit := [⟨0, 0, true, false⟩]
-def settleChain : List GEdge := [⟨0, 1, gG'⟩, ge 1 2]
+def settleChain : List GEdge := [⟨0, 1, gG⟩, ge 1 2]
 
 theorem settle_noncommute :
     tcone 3 (ctxEdges kFalse settleChain) [0] [2] 2 = [] ∧

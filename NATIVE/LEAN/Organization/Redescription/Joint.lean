@@ -273,9 +273,9 @@ theorem jointConservative : JointConservative K := by
     cases ho : (Form.Pres.rename ρ ι G).owner a with
     | none => rfl
     | some o =>
-      have := Organization.Redescription.WithoutSection.Pc_holder (hG'.own a ha o ho).1
+      have := Organization.Redescription.WithoutSection.coarse_holder (hG'.own a ha o ho).1
       subst this; rfl
-  rw [Form.Pres.ans_congr Organization.Redescription.WithoutSection.Pc (G := K.coarsen (up G)) (H := Form.Pres.rename ρ ι G) rfl
+  rw [Form.Pres.ans_congr Form.Pres.OneHolder.P (G := K.coarsen (up G)) (H := Form.Pres.rename ρ ι G) rfl
     (fun e he => ⟨own_eq _ (hG'.edges e he).1, own_eq _ (hG'.edges e he).2⟩) S T ℓ,
     Form.Pres.ans_rename hG hok]
 

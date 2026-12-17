@@ -370,10 +370,9 @@ computing the view and the certificate, validation, and grounding are not bounde
 
 **`linkRBound_le_compile`**: for every supplied link, the size the reduced path certifies
 (and then builds) is **never larger** than the exact size of the unreduced construction
-(`Prep.Supply.compile`, which is `Prep.linkFml`) for the same slot on the same input.  The gated
-case is `linkRBound_le_compile_gated`; the ungated case is `linkRBound_le_compile_ungated` (with
-`ctxEdges_allAlways`, `cone_allAlways`, `back1_mono_static`, `compile_link_ungated_size`).  The gated
-proof is structural:
+(`Prep.Supply.compile`, which is `Prep.linkFml`) for the same slot on the same input.  The ungated
+case uses `ctxEdges_allAlways`, `cone_allAlways`, `back1_mono_static` and
+`compile_link_ungated_size`.  The gated case is structural:
 
 * `Shrinks es' es` — `es'` is obtained from `es` by deleting edges and replacing the remaining
   edges by edges with the same endpoints and a gate whose formula is no larger.  Context resolution
@@ -745,7 +744,7 @@ Two retained objects must be distinguished:
 
 Proved here:
 
-* `raw_view_any_context` — from the raw view, **any** context `K'` gives the same result as
+* `tcone_settle_absorb` (of `Combined.Semantics`) — from the raw view, **any** context `K'` gives the same result as
   recomputing from the source: `T(settle K' (T E)) = T(settle K' E)`.
 * `specialised_view_refine` — a **sufficient incremental condition** for the specialised view:
   if `K'` refines `K` (every literal value `K` settles, `K'` settles the same way), then
@@ -755,7 +754,7 @@ Proved here:
   `g` false is empty, recomputation from the source under `g` true keeps two edges, and *no*
   per-edge map of the specialised view can recover them.
 * `retraction_needs_erased_gate` — **retraction** (`g` true → no premise) is not safe either, even though no
-  edge is deleted: in the world `W0`, where `g` fails, the view specialised to `g` true (its gate
+  edge is deleted: in the world `Reduce.worldAny`, where `g` fails, the view specialised to `g` true (its gate
   erased) has a bounded route and the source has none.
 * `refines_fail_*` — both failing changes violate the refinement premise (it is not vacuous).
 
@@ -827,7 +826,7 @@ the rank certificate) and request-level outcome precedence are treated in `Combi
 A world `Cascade.World` records present referents, existence and attribute values; gates read
 present attribute values (`Gate.Holds`).  A **future** question needs supplied transition
 semantics.  `future_needs_transitions`: two transition maps applied to the **same** present
-world `W` give different answers to the same future question, and the gate `gOn` holds after one
+world `W` give different answers to the same future question, and the gate `Ops.gG` holds after one
 transition and fails after the other; a present-state question is a function of `W` alone and
 cannot tell the two apart.  So the present-condition fit does not extend to future behaviour
 without an explicit transition/horizon contract.  The transition type here is a placeholder for
@@ -976,7 +975,7 @@ stated as a theorem in this module.
 
 `atomSortC_disjointMemberOrg_bound` (kernel-checked): the table-based check `atomSortC` of
 `Combined.OrgCheck` (the member pairs sorted by bearer), on 20 atomic blobs with pairwise disjoint
-member lists of length 3 (`disjointMemberOrg`), computes the atomic-disjointness conjunct `atomB`
+member lists of length 3 (`disjointMemberOrg`), computes the atomic-disjointness conjunct `Org.atomicPairs`
 of `Org.wellFormed` and stays within its derived bound; `atomSortC_work_le` holds for every
 table.
 

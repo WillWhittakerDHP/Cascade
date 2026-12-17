@@ -149,21 +149,16 @@ theorem twoLeaves_of_renamed {P : Pres} {G H : Comp} (h : P.Renamed G H) (x : Na
 
 /-! ## Counting agreement -/
 
-/-- The counting language: one observation "`x` has two distinct leaves" per number `x`. -/
-def countObs (P : Pres) (x : Nat) (G : Comp) : Prop := P.TwoLeaves G x
-
-/-- Agreement on the counting language. -/
-def CountAgree (P : Pres) (G H : Comp) : Prop := Agree (countObs P) G H
+/-- Agreement on the counting language: one observation "`x` has two distinct leaves"
+(`TwoLeaves`) per number `x`. -/
+def CountAgree (P : Pres) (G H : Comp) : Prop := Agree (fun x G => P.TwoLeaves G x) G H
 
 /-! ## Countermodels -/
 
 namespace TwoLoops
-
-/-- One open, settled holder `2` (the presentation of `OneHolder`). -/
-abbrev P : Pres := OneHolder.P
-
-/-- One leaf `7` of `2` with a loop (`OneHolder.G₁`). -/
-abbrev G₁ : Comp := OneHolder.G₁
+-- The presentation is `OneHolder.P` (one open, settled holder `2`); the one-loop completion is
+-- `OneHolder.G₁` (one leaf `7` of `2` with a loop).
+open OneHolder (P G₁)
 
 /-- Two leaves `7`, `8` of `2`, each with a loop. -/
 def G₂ : Comp := ⟨[7, 8], fun a => if a = 7 ∨ a = 8 then some 2 else none, [(7, 7), (8, 8)]⟩

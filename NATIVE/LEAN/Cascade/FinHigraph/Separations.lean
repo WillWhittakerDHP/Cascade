@@ -22,13 +22,14 @@ open Cascade Cascade.FinHigraph
 component 1. -/
 def Hgap : FinHigraph 3 := FinHigraph.mk' 3 [[1, 2], [], [1]] [[0, 0, 1]] []
 
-def μgap : Fin 3 → List (Fin 1) := fun x => if x.val = 1 then [0] else []
+/-- The model on three blobs with one element, in blob 1 only. -/
+def μone : Fin 3 → List (Fin 1) := fun x => if x.val = 1 then [0] else []
 
 /-- **Printed σ⁺ versus reflexive σ*.**  `Hgap` passes the printed strict check but not the
 reflexive one; its meaning is a single degenerate pair whose two entries coincide. -/
 theorem sigmaPlus_degenerate :
     Hgap.acyclicCheck = true ∧ Hgap.disjointSource = true ∧ Hgap.disjointStar = false ∧
-    Hgap.atomicDisjoint μgap = true ∧ ordMeaning Hgap μgap 0 = [.tup [.atom 0, .atom 0]] := by
+    Hgap.atomicDisjoint μone = true ∧ ordMeaning Hgap μone 0 = [.tup [.atom 0, .atom 0]] := by
   decide
 
 /-- Three components of blob 0, with atomic blob 1 in component 0 and also below blob 3
@@ -53,16 +54,14 @@ theorem ordered_triples_distinct :
 puts one element in blob 1 and none in blob 2. -/
 def Hedge : FinHigraph 3 := FinHigraph.mk' 3 [[1, 2], [], []] [] [(0, 1)]
 
-def μedge : Fin 3 → List (Fin 1) := fun x => if x.val = 1 then [0] else []
-
 /-- **Equal meanings, different edges.**  In this presentation blobs 0 and 1 have the same
 (label-ordered) meaning, `0 → 1` is an edge and `1 → 1` is not: edges are not a function of
 meanings.  This is the finite counterpart of `Cascade.PriorArt.Harel.CounterEM`, where it follows
 that no relation on meanings satisfies the clause defining Harel's `E_M`
 (`Cascade.PriorArt.Harel.CounterEM.no_induced_relation`). -/
 theorem edge_not_function_of_meaning :
-    Hedge.acyclicCheck = true ∧ Hedge.disjointSource = true ∧ Hedge.atomicDisjoint μedge = true ∧
-    ordMeaning Hedge μedge 0 = ordMeaning Hedge μedge 1 ∧
+    Hedge.acyclicCheck = true ∧ Hedge.disjointSource = true ∧ Hedge.atomicDisjoint μone = true ∧
+    ordMeaning Hedge μone 0 = ordMeaning Hedge μone 1 ∧
     ((0 : Fin 3), (1 : Fin 3)) ∈ Hedge.edge ∧ ((1 : Fin 3), (1 : Fin 3)) ∉ Hedge.edge := by
   decide
 

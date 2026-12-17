@@ -201,15 +201,14 @@ def reachB (E : Fin 5 → Fin 5 → Bool) : ℕ → Fin 5 → Fin 5 → Bool
 def EairB (a b : Fin 5) : Bool :=
   (a == 0 && b == 1) || (a == 2 && b == 3) || (a == 1 && b == 4) || (a == 4 && b == 1) ||
   (a == 4 && b == 2) || (a == 2 && b == 4)
-def fAir (a : Fin 5) : Fin 5 := if a = 2 ∨ a = 4 then 1 else a
 def zoomAirB (u v : Fin 5) : Bool :=
-  (List.finRange 5).any fun a => (List.finRange 5).any fun b => fAir a == u && fAir b == v && EairB a b
+  (List.finRange 5).any fun a => (List.finRange 5).any fun b => fRoomAir a == u && fRoomAir b == v && EairB a b
 
 /-- **Zoom shortens walks.**  Even when fibres are internally connected — so `zoom_exact` makes
 *unbounded* reachability exact — the zoom reports reach within 2 where the original needs 4.
 Bounded questions need distance-labelled summaries. -/
 theorem zoom_bounded_false_path :
-    reachB zoomAirB 2 (fAir 0) (fAir 3) = true ∧ reachB EairB 2 0 3 = false ∧
+    reachB zoomAirB 2 (fRoomAir 0) (fRoomAir 3) = true ∧ reachB EairB 2 0 3 = false ∧
     reachB EairB 4 0 3 = true := by decide
 
 /-! ## Hub (star) coupling -/

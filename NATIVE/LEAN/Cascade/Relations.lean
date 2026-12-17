@@ -1,4 +1,5 @@
 import Cascade.Semantics
+import Cascade.Invariance
 import Cascade.Reference.Consequences
 import Mathlib.Order.Setoid.Partition
 
@@ -128,15 +129,14 @@ theorem I0_candOf (d : Nat) : I0.candOf d = if d = 0 then [none, some 0] else [n
     simp [h, this]
 
 def wNone : World := ⟨fun _ => none, fun _ => true, fun _ _ => false⟩
-def wSome : World := ⟨fun d => if d = 0 then some 0 else none, fun _ => true, fun _ _ => false⟩
 
 theorem adm_I0_none : Admissible I0 wNone :=
   ⟨fun d => by rw [I0_candOf]; split <;> simp [wNone],
    fun d b _ h => by simp [wNone] at h, fun c hc => by simp [I0] at hc,
    fun r hr => by simp [I0] at hr⟩
 
-theorem adm_I0_some : Admissible I0 wSome :=
-  ⟨fun d => by rw [I0_candOf]; split <;> simp_all [wSome],
+theorem adm_I0_some : Admissible I0 wR0 :=
+  ⟨fun d => by rw [I0_candOf]; split <;> simp_all [wR0],
    fun d b _ _ => rfl, fun c hc => by simp [I0] at hc, fun r hr => by simp [I0] at hr⟩
 
 theorem answer_qDen (I : Input) (W : World) :
@@ -147,7 +147,7 @@ theorem answer_qDen (I : Input) (W : World) :
   by_cases h : W.ref 0 = none <;> simp [h]
 
 theorem semantic_I0 : semanticAnswer I0 qDen = .underdetermined ⟨true, true, false⟩ := by
-  have hy : PossibleAns I0 qDen .yes := ⟨wSome, adm_I0_some, by rw [answer_qDen]; simp [wSome]⟩
+  have hy : PossibleAns I0 qDen .yes := ⟨wR0, adm_I0_some, by rw [answer_qDen]; simp [wR0]⟩
   have hn : PossibleAns I0 qDen .no := ⟨wNone, adm_I0_none, by rw [answer_qDen]; simp [wNone]⟩
   have hi : ¬ PossibleAns I0 qDen .inapplicable := by
     rintro ⟨W, -, h⟩; rw [answer_qDen] at h; split at h <;> cases h
@@ -155,10 +155,10 @@ theorem semantic_I0 : semanticAnswer I0 qDen = .underdetermined ⟨true, true, f
 
 theorem semantic_I0f : semanticAnswer I0f qDen = .determined .yes := by
   rw [semanticAnswer_determined_iff]
-  refine ⟨⟨wSome, ⟨adm_I0_some.dom, adm_I0_some.exist, ?_, adm_I0_some.rep⟩⟩, ?_⟩
+  refine ⟨⟨wR0, ⟨adm_I0_some.dom, adm_I0_some.exist, ?_, adm_I0_some.rep⟩⟩, ?_⟩
   · intro c hc
     simp only [I0f, I0, List.mem_singleton] at hc; subst hc
-    rw [fsem]; simp [wSome, Tm.eval]
+    rw [fsem]; simp [wR0, Tm.eval]
   · intro W hW
     have := hW.cons (.denotes (.d 0)) (by simp [I0f])
     rw [fsem] at this

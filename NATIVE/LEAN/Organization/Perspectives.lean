@@ -475,7 +475,7 @@ theorem org3_source_reflexiveOD :
       ReflexiveOrthogonalDisjoint (Cascade.Correspondence.Harel.toSource H3) ∧
       OrthogonalDisjoint (Cascade.Correspondence.Harel.toSource H3) := by
   have hc : H3.acyclicCheck = true := Org.acyclic_of_wellFormed Org3 org3_wellFormed
-  refine ⟨Cascade.Correspondence.Harel.cycleFree_of_check H3 hc, ?_, ?_⟩
+  refine ⟨(Cascade.Correspondence.Harel.cycleFree_iff_check H3).2 hc, ?_, ?_⟩
   · exact (Cascade.Correspondence.Harel.reflexiveOrthogonalDisjoint_iff H3 hc).1 org3_disjointStar
   · exact orthogonalDisjoint_of_reflexive _
       ((Cascade.Correspondence.Harel.reflexiveOrthogonalDisjoint_iff H3 hc).1 org3_disjointStar)

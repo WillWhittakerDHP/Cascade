@@ -178,9 +178,8 @@ end Interp
 /-! ## The countermodel: a tuple nobody can see -/
 
 namespace Ghost
-
-/-- One sort and one unary symbol `R`. -/
-def sig : Signature := ⟨Unit, Unit, fun _ => [()]⟩
+-- The signature is `MixedPolarity.sig`: one sort and one unary symbol `R`.
+open MixedPolarity (sig)
 
 /-- `R` holds of the element `0`, which lies in no domain and has no name. -/
 def ghost : Table sig := ⟨fun _ => [], fun _ => none, fun _ => [[0]]⟩

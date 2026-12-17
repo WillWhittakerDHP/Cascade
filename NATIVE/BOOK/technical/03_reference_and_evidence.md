@@ -63,14 +63,14 @@ Four *different* relations, on four different carriers:
 | relation                    | carrier                          | here                              |
 |-----------------------------|----------------------------------|-----------------------------------|
 | π(x) (orthogonal components)| immediate subblobs `σ(x)` of one blob | `FinHigraph.piRel`           |
-| co-reference in `W`         | descriptions, one world          | `corefIn` (a partial equivalence) |
+| co-reference in `W`         | descriptions, one world          | `Reference.corefA` (a partial equivalence) |
 | qualification κ in `W`      | descriptions, one world (subset) | the restrictor of `allQ`/`someQ`  |
 | answer equivalence of `q`   | admissible worlds                | `answerSetoid`                    |
 
 Proved connections (no identity between them is claimed):
 
 * co-reference is a partial equivalence on descriptions, reflexive exactly on the denoting ones
-  (`corefIn_symm`, `corefIn_trans`, `corefIn_refl_iff`), and it does not depend on the
+  (`Reference.corefA_symm`, `Reference.corefA_trans`, `Reference.corefA_refl_iff`), and it does not depend on the
   organization (`coref_org_independent`);
 * constituency is π-blind (`constituent_pi_blind`) while meaning membership is π-sensitive
   (`member_pi_sensitive`, a countermodel);
@@ -85,11 +85,11 @@ Proved connections (no identity between them is claimed):
   different input that changes the answer (`filter_changes_answer`);
 * reports constrain worlds only through their policy (`record_reports_inert`, proved here for the
   organization semantics); `strict` implies `ifDenotes` and is strictly stronger
-  (`strict_imp_ifDenotes`, `ifDenotes_not_strict`); `strict` forces denotation
-  (`strict_forces_denotation`) and turns conflicting testimony into distinct bearers
-  (`strict_conflict_forbids_coref`).  These, and the co-reference lemmas above, restate results of the
-  reference language for every atom supplier (`Cascade.Reference.Consequences`) and are derived from
-  them; the two `strict_*` lemmas are their instances for admissible inputs carrying an organization.
+  (`Reference.reportHolds_strict_imp_ifDenotes`, `Reference.reportHolds_ifDenotes_not_strict`); `strict` forces
+  denotation (`strict_forces_denotation`) and turns conflicting testimony into distinct bearers
+  (`strict_conflict_forbids_coref`).  Co-reference and the two policy comparisons are those of the reference
+  language (`Cascade.Reference.Consequences`), stated once there; the two `strict_*` lemmas are instances of its
+  results for admissible inputs carrying an organization.
 <!-- END GENERATED: moduledoc Cascade.Relations -->
 
 <!-- BEGIN GENERATED: moduledoc Cascade.Invariance -->

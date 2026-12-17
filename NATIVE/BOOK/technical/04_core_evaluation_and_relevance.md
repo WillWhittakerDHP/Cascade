@@ -241,7 +241,9 @@ The module also gives one-pass forms of the existence constraints (`existFrom`,
 `existList_eq_existFrom`, `constraintsFast_eq`) and of the ground domains (`fastDom_eq`): the
 definitions in `Cascade.Pipeline` look a candidate list up by its index, which over all
 descriptions is quadratic; the forms here read the table once and are proved equal, so replacing
-one by the other is a pure cost change.
+one by the other is a pure cost change.  The compiler makes the first replacement itself
+(`constraintsG2_eq_fast`, `@[csimp]`); `fastDom` names the domain function `Inquiry.closureRun` builds
+inline, so that the table is read once for the whole run.
 <!-- END GENERATED: moduledoc Inquiry.Apparent -->
 
 <!-- BEGIN GENERATED: moduledoc Inquiry.Closure -->

@@ -88,10 +88,6 @@ theorem mem_sigmaStar_iff (x z : Fin n) : z ∈ sigmaStar (toSource H) x ↔ H.S
 theorem cycleFree_iff : CycleFree (toSource H) ↔ H.Acyclic := by
   simp only [CycleFree, Acyclic, mem_sigmaPlus_iff]
 
-/-- A passing acyclicity check establishes Harel's restriction on `σ`. -/
-theorem cycleFree_of_check (h : H.acyclicCheck = true) : CycleFree (toSource H) :=
-  (cycleFree_iff H).mpr (H.acyclic_of_check h)
-
 /-- The acyclicity check decides Harel's restriction on `σ` exactly. -/
 theorem cycleFree_iff_check : CycleFree (toSource H) ↔ H.acyclicCheck = true :=
   (cycleFree_iff H).trans H.acyclicCheck_iff.symm
@@ -152,7 +148,7 @@ theorem mem_atoms_iff (x : Fin n) : x ∈ atoms (toSource H) ↔ H.sub x = [] :=
 theorem atoms_nonempty_of_check (h : H.acyclicCheck = true) (hn : 0 < n) :
     ∃ x, H.sub x = [] := by
   haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
-  obtain ⟨x, hx⟩ := PriorArt.Harel.atoms_nonempty (toSource H) (cycleFree_of_check H h)
+  obtain ⟨x, hx⟩ := PriorArt.Harel.atoms_nonempty (toSource H) ((cycleFree_iff_check H).2 h)
   exact ⟨x, (mem_atoms_iff H x).mp hx⟩
 
 /-! ## The two disjointness clauses -/
@@ -194,7 +190,7 @@ theorem reflexive_strictly_stronger :
     ∃ (B : Type) (G : PriorArt.Harel.Higraph B), CycleFree G ∧ OrthogonalDisjoint G ∧
       ¬ ReflexiveOrthogonalDisjoint G := by
   have hc : FinHigraph.Separations.Hgap.acyclicCheck = true := by decide
-  refine ⟨Fin 3, toSource FinHigraph.Separations.Hgap, cycleFree_of_check _ hc,
+  refine ⟨Fin 3, toSource FinHigraph.Separations.Hgap, (cycleFree_iff_check _).2 hc,
     (orthogonalDisjoint_iff _ hc).mp (by decide), fun h => ?_⟩
   have := (reflexiveOrthogonalDisjoint_iff _ hc).mpr h
   revert this; decide
@@ -395,7 +391,7 @@ Harel's printed clause), Cascade's meaning of blob 0 is the single degenerate pa
 read as a set of entries it is the one-element tuple `{0}`, indistinguishable from the entry
 set of the atom `0`. -/
 theorem degenerate_pair_collapses :
-    ordMeaning FinHigraph.Separations.Hgap FinHigraph.Separations.μgap 0 =
+    ordMeaning FinHigraph.Separations.Hgap FinHigraph.Separations.μone 0 =
         [.tup [.atom 0, .atom 0]] ∧
       entries (Value.tup [.atom (0 : Fin 1), .atom 0]) = entries (Value.atom 0) := by
   refine ⟨by decide, ?_⟩
@@ -628,15 +624,15 @@ meanings satisfies the clause defining `E_M`. -/
 /-- The list model of `Hedge` has disjoint atomic values. -/
 theorem hedge_atomicDisjoint :
     ∀ x y : Fin 3, FinHigraph.Separations.Hedge.sub x = [] → FinHigraph.Separations.Hedge.sub y = [] →
-      x ≠ y → ∀ d ∈ FinHigraph.Separations.μedge x, d ∉ FinHigraph.Separations.μedge y := by
+      x ≠ y → ∀ d ∈ FinHigraph.Separations.μone x, d ∉ FinHigraph.Separations.μone y := by
   decide
 
 /-- In the source of `Hedge`, blobs `0` and `1` have the same meaning. -/
 theorem hedge_meaningSet_eq :
     PriorArt.Harel.meaningSet (toSource FinHigraph.Separations.Hedge)
-        (toModel FinHigraph.Separations.Hedge FinHigraph.Separations.μedge hedge_atomicDisjoint) 0 =
+        (toModel FinHigraph.Separations.Hedge FinHigraph.Separations.μone hedge_atomicDisjoint) 0 =
       PriorArt.Harel.meaningSet (toSource FinHigraph.Separations.Hedge)
-        (toModel FinHigraph.Separations.Hedge FinHigraph.Separations.μedge hedge_atomicDisjoint) 1 := by
+        (toModel FinHigraph.Separations.Hedge FinHigraph.Separations.μone hedge_atomicDisjoint) 1 := by
   have hc := FinHigraph.Separations.edge_not_function_of_meaning.1
   have he := FinHigraph.Separations.edge_not_function_of_meaning.2.2.2.1
   ext w
@@ -647,16 +643,16 @@ theorem hedge_meaningSet_eq :
   · rw [← mem_ordMeaning _ _ hc] at hv ⊢; rwa [he]
 
 /-- **The finite presentation of the edge countermodel.**  The source higraph of `Hedge` is
-cycle-free and orthogonally disjoint, and with the model of `μedge` no relation on meanings
+cycle-free and orthogonally disjoint, and with the model of `μone` no relation on meanings
 satisfies Harel's clause `(μ(x), μ(y)) ∈ E_M ↔ (x, y) ∈ E`: the conclusion of
 `PriorArt.Harel.CounterEM.no_induced_relation`, for Cascade's presentation. -/
 theorem hedge_no_induced_relation :
     CycleFree (toSource FinHigraph.Separations.Hedge) ∧
       OrthogonalDisjoint (toSource FinHigraph.Separations.Hedge) ∧
       ¬ ∃ R, PriorArt.Harel.InducesEdges (toSource FinHigraph.Separations.Hedge)
-        (toModel FinHigraph.Separations.Hedge FinHigraph.Separations.μedge hedge_atomicDisjoint) R := by
+        (toModel FinHigraph.Separations.Hedge FinHigraph.Separations.μone hedge_atomicDisjoint) R := by
   have h := FinHigraph.Separations.edge_not_function_of_meaning
-  refine ⟨cycleFree_of_check _ h.1, (orthogonalDisjoint_iff _ h.1).mp h.2.1, fun hR => ?_⟩
+  refine ⟨(cycleFree_iff_check _).2 h.1, (orthogonalDisjoint_iff _ h.1).mp h.2.1, fun hR => ?_⟩
   have hc := (PriorArt.Harel.exists_inducesEdges_iff _ _).mp hR
   exact h.2.2.2.2.2 ((mem_E_iff _ 1 1).mp
     (hc 0 1 1 1 hedge_meaningSet_eq rfl ((mem_E_iff _ 0 1).mpr h.2.2.2.2.1)))

@@ -160,6 +160,7 @@ end
 
 namespace TwoLoops
 open Form.Pres.TwoLoops
+open Form.Pres.OneHolder (P G₁)
 
 theorem struct_P : P.struct = true := by decide
 
@@ -274,8 +275,8 @@ theorem homEq_not_count :
     HomEq Form.Pres.OneHolder.P Form.Pres.OneHolder.G₂ Form.Pres.OneHolder.G₁ ∧
       ¬ CountAgree Form.Pres.OneHolder.P Form.Pres.OneHolder.G₂ Form.Pres.OneHolder.G₁ := by
   refine ⟨homEq_of_generated struct_P ⟨2, by decide, by decide⟩ renamed_lt_generated.1, fun h => ?_⟩
-  have := h 2
-  simp only [countObs] at this
+  have : Form.Pres.OneHolder.P.TwoLeaves Form.Pres.OneHolder.G₂ 2 =
+      Form.Pres.OneHolder.P.TwoLeaves Form.Pres.OneHolder.G₁ 2 := h 2
   exact Form.Pres.OneHolder.counting_separates.2.2 (this ▸ Form.Pres.OneHolder.counting_separates.2.1)
 
 end OneHolder
@@ -290,7 +291,8 @@ theorem identification_map :
     -- generated ⊊ homomorphic equivalence (sound containment and a settled referent)
     (∀ {P : Pres} {G H : Comp}, P.struct = true → (∃ x ∈ P.refs, x ∉ P.unsettled) →
       P.Generated G H → HomEq P G H) ∧
-    (HomEq TwoLoops.P TwoLoops.G₁ TwoLoops.G₂ ∧ ¬ TwoLoops.P.Generated TwoLoops.G₁ TwoLoops.G₂) ∧
+    (HomEq Form.Pres.OneHolder.P Form.Pres.OneHolder.G₁ TwoLoops.G₂ ∧
+      ¬ Form.Pres.OneHolder.P.Generated Form.Pres.OneHolder.G₁ TwoLoops.G₂) ∧
     -- without a settled referent the inclusion fails
     (EmptyCompletion.P.Generated EmptyCompletion.G EmptyCompletion.H ∧
       ¬ HomEq EmptyCompletion.P EmptyCompletion.G EmptyCompletion.H) ∧
@@ -302,8 +304,8 @@ theorem identification_map :
     (∀ {P : Pres} {G H : Comp}, P.Renamed G H → CountAgree P G H) ∧
     (HomEq Form.Pres.OneHolder.P Form.Pres.OneHolder.G₂ Form.Pres.OneHolder.G₁ ∧
       ¬ CountAgree Form.Pres.OneHolder.P Form.Pres.OneHolder.G₂ Form.Pres.OneHolder.G₁) ∧
-    (CountAgree TwoLoops.P TwoLoops.G₀ TwoLoops.G₁ ∧
-      ¬ Agree (routeObs TwoLoops.P) TwoLoops.G₀ TwoLoops.G₁) :=
+    (CountAgree Form.Pres.OneHolder.P TwoLoops.G₀ Form.Pres.OneHolder.G₁ ∧
+      ¬ Agree (routeObs Form.Pres.OneHolder.P) TwoLoops.G₀ Form.Pres.OneHolder.G₁) :=
   ⟨renamed_le_generated, renamed_lt_generated, fun hs hset h => homEq_of_generated hs hset h,
     TwoLoops.homEq_not_generated,
     EmptyCompletion.generated_not_homEq, agree_route_of_homEq, Middle.route_agree_not_homEq,

@@ -95,7 +95,7 @@ namespace Remote
 /-- `RAB` with an outside closed point `8` known to connect to `4` without any declared scope. -/
 def R : Pres := ⟨[1, 2, 3, 4, 5, 6, 7, 8], [], [], [1, 2, 3, 4, 5, 6, 7, 8], [],
   Alternatives.base ++ [(8, 4)], Alternatives.base ++ [(4, 5), (6, 7)], []⟩
-def σ : Split := ⟨[1, 2, 3], [4, 5, 6, 7]⟩
+open Sequence (σ)
 
 /-- **No admissible situation**, from the global guard, although the local top search finds the
 route. -/
@@ -109,7 +109,7 @@ namespace Incompatible
 /-- The inside knows `1 → 4`; a declaration excludes it. -/
 def R : Pres := ⟨[1, 2, 3, 4, 5, 6, 7], [], [], [1, 2, 3, 4, 5, 6, 7], [], Alternatives.base,
   Alternatives.base ++ [(4, 5), (6, 7)], [(1, 4)]⟩
-def σ : Split := ⟨[1, 2, 3], [4, 5, 6, 7]⟩
+open Sequence (σ)
 
 theorem no_admissible : σ.askLocal R [1] [3] 6 = .noAdmissible ∧ R.ask [1] [3] 6 = .noAdmissible := by
   decide
@@ -140,7 +140,7 @@ end Unsealed
 namespace Straddle
 /-- `Form.Pres.Open.Straddle.R` with the known connection attached to the moved part `3`. -/
 def R : Pres := ⟨[1, 2, 3, 4], [(2, 1), (3, 1)], [], [2, 4], [], [(3, 4)], [(2, 4), (3, 4)], []⟩
-def σ : Split := ⟨[1, 2, 3], [4]⟩
+open Form.Pres.Open.Straddle (σ)
 
 theorem not_a_cut : ¬ ∃ C : Cut R, ∀ h ∈ R.holders, C.side h = σ.sside R h := by
   rintro ⟨C, hC⟩

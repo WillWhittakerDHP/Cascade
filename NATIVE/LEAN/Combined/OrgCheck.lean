@@ -33,7 +33,7 @@ heights are a computed fixpoint, the labels are read from the organization.
 
 **Counts.**  Every loop is written in the primitive model P of `Combined.CostP` (list steps, loop
 steps, array reads and writes, word operations, allocation), extended by an index loop and a list
-fold that carry a state (`loopP`, `foldP`) and a write of any cell type (`setP`).  Each `*_work_le`
+fold that carry a state (`loopP`, `Ops.Costed.foldlC`) and a write of any cell type (`setP`).  Each `*_work_le`
 is a theorem about the derived count.  The inputs are the tables, not the closures: children,
 atomic flags and member lists from `Ops.tabC`, component labels from `compTabC`; reading the
 closures into those two tables is the only annotated charge (input reading, I1).  The stage counts
@@ -205,25 +205,6 @@ theorem loopP_work_le_const {β : Type} (f : Nat → β → Costed β) (c : Nat)
   rw [h2] at h1
   rw [Nat.mul_succ]
   omega
-
-/-- **P1** a left fold over a list carrying a state (one step per cell and one for the end); the
-same value and count as `Ops.Costed.foldlC`, with the state taken apart before the next step. -/
-def foldP {α β : Type} (f : β → α → Costed β) : β → List α → Costed β
-  | b, [] => ⟨b, 1⟩
-  | b, a :: l => match f b a with
-    | ⟨v, w⟩ => match foldP f v l with
-      | ⟨v', w'⟩ => ⟨v', w + w' + 1⟩
-
-theorem foldP_eq {α β : Type} (f : β → α → Costed β) : ∀ (b : β) (l : List α), foldP f b l = foldlC f b l
-  | b, [] => rfl
-  | b, a :: l => by
-    show (match f b a with
-      | ⟨v, w⟩ => match foldP f v l with
-        | ⟨v', w'⟩ => (⟨v', w + w' + 1⟩ : Costed β)) = _
-    rw [foldlC]
-    rcases f b a with ⟨v, w⟩
-    show (match foldP f v l with | ⟨v', w'⟩ => (⟨v', w + w' + 1⟩ : Costed β)) = _
-    rw [foldP_eq f v l]
 
 /-- **P4** one array write (any cell type). -/
 @[inline] def setP {α : Type} (a : Array α) (i : Nat) (v : α) : Costed (Array α) := ⟨a.setIfInBounds i v, 1⟩
@@ -534,7 +515,7 @@ and a branch (an atomic blob keeps the empty bitmap); otherwise a read of its ch
 allocation `n + 1`, and one `childBitsC` per child. -/
 def buildDescC (n : Nat) (t : Tab) (D : Array BM) (x : Nat) : Costed BM :=
   rdP t.atomic x false >>= fun ax => opP ax >>= fun ax' => if ax' then pure #[] else
-    rdP t.sub x [] >>= fun ch => allocP (Array.replicate n false) n >>= fun z => foldP (childBitsC n t D) z ch
+    rdP t.sub x [] >>= fun ch => allocP (Array.replicate n false) n >>= fun z => foldlC (childBitsC n t D) z ch
 
 /-- One blob of one level: read its height and compare it with the level; at that level build its
 bitmap and write it. -/
@@ -641,13 +622,13 @@ theorem subPlus_iff_child (x a : Fin O.n) :
 /-- The fold of `childBitsC` over a list of children. -/
 theorem childBits_fold (D : Array BM) :
     ∀ (ys : List (Fin O.n)) (acc : BM), acc.size = O.n →
-      ((foldP (childBitsC O.n (tabC O).val D) acc (ys.map Fin.val)).val.size = O.n ∧
-       ∀ a, bget (foldP (childBitsC O.n (tabC O).val D) acc (ys.map Fin.val)).val a = true ↔
+      ((foldlC (childBitsC O.n (tabC O).val D) acc (ys.map Fin.val)).val.size = O.n ∧
+       ∀ a, bget (foldlC (childBitsC O.n (tabC O).val D) acc (ys.map Fin.val)).val a = true ↔
         bget acc a = true ∨ ∃ y ∈ ys, a = y.val ∨
           ((O.H.sub y).isEmpty = false ∧ a < O.n ∧ bget (D.getD y.val #[]) a = true))
-  | [], acc, hs => by simp [foldP, hs]
+  | [], acc, hs => by simp [foldlC, hs]
   | y :: ys, acc, hs => by
-    rw [List.map_cons, foldP_eq, foldlC, ← foldP_eq]
+    rw [List.map_cons, foldlC]
     have hstep : (childBitsC O.n (tabC O).val D acc y.val).val.size = O.n ∧ ∀ a,
         bget (childBitsC O.n (tabC O).val D acc y.val).val a = true ↔ bget acc a = true ∨ a = y.val ∨
           ((O.H.sub y).isEmpty = false ∧ a < O.n ∧ bget (D.getD y.val #[]) a = true) := by
@@ -826,12 +807,12 @@ def naTOf (n : Nat) (t : Tab) : Nat := ((List.range n).map (fun x => if t.atomic
 def innerTOf (n : Nat) (t : Tab) : Nat :=
   ((List.range n).map (fun x => ((t.sub[x]?.getD []).map (fun y => if t.atomic[y]?.getD false then 0 else 1)).sum)).sum
 
-theorem foldP_work_le_sum {α β : Type} (f : β → α → Costed β) (g : α → Nat) (hg : ∀ b a, (f b a).work ≤ g a) :
-    ∀ (b : β) (l : List α), (foldP f b l).work ≤ (l.map g).sum + l.length + 1
-  | b, [] => by simp [foldP]
+theorem foldlC_work_le_sum {α β : Type} (f : β → α → Costed β) (g : α → Nat) (hg : ∀ b a, (f b a).work ≤ g a) :
+    ∀ (b : β) (l : List α), (foldlC f b l).work ≤ (l.map g).sum + l.length + 1
+  | b, [] => by simp [foldlC]
   | b, a :: l => by
-    rw [foldP_eq, foldlC, ← foldP_eq]
-    have := foldP_work_le_sum f g hg (f b a).val l
+    rw [foldlC]
+    have := foldlC_work_le_sum f g hg (f b a).val l
     have := hg b a
     simp only [List.map_cons, List.sum_cons, List.length_cons]
     omega
@@ -856,7 +837,7 @@ theorem buildDescC_work_le (n : Nat) (t : Tab) (D : Array BM) (x : Nat) :
   simp only [work_bind, rdP_work, opP_work, val_bind, rdP_val, opP_val]
   cases t.atomic[x]?.getD false
   · simp only [Bool.false_eq_true, ite_false, work_bind, rdP_work, allocP_work, rdP_val, allocP_val]
-    have := foldP_work_le_sum (childBitsC n t D) (fun y => 3 + (if t.atomic[y]?.getD false then 0 else 4 * n + 2))
+    have := foldlC_work_le_sum (childBitsC n t D) (fun y => 3 + (if t.atomic[y]?.getD false then 0 else 4 * n + 2))
       (fun b a => childBitsC_work_le n t D b a) (Array.replicate n false) (t.sub[x]?.getD [])
     have e : ((t.sub[x]?.getD []).map (fun y => 4 + (if t.atomic[y]?.getD false then 0 else 4 * n + 2))).sum =
         ((t.sub[x]?.getD []).map (fun y => 3 + (if t.atomic[y]?.getD false then 0 else 4 * n + 2))).sum +
@@ -1029,7 +1010,7 @@ def verifyC (n : Nat) (t : Tab) (D : Array BM) (own : Array (Option Nat)) (p : N
 `n + 1`), the claims of every child, then their verification. -/
 def ownCellC (n : Nat) (t : Tab) (ct : Array (List (Nat × Nat))) (D : Array BM) (x : Nat) : Costed Bool :=
   rdP ct x [] >>= fun cx => twoLabelsC cx >>= fun two => opP two >>= fun two' => if two' then
-    allocP (Array.replicate n none) n >>= fun o0 => foldP (claimC n t D) o0 cx >>= fun own =>
+    allocP (Array.replicate n none) n >>= fun o0 => foldlC (claimC n t D) o0 cx >>= fun own =>
       allP (verifyC n t D own) cx
   else pure true
 
@@ -1087,20 +1068,20 @@ def Claims (D : Array BM) (ps : List (Fin O.n × Nat)) (a : Nat) (q : Fin O.n ×
 theorem claims_fold (D : Array BM) :
     ∀ (ps : List (Fin O.n × Nat)) (own : Array (Option Nat)), own.size = O.n →
       (∀ a, a < O.n → own.getD a none = none) →
-      let r := (foldP (claimC O.n (tabC O).val D) own (ps.map (fun q => (q.1.val, q.2)))).val
+      let r := (foldlC (claimC O.n (tabC O).val D) own (ps.map (fun q => (q.1.val, q.2)))).val
       r.size = O.n ∧ ∀ a, a < O.n → ((∀ c, r.getD a none = some c → ∃ q, Claims O D ps a q ∧ q.2 = c) ∧
         ((∃ q, Claims O D ps a q) → r.getD a none ≠ none)) := by
   intro ps
   induction ps using List.reverseRecOn with
   | nil =>
     intro own hs h0
-    simp only [List.map_nil, foldP]
+    simp only [List.map_nil, foldlC]
     refine ⟨hs, fun a ha => ⟨fun c hc => (by rw [h0 a ha] at hc; cases hc), fun ⟨q, hq⟩ => (by simp [Claims] at hq)⟩⟩
   | append_singleton ps q ih =>
     intro own hs h0
     obtain ⟨ih1, ih2⟩ := ih own hs h0
     simp only [List.map_append, List.map_cons, List.map_nil]
-    rw [foldP_eq, foldlC_val] at *
+    rw [foldlC_val] at *
     rw [List.foldl_append, List.foldl_cons, List.foldl_nil]
     set r0 := List.foldl (fun s a => (claimC O.n (tabC O).val D s a).val) own (ps.map (fun q => (q.1.val, q.2)))
     simp only [claimC, val_bind, rdP_val, opP_val, atomic_tab]
@@ -1190,7 +1171,7 @@ theorem ownCell_val (t : Tab) (D : Array BM) (hD : ∀ y : Fin O.n, DescBM O (D.
     have hf := claims_fold O D ((O.H.sub x).map (fun y => (y, O.H.comp x y))) (Array.replicate O.n none)
       (by simp) (fun a ha => by simp [Array.getD_eq_getD_getElem?, Array.getElem?_replicate, ha])
     simp only at hf
-    set own := (foldP (claimC O.n (tabC O).val D) (Array.replicate O.n none)
+    set own := (foldlC (claimC O.n (tabC O).val D) (Array.replicate O.n none)
       (((O.H.sub x).map (fun y => (y, O.H.comp x y))).map (fun q => (q.1.val, q.2)))).val
     constructor
     · intro hv y hy z hz hne a hya hza
@@ -1298,10 +1279,10 @@ theorem ownCellC_work_le (n : Nat) (t : Tab) (ct : Array (List (Nat × Nat))) (D
     have hne : cx ≠ [] := by
       intro he; rw [he] at htwo; simp [twoLabelsC] at htwo
     simp only [hne, ite_false]
-    have h2 := foldP_work_le_sum (claimC n t D) (fun p => 2 + (if t.atomic[p.1]?.getD false then 0 else 4 * n + 2))
+    have h2 := foldlC_work_le_sum (claimC n t D) (fun p => 2 + (if t.atomic[p.1]?.getD false then 0 else 4 * n + 2))
       (fun b a => claimC_work_le n t D b a) (Array.replicate n none) cx
-    have h3 := allP_work_le_sum (verifyC n t D (foldP (claimC n t D) (Array.replicate n none) cx).val) cx
-    have h4 : (cx.map (fun p => (verifyC n t D (foldP (claimC n t D) (Array.replicate n none) cx).val p).work)).sum ≤
+    have h3 := allP_work_le_sum (verifyC n t D (foldlC (claimC n t D) (Array.replicate n none) cx).val) cx
+    have h4 : (cx.map (fun p => (verifyC n t D (foldlC (claimC n t D) (Array.replicate n none) cx).val p).work)).sum ≤
         (cx.map (fun p => 2 + (if t.atomic[p.1]?.getD false then 0 else 6 * n + 2))).sum :=
       List.sum_le_sum (fun p _ => verifyC_work_le n t D _ p)
     have e : (cx.map (fun p => 6 + (if t.atomic[p.1]?.getD false then 0 else 10 * n + 4))).sum =
@@ -1384,7 +1365,7 @@ theorem disjOwnC_work_le_tab (t : Tab) (D : Array BM) :
 and a branch; for an atomic blob a read of its member list and one list step per member. -/
 def atomPairsC (n : Nat) (t : Tab) : Costed (List (Nat × Nat)) :=
   loopP (fun x acc => rdP t.atomic x false >>= fun ax => opP ax >>= fun ax' =>
-    if ax' then rdP t.mu x [] >>= fun mx => foldP (fun a b => pure ((b, x) :: a)) acc mx
+    if ax' then rdP t.mu x [] >>= fun mx => foldlC (fun a b => pure ((b, x) :: a)) acc mx
     else pure acc) n []
 
 /-- Merge of two lists sorted by bearer: per output cell a comparison and a list step. -/
@@ -1625,7 +1606,7 @@ theorem adjC_work_le : ∀ l : List (Nat × Nat), (adjC l).work ≤ 4 * l.length
 theorem atomPairs_mem (O : Org) (b x : Nat) :
     (b, x) ∈ (atomPairsC O.n (tabC O).val).val ↔ ∃ hx : x < O.n, (O.H.sub ⟨x, hx⟩) = [] ∧ b ∈ O.μ ⟨x, hx⟩ := by
   have := loopP_inv (fun x acc => rdP (tabC O).val.atomic x false >>= fun ax => opP ax >>= fun ax' =>
-      if ax' then rdP (tabC O).val.mu x [] >>= fun mx => foldP (fun a b => pure ((b, x) :: a)) acc mx
+      if ax' then rdP (tabC O).val.mu x [] >>= fun mx => foldlC (fun a b => pure ((b, x) :: a)) acc mx
       else pure acc)
     (fun i acc => i ≤ O.n → ∀ b x, (b, x) ∈ acc ↔ ∃ hx : x < i, ∃ hxn : x < O.n,
       (O.H.sub ⟨x, hxn⟩) = [] ∧ b ∈ O.μ ⟨x, hxn⟩)
@@ -1637,13 +1618,13 @@ theorem atomPairs_mem (O : Org) (b x : Nat) :
         have := tab_mu O ⟨i, by omega⟩; rwa [Array.getD_eq_getD_getElem?] at this
       simp only [val_bind, rdP_val, opP_val] at hat ⊢
       have hfold : ∀ (l : List Nat) (acc : List (Nat × Nat)),
-          (b, x) ∈ (foldP (fun a b => pure ((b, i) :: a)) acc l).val ↔ (b, x) ∈ acc ∨ (x = i ∧ b ∈ l) := by
+          (b, x) ∈ (foldlC (fun a b => pure ((b, i) :: a)) acc l).val ↔ (b, x) ∈ acc ∨ (x = i ∧ b ∈ l) := by
         intro l
         induction l with
-        | nil => intro acc; simp [foldP]
+        | nil => intro acc; simp [foldlC]
         | cons c l ih' =>
           intro acc
-          rw [foldP_eq, foldlC, ← foldP_eq, ih']
+          rw [foldlC, ih']
           simp only [val_pure, List.mem_cons, Prod.mk.injEq, List.mem_cons]
           constructor
           · rintro ((⟨rfl, rfl⟩ | h) | ⟨rfl, h⟩)
@@ -1732,19 +1713,19 @@ theorem atomSort_eq (O : Org) : (atomSortC O.n (tabC O).val).val = O.atomicPairs
 /-- Total length of the tabulated member lists. -/
 def muTOf (n : Nat) (t : Tab) : Nat := ((List.range n).map (fun x => (t.mu[x]?.getD []).length)).sum
 
-theorem foldP_cons_len (x : Nat) : ∀ (mx : List Nat) (acc : List (Nat × Nat)),
-    (foldP (fun a b => (pure ((b, x) :: a) : Costed (List (Nat × Nat)))) acc mx).val.length = acc.length + mx.length ∧
-    (foldP (fun a b => (pure ((b, x) :: a) : Costed (List (Nat × Nat)))) acc mx).work = mx.length + 1
-  | [], acc => by simp [foldP]
+theorem foldlC_cons_len (x : Nat) : ∀ (mx : List Nat) (acc : List (Nat × Nat)),
+    (foldlC (fun a b => (pure ((b, x) :: a) : Costed (List (Nat × Nat)))) acc mx).val.length = acc.length + mx.length ∧
+    (foldlC (fun a b => (pure ((b, x) :: a) : Costed (List (Nat × Nat)))) acc mx).work = mx.length + 1
+  | [], acc => by simp [foldlC]
   | b :: mx, acc => by
-    rw [foldP_eq, foldlC, ← foldP_eq]
-    have := foldP_cons_len x mx ((b, x) :: acc)
+    rw [foldlC]
+    have := foldlC_cons_len x mx ((b, x) :: acc)
     simp only [val_pure, work_pure, List.length_cons] at this ⊢
     omega
 
 theorem atomPairsC_len (n : Nat) (t : Tab) : (atomPairsC n t).val.length ≤ muTOf n t := by
   have := loopP_inv (fun x acc => rdP t.atomic x false >>= fun ax => opP ax >>= fun ax' =>
-      if ax' then rdP t.mu x [] >>= fun mx => foldP (fun a b => pure ((b, x) :: a)) acc mx
+      if ax' then rdP t.mu x [] >>= fun mx => foldlC (fun a b => pure ((b, x) :: a)) acc mx
       else pure acc)
     (fun i acc => acc.length ≤ ((List.range i).map (fun x => (t.mu[x]?.getD []).length)).sum)
     (by
@@ -1754,13 +1735,13 @@ theorem atomPairsC_len (n : Nat) (t : Tab) : (atomPairsC n t).val.length ≤ muT
       cases t.atomic[i]?.getD false
       · simp only [Bool.false_eq_true, ite_false, val_pure]; omega
       · simp only [ite_true, val_bind, rdP_val]
-        rw [(foldP_cons_len i _ acc).1]; omega)
+        rw [(foldlC_cons_len i _ acc).1]; omega)
     n [] (by simp)
   exact this
 
 theorem atomPairsC_work_le (n : Nat) (t : Tab) : (atomPairsC n t).work ≤ 5 * n + 1 + muTOf n t := by
   have h := loopP_work_le (fun x acc => rdP t.atomic x false >>= fun ax => opP ax >>= fun ax' =>
-      if ax' then rdP t.mu x [] >>= fun mx => foldP (fun a b => pure ((b, x) :: a)) acc mx
+      if ax' then rdP t.mu x [] >>= fun mx => foldlC (fun a b => pure ((b, x) :: a)) acc mx
       else pure acc)
     (fun x => 4 + (t.mu[x]?.getD []).length)
     (by
@@ -1769,7 +1750,7 @@ theorem atomPairsC_work_le (n : Nat) (t : Tab) : (atomPairsC n t).work ≤ 5 * n
       cases t.atomic[x]?.getD false
       · simp only [Bool.false_eq_true, ite_false, work_pure]; omega
       · simp only [ite_true, work_bind, rdP_work, rdP_val]
-        rw [(foldP_cons_len x _ acc).2]; omega)
+        rw [(foldlC_cons_len x _ acc).2]; omega)
     n []
   rw [List.sum_map_add] at h
   have e : ((List.range n).map (fun _ => 4)).sum = 4 * n := by simp; ring

@@ -635,14 +635,13 @@ theorem slice_drops_supply_path :
 
 /-- "There is a leak here": predicate slot 0 (a supplied "leak at location" law) applied to
 the stain description.  No law is supplied. -/
-abbrev Ileak : Input := fx1 []
 abbrev qLeak : Question := ⟨.denotes d0, .law 0 [d0]⟩
 
-theorem leak_needs : questionNeeds Ileak qLeak = [.law 0 1] := by decide
+theorem leak_needs : questionNeeds Ifree qLeak = [.law 0 1] := by decide
 
 /-- Supplying a law of the right arity (any body) removes the need. -/
 theorem leak_supplied (body : Fml) :
-    questionNeeds (appendLaws Ileak [⟨1, body⟩]) qLeak = [] := by
-  simp [questionNeeds, needs, needsT, lawNeed, appendLaws, Ileak, fx1, qLeak, d0]
+    questionNeeds (appendLaws Ifree [⟨1, body⟩]) qLeak = [] := by
+  simp [questionNeeds, needs, needsT, lawNeed, appendLaws, Ifree, fx1, qLeak, d0]
 
 end Inquiry.Examples

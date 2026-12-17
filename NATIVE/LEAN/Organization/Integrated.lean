@@ -1,5 +1,6 @@
 import Cascade.Assembly
 import Organization.Grain
+import Organization.Indispensable
 import Mathlib.Tactic.FinCases
 
 /-!
@@ -85,7 +86,7 @@ def Γ : Set Sit := {s | Lic s ∧ Compat s ∧ OutEv s ∧ Persp s ∧ Interior
 
 def stdCls (x : ℕ) : AClass := if x = 0 ∨ x = 1 then .body else if x = 3 then .ext else .liner
 def bodyAt (n : ℕ) (x : ℕ) : AClass := if x = n then .body else stdCls x
-def sOf (l : List ℕ) (x : ℕ) : Bool := decide (x ∈ l)
+open Organization.Indispensable (sOf)
 def mk (land readout : ℕ) (sbit : Bool) (inS : ℕ → Bool) (cls : ℕ → AClass) : Sit :=
   ⟨land, readout, sbit, inS, cls, fun _ => false⟩
 

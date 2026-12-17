@@ -205,7 +205,7 @@ def openCases : List (String × Bool) :=
 def edgeCases : List (String × Bool) :=
   open Cascade.FinHigraph.Separations in
   [caseLine "a blob and one of its subblobs have the same meaning (Hedge)"
-      "true" (toString (decide (FinHigraph.ordMeaning Hedge μedge 0 = FinHigraph.ordMeaning Hedge μedge 1)))
+      "true" (toString (decide (FinHigraph.ordMeaning Hedge μone 0 = FinHigraph.ordMeaning Hedge μone 1)))
       "decision of the organization's meaning",
    caseLine "yet 0 → 1 is an edge and 1 → 1 is not: edges are not a function of meanings"
       "(true, false)"
@@ -238,7 +238,7 @@ def chainI (k : Nat) (cons : List Fml) : Input :=
 
 def chainEdges := Cascade.Answer.Examples.chainEdgesG
 def chainCat := Cascade.Answer.Examples.chainCatalogue
-def req : Prep.Request := Cascade.Answer.Examples.linkReq
+def req : Prep.Request := Cascade.Standin.HandoffExec.linkReq
 def reqNeg : Prep.Request := Cascade.Answer.Examples.linkReqNeg
 /-- A fan of `N` further descriptions over the chain's blobs (or none), optionally coupled. -/
 def reqFan (K N : Nat) (coupled : Bool) : Input :=
@@ -304,7 +304,7 @@ def answerCases : List (String × Bool) :=
    caseLine "the route that answered it" "polar/one-description"
      (match ask (.polar ⟨freeFan 10 14, qRegion⟩) with | .polar (.answered _ r) => r.label | _ => "-") "ask",
    caseLine "co-reference among thirty descriptions: the mention route" "polar/mentioned-descriptions"
-     (match ask (.polar ⟨freeFan 30 3, qCoref01⟩) with | .polar (.answered _ r) => r.label | _ => "-") "ask",
+     (match ask (.polar ⟨freeFan 30 3, Cascade.Examples.Inference.qCo⟩) with | .polar (.answered _ r) => r.label | _ => "-") "ask",
    caseLine "'is some description in region 1?': the unary-quantifier route" "polar/unary-quantifier"
      (match ask (.polar ⟨freeFan 10 14, qSomeIn1⟩) with | .polar (.answered _ r) => r.label | _ => "-") "ask",
    caseLine "a coupled family: the relevance closure answers" "polar/relevance-closure"
@@ -484,7 +484,7 @@ def closureCases : List (String × Bool) :=
    polarCase "a contradiction outside the closure: the separated guard finds it"
      (.verdict .noAdmissible) IremoteOpen Cascade.Answer.Examples.qGas,
    polarCase "does bearer 0 exist? (an existence coupling the question reads)"
-     (.verdict (.underdetermined ⟨true, true, false⟩)) IexOpen qEx0,
+     (.verdict (.underdetermined ⟨true, true, false⟩)) IexOpen qExists0,
    polarCase "a law call in a free family: in Gas or not" (.verdict (.underdetermined ⟨true, true, false⟩))
      IheaterLaw qLaw,
    caseLine "… answered by" "polar/relevance-closure" (routeOf IheaterLaw qLaw) "ask",
@@ -533,13 +533,13 @@ def entryCases : List (String × Bool) :=
       (orgsOut (ask (.orgs ⟨Cascade.Examples.Alternatives.I0, spliceOrgs, 0, Cascade.Examples.Alternatives.qIn⟩))) "ask",
    caseLine "open presentation: does 2 reach 2 in one step? (Pd_route_verdict)"
       s!"answered {reprStr (Verdict.underdetermined ⟨true, true, false⟩)} by presentation/boolean"
-      (presOut (ask (.presentation ⟨Pd, .tt, .atom (.route [2] [2] 1)⟩))) "ask",
+      (presOut (ask (.presentation ⟨Form.ContractChecks.Pd, .tt, .atom (.route [2] [2] 1)⟩))) "ask",
    caseLine "open presentation: does part 5 or part 6 exist? (Pd_either_verdict)"
       s!"answered {reprStr (Verdict.determined .yes)} by presentation/boolean"
-      (presOut (ask (.presentation ⟨Pd, .tt, .or (.atom (.ex 5)) (.atom (.ex 6))⟩))) "ask",
+      (presOut (ask (.presentation ⟨Form.ContractChecks.Pd, .tt, .or (.atom (.ex 5)) (.atom (.ex 6))⟩))) "ask",
    caseLine "open presentation: a question naming an undeclared referent is refused by validation"
       "refused by validation: Cascade.Answer.Decline.malformed"
-      (presOut (ask (.presentation ⟨Pd, .tt, .atom (.ex 7)⟩))) "ask"]
+      (presOut (ask (.presentation ⟨Form.ContractChecks.Pd, .tt, .atom (.ex 7)⟩))) "ask"]
 
 /-- A decline, by its kind; a missing meaning of the joint routes with the first clause of its message. -/
 def declineKind (d : Decline) : String :=
@@ -572,7 +572,7 @@ def jointSlotCases : List (String × Bool) :=
      (unfaithful [("vents outdoors", [2])]) (jointKind (ask (.joint ⟨JC 1 2 2, qFlue⟩))) "ask",
    caseLine "an open member realizing only answers forced elsewhere: adequate, not pointwise (jb_not_pointwise)"
      "Cascade.Verdict.underdetermined { yes := true, no := true, inap := false } by joint/completion-relative"
-     (jointKind (ask (.joint ⟨JB, qLabel⟩))) "ask",
+     (jointKind (ask (.joint ⟨JB, qAttr⟩))) "ask",
    caseLine "… the neighbouring question: unresolved, naming the contested answer (jb_routes)"
      (unresolved [("vents", [2])] [.no]) (jointKind (ask (.joint ⟨JB, qDirect⟩))) "ask",
    caseLine "faithful only on the family it admits: unfaithful, never the circular verdict (self_filtering_rejected)"
@@ -584,7 +584,7 @@ def jointSlotCases : List (String × Bool) :=
      "Cascade.Verdict.determined (Cascade.Ans.yes) by joint/completion-relative"
      (jointKind (ask (.joint ⟨Jvar, qAttr⟩))) "ask",
    caseLine "every rule agrees, a reference-dependent reading does not: a conservative refusal (rv_conservative)"
-     (unresolved [("S", [0])] [.yes]) (jointKind (ask (.joint ⟨Jrv, qTT⟩))) "ask",
+     (unresolved [("S", [0])] [.yes]) (jointKind (ask (.joint ⟨Jrv, Form.JointPotentialDemo.qTT⟩))) "ask",
    caseLine "a constraint slot without a meaning: an obligation, never an answer"
      "refused: joint/progress Cascade.Answer.Decline.outsideClass, joint/completion-relative Cascade.Answer.Decline.missingMeaning (obligations [Form.Joint.JInput.JNeed.meaning \"vents outdoors\"])"
      (jointKind (ask (.joint ⟨{ JC 2 2 3 with meanings := [] }, qFlue⟩))) "ask",
@@ -797,15 +797,15 @@ def mustReferD (N K : Nat) : List (List (Option Nat)) := List.replicate N ((List
 def neqD (i j : Nat) : Fml := .not (.coref (.d i) (.d j))
 /-- A complete binary tree of disequalities over three bearers, constraints breadth-first. -/
 def treeBfsD (N : Nat) : Input :=
-  ⟨N, mustReferD N 3, Cascade.Answer.Examples.fanOrg 3, [], [], (List.range N).tail.map (fun i => neqD ((i - 1) / 2) i), []⟩
+  ⟨N, mustReferD N 3, Cascade.flatOrg 3, [], [], (List.range N).tail.map (fun i => neqD ((i - 1) / 2) i), []⟩
 /-- The same constraints, reversed. -/
 def treeRevD (N : Nat) : Input := { treeBfsD N with constraints := (treeBfsD N).constraints.reverse }
 def cliqueD (N K : Nat) : Input :=
-  ⟨N, mustReferD N K, Cascade.Answer.Examples.fanOrg K, [], [],
+  ⟨N, mustReferD N K, Cascade.flatOrg K, [], [],
     (List.range N).flatMap (fun i => (List.range N).filterMap (fun j => if i < j then some (neqD i j) else none)), []⟩
 /-- An input on which the relevance closure holds 104 frontier states and the reference evaluator 62. -/
 def fallbackD : Input :=
-  ⟨4, List.replicate 4 [some 0, some 1, some 2], Cascade.Answer.Examples.fanOrg 3, [], [],
+  ⟨4, List.replicate 4 [some 0, some 1, some 2], Cascade.flatOrg 3, [], [],
     [neqD 0 1, .or (.constituent 1 (.d 0)) (.not (.coref (.d 0) (.d 3))), neqD 1 0,
      .or (.not (.attrIs 0 (.d 2) true)) (.attrIs 0 (.d 1) false), .or (.coref (.d 0) (.d 3)) (.attrIs 0 (.d 0) true),
      .or (.constituent 1 (.d 2)) (.not (.coref (.d 2) (.d 3))), neqD 0 1,
@@ -824,7 +824,7 @@ def treeShufD (N seed : Nat) : Input := { treeBfsD N with constraints := shuffle
 /-- The tree on descriptions `1 … N`, listed breadth-first, beside a question about description `0`:
 the tree is the rest of the input, searched for satisfiability only. -/
 def treeRestD (N : Nat) : Input :=
-  ⟨N + 1, mustReferD (N + 1) 3, Cascade.Answer.Examples.fanOrg 3, [], [],
+  ⟨N + 1, mustReferD (N + 1) 3, Cascade.flatOrg 3, [], [],
     (List.range N).tail.map (fun i => neqD ((i - 1) / 2 + 1) (i + 1)), []⟩
 /-- A containment cycle `0 ⊃ 1 ⊃ 2 ⊃ 0`, the last blob placing bearer 0. -/
 def cyclicD : Input :=
@@ -838,7 +838,7 @@ def whichKindD (r : Reply) : String :=
     s!"refused: {", ".intercalate ((t.filter (fun x : WhichRoute × Decline => !(x.2 matches .outsideClass _))).map
       fun (x : WhichRoute × Decline) => s!"{x.1.label} {match x.2 with | .resource s k => s!"resource ({s}, {k})" | d => declineKind d}")}"
   | _ => "other"
-def wideD (K : Nat) : Input := ⟨4, List.replicate 4 [none, some 0, some 1], Cascade.Answer.Examples.fanOrg K, [], [], [], []⟩
+def wideD (K : Nat) : Input := ⟨4, List.replicate 4 [none, some 0, some 1], Cascade.flatOrg K, [], [], [], []⟩
 def qRegionD : Question := ⟨.tt, .constituent 1 (.d 0)⟩
 
 def polarKindD (r : Reply) : String :=
@@ -1134,7 +1134,7 @@ def splitCases : List (String × Bool) :=
      (.answered (.underdetermined ⟨true, true, false⟩) .whole)
      (splitOut (ask (sp UnsettledEndpoint.R UnsettledEndpoint.σ [1] [5] 2))),
    replyCase "split: a remote inconsistency: no admissible situation (Remote.no_admissible)"
-     (.answered .noAdmissible .inside) (splitOut (ask (sp Remote.R Remote.σ [1] [3] 6))),
+     (.answered .noAdmissible .inside) (splitOut (ask (sp Remote.R Sequence.σ [1] [3] 6))),
    replyCase "split: an unresolved presentation where yes is possible: the inside route declines, the whole answers (Unresolved.determined_yes_or)"
      (.answered (.determined .yes) .whole) (splitOut (ask (sp Unresolved.R ⟨[1, 2, 3], [4, 5, 6]⟩ [1] [2, 3] 4))),
    caseLine "split: … the inside route's own decline on it (askLocal_answers needs a resolved presentation)"
@@ -1150,7 +1150,7 @@ def splitCases : List (String × Bool) :=
      (.refused (.invalid (.malformed Form.Pres.msgMalformed)))
      (splitOut (ask (sp { Sequence.RK with parent := [(1, 99)] } Sequence.σ [1] [3] 6))),
    replyCase "split: an undeclared endpoint: refused by validation"
-     (.refused (.invalid (.outOfScope Split.msgUndeclared))) (splitOut (ask (sp Remote.R Remote.σ [1] [99] 6)))]
+     (.refused (.invalid (.outOfScope Split.msgUndeclared))) (splitOut (ask (sp Remote.R Sequence.σ [1] [99] 6)))]
 
 open Cascade.Examples.Supplied in
 def suppliedCases : List (String × Bool) :=
