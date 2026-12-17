@@ -1045,8 +1045,11 @@ inside part, an **outside evidence** one on the outside part.
 > and outside evidence `o` is the union, over the interface values the outside evidence leaves possible, of the inside
 > field at that value — **for all such evidences at once** — **iff** the family amalgamates.
 
-The equivalence is for that universal statement with the identity readout.  For one arbitrary question about the
-inside, amalgamation suffices but is not necessary; without amalgamation the equation can fail; on a family that is not
+The identity readout is not what the equivalence needs: for any one question about the inside, the same equation for
+all inside and outside evidences holds iff the family amalgamates, and the **point evidences** (each fixing the inside or
+the outside part of one situation) already force amalgamation.  Amalgamation always suffices; it is not necessary when
+the evidences are restricted, for instance to one fixed pair, or when they omit the point evidences; without
+amalgamation the equation can fail; on a family that is not
 closed under recombination the naive guard "the local field whenever the outside evidence is satisfiable" is wrong;
 two locally satisfiable parts may glue to nothing; and pairwise consistent pieces can have no global assignment
 [Vorob'ev 1962].  With the situation as the middle and its interface value as the middle's value, amalgamation *is*
