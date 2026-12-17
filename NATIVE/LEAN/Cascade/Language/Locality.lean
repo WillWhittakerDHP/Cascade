@@ -16,7 +16,7 @@ odd length `2k + 3` (`OddCycle.cycle`) and the single edge `OddCycle.edge` (the 
 graph), all finite visible tables.  The edge maps into every cycle, and every positive existential
 sentence true in every cycle is true in the edge: the sentence holds in a part of a long enough cycle
 that misses a vertex, and such a part is two-coloured by the distance from the missing vertex
-(`OddCycle.sentence_of_forall`).  So the edge decides "everywhere" for every positive existential
+(`OddCycle.forall_iff`).  So the edge decides "everywhere" for every positive existential
 sentence over the family (`OddCycle.forall_iff`).  Yet no odd cycle maps into the edge
 (`OddCycle.no_hom`): the edge is not homomorphically equivalent to any member, and the "everywhere"
 half of the converse of extremal decision fails for this infinite family over a finite vocabulary
@@ -282,9 +282,12 @@ theorem color_ne {k v a b : ℕ} (hv : v < 2 * k + 3) (hab : [a, b] ∈ edges k)
     simp only [List.cons.injEq, and_true] at h <;> obtain ⟨rfl, rfl⟩ := h <;>
     unfold color <;> split_ifs <;> omega
 
-/-- **A positive existential sentence true in every odd cycle is true in the edge.** -/
-theorem sentence_of_forall (φ : Formula sig) (hφ : φ.PosEx) (h : ∀ I ∈ family, sat I Assign.empty φ) :
-    sat edge.toInterp Assign.empty φ := by
+/-- **The edge decides "everywhere" for every positive existential sentence over the odd cycles**: such a
+sentence true in every odd cycle is true in the edge (a small model inside a long cycle maps to the
+edge), and conversely the edge maps into every odd cycle … -/
+theorem forall_iff (φ : Formula sig) (hφ : φ.PosEx) :
+    (∀ I ∈ family, sat I Assign.empty φ) ↔ sat edge.toInterp Assign.empty φ := by
+  refine ⟨fun h => ?_, fun h I hI => (edge_le I hI).some.sentence_of_posEx hφ h⟩
   let k := φ.exCount
   obtain ⟨W, hW, hs⟩ := posEx_small_model hφ (h _ ⟨k, rfl⟩)
   obtain ⟨v, hv, hvW⟩ : ∃ v, v < 2 * k + 3 ∧ v ∉ W := by
@@ -318,11 +321,6 @@ theorem sentence_of_forall (φ : Formula sig) (hφ : φ.PosEx) (h : ∀ I ∈ fa
         simp only [List.mem_cons, List.cons.injEq, List.not_mem_nil, and_true, or_false]
         omega }
   exact g.sentence_of_posEx hφ hs
-
-/-- **The edge decides "everywhere" for every positive existential sentence over the odd cycles** … -/
-theorem forall_iff (φ : Formula sig) (hφ : φ.PosEx) :
-    (∀ I ∈ family, sat I Assign.empty φ) ↔ sat edge.toInterp Assign.empty φ :=
-  ⟨sentence_of_forall φ hφ, fun h I hI => (edge_le I hI).some.sentence_of_posEx hφ h⟩
 
 /-- … **yet it is not homomorphically equivalent to any member.** -/
 theorem not_bottoms : ¬ Cascade.Bracket.Bottoms HomLE family edge.toInterp := by

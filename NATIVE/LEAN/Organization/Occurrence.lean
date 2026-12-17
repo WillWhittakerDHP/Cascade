@@ -235,19 +235,18 @@ end General
 section Routes
 open Form
 
-theorem walk_swap {E : List Edge} {k a b : Nat} (w : Walk E k a b) :
-    Walk (E.map Prod.swap) k b a := by
-  induction w with
-  | nil a => exact .nil a
-  | @cons k a m b he _ ih => exact ih.snoc (List.mem_map.2 ⟨(a, m), he, rfl⟩)
-
 theorem swap_swap_list (E : List Edge) : (E.map Prod.swap).map Prod.swap = E := by
   simp [List.map_map, Function.comp_def]
 
 /-- **Walks along the swapped connections are the reversed walks.** -/
 theorem walk_swap_iff {E : List Edge} {k a b : Nat} :
-    Walk (E.map Prod.swap) k b a ↔ Walk E k a b :=
-  ⟨fun w => by have := walk_swap w; rwa [swap_swap_list] at this, walk_swap⟩
+    Walk (E.map Prod.swap) k b a ↔ Walk E k a b := by
+  have swap : ∀ {E : List Edge} {k a b : Nat}, Walk E k a b → Walk (E.map Prod.swap) k b a := by
+    intro E k a b w
+    induction w with
+    | nil a => exact .nil a
+    | @cons k a m b he _ ih => exact ih.snoc (List.mem_map.2 ⟨(a, m), he, rfl⟩)
+  exact ⟨fun w => by have := swap w; rwa [swap_swap_list] at this, swap⟩
 
 /-- **Routes along the swapped connections are the converse routes.** -/
 theorem routeP_swap_iff {E : List Edge} {S T : Nat → Prop} {ℓ : Nat} :

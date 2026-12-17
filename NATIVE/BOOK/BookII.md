@@ -562,7 +562,7 @@ route answer.  Exposure of optional names is identity-preserving and is not subd
 `Organization.Redescription.Joint.Atomic.single_not_joint`, `Organization.Redescription.isolated_leaf_flips_twoLeaves`,
 `Organization.Redescription.new_grain_not_coarse`, `Organization.Redescription.placement_not_existence`.
 Further declarations of this chapter, not cited above: `Organization.Correspondence.QuotientJoin.push_comp_fails`,
-`Organization.Correspondence.Seam.seam_not_cback`, `Organization.Correspondence.push_comp_eq_of_back_via_graph`,
+`Organization.Correspondence.Seam.seam_not_cback`,
 `Organization.Correspondence.transR_tc_eq_of_cback`, `Organization.Redescription.Gen.Coarsening.leavesOf_coarsen`,
 `Organization.Redescription.Gen.Licensed.exposure_fields2`, `Organization.Redescription.Gen.Licensed.lic_nontrivial`,
 `Organization.Redescription.Gen.Licensed.route_fields_equal2`,

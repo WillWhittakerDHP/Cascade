@@ -26,8 +26,8 @@ Proved connections (no identity between them is claimed):
   component-placement question the answer is a function of the description's referent alone
   (`inComponent_answer_via_ref`), so its answer partition is coarser than the kernel of reference
   (`inComponent_ker_le`); relabelling the components through a map `g` transports the question
-  (`inComponent_coarsen`).  The general kernel algebra is `ker_comp`, `ker_comp_injective` and
-  `ker_le_of_factor`;
+  (`inComponent_coarsen`).  The general kernel algebra is `ker_comp` and `ker_comp_injective`
+  (that factoring a question coarsens its partition is `Cascade.PriorArt.Partition.ker_le_ker_comp`);
 * a qualification is a question parameter: admissibility never mentions the question
   (`possible_indep_question`), whereas adding the qualifying formula as a constraint is a
   different input that changes the answer (`filter_changes_answer`);
@@ -207,14 +207,6 @@ theorem ker_comp_injective {W B A : Type} (g : W → B) {f : B → A} (hf : Func
   ext a b
   change f (g a) = f (g b) ↔ g a = g b
   exact ⟨fun h => hf h, fun h => congrArg f h⟩
-
-/-- Factoring a question through another coarsens its partition. -/
-theorem ker_le_of_factor {W B A : Type} (q : W → B) (f : B → A) :
-    Setoid.ker q ≤ Setoid.ker (f ∘ q) := by
-  intro a b h
-  change q a = q b at h
-  change f (q a) = f (q b)
-  rw [h]
 
 /-! ## Component placement: pullback along reference, transport along relabelling -/
 

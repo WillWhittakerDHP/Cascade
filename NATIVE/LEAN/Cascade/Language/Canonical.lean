@@ -620,11 +620,6 @@ theorem sat_canon_iff [Nonempty E] (S : T.Support) (hT : T.toInterp.Visible) (J 
   · rintro ⟨f⟩
     exact S.sat_canon_of_hom hT f
 
-/-- A visible table satisfies its own canonical query. -/
-theorem sat_canon_self (S : T.Support) (hT : T.toInterp.Visible) :
-    sat T.toInterp Assign.empty (T.canon S) :=
-  S.sat_canon_of_hom hT (Hom.id _)
-
 end Canonical
 
 /-- **The carrier must be inhabited**: the canonical query of the empty table is true in an
@@ -669,7 +664,7 @@ theorem not_sat_canon_of_not_visible (S : T.Support) (hT : ¬ T.toInterp.Visible
 theorem sat_canon_self_iff (S : T.Support) :
     sat T.toInterp Assign.empty (T.canon S) ↔ T.toInterp.Visible :=
   ⟨fun h => Classical.byContradiction fun hv => not_sat_canon_of_not_visible S hv _ h,
-    sat_canon_self S⟩
+    fun hT => S.sat_canon_of_hom hT (Hom.id _)⟩
 
 /-- **Visibility is exactly the hypothesis of `sat_canon_iff`**: the canonical query of a supported
 table is satisfied by exactly the interpretations over `ℕ` into which the table maps iff the table is
@@ -687,7 +682,7 @@ theorem hom_iff_posEx [Nonempty E] (S : T.Support) (hT : T.toInterp.Visible) (J 
     Nonempty (Hom T.toInterp J) ↔
       ∀ φ : Formula σ, φ.PosEx → sat T.toInterp Assign.empty φ → sat J Assign.empty φ :=
   ⟨fun ⟨f⟩ _ hφ hs => f.sentence_of_posEx hφ hs,
-   fun h => (sat_canon_iff S hT J).1 (h _ (canon_posEx S) (sat_canon_self S hT))⟩
+   fun h => (sat_canon_iff S hT J).1 (h _ (canon_posEx S) (S.sat_canon_of_hom hT (Hom.id _)))⟩
 
 /-- **Two visible tables are homomorphically equivalent iff they agree on every positive existential
 sentence.**  Without visibility the converse fails (`Ghost.not_homEquiv`). -/
@@ -815,8 +810,8 @@ theorem tops_iff_posEx {Γ : Set (Interp σ ℕ)}
   · intro h
     refine ⟨fun I hI => ?_, ?_⟩
     · obtain ⟨U, ⟨SU⟩, hU, rfl⟩ := hΓ I hI
-      exact (sat_canon_iff SU hU _).1 ((h _ (canon_posEx SU)).1 ⟨_, hI, sat_canon_self SU hU⟩)
-    · obtain ⟨I, hI, hs⟩ := (h _ (canon_posEx S)).2 (sat_canon_self S hT)
+      exact (sat_canon_iff SU hU _).1 ((h _ (canon_posEx SU)).1 ⟨_, hI, SU.sat_canon_of_hom hU (Hom.id _)⟩)
+    · obtain ⟨I, hI, hs⟩ := (h _ (canon_posEx S)).2 (S.sat_canon_of_hom hT (Hom.id _))
       exact ⟨I, hI, (sat_canon_iff S hT I).1 hs⟩
   · intro ht φ hφ
     exact extremal_exists_iff ht hφ
@@ -837,7 +832,7 @@ theorem bottoms_iff_posEx_of_upset {Γ : Set (Interp σ ℕ)} {ψ : Formula σ} 
   constructor
   · intro h
     refine ⟨fun I hI => ?_, ?_⟩
-    · exact (sat_canon_iff S hB I).1 ((h _ (canon_posEx S)).2 (sat_canon_self S hB) I hI)
+    · exact (sat_canon_iff S hB I).1 ((h _ (canon_posEx S)).2 (S.sat_canon_of_hom hB (Hom.id _)) I hI)
     · exact (hdef _).1 ((h ψ hψ).1 fun I hI => (hdef I).2 ⟨I, hI, HomLE.refl I⟩)
   · intro hb φ hφ
     exact extremal_forall_iff hb hφ

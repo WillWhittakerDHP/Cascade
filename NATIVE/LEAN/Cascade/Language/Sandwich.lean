@@ -8,7 +8,7 @@ import Form.Check
 that every completion maps into the top completion by a homomorphism (`toTopHom`).  Here the map of the
 bottom completion into a completion, constructed inside the proof of `Form.Pres.bot_ans`, is exposed as a
 **homomorphism of interpretations** (`botHom`), for every completion of a presentation with sound
-declared containment whose known connections are resolved — exactly the hypotheses of `bot_ans`.  It
+declared containment (the hypothesis of `bot_ans`; resolution is not needed for the map).  It
 carries the unary referent symbols: a bottom leaf of a holder goes to a chosen leaf of that holder, and
 the leaves of every declared whole come along by transitivity of declared containment.
 
@@ -31,7 +31,7 @@ the leaves of every declared whole come along by transitivity of declared contai
   completion exists and the lower half fails (`NonTransitive.possNo_fails`).  The countermodel shows
   what the transfer uses, on declarations that `Form.Pres.ask` declines as malformed
   (`NonTransitive.declined`); it is not a limit of the sandwich on well-formed presentations.  The
-  transfer from the bottom uses sound containment only (`ans_of_ans_bot_struct`); resolution of the
+  transfer from the bottom uses sound containment only (`Form.Pres.bot_ans`); resolution of the
   known connections is what makes the bottom a completion.
 -/
 
@@ -148,7 +148,7 @@ theorem botMap_edge (hs : P.struct = true) (hG : P.Completes G) {e : Edge} (he :
   rw [botMap_src hs hG hi, botMap_dst hs hG hi]; exact (knownReal_spec hG hi).1
 
 /-- **The bottom maps into every completion by a homomorphism of interpretations** (sound
-containment, resolved known connections: the hypotheses of `Form.Pres.bot_ans`). -/
+containment: the hypothesis of `Form.Pres.bot_ans`). -/
 noncomputable def botHom (hs : P.struct = true) (hG : P.Completes G) :
     Hom (compInterp P P.bot) (compInterp P G) where
   toFun := botMap hG
@@ -159,24 +159,13 @@ noncomputable def botHom (hs : P.struct = true) (hG : P.Completes G) :
     | .edge, [a, b], h => exact botMap_edge hs hG (e := (a, b)) h
     | .den x, [a], ⟨ha, hd⟩ => exact ⟨(botMap_den hs hG ha).1, (botMap_den hs hG ha).2 x hd⟩
 
-/-- A route in the bottom is a route in every completion: preservation of the route sentence along
-`botHom` (the statement of `Form.Pres.bot_ans`). -/
-theorem ans_of_ans_bot (hs : P.struct = true) (hr : P.resolved = true) (hG : P.Completes G)
+/-- `Form.Pres.bot_ans` again, as preservation of the positive existential route sentence along `botHom`
+(a second derivation of that statement, not a second theorem). -/
+example (hs : P.struct = true) (hr : P.resolved = true) (hG : P.Completes G)
     {S T : List ℕ} {ℓ : ℕ} (h : P.Ans P.bot S T ℓ) : P.Ans G S T ℓ := by
   rw [ans_iff_sat hG]
   exact (botHom hs hG).sentence_of_posEx (routeFml_posEx S T ℓ)
     ((ans_iff_sat (P.bot_completes hr) S T ℓ).1 h)
-
-/-- **The transfer from the bottom needs only sound containment**: the bottom structure maps into
-every completion whether or not the known connections are resolved; resolution is what makes the
-bottom itself a completion (`Form.Pres.bot_completes`). -/
-theorem ans_of_ans_bot_struct (hs : P.struct = true) (hG : P.Completes G) {S T : List ℕ} {ℓ : ℕ}
-    (h : P.Ans P.bot S T ℓ) : P.Ans G S T ℓ := by
-  unfold Pres.Ans at h ⊢
-  have h' := (RouteP.restrict (E := P.bot.E) (L := P.botLeaves) P.bot_edges).1 h
-  refine RouteP.map (botMap hG) (fun e he => botMap_edge hs hG he) ?_ ?_ h'
-  · rintro a ⟨⟨x, hx, hd⟩, ha⟩; exact ⟨x, hx, (botMap_den hs hG ha).2 x hd⟩
-  · rintro a ⟨⟨x, hx, hd⟩, ha⟩; exact ⟨x, hx, (botMap_den hs hG ha).2 x hd⟩
 
 /-! ## The sandwich as one instance of extremal decision -/
 

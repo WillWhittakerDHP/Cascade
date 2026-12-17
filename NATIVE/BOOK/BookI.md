@@ -1453,7 +1453,7 @@ identity without a naming discipline are outside that class.
 **Map.**  Presentations: `Form.Pres`, `Form.Comp`, `Form.Pres.lic_iff`, `Form.Pres.completesB_iff`,
 `Form.Pres.nonempty_iff`, `Form.Pres.resolved`.  Sandwich: `Cascade.Language.Completions.routeFml_posEx`,
 `Form.Pres.top_completes`, `Form.Pres.bot_completes`, `Cascade.Language.Completions.botHom`, `Form.Pres.possYes_iff`,
-`Form.Pres.possNo_iff`, `Form.Pres.bot_ans` and a second proof of it by extremal decision, `Cascade.Language.Completions.ans_of_ans_bot`, `Cascade.Language.Completions.sandwich`, `Cascade.Language.Completions.route_verdict`,
+`Form.Pres.possNo_iff`, `Form.Pres.bot_ans` and its map as a homomorphism of interpretations, `Cascade.Language.Completions.botHom`, `Cascade.Language.Completions.sandwich`, `Cascade.Language.Completions.route_verdict`,
 `Form.Pres.struct_of_mentionsOK`, `Cascade.Language.Completions.NonTransitive.possNo_fails`, `Form.Pres.ask_determined`,
 `Form.Pres.ask_underdetermined`, `Form.Pres.ask_noAdmissible`.  Identity: `Form.Pres.ans_rename`,
 `Form.Pres.ans_of_isoLeafEquiv`, `Form.Pres.OneHolder.rename_not_isoLeaf`, `Form.Pres.agree_route_iff_dist`,

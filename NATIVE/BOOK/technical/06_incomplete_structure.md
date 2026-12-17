@@ -746,8 +746,8 @@ decided by the global guard, never by the local pieces.
 
 #### Reuse of stored outside summaries
 
-`askWith` runs the same procedure with stored outside summaries.  Stored summaries equal as sets
-to the current ones give the current answer, with the guard re-run (`askWith_stored`).  The top's
+`askLocal` also runs with stored outside summaries given as arguments.  Stored summaries equal as sets
+to the current ones give the current answer, with the guard re-run (`askLocal_stored`).  The top's
 outside summary depends only on the outside scope: two presentations with the same sealed outside
 holders and the same licensing among them and the exterior have the same top summary
 (`topSumm_agree`, checked by `outsideAgreeB`), whatever their inside declarations and whatever the
@@ -858,10 +858,10 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 ### LinkQ(S,T,es) / LinkQ(T,S,rev es); symmetry; physical bidirectionality
 
 * **Carrier:** LinkQ : World → (n ℓ : Nat) → List (Fin n) → List (Fin n) → List GEdge → Prop
-* **Relationship:** LinkQ W n ℓ T S (es.map rev) ↔ LinkQ W n ℓ S T es in every interpretation (gwalk_rev). Symmetry (swapping S,T without reversing edges) is false: one edge 0→1, bound 1.
+* **Relationship:** LinkQ W n ℓ T S (es.map rev) ↔ LinkQ W n ℓ S T es in every interpretation (gwalk_rev_iff). Symmetry (swapping S,T without reversing edges) is false: one edge 0→1, bound 1.
 * **Standing:** proved (converse); refuted (symmetry)
 * **Consequence:** Reversing a relation is mathematically available; it is not a warrant that the physical relation runs both ways (physical bidirectionality remains a domain-supplied applicability datum).
-* **Lean:** `Cascade.Reversal.gwalk_snoc`, `Cascade.Reversal.gwalk_rev`, `Cascade.Reversal.gwalk_rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkQ_not_symmetric` (countermodel)
+* **Lean:** `Cascade.Reversal.gwalk_snoc`, `Cascade.Reversal.gwalk_rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkQ_not_symmetric` (countermodel)
 
 ### link supply / transposed link supply (request level)
 

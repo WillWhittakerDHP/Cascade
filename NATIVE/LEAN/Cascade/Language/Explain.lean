@@ -211,7 +211,7 @@ theorem explain_sound (L : Listed σ) (q : Question σ) : (L.explain q).Sound L 
       exact ⟨hnone .yes, hnone .no, hnone .inapplicable⟩
     · have := (excludes_iff L q _ _).1 hs T hT
       by_contra h; exact absurd (this (by simpa using h)) (by decide)
-    · have hmin := shrink_minimal (L.excludes_mono q _) hall i hi
+    · have hmin := shrink_minimal (L.excludes_mono q _) _ i hi
       rw [← Bool.not_eq_true, excludes_iff] at hmin
       by_contra hc
       apply hmin
@@ -263,7 +263,7 @@ theorem explain_sound (L : Listed σ) (q : Question σ) : (L.explain q).Sound L 
         exact ⟨(hconsAdm W h1).1, (hconsAdm W h1).2, h2⟩
       · have := (excludes_iff L q _ _).1 hs U hU hS
         exact (any_witness_iff _ _).1 (by simpa using this)
-      · have hmin := shrink_minimal (L.excludes_mono q _) hall i hi
+      · have hmin := shrink_minimal (L.excludes_mono q _) _ i hi
         rw [← Bool.not_eq_true, excludes_iff] at hmin
         by_contra hc
         apply hmin
@@ -310,7 +310,7 @@ theorem explain_sound (L : Listed σ) (q : Question σ) : (L.explain q).Sound L 
         · rintro rfl; exact ⟨T, hTadm.1, hTadm.2, rfl⟩
       · have := (excludes_iff L q _ _).1 hs U hU hS
         simpa using this
-      · have hmin := shrink_minimal (L.excludes_mono q _) hall i hi
+      · have hmin := shrink_minimal (L.excludes_mono q _) _ i hi
         rw [← Bool.not_eq_true, excludes_iff] at hmin
         by_contra hc
         apply hmin

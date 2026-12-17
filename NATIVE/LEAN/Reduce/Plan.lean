@@ -91,7 +91,7 @@ theorem frontierFml_correct (I : Input) (V : View I.org) (hall : allAlways V.es 
 theorem frontierPairs_length (O : Org) (V : View O) :
     (frontierPairs O V).length ≤ V.tgt.length * V.src.length := by
   unfold frontierPairs
-  refine Prep.length_flatMap_le _ _ _ (fun z _ => ?_)
+  refine Cascade.Listed.length_flatMap_le _ _ _ (fun z _ => ?_)
   simp only [List.length_map]
   exact List.length_filter_le _ _
 

@@ -415,14 +415,14 @@ theorem heightsUntil_isSome (O : Org) :
   cases hv : (rankLoopC O.n (tabC O).val (O.n + 1) (Array.replicate O.n 0)).val with
   | some h =>
     obtain ⟨j', -, hfix⟩ := rankLoop_some O (O.n + 1) 0 _ h (repR_zero O) hv
-    exact (O.H.check_of_acyclic (O.H.acyclic_of_rank (rankOK_of_fix O.H j' hfix))).symm
+    exact (O.H.acyclicCheck_iff.2 (O.H.acyclic_of_rank (rankOK_of_fix O.H j' hfix))).symm
   | none =>
     have := rankLoop_none O (O.n + 1) 0 _ (repR_zero O) hv O.n (by omega)
     simp only [Nat.zero_add] at this
     cases hc : O.H.acyclicCheck
     · rfl
     · exfalso
-      exact this (rankF_fix_of_acyclic O.H (O.H.acyclic_of_check hc) O.n (O.H.rankF_le O.n))
+      exact this (rankF_fix_of_acyclic O.H (O.H.acyclicCheck_iff.1 hc) O.n (O.H.rankF_le O.n))
 
 /-- **The stable heights are a rank certificate.** -/
 theorem heightsUntil_rankOK (O : Org) {h : Array Nat} (hv : (heightsUntilC O.n (tabC O).val).val = some h) :
@@ -1825,7 +1825,7 @@ theorem orderedC_val (n : Nat) (t : Tab) (up : Bool) :
 theorem acyclic_of_ordered (up : Bool) (h : (orderedC O.n (tabC O).val up).val = true) :
     O.H.acyclicCheck = true := by
   rw [orderedC_val] at h
-  apply O.H.check_of_acyclic
+  apply O.H.acyclicCheck_iff.2
   apply O.H.acyclic_of_rank (r := fun x => if up then O.n - x.val else x.val)
   intro x y hy
   have := h x.val x.isLt y.val (by rw [sub_tab O x]; exact List.mem_map.mpr ⟨y, hy, rfl⟩)

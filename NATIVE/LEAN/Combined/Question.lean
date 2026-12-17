@@ -31,19 +31,18 @@ theorem map_rev_rev (es : List GEdge) : (es.map GEdge.rev).map GEdge.rev = es :=
   conv_rhs => rw [← List.map_id es]
   rfl
 
-theorem uwalk_rev {n : Nat} {es : List GEdge} :
-    ∀ {k : Nat} {a b : Fin n}, UWalk n es k a b → UWalk n (es.map GEdge.rev) k b a := by
-  intro k a b h
-  induction h with
-  | nil a => exact UWalk.nil a
-  | @cons k a m z e he hs hd _ ih =>
-    exact UWalk.snoc (List.mem_map.mpr ⟨e, he, rfl⟩) hs ih hd
-
 theorem uwalk_rev_iff {n : Nat} {es : List GEdge} {k : Nat} {a b : Fin n} :
     UWalk n (es.map GEdge.rev) k b a ↔ UWalk n es k a b := by
+  have rev : ∀ {es : List GEdge} {k : Nat} {a b : Fin n},
+      UWalk n es k a b → UWalk n (es.map GEdge.rev) k b a := by
+    intro es k a b h
+    induction h with
+    | nil a => exact UWalk.nil a
+    | @cons k a m z e he hs hd _ ih =>
+      exact UWalk.snoc (List.mem_map.mpr ⟨e, he, rfl⟩) hs ih hd
   constructor
-  · intro h; have := uwalk_rev h; rwa [map_rev_rev] at this
-  · exact uwalk_rev
+  · intro h; have := rev h; rwa [map_rev_rev] at this
+  · exact rev
 
 theorem supported_rev_iff {n : Nat} (es : List GEdge) (S T : List (Fin n)) (ℓ : Nat) (e : GEdge) :
     Supported n (es.map GEdge.rev) T S ℓ e.rev ↔ Supported n es S T ℓ e := by

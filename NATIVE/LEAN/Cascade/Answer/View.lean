@@ -51,13 +51,10 @@ def tmLit : Tm → Bool
   | .d _ => true
   | .v _ => false
 
-/-- The description named by a term (meaningful on literal terms). -/
-def tmDesc : Tm → Nat
-  | .d i => i
-  | .v _ => 0
-
-theorem tmLit_eval {t : Tm} (h : tmLit t = true) (env : List Nat) : t.eval env = tmDesc t := by
-  cases t <;> simp_all [tmLit, tmDesc, Tm.eval]
+/-- A literal term does not read the environment: its value is its value in the empty one, the
+description it names. -/
+theorem tmLit_eval {t : Tm} (h : tmLit t = true) (env : List Nat) : t.eval env = t.eval [] := by
+  cases t <;> simp_all [tmLit, Tm.eval]
 
 /-- The mention fragment (executable). -/
 def qf : Fml → Bool
@@ -86,14 +83,14 @@ def men : Fml → List Nat
   | .not p => men p
   | .and p q => men p ++ men q
   | .or p q => men p ++ men q
-  | .denotes t => [tmDesc t]
-  | .refIs t _ => [tmDesc t]
-  | .coref t u => [tmDesc t, tmDesc u]
-  | .attrIs _ t _ => [tmDesc t]
-  | .constituent _ t => [tmDesc t]
-  | .member _ t => [tmDesc t]
-  | .inComponent _ _ t => [tmDesc t]
-  | .reaches t _ _ => [tmDesc t]
+  | .denotes t => [t.eval []]
+  | .refIs t _ => [t.eval []]
+  | .coref t u => [t.eval [], u.eval []]
+  | .attrIs _ t _ => [t.eval []]
+  | .constituent _ t => [t.eval []]
+  | .member _ t => [t.eval []]
+  | .inComponent _ _ t => [t.eval []]
+  | .reaches t _ _ => [t.eval []]
   | .exists_ _ => []
   | .law _ _ => []
   | .allQ _ _ => []
@@ -106,17 +103,17 @@ def qsem (O : Org) (ρ : Nat → Option Nat) (val : Nat → Nat → Bool) : Fml 
   | .not p => ¬ qsem O ρ val p
   | .and p q => qsem O ρ val p ∧ qsem O ρ val q
   | .or p q => qsem O ρ val p ∨ qsem O ρ val q
-  | .denotes t => ρ (tmDesc t) ≠ none
-  | .refIs t b => ρ (tmDesc t) = some b
-  | .coref t u => ∃ b, ρ (tmDesc t) = some b ∧ ρ (tmDesc u) = some b
-  | .attrIs a t v => ∃ b, ρ (tmDesc t) = some b ∧ val a b = v
-  | .constituent X t => ∃ b, ρ (tmDesc t) = some b ∧ ∃ h : X < O.n, ConstituentOf O.H O.μ ⟨X, h⟩ b
-  | .member X t => ∃ b, ρ (tmDesc t) = some b ∧ ∃ h : X < O.n, OrdMeans O.H O.μ ⟨X, h⟩ (.atom b)
+  | .denotes t => ρ (t.eval []) ≠ none
+  | .refIs t b => ρ (t.eval []) = some b
+  | .coref t u => ∃ b, ρ (t.eval []) = some b ∧ ρ (u.eval []) = some b
+  | .attrIs a t v => ∃ b, ρ (t.eval []) = some b ∧ val a b = v
+  | .constituent X t => ∃ b, ρ (t.eval []) = some b ∧ ∃ h : X < O.n, ConstituentOf O.H O.μ ⟨X, h⟩ b
+  | .member X t => ∃ b, ρ (t.eval []) = some b ∧ ∃ h : X < O.n, OrdMeans O.H O.μ ⟨X, h⟩ (.atom b)
   | .inComponent X c t =>
-      ∃ b, ρ (tmDesc t) = some b ∧ ∃ h : X < O.n, O.H.partitioned ⟨X, h⟩ = true ∧
+      ∃ b, ρ (t.eval []) = some b ∧ ∃ h : X < O.n, O.H.partitioned ⟨X, h⟩ = true ∧
         ∃ y ∈ O.H.component ⟨X, h⟩ c, ConstituentOf O.H O.μ y b
   | .reaches t Y ℓ =>
-      ∃ b, ρ (tmDesc t) = some b ∧ ∃ hY : Y < O.n, ∃ y a : Fin O.n, O.H.sub y = [] ∧ b ∈ O.μ y ∧
+      ∃ b, ρ (t.eval []) = some b ∧ ∃ hY : Y < O.n, ∃ y a : Fin O.n, O.H.sub y = [] ∧ b ∈ O.μ y ∧
         SubStar O.H a y ∧ ∃ k ≤ ℓ, O.H.Walk k a ⟨Y, hY⟩
   | .exists_ _ => False
   | .law _ _ => False
@@ -170,15 +167,15 @@ theorem qsem_local (O : Org) (ρ ρ' : Nat → Option Nat) (val : Nat → Nat �
     simp only [qsem]
     rw [qsem_local O ρ ρ' val p (fun d hd => h d (Or.inl hd)),
       qsem_local O ρ ρ' val q (fun d hd => h d (Or.inr hd))]
-  | .denotes t, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .refIs t b, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
+  | .denotes t, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .refIs t b, h => by simp only [qsem, h (t.eval []) (by simp [men])]
   | .coref t u, h => by
-    simp only [qsem, h (tmDesc t) (by simp [men]), h (tmDesc u) (by simp [men])]
-  | .attrIs a t v, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .constituent X t, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .member X t, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .inComponent X c t, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .reaches t Y l, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
+    simp only [qsem, h (t.eval []) (by simp [men]), h (u.eval []) (by simp [men])]
+  | .attrIs a t v, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .constituent X t, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .member X t, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .inComponent X c t, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .reaches t Y l, h => by simp only [qsem, h (t.eval []) (by simp [men])]
   | .exists_ _, _ => Iff.rfl
   | .law _ _, _ => Iff.rfl
   | .allQ _ _, _ => Iff.rfl

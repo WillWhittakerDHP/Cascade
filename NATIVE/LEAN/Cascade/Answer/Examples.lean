@@ -556,7 +556,7 @@ def IheaterPlus : Input := ⟨2, [[some 0, some 1], [none, some 0]], heaterOrg, 
 
 theorem reuse_after_new_description : semanticAnswer IheaterPlus qGas = semanticAnswer Iheater qGas :=
   semanticAnswer_reuse (by decide) (by decide) (by decide) (by decide) (by decide) rfl
-    (fun d hd => by simp [menQ, qGas, men, tmDesc] at hd; subst hd; decide)
+    (fun d hd => by simp [menQ, qGas, men, Tm.eval] at hd; subst hd; decide)
 
 /-- [kernel] **Retraction can open the cheap routes.**  Two reports under `strict` couple the
 descriptions; retracting both sources makes the input a free family. -/

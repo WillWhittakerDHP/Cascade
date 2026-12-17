@@ -483,7 +483,7 @@ def fresh : ℕ := S.bs.foldr max 0 + 1
 
 theorem fresh_not_listed : S.fresh ∉ S.bs := by
   intro h
-  have := le_foldr_max h
+  have : S.fresh ≤ S.bs.foldr max 0 := List.le_max_of_le h le_rfl
   unfold fresh at this; omega
 
 /-- **The realized signatures over all of `ℕ`** are the realized signatures of the listed bearers

@@ -194,7 +194,7 @@ theorem bot_pair_min (hs : R.struct = true) (hr : R.resolved = true) {nm : Nat �
     insideRoute R (C.ins G₁) (C.exc (C.out G₂)) S T ℓ := by
   have hc := C.recomb_completes h₁.1 h₂.1 h₁.2 h₂.2 hf
   have hb := (C.ans_inside_iff (R.bot_completes hr) hS hT ℓ).2 h
-  have hG := (C.ans_inside_iff hc hS hT ℓ).1 (R.bot_ans hs hr hc hb)
+  have hG := (C.ans_inside_iff hc hS hT ℓ).1 (R.bot_ans hs hc hb)
   rwa [C.ins_recomb h₁.1 h₂.1 h₁.2 h₂.2 hf, C.out_recomb h₁.1 h₂.1 h₁.2 h₂.2 hf] at hG
 
 open Classical in

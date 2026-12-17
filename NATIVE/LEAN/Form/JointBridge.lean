@@ -56,9 +56,9 @@ def rho0 (xs : List Nat) (d : Nat) : Option Nat := if d < xs.length then some (x
 theorem candOf_ofPres_in {P : Pres} {xs : List Nat} {d : Nat} (hd : d < xs.length) :
     (ofPres P xs).candOf d = [some (xsOf xs d)] := by
   simp only [JInput.candOf, ofPres, hd, ite_true]
-  rw [Pres.getD_in (by simpa using hd)]
+  rw [List.getD_eq_getElem _ _ (by simpa using hd)]
   simp only [List.getElem_map, List.cons.injEq, Option.some.injEq, and_true]
-  unfold xsOf; rw [Pres.getD_in hd]
+  unfold xsOf; rw [List.getD_eq_getElem _ _ hd]
 
 theorem candOf_ofPres_out {P : Pres} {xs : List Nat} {d : Nat} (hd : ¬ d < xs.length) :
     (ofPres P xs).candOf d = [none] := by
@@ -126,7 +126,7 @@ theorem form_overlap (P : Pres) (xs : List Nat) (hx : ∀ x ∈ xs, x ∈ P.refs
         split at hdx
         · rename_i h
           simp only [Option.some.injEq] at hdx; subst hdx
-          have hm : xsOf xs d ∈ xs := by unfold xsOf; rw [Pres.getD_in h]; exact List.getElem_mem h
+          have hm : xsOf xs d ∈ xs := by unfold xsOf; rw [List.getD_eq_getElem _ _ h]; exact List.getElem_mem h
           obtain ⟨hr, hu⟩ := hx _ hm
           exact hG.pres _ hr hu
         · cases hdx

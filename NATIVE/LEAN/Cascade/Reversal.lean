@@ -65,19 +65,18 @@ theorem gwalk_snoc {W : World} {n : Nat} {es : List GEdge} {e : GEdge} (he : e �
   | nil a => intro hs; exact GWalk.cons e he hs hd hg (GWalk.nil z)
   | cons e' he' hs' hd' hg' _ ih => intro hs; exact GWalk.cons e' he' hs' hd' hg' (ih hs)
 
-theorem gwalk_rev {W : World} {n : Nat} {es : List GEdge} :
-    ∀ {k : Nat} {a b : Fin n}, GWalk W n es k a b → GWalk W n (es.map GEdge.rev) k b a := by
-  intro k a b h
-  induction h with
-  | nil a => exact GWalk.nil a
-  | cons e he hs hd hg _ ih =>
-    exact gwalk_snoc (e := e.rev) (List.mem_map.mpr ⟨e, he, rfl⟩) hs hg ih hd
-
 theorem gwalk_rev_iff {W : World} {n : Nat} {es : List GEdge} {k : Nat} {a b : Fin n} :
     GWalk W n (es.map GEdge.rev) k b a ↔ GWalk W n es k a b := by
+  have rev : ∀ {es : List GEdge} {k : Nat} {a b : Fin n},
+      GWalk W n es k a b → GWalk W n (es.map GEdge.rev) k b a := by
+    intro es k a b h
+    induction h with
+    | nil a => exact GWalk.nil a
+    | cons e he hs hd hg _ ih =>
+      exact gwalk_snoc (e := e.rev) (List.mem_map.mpr ⟨e, he, rfl⟩) hs hg ih hd
   constructor
-  · intro h; have := gwalk_rev h; rwa [Combined.map_rev_rev] at this
-  · exact gwalk_rev
+  · intro h; have := rev h; rwa [Combined.map_rev_rev] at this
+  · exact rev
 
 /-- **Relational converse of the bounded gated route question**, in every interpretation. -/
 theorem linkQ_rev (W : World) (n ℓ : Nat) (S T : List (Fin n)) (es : List GEdge) :

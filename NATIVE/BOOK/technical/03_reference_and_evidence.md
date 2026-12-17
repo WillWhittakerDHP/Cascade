@@ -78,8 +78,8 @@ Proved connections (no identity between them is claimed):
   component-placement question the answer is a function of the description's referent alone
   (`inComponent_answer_via_ref`), so its answer partition is coarser than the kernel of reference
   (`inComponent_ker_le`); relabelling the components through a map `g` transports the question
-  (`inComponent_coarsen`).  The general kernel algebra is `ker_comp`, `ker_comp_injective` and
-  `ker_le_of_factor`;
+  (`inComponent_coarsen`).  The general kernel algebra is `ker_comp` and `ker_comp_injective`
+  (that factoring a question coarsens its partition is `Cascade.PriorArt.Partition.ker_le_ker_comp`);
 * a qualification is a question parameter: admissibility never mentions the question
   (`possible_indep_question`), whereas adding the qualifying formula as a constraint is a
   different input that changes the answer (`filter_changes_answer`);

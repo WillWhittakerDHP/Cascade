@@ -653,9 +653,17 @@ theorem den_up {G : Comp} (hs : P.struct = true) (hG : P.Completes G) {x z a : N
   have hor := P.mem_refs_of_isHolder (hG.own a ha o ho).1
   exact ⟨o, ho, (P.struct_up hs hor hxo).2.1 z hz⟩
 
-/-- **The bottom maps into every completion** (resolved presentations): a route in the bottom
-is a route in every completion. -/
-theorem bot_ans {G : Comp} (hs : P.struct = true) (hr : P.resolved = true) (hG : P.Completes G)
+theorem bot_edges : ∀ e ∈ P.botE, e.1 ∈ P.botLeaves ∧ e.2 ∈ P.botLeaves := by
+  intro e he
+  simp only [botE, List.mem_map, List.mem_range] at he
+  obtain ⟨i, hi, rfl⟩ := he
+  exact ⟨(P.mem_botLeaves).2 (Or.inl ⟨i, hi, Or.inl rfl⟩),
+    (P.mem_botLeaves).2 (Or.inl ⟨i, hi, Or.inr rfl⟩)⟩
+
+/-- **The bottom maps into every completion**: a route in the bottom is a route in every completion.
+Sound declared containment is all the transfer uses; resolution of the known connections is what makes
+the bottom itself a completion (`bot_completes`). -/
+theorem bot_ans {G : Comp} (hs : P.struct = true) (hG : P.Completes G)
     {S T : List Nat} {ℓ : Nat} (h : P.Ans P.bot S T ℓ) : P.Ans G S T ℓ := by
   -- choose realizations of the known connections and leaves for the core holders
   have hg : ∀ i, ∃ g : Edge, i < P.known.length →
@@ -734,7 +742,7 @@ theorem bot_ans {G : Comp} (hs : P.struct = true) (hr : P.resolved = true) (hG :
       obtain ⟨hcl, hcd⟩ := hc h hh
       rw [fcore h hh]; exact P.den_up hs hG hcl hcd hzo
   unfold Ans at h ⊢
-  rw [P.RouteP_leaves (P.bot_completes hr)] at h
+  replace h := (RouteP.restrict (E := P.bot.E) (L := P.botLeaves) P.bot_edges).1 h
   refine RouteP.map f ?_ ?_ ?_ h
   · intro e he
     simp only [bot, botE, List.mem_map, List.mem_range] at he
@@ -748,7 +756,7 @@ theorem bot_ans {G : Comp} (hs : P.struct = true) (hr : P.resolved = true) (hG :
 theorem possNo_iff (hs : P.struct = true) (hr : P.resolved = true) (S T : List Nat) (ℓ : Nat) :
     (∃ G, P.Completes G ∧ ¬ P.Ans G S T ℓ) ↔ ¬ P.Ans P.bot S T ℓ := by
   constructor
-  · rintro ⟨G, hG, hn⟩ hb; exact hn (P.bot_ans hs hr hG hb)
+  · rintro ⟨G, hG, hn⟩ hb; exact hn (P.bot_ans hs hG hb)
   · intro hn; exact ⟨_, P.bot_completes hr, hn⟩
 
 /-! ## Executable answers -/
@@ -775,13 +783,6 @@ theorem ans_top_iff (S T : List Nat) (ℓ : Nat) :
     constructor
     · rintro ⟨x, hx, h1, h2⟩; exact ⟨h1, x, hx, h2⟩
     · rintro ⟨h1, x, hx, h2⟩; exact ⟨x, hx, h1, h2⟩
-
-theorem bot_edges : ∀ e ∈ P.botE, e.1 ∈ P.botLeaves ∧ e.2 ∈ P.botLeaves := by
-  intro e he
-  simp only [botE, List.mem_map, List.mem_range] at he
-  obtain ⟨i, hi, rfl⟩ := he
-  exact ⟨(P.mem_botLeaves).2 (Or.inl ⟨i, hi, Or.inl rfl⟩),
-    (P.mem_botLeaves).2 (Or.inl ⟨i, hi, Or.inr rfl⟩)⟩
 
 theorem ans_bot_iff (S T : List Nat) (ℓ : Nat) :
     P.Ans P.bot S T ℓ ↔ routeB P.botE (P.botSet S) (P.botSet T) ℓ = true := by
@@ -913,7 +914,7 @@ theorem ask_determined {S T : List Nat} {ℓ : Nat} {b : Bool} (h : P.ask S T �
     · rename_i hb
       simp only [Out.determined.injEq] at h; subst h
       exact ⟨hne, fun G hG => ⟨fun _ => rfl,
-        fun _ => P.bot_ans hsr.1 hsr.2 hG ((P.ans_bot_iff S T ℓ).2 hb)⟩⟩
+        fun _ => P.bot_ans hsr.1 hG ((P.ans_bot_iff S T ℓ).2 hb)⟩⟩
     · cases h
 
 theorem ask_underdetermined {S T : List Nat} {ℓ : Nat} (h : P.ask S T ℓ = .underdetermined) :

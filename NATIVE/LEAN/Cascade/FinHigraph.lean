@@ -39,7 +39,7 @@ What is executable here, and what each check establishes:
 * strict descendants `σ⁺` (`SubPlus`, the transitive closure of one `σ` step) and the reflexive
   `σ*` (`SubStar`);
 * an acyclicity check `acyclicCheck` by a computed rank certificate.  It is **sound**
-  (`acyclic_of_check`) and **complete** (`check_of_acyclic`): a presentation passes exactly when it
+  and **complete** (`acyclicCheck_iff`): a presentation passes exactly when it
   is cycle-free (`acyclicCheck_iff`).  Completeness is a pigeonhole argument: in a cycle-free
   presentation every σ-walk has fewer than `n` steps (`walkLen_lt`), so the computed height with
   fuel `n` is the true height and strictly decreases along σ;
@@ -181,10 +181,6 @@ def acyclicCheck : Bool :=
 theorem rankOK_of_check (h : H.acyclicCheck = true) : H.RankOK (H.rankF n) := by
   simpa [acyclicCheck, RankOK] using h
 
-/-- **Soundness of the acyclicity check.**  Its converse is `check_of_acyclic`. -/
-theorem acyclic_of_check (h : H.acyclicCheck = true) : H.Acyclic :=
-  H.acyclic_of_rank (H.rankOK_of_check h)
-
 /-- A σ-walk of `m` steps starting at `x`, as a sequence of blobs. -/
 def WalkLen (x : Fin n) (m : ℕ) : Prop :=
   ∃ f : ℕ → Fin n, f 0 = x ∧ ∀ i < m, f (i + 1) ∈ H.sub (f i)
@@ -273,16 +269,15 @@ theorem walkLen_lt (hA : H.Acyclic) {x : Fin n} {m : ℕ} (h : H.WalkLen x m) : 
     rw [show (j : ℕ) + (i - j - 1) + 1 = i by omega] at this
     exact hA _ (he.symm ▸ this)
 
-/-- **Completeness of the acyclicity check**: every cycle-free presentation passes it. -/
-theorem check_of_acyclic (hA : H.Acyclic) : H.acyclicCheck = true := by
+/-- **The acyclicity check is exact**: sound (a passing check gives a rank, `acyclic_of_rank`) and
+complete (every cycle-free presentation passes it). -/
+theorem acyclicCheck_iff : H.acyclicCheck = true ↔ H.Acyclic := by
+  refine ⟨fun h => H.acyclic_of_rank (H.rankOK_of_check h), fun hA => ?_⟩
   simp only [acyclicCheck, decide_eq_true_eq]
   intro x y hy
   have hw := H.walkLen_cons hy (H.walkLen_of_rankF n y)
   have hlt := H.walkLen_lt hA hw
   exact Nat.lt_of_succ_le (H.le_rankF_of_walkLen n x _ hw (by omega))
-
-theorem acyclicCheck_iff : H.acyclicCheck = true ↔ H.Acyclic :=
-  ⟨H.acyclic_of_check, H.check_of_acyclic⟩
 
 /-- Under a passing check, `descF n` computes exactly the strict descendants `σ⁺`. -/
 theorem mem_desc_iff (h : H.acyclicCheck = true) (x y : Fin n) :
@@ -341,7 +336,7 @@ theorem acyclicFast_eq : H.acyclicFast = H.acyclicCheck := by
       intro x y hy
       simp only [List.all_eq_true, List.mem_finRange, true_implies, decide_eq_true_eq] at hcert
       exact hcert x y hy
-    have := H.check_of_acyclic (H.acyclic_of_rank hr)
+    have := H.acyclicCheck_iff.2 (H.acyclic_of_rank hr)
     rw [hc] at this; cases this
   · simp
 

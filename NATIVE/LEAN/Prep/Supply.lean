@@ -618,23 +618,13 @@ theorem length_back1_le {n : Nat} (edges : List GEdge) (z : Fin n) (ℓ : Nat) :
     simp only [back1]
     exact (List.length_filter_le _ _).trans (by simp)
 
-theorem length_flatMap_le {α β : Type} (f : α → List β) (c : Nat) :
-    ∀ l : List α, (∀ a ∈ l, (f a).length ≤ c) → (l.flatMap f).length ≤ l.length * c
-  | [], _ => by simp
-  | a :: l, h => by
-    have h1 := h a List.mem_cons_self
-    have h2 := length_flatMap_le f c l (fun b hb => h b (List.mem_cons_of_mem _ hb))
-    simp only [List.flatMap_cons, List.length_append, List.length_cons]
-    rw [Nat.add_mul, Nat.one_mul, Nat.add_comm]
-    exact Nat.add_le_add h2 h1
-
 /-- With ungated edges at most `n²` endpoint pairs are tested (`n` = number of blobs). -/
 theorem linkPairs_length_static {O : Org} {es : List GEdge} (h : allAlways es = true)
     (ℓ : Nat) (dm : Descent) : (linkPairs O es ℓ dm).length ≤ O.n * O.n := by
   rw [linkPairs_static h]
   have h1 : ((List.finRange O.n).filter (dm.allows O)).length ≤ O.n :=
     (List.length_filter_le _ _).trans (by simp)
-  refine (length_flatMap_le _ O.n _ (fun z _ => ?_)).trans (Nat.mul_le_mul_right _ h1)
+  refine (Cascade.Listed.length_flatMap_le _ _ O.n (fun z _ => ?_)).trans (Nat.mul_le_mul_right _ h1)
   rw [List.length_map]
   exact (List.length_filter_le _ _).trans (length_back1_le es z ℓ)
 

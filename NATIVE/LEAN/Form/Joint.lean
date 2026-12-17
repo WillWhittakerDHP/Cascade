@@ -967,10 +967,10 @@ theorem rhoOf_dom {l : List (Option Nat)} (hl : l ∈ J.refChoices) : ∀ d, rho
   · have := (List.forall₂_iff_get.1 hl).2 d (by omega) (by simp; omega)
     simp only [List.get_eq_getElem, List.getElem_map, List.getElem_range] at this
     simp only [rhoOf]
-    rw [Pres.getD_in (by omega)]; exact this
+    rw [List.getD_eq_getElem _ _ (by omega)]; exact this
   · rw [J.candOf_out (by omega)]
     simp only [rhoOf, List.mem_singleton]
-    exact Pres.getD_out (by omega)
+    exact List.getD_eq_default _ _ (by omega)
 
 theorem rho_mem {ρ : Nat → Option Nat} (hρ : ∀ d, ρ d ∈ J.candOf d) :
     (List.range J.nDesc).map ρ ∈ J.refChoices ∧ rhoOf ((List.range J.nDesc).map ρ) = ρ := by
@@ -979,11 +979,11 @@ theorem rho_mem {ρ : Nat → Option Nat} (hρ : ∀ d, ρ d ∈ J.candOf d) :
     exact List.forall₂_map_right_iff.2 (List.forall₂_map_left_iff.2
       (List.forall₂_same.2 (fun d _ => hρ d)))
   · by_cases hd : d < J.nDesc
-    · simp only [rhoOf]; rw [Pres.getD_in (by simpa using hd)]; simp
+    · simp only [rhoOf]; rw [List.getD_eq_getElem _ _ (by simpa using hd)]; simp
     · have := hρ d
       rw [J.candOf_out (by omega), List.mem_singleton] at this
       simp only [rhoOf, this]
-      exact Pres.getD_out (by simp; omega)
+      exact List.getD_eq_default _ _ (by simp; omega)
 
 /-! ## The procedure -/
 
