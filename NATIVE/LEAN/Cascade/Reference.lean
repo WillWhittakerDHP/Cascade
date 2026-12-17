@@ -49,6 +49,9 @@ structure Atoms where
   inComponent : Nat → Nat → Nat → Prop
   reaches : Nat → Nat → Nat → Prop
 
+/-- **The empty supplier**: no structural atom holds. -/
+def Atoms.empty : Atoms := ⟨fun _ _ => False, fun _ _ => False, fun _ _ _ => False, fun _ _ _ => False⟩
+
 /-- **Declarative meaning of formulas under an atom supplier**: the four structural atom families
 are read from `A`; `nDesc` bounds quantification over descriptions. -/
 def fsemA (A : Atoms) (nDesc : Nat) (W : World) : List Law → List Nat → Fml → Prop
