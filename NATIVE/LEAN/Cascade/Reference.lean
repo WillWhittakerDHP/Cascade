@@ -26,6 +26,10 @@ structure World where
   ex : Nat → Bool
   val : Nat → Nat → Bool
 
+/-- **The empty world**: no description refers, nothing exists and every attribute is false.  The
+interpretation to use where any one serves. -/
+def World.empty : World := ⟨fun _ => none, fun _ => false, fun _ _ => false⟩
+
 /-- What a report, under a policy, requires of an interpretation. -/
 def reportHolds (W : World) (r : Report) : Policy → Prop
   | .record => True

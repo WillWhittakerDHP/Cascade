@@ -541,7 +541,7 @@ theorem worldPart_spec {w : Option Worlds} {k : Nat} {p : Standin n} {S T : List
       (ne = true ↔ ∃ W, worldOK w k W) := by
   have hhi : ∀ e ∈ p.hiN, e ∈ p.hiN := fun e he => he
   have hkn : ∀ e ∈ p.known, e ∈ p.hiN := known_sub_hiN p hp
-  let W0 : World := ⟨fun _ => none, fun _ => false, fun _ _ => false⟩
+  let W0 : World := World.empty
   cases w with
   | none =>
     simp only [worldPart] at h

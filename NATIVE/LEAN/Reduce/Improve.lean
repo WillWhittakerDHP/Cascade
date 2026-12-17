@@ -273,15 +273,11 @@ theorem cone_allAlways (n : Nat) (es : List GEdge) (S T : List (Fin n)) (ℓ : N
   intro e he
   exact h e (cone_sub n es S T ℓ e he)
 
-/-- The interpretation in which nothing is referred to and every attribute gate fails; used to
-instantiate `mem_back1` for ungated edges, where any interpretation serves. -/
-def worldAny : World := ⟨fun _ => none, fun _ => false, fun _ _ => false⟩
-
 theorem back1_mono_static {n : Nat} {es' es : List GEdge} (hsub : ∀ e ∈ es', e ∈ es)
     (h' : allAlways es' = true) (h : allAlways es = true) (z : Fin n) (ℓ : Nat) (a : Fin n)
     (ha : a ∈ back1 n es' z ℓ) : a ∈ back1 n es z ℓ := by
-  obtain ⟨j, h1, h2, hw⟩ := (mem_back1 worldAny h' z ℓ a).mp ha
-  exact (mem_back1 worldAny h z ℓ a).mpr ⟨j, h1, h2, gwalk_mono hsub hw⟩
+  obtain ⟨j, h1, h2, hw⟩ := (mem_back1 World.empty h' z ℓ a).mp ha
+  exact (mem_back1 World.empty h z ℓ a).mpr ⟨j, h1, h2, gwalk_mono hsub hw⟩
 
 theorem nodup_finRange_filter (n : Nat) (p : Fin n → Bool) : ((List.finRange n).filter p).Nodup :=
   (List.nodup_finRange n).filter p

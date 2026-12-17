@@ -21,7 +21,7 @@ Proved here:
   `g` false is empty, recomputation from the source under `g` true keeps two edges, and *no*
   per-edge map of the specialised view can recover them.
 * `retraction_needs_erased_gate` — **retraction** (`g` true → no premise) is not safe either, even though no
-  edge is deleted: in the world `Reduce.worldAny`, where `g` fails, the view specialised to `g` true (its gate
+  edge is deleted: in the world `Cascade.World.empty`, where `g` fails, the view specialised to `g` true (its gate
   erased) has a bounded route and the source has none.
 * `refines_fail_*` — both failing changes violate the refinement premise (it is not vacuous).
 
@@ -124,7 +124,7 @@ theorem linkQ_tcone_iff {W : World} {n ℓ : Nat} {S T : List (Fin n)} {es : Lis
   · rintro ⟨a, ha, z, hz, k, h1, h2, hw⟩
     exact ⟨a, ha, z, hz, k, h1, h2, (gwalk_tcone_iff ha hz h2).mpr hw⟩
 
-theorem not_linkQ_settleChain : ¬ LinkQ worldAny 3 2 [0] [2] settleChain := by
+theorem not_linkQ_settleChain : ¬ LinkQ World.empty 3 2 [0] [2] settleChain := by
   rintro ⟨a, ha, z, hz, k, hk1, hk2, hw⟩
   simp only [List.mem_singleton] at ha hz
   subst ha; subst hz
@@ -132,15 +132,15 @@ theorem not_linkQ_settleChain : ¬ LinkQ worldAny 3 2 [0] [2] settleChain := by
   | cons e he hs hd hg _ =>
     simp only [settleChain, List.mem_cons, List.not_mem_nil, or_false] at he
     rcases he with rfl | rfl
-    · simp [gG, Gate.Holds, worldAny] at hg
+    · simp [gG, Gate.Holds, World.empty] at hg
     · simp [ge] at hs
 
 /-- **Retraction needs the erased gate.** -/
 theorem retraction_needs_erased_gate :
     tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [ge 0 1, ge 1 2] ∧
     ctxEdges [] settleChain = settleChain ∧
-    LinkQ worldAny 3 2 [0] [2] (tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2) ∧
-    ¬ LinkQ worldAny 3 2 [0] [2] (tcone 3 (ctxEdges [] settleChain) [0] [2] 2) := by
+    LinkQ World.empty 3 2 [0] [2] (tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2) ∧
+    ¬ LinkQ World.empty 3 2 [0] [2] (tcone 3 (ctxEdges [] settleChain) [0] [2] 2) := by
   refine ⟨by decide, by decide, ?_, ?_⟩
   · rw [show tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2 =
       [ge 0 1, ge 1 2] by decide]
