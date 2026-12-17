@@ -75,14 +75,6 @@ theorem verdictOver_of {𝒜 : Set Atoms} {I : InputA} {q : Question} (p : Poss)
     semanticAnswerOver 𝒜 I q = Verdict.ofPoss p :=
   ofPoss_eq_of_has fun a => by rw [possSemOver_has, h a]
 
-/-- An admitted table. -/
-theorem admitted (T : AtomTable) (h : T.problems = []) : T.InVocabulary :=
-  (T.problems_eq_nil_iff).1 h
-
-/-- An admitted family. -/
-theorem admittedF (F : SupplierFamily) (h : F.problems = []) : F.Admitted :=
-  (F.problems_eq_nil_iff).1 h
-
 /-- A refused family. -/
 theorem refusedF (F : SupplierFamily) (h : F.problems ≠ []) : ¬ F.Admitted :=
   fun hF => h ((F.problems_eq_nil_iff).2 hF)
@@ -136,7 +128,7 @@ theorem room_semantic :
 /-- **The evaluator over the incidence table**: the semantic verdict. -/
 theorem room_run :
     runTable Iroom Troom (.polar qRoom) none = .verdict (.underdetermined ⟨true, true, false⟩) := by
-  rw [runTable_eq_semanticAnswerA _ _ _ (admitted _ rfl) (by decide) (by decide), room_semantic]
+  rw [runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide), room_semantic]
 
 /-! ## Two suppliers that agree on the old vocabulary -/
 
@@ -215,8 +207,8 @@ theorem extended_differs :
 theorem extended_run :
     runTable Ione Text (.polar qExt) none = .verdict (.determined .yes) ∧
       runTable Ione Told (.polar qExt) none = .verdict (.determined .no) := by
-  rw [runTable_eq_semanticAnswerA _ _ _ (admitted _ rfl) (by decide) (by decide),
-    runTable_eq_semanticAnswerA _ _ _ (admitted _ rfl) (by decide) (by decide)]
+  rw [runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
+    runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)]
   exact ⟨congrArg _ extended_differs.1, congrArg _ extended_differs.2⟩
 
 /-! ## A family that varies in the structural relations -/
@@ -269,7 +261,7 @@ theorem varying_family :
 /-- **The evaluator over the listed family** returns the family's verdict. -/
 theorem varying_run :
     runFamily Ione Fpair (.polar qExt) none 0 = some (.verdict (.underdetermined ⟨true, true, false⟩)) := by
-  rw [runFamily_eq_semanticAnswerOver _ _ _ _ (admittedF _ rfl) (by decide) (by decide)
+  rw [runFamily_eq_semanticAnswerOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
     (by intro V h; cases h), varying_semantic]
 
 /-! ## An interval, and the reading by its extremes -/
@@ -362,7 +354,7 @@ theorem interval_run :
         some (.verdict (.underdetermined ⟨true, true, false⟩)) ∧
       runFamily Ione (.interval Vmix) (.polar qMix) none 1 = none := by
   constructor
-  · rw [runFamily_eq_semanticAnswerOver _ _ _ _ (admittedF _ rfl) (by decide) (by decide)
+  · rw [runFamily_eq_semanticAnswerOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
       (by intro V h; cases h; rw [Vmix_relevant]), interval_mixed.1]
   · have h1 : (SupplierFamily.interval Vmix).problems.isEmpty = true := by decide
     have h2 : checkWF Ione (SupplierFamily.interval Vmix).wholes = true := by decide
@@ -464,9 +456,9 @@ theorem qualification_run :
     runTable Iqual Tqual (.polar qInRoom) none = .verdict (.determined .yes) ∧
       runTable Iqual Tqual (.polar qDenoting) none = .verdict (.determined .no) ∧
       runTable Iqual Tqual (.polar qOutside) none = .verdict (.determined .yes) := by
-  rw [runTable_eq_semanticAnswerA _ _ _ (admitted _ rfl) (by decide) (by decide),
-    runTable_eq_semanticAnswerA _ _ _ (admitted _ rfl) (by decide) (by decide),
-    runTable_eq_semanticAnswerA _ _ _ (admitted _ rfl) (by decide) (by decide),
+  rw [runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
+    runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
+    runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
     qual_semantic.1, qual_semantic.2.1, qual_semantic.2.2]
   exact ⟨rfl, rfl, rfl⟩
 
@@ -499,12 +491,12 @@ theorem empty_answered :
     runFamily Inone (.fixed Told) (.polar qExt) none 0 = some (.verdict .noAdmissible) := by
   refine ⟨?_, ?_, ?_⟩
   · rw [AtomInterval.family_nonempty_iff]; unfold AtomInterval.Consistent; decide
-  · rw [runFamily_eq_semanticAnswerOver _ _ _ _ (admittedF _ rfl) (by decide) (by decide)
+  · rw [runFamily_eq_semanticAnswerOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
       (by intro V h; cases h)]
     have : (SupplierFamily.listed 2 []).denote = ∅ := by
       ext A; simp [SupplierFamily.denote]
     rw [this, semanticAnswerOver_empty]
-  · rw [runFamily_eq_semanticAnswerOver _ _ _ _ (admittedF _ rfl) (by decide) (by decide)
+  · rw [runFamily_eq_semanticAnswerOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
       (by intro V h; cases h), (semanticAnswerOver_noAdmissible_iff _ _ _).2]
     rintro A - W hW
     have := hW.cons .ff (by simp [Inone])

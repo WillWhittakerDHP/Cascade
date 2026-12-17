@@ -24,7 +24,7 @@ member only through its completion and valuation, never through reference (`rule
 
 ## Locality and the slot-free conditions
 
-A joint formula reads the reading only at its own instances (`jholdsS_local`); a slot-free formula
+A joint formula reads the reading only at its own instances (`jholdsS_congr_insts`); a slot-free formula
 reads none (`jholdsS_slotFree`).  `Base` is the conjunction of the conditions of joint
 admissibility that read no slot as written — reference from the candidate lists,
 denotation-implies-existence, completion, reports under their treatments, type content, and the
@@ -94,41 +94,6 @@ theorem instsF_or (ρ : Nat → Option Nat) (p q : JF) :
     instsF ρ (.or p q) = instsF ρ p ++ instsF ρ q := by
   simp [instsF, JF.slotOccs, List.filterMap_append]
 
-/-- **A formula reads the slot reading only at its own instances.** -/
-theorem jholdsS_local (s : JSit) {σ σ' : String → List Nat → Prop} :
-    ∀ φ : JF, (∀ p ∈ instsF s.ref φ, (σ p.1 p.2 ↔ σ' p.1 p.2)) →
-      (J.jholdsS s σ φ ↔ J.jholdsS s σ' φ)
-  | .tt, _ => Iff.rfl
-  | .ff, _ => Iff.rfl
-  | .denotes _, _ => Iff.rfl
-  | .refIs _ _, _ => Iff.rfl
-  | .coref _ _, _ => Iff.rfl
-  | .attrIs _ _ _, _ => Iff.rfl
-  | .route _ _ _, _ => Iff.rfl
-  | .exists_ _, _ => Iff.rfl
-  | .member _ _, _ => Iff.rfl
-  | .role _ _ _, _ => Iff.rfl
-  | .disputes _ _ _, _ => Iff.rfl
-  | .slot name Ds, h => by
-    simp only [jholdsS]
-    cases e : Ds.mapM s.ref with
-    | none => exact Iff.rfl
-    | some args =>
-      exact h (name, args) (by simp [instsF, JF.slotOccs, e])
-  | .not p, h => by
-    simp only [jholdsS]
-    exact not_congr (jholdsS_local s p (by rw [← instsF_not]; exact h))
-  | .and p q, h => by
-    rw [instsF_and] at h
-    simp only [jholdsS]
-    exact and_congr (jholdsS_local s p (fun x hx => h x (List.mem_append_left _ hx)))
-      (jholdsS_local s q (fun x hx => h x (List.mem_append_right _ hx)))
-  | .or p q, h => by
-    rw [instsF_or] at h
-    simp only [jholdsS]
-    exact or_congr (jholdsS_local s p (fun x hx => h x (List.mem_append_left _ hx)))
-      (jholdsS_local s q (fun x hx => h x (List.mem_append_right _ hx)))
-
 theorem instsF_nil_of_slots {φ : JF} (h : JF.slots φ = []) (ρ : Nat → Option Nat) :
     instsF ρ φ = [] := by
   unfold instsF
@@ -140,7 +105,7 @@ theorem instsF_nil_of_slots {φ : JF} (h : JF.slots φ = []) (ρ : Nat → Optio
 /-- **A slot-free formula does not read the slot reading.** -/
 theorem jholdsS_slotFree (s : JSit) {φ : JF} (h : JF.slots φ = []) (σ σ' : String → List Nat → Prop) :
     J.jholdsS s σ φ ↔ J.jholdsS s σ' φ :=
-  J.jholdsS_local s φ (by intro p hp; rw [instsF_nil_of_slots h] at hp; cases hp)
+  J.jholdsS_congr_insts s φ (by intro p hp; rw [instsF_nil_of_slots h] at hp; cases hp)
 
 /-! ## The slot-free conditions, as listed -/
 
@@ -487,7 +452,7 @@ theorem within_assign (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) (�
 theorem jholdsS_assign (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) (σ : String → List Nat → Prop)
     {φ : JF} (hφ : φ ∈ q.pre :: q.body :: J.constraints) :
     J.jholdsS ⟨ρ, G, v⟩ σ φ ↔ J.jholdsS ⟨ρ, G, v⟩ (selσ (J.assignOf ρ q σ)) φ :=
-  J.jholdsS_local _ φ (fun p hp => (J.assignOf_agree ρ q σ (J.instsF_sub_read hφ hp)).symm)
+  J.jholdsS_congr_insts _ φ (fun p hp => (J.assignOf_agree ρ q σ (J.instsF_sub_read hφ hp)).symm)
 
 theorem cons_assign (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) (σ : String → List Nat → Prop) :
     (∀ c ∈ J.slotCons, J.jholdsS ⟨ρ, G, v⟩ σ c) ↔

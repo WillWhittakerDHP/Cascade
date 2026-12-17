@@ -1087,7 +1087,7 @@ Deciders for a *given* complete structure (`Form.Pres.completesB_iff`, `Form.Pre
   (`Cascade.Reversal.fwdSet_not_injective`); a dual is not an inverse.
 * A **restoration** recovers a state from a retained record: the record of a conditioning, the
   displaced supply of a replacement, the base edges and context of a settled view
-  (`Combined.raw_view_any_context`; without them, `Combined.revision_deletes_needed_edge` and
+  (`Combined.tcone_settle_absorb`; without them, `Combined.revision_deletes_needed_edge` and
   `Combined.retraction_needs_erased_gate`).
 * An **adjunction**: two Galois connections have consumers — hull and concretization
   (`Cascade.Family.hull_gc`, used by `Cascade.Standin.askHull`), and catalogue withdrawal

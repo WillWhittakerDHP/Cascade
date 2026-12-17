@@ -276,9 +276,9 @@ variable (J)
 theorem jAnsS_congr_read {s : JSit} {q : JQ} {σ σ' : String → List Nat → Prop}
     (h : ∀ p ∈ J.readInsts s.ref q, σ p.1 p.2 ↔ σ' p.1 p.2) : J.jAnsS s q σ = J.jAnsS s q σ' := by
   have e1 : J.jholdsS s σ q.pre ↔ J.jholdsS s σ' q.pre :=
-    J.jholdsS_local s q.pre (fun p hp => h p (J.instsF_sub_read (by simp) hp))
+    J.jholdsS_congr_insts s q.pre (fun p hp => h p (J.instsF_sub_read (by simp) hp))
   have e2 : J.jholdsS s σ q.body ↔ J.jholdsS s σ' q.body :=
-    J.jholdsS_local s q.body (fun p hp => h p (J.instsF_sub_read (by simp) hp))
+    J.jholdsS_congr_insts s q.body (fun p hp => h p (J.instsF_sub_read (by simp) hp))
   unfold jAnsS
   by_cases h1 : J.jholdsS s σ q.pre
   · rw [ite_eq_left h1, ite_eq_left (e1.mp h1)]
@@ -295,9 +295,9 @@ theorem sameOut_of_read {s : JSit} {q : JQ} {σ σ' : String → List Nat → Pr
     unfold ConsUnder
     constructor
     · intro hh c hcm
-      exact (J.jholdsS_local s c (fun p hp => h p (J.instsF_sub_read (by simp [hcm]) hp))).mp (hh c hcm)
+      exact (J.jholdsS_congr_insts s c (fun p hp => h p (J.instsF_sub_read (by simp [hcm]) hp))).mp (hh c hcm)
     · intro hh c hcm
-      exact (J.jholdsS_local s c (fun p hp => h p (J.instsF_sub_read (by simp [hcm]) hp))).mpr (hh c hcm)
+      exact (J.jholdsS_congr_insts s c (fun p hp => h p (J.instsF_sub_read (by simp [hcm]) hp))).mpr (hh c hcm)
   exact ⟨hc, fun _ => J.jAnsS_congr_read h⟩
 
 /-- **An essential instance is read** by the question or a constraint. -/
@@ -1594,10 +1594,10 @@ theorem listed_field_congr_open (hs : J.pres.struct = true) {q : JQ} {M M' : JSi
     intro s hb
     constructor
     · intro hh c hc
-      exact (J.jholdsS_local s c (fun p hp => agree s hb p
+      exact (J.jholdsS_congr_insts s c (fun p hp => agree s hb p
         (J.instsF_sub_read (by simp [((J.mem_slotCons).mp hc).1]) hp))).mp (hh c hc)
     · intro hh c hc
-      exact (J.jholdsS_local s c (fun p hp => agree s hb p
+      exact (J.jholdsS_congr_insts s c (fun p hp => agree s hb p
         (J.instsF_sub_read (by simp [((J.mem_slotCons).mp hc).1]) hp))).mpr (hh c hc)
   constructor
   · rintro ⟨s, hb, hc, he⟩

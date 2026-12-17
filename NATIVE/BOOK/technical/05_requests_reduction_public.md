@@ -1021,12 +1021,12 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 ### settle K / restore after revision or retraction
 
 * **Carrier:** ctxEdges : List Lit → List GEdge → List GEdge
-* **Relationship:** Raw T(E) can be re-specialized for any K (raw_view_any_context); a specialized view is reusable under refinement (sufficient); revision and retraction need the base (a revision can delete a needed edge and a retraction can need an erased gate; both have concrete countermodels).
+* **Relationship:** Raw T(E) can be re-specialized for any K (tcone_settle_absorb); a specialized view is reusable under refinement (sufficient); revision and retraction need the base (a revision can delete a needed edge and a retraction can need an erased gate; both have concrete countermodels).
 * **Standing:** conditional
 * **Premises:** keep base edges with original gates, question, K
 * **Lost:** deleted edges; erased gates
 * **Consequence:** Provenance contract: keep base + question + K.
-* **Lean:** `Combined.raw_view_any_context`, `Combined.specialised_view_refine`, `Combined.revision_deletes_needed_edge` (countermodel), `Combined.retraction_needs_erased_gate` (countermodel)
+* **Lean:** `Combined.tcone_settle_absorb`, `Combined.specialised_view_refine`, `Combined.revision_deletes_needed_edge` (countermodel), `Combined.retraction_needs_erased_gate` (countermodel)
 
 ### T ∘ D / D ∘ T
 
@@ -1101,7 +1101,7 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 * **Reuse:** The raw view serves any context; a specialized view is reusable under refinement (sufficient, not necessary).
 * **Invalidated by:** revision or retraction of K; widening the bound; candidate addition (regions widen)
 * **Cost:** Counted `tconeC` with an ℓ-free envelope; counted settlement. Component counters only.
-* **Lean:** `Combined.tcone_settle_absorb`, `Combined.tcone_idem`, `Combined.tcone_cone`, `Combined.settle_noncommute` (countermodel), `Combined.raw_view_any_context`, `Combined.specialised_view_refine`, `Combined.revision_deletes_needed_edge` (countermodel), `Combined.retraction_needs_erased_gate` (countermodel), `Reduce.Settlement.refine_not_necessary` (countermodel), `Combined.widen_not_reusable` (countermodel), `Combined.tcone_narrow`
+* **Lean:** `Combined.tcone_settle_absorb`, `Combined.tcone_idem`, `Combined.tcone_cone`, `Combined.settle_noncommute` (countermodel), `Combined.specialised_view_refine`, `Combined.revision_deletes_needed_edge` (countermodel), `Combined.retraction_needs_erased_gate` (countermodel), `Reduce.Settlement.refine_not_necessary` (countermodel), `Combined.widen_not_reusable` (countermodel), `Combined.tcone_narrow`
 
 ### Settled T-view → capped reach → original LinkSem
 
@@ -1209,7 +1209,7 @@ With *dS*(*u*), *dT*(*v*) the gate-ignoring distances from a source blob to *u* 
 
 #### Reuse of stored views, and summaries
 
-A raw view, T of the edge list with its gates, gives under any later context what recomputation from the source gives (`Combined.raw_view_any_context`). A view specialized to settlement premises may be reused under premises that refine them (`Combined.specialised_view_refine`), a sufficient condition that is not necessary (`Reduce.Settlement.refine_not_necessary`). Revision fails: the view specialized to *g* false is empty and no per-edge map recovers the edges *g* true needs (`Combined.revision_deletes_needed_edge`); so does retraction, though no edge is deleted (`Combined.retraction_needs_erased_gate`).
+A raw view, T of the edge list with its gates, gives under any later context what recomputation from the source gives (`Combined.tcone_settle_absorb`). A view specialized to settlement premises may be reused under premises that refine them (`Combined.specialised_view_refine`), a sufficient condition that is not necessary (`Reduce.Settlement.refine_not_necessary`). Revision fails: the view specialized to *g* false is empty and no per-edge map recovers the edges *g* true needs (`Combined.revision_deletes_needed_edge`); so does retraction, though no edge is deleted (`Combined.retraction_needs_erased_gate`).
 
 For a known finite ungated interior, `Combined.summary` lists weighted connections between visible blobs, weighted by the least length of a walk through hidden blobs; routes between visible endpoints exist iff weighted summary walks of the same bounded total do (`Combined.summary_exact`). A summary connection is a passage, not adjacency (`Combined.summary_not_adjacency`), and a quotient forgetting lengths invents bounded routes (`Combined.quotient_hidden_length`).
 

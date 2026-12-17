@@ -206,7 +206,7 @@ theorem walkLen_tail {x : Fin n} {m : ℕ} (h : H.WalkLen x (m + 1)) :
   refine ⟨f 1, by simpa [hf0] using hf 0 (by omega), fun i => f (i + 1), rfl, ?_⟩
   intro i hi; exact hf (i + 1) (by omega)
 
-private theorem foldr_max_ge (g : Fin n → ℕ) :
+theorem foldr_max_ge (g : Fin n → ℕ) :
     ∀ (l : List (Fin n)) (y : Fin n), y ∈ l → g y + 1 ≤ l.foldr (fun y m => max m (g y + 1)) 0
   | [], _, h => by simp at h
   | z :: l, y, h => by

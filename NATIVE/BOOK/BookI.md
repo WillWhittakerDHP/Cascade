@@ -469,7 +469,7 @@ conservative — its trace image is `{true}` — though the constant question ca
 **Map.**  Restriction: `Cascade.Family.restrict`, `Cascade.Family.restrict_field_sub`,
 `Cascade.Family.restrict_determined`, `Cascade.Family.restrict_comm`, `Cascade.Family.restrict_restrict`,
 `Cascade.Family.restrict_idem`, `Cascade.Family.restrict_not_injective`.  Widening and revision:
-`Cascade.Reference.admissibleA_addCandidate`, `Cascade.Supply.introduce_field`, `Cascade.Supply.introduce_reopens`, `Cascade.Supply.introduce_from_empty`,
+`Cascade.Reference.admissibleA_addCandidate`, `Cascade.Answer.Field.union`, `Cascade.Supply.introduce_reopens`, `Cascade.Supply.introduce_from_empty`,
 `Cascade.Family.revise_not_monotone`.  Splitting: `Cascade.Family.split_merge`, `Cascade.Family.split_field`,
 `Cascade.Family.materialize_mem`, `Cascade.Family.materialize_not_exact`.  Expansion: `Cascade.Family.expand`,
 `Cascade.Family.fst_image_expand`, `Cascade.Family.expand_field`, `Cascade.Family.expand_cover_iff`,
@@ -764,8 +764,8 @@ theorem: `Cascade.Bracket.Mono`, `Cascade.Bracket.Tops`, `Cascade.Bracket.Bottom
 `Cascade.Bracket.twoSearch_iff`, `Cascade.Bracket.mono_iff_closure`, `Cascade.Bracket.twoSearch_iff_of_preorder`,
 `Cascade.Bracket.Tops.nonempty`, `Cascade.Bracket.converse_needs_refl`, `Cascade.Bracket.converse_needs_trans`.  Bounds:
 `Cascade.Approximation.Bounds`, `Cascade.Approximation.field_bounds`, `Cascade.Approximation.field_attained`,
-`Cascade.Approximation.settled_iff`, `Cascade.Approximation.settled_all_iff`,
-`Cascade.Approximation.settled_language_iff`, `Cascade.Approximation.between`, `Cascade.Approximation.possible_iff`,
+`Cascade.Approximation.settled_iff`, `Cascade.Answer.Field.eq_iff_forall`,
+`Cascade.Agreement.image_eq_iff_fields`, `Cascade.Approximation.between`, `Cascade.Approximation.possible_iff`,
 `Cascade.Approximation.field_of_fields`, `Cascade.Approximation.oneSided_of_outer`,
 `Cascade.Approximation.determined_of_bounds`, `Cascade.Approximation.outer_agreement_empty_target`,
 `Cascade.Approximation.Bounds.restrict`, `Cascade.Approximation.Bounds.expand`, `Cascade.Approximation.Bounds.combine`,

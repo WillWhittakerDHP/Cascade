@@ -271,15 +271,6 @@ def heightsUntilC (n : Nat) (t : Tab) : Costed (Option (Array Nat)) :=
 section RankFacts
 variable {m : Nat} (H : FinHigraph m)
 
-theorem foldr_max_ge' (g : Fin m → ℕ) :
-    ∀ (l : List (Fin m)) (y : Fin m), y ∈ l → g y + 1 ≤ l.foldr (fun y m => max m (g y + 1)) 0
-  | [], _, h => by simp at h
-  | z :: l, y, h => by
-    simp only [List.foldr_cons]
-    rcases List.mem_cons.mp h with rfl | h
-    · exact le_max_right _ _
-    · exact le_trans (foldr_max_ge' g l y h) (le_max_left _ _)
-
 theorem rankF_mono (k : ℕ) (x : Fin m) : H.rankF k x ≤ H.rankF (k + 1) x :=
   H.le_rankF_of_walkLen (k + 1) x _ (H.walkLen_of_rankF k x) (by have := H.rankF_le k x; omega)
 
@@ -288,7 +279,7 @@ theorem rankOK_of_fix (j : ℕ) (hfix : ∀ x, H.rankF j x = H.rankF (j + 1) x) 
   intro x y hy
   rw [hfix x]
   simp only [FinHigraph.rankF]
-  exact Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (foldr_max_ge' (fun y => H.rankF j y) (H.sub x) y hy)
+  exact Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (FinHigraph.foldr_max_ge (fun y => H.rankF j y) (H.sub x) y hy)
 
 /-- In a cycle-free presentation every walk from `x` is at most the height `rankF m x`. -/
 theorem walk_le_rankF (hA : H.Acyclic) {x : Fin m} {k : ℕ} (hw : H.WalkLen x k) : k ≤ H.rankF m x :=

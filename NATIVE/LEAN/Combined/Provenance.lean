@@ -11,7 +11,7 @@ Two retained objects must be distinguished:
 
 Proved here:
 
-* `raw_view_any_context` — from the raw view, **any** context `K'` gives the same result as
+* `tcone_settle_absorb` (of `Combined.Semantics`) — from the raw view, **any** context `K'` gives the same result as
   recomputing from the source: `T(settle K' (T E)) = T(settle K' E)`.
 * `specialised_view_refine` — a **sufficient incremental condition** for the specialised view:
   if `K'` refines `K` (every literal value `K` settles, `K'` settles the same way), then
@@ -34,10 +34,6 @@ namespace Combined
 open Cascade Prep Reduce Ops
 
 /-! ## Raw view -/
-
-theorem raw_view_any_context {n : Nat} (K' : List Lit) (es : List GEdge) (S T : List (Fin n)) (ℓ : Nat) :
-    tcone n (ctxEdges K' (tcone n es S T ℓ)) S T ℓ = tcone n (ctxEdges K' es) S T ℓ :=
-  tcone_settle_absorb K' es S T ℓ
 
 /-! ## Refinement of settlement premises -/
 

@@ -19,8 +19,8 @@ For a completion `(P, es)` of a stand-in `p : Standin n` the adapter builds
 two descriptions naming the endpoint slots' bearers, and as organization edges **exactly** `es`
 (`complOrg_hasEdge`).  This is the **hypothetical organization of that completion**: it exists only
 conditionally on the completion, and it is not an edit of any physical organization.  The
-adapter uses only two completions, both members of the family (`top_mem`: `(upSlots, hiN) ∈ Γ`,
-`bottom_mem`: `(upSlots, known) ∈ Γ`).  Slots absent in a completion remain blobs of the
+adapter uses only two completions, both members of the family (`Cascade.Standin.top_mem`: `(upSlots, hiN) ∈ Γ`,
+`Cascade.Standin.mid_mem`: `(upSlots, known) ∈ Γ`; both in `Cascade.Standin.Presence`).  Slots absent in a completion remain blobs of the
 hypothetical organization but carry none of its edges, so no walk of positive length touches them.
 
 * **Conditional** (per completion): on `complInput n es s t` the request-level semantics is
@@ -274,26 +274,6 @@ theorem compl_admitted {es : List GEdge} (hr : InRange n es) (hu : Ungated es) (
   have hq := checkQ_shape (I := complInput n es s t) hs hn
   unfold prepare
   simp [hwf, hn, hq]
-
-/-! ## The two completions the adapter uses are members of the family -/
-
-theorem top_mem (p : Standin n) (hok : p.loOK = true) : (p.upSlots, p.hiN) ∈ p.Γ := by
-  obtain ⟨P, hP⟩ := (edges_family p p.hiN).mpr ⟨hok, known_sub_hiN p hok, fun e he => he⟩
-  -- `edges_family` witnesses the slot list `upSlots`
-  have := (edges_family p p.hiN).mpr ⟨hok, known_sub_hiN p hok, fun e he => he⟩
-  refine ⟨fun u hu => List.mem_append_left _ hu, fun u hu => hu, known_sub_hiN p hok, ?_, ?_, ?_⟩
-  · intro e he
-    simp only [Standin.hiN, List.mem_filter, List.mem_append] at he; exact he.1
-  · intro e he
-    simp only [Standin.hiN, List.mem_filter] at he; exact ((edgeOK_iff p e).mp he.2).2
-  · intro e he
-    simp only [Standin.hiN, List.mem_filter] at he; exact ((edgeOK_iff p e).mp he.2).1
-
-theorem bottom_mem (p : Standin n) (hok : p.loOK = true) : (p.upSlots, p.known) ∈ p.Γ := by
-  refine ⟨fun u hu => List.mem_append_left _ hu, fun u hu => hu, fun e he => he,
-    fun e he => Or.inl he, ?_, ?_⟩
-  · intro e he; exact ((edgeOK_iff p e).mp (List.all_eq_true.mp hok e he)).2
-  · intro e he; exact ((edgeOK_iff p e).mp (List.all_eq_true.mp hok e he)).1
 
 theorem hiN_inRange (p : Standin n) : InRange n p.hiN := by
   intro e he
