@@ -64,9 +64,6 @@ theorem leafMap_bot {P : Pres} (hs : P.struct = true) {G : Comp} (hG : P.Complet
   obtain ⟨f, -, fE, fL⟩ := P.bot_hom hs hG
   exact ⟨f, ⟨fE, fun a ha => (fL a ha).1, fun a ha y hy => (fL a ha).2 y hy⟩⟩
 
-/-- The completions of a presentation, as a family of interpretations of the completion signature. -/
-def compFamily (P : Pres) : Set (Interp compSig ℕ) := {I | ∃ G, P.Completes G ∧ I = compInterp P G}
-
 /-- **Extremal decision for leaf claims.** On a presentation of sound structure that is resolved,
 a positive existential claim holds in every completion iff it holds in the bottom, and in some
 completion iff it holds in the top. -/
@@ -77,7 +74,7 @@ theorem Claim.extremal {P : Pres} (hs : P.struct = true) (hr : P.resolved = true
   have hbot := P.bot_completes hr
   obtain ⟨h1, h2⟩ := (P.nonempty_iff).1 ⟨_, hbot⟩
   have htop := P.top_completes h1 h2
-  have ext := extremal_decision (Γ := compFamily P) (B := compInterp P P.bot) (T := compInterp P P.top)
+  have ext := extremal_decision (Γ := completions P) (B := compInterp P P.bot) (T := compInterp P P.top)
     ⟨_, hbot, rfl⟩ ⟨_, htop, rfl⟩
     (by rintro I ⟨G, hG, rfl⟩; exact ⟨Cascade.Language.Completions.botHom hs hG⟩)
     (by rintro I ⟨G, hG, rfl⟩; exact ⟨toTopHom hG⟩)

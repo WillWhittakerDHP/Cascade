@@ -74,7 +74,7 @@ def ShareM (w w' : W) : Prop := ∃ m, I m w ∧ I m w'
 /-- Shared whole (co-membership), on participants: `I ; Iᵒᵖ`. -/
 def ShareW (m m' : M) : Prop := ∃ w, I m w ∧ I m' w
 
-/-- The dual incidence swaps the carriers. -/
+/-- The dual incidence swaps the carriers: the converse of `I` as a relation. -/
 def dual : W → M → Prop := fun w m => I m w
 
 theorem shareW_dual (w w' : W) : ShareW (dual I) w w' ↔ ShareM I w w' := Iff.rfl

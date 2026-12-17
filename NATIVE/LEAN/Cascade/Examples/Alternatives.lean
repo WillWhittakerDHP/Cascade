@@ -83,6 +83,6 @@ theorem motor_undecomposed :
   orgFree_family _ _ (by simp) Ifan_orgFree _ ⟨rfl, rfl⟩
 
 /-- But an organizational question is not organization-free (the guard is exact syntax). -/
-example : OrgFree qIn.body = false := rfl
+example : qIn.body.orgFree = false := rfl
 
 end Cascade.Examples.Alternatives

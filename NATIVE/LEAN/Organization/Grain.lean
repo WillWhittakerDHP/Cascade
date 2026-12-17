@@ -1,5 +1,6 @@
 import Mathlib.Data.Set.Image
 import Mathlib.Tactic.FinCases
+import Cascade.Relational
 
 /-!
 # Organization.Grain — correspondences between grains, with seams and overlap
@@ -38,6 +39,7 @@ Predicates at the two grains are related only by **separately supplied laws**:
 -/
 
 namespace Organization.Grain
+open Cascade.Relational (comp)
 
 variable {F C D : Type}
 
@@ -125,8 +127,6 @@ theorem seam_label_not_every_scope :
   ⟨⟨true, trivial, rfl⟩, fun h => absurd (h false trivial) (by decide)⟩
 
 /-! ## Composition and converse -/
-
-def comp (R₁ : F → D → Prop) (R₂ : D → C → Prop) (f : F) (c : C) : Prop := ∃ d, R₁ f d ∧ R₂ d c
 
 theorem exT_comp {R₁ : F → D → Prop} {R₂ : D → C → Prop} {Pf : F → Prop} {Pd : D → Prop}
     {Pc : C → Prop} (h₁ : ExT R₁ Pf Pd) (h₂ : ExT R₂ Pd Pc) : ExT (comp R₁ R₂) Pf Pc := by

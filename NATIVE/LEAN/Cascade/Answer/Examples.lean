@@ -748,40 +748,40 @@ def spliceOrgs : List Org := [OA, OB, OC]
 /-- An interpretation in which the splice refers to its bearer and is energized. -/
 def wSplice : World := ⟨fun d => if d = 0 then some 0 else none, fun _ => true, fun _ _ => true⟩
 
-theorem wSplice_admissible (O : Org) : Admissible (withOrg Cascade.Examples.Alternatives.I0 O) wSplice := by
-  refine ⟨fun d => ?_, fun _ _ _ _ => rfl, fun c hc => by simp [withOrg, Cascade.Examples.Alternatives.I0] at hc, fun r hr => ?_⟩
+theorem wSplice_admissible (O : Org) : Admissible (Cascade.Examples.Alternatives.I0.withOrg O) wSplice := by
+  refine ⟨fun d => ?_, fun _ _ _ _ => rfl, fun c hc => by simp [Input.withOrg, Cascade.Examples.Alternatives.I0] at hc, fun r hr => ?_⟩
   · unfold Input.candOf
     by_cases hd : d = 0
-    · subst hd; simp [withOrg, Cascade.Examples.Alternatives.I0, wSplice]
+    · subst hd; simp [Input.withOrg, Cascade.Examples.Alternatives.I0, wSplice]
     · have : ¬ d < 1 := by omega
-      simp [withOrg, Cascade.Examples.Alternatives.I0, wSplice, hd, this]
-  · simp only [withOrg, Cascade.Examples.Alternatives.I0, List.mem_singleton] at hr
+      simp [Input.withOrg, Cascade.Examples.Alternatives.I0, wSplice, hd, this]
+  · simp only [Input.withOrg, Cascade.Examples.Alternatives.I0, List.mem_singleton] at hr
     subst hr
     exact ⟨0, rfl, rfl⟩
 
 /-- In every admissible interpretation the strict report makes the splice refer and be energized. -/
-theorem splice_reported {O : Org} {W : World} (hW : Admissible (withOrg Cascade.Examples.Alternatives.I0 O) W) :
+theorem splice_reported {O : Org} {W : World} (hW : Admissible (Cascade.Examples.Alternatives.I0.withOrg O) W) :
     ∃ b, W.ref 0 = some b ∧ W.val 0 b = true := by
-  have := hW.rep ⟨0, 0, 0, true⟩ (by simp [withOrg, Cascade.Examples.Alternatives.I0])
-  simpa [Input.policyOf, withOrg, Cascade.Examples.Alternatives.I0, reportHolds] using this
+  have := hW.rep ⟨0, 0, 0, true⟩ (by simp [Input.withOrg, Cascade.Examples.Alternatives.I0])
+  simpa [Input.policyOf, Input.withOrg, Cascade.Examples.Alternatives.I0, reportHolds] using this
 
 /-- [kernel] **"Is the splice energized?" over the listed organizations: determined yes.** -/
 theorem splice_energized_listed : semanticAnswerF Cascade.Examples.Alternatives.I0 spliceOrgs Cascade.Examples.Alternatives.qEn = .determined .yes := by
   rw [semanticAnswerF_determined_iff]
   refine ⟨⟨OA, by simp [spliceOrgs], wSplice, wSplice_admissible OA⟩, fun O _ W hW => ?_⟩
   obtain ⟨b, hb, hv⟩ := splice_reported hW
-  have hp : fsem (withOrg Cascade.Examples.Alternatives.I0 O) W (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qEn.presup := by
+  have hp : fsem (Cascade.Examples.Alternatives.I0.withOrg O) W (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qEn.presup := by
     simp only [Cascade.Examples.Alternatives.qEn, Cascade.Examples.Alternatives.d0]; rw [fsem]; simp [Tm.eval, hb]
-  have hq : fsem (withOrg Cascade.Examples.Alternatives.I0 O) W (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qEn.body := by
+  have hq : fsem (Cascade.Examples.Alternatives.I0.withOrg O) W (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qEn.body := by
     simp only [Cascade.Examples.Alternatives.qEn, Cascade.Examples.Alternatives.d0]; rw [fsem]; exact ⟨b, by simpa [Tm.eval] using hb, hv⟩
   simp [answerOf, hp, hq]
 
 /-- Whether the splice is a constituent of the wall cavity, in one listed organization. -/
 theorem splice_inside_iff (O : Org) (hc : O.H.acyclicCheck = true) (h0 : 0 < O.n) (W : World)
     (hb : W.ref 0 = some 0) :
-    fsem (withOrg Cascade.Examples.Alternatives.I0 O) W (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qIn.body ↔ 0 ∈ O.constSet ⟨0, h0⟩ := by
+    fsem (Cascade.Examples.Alternatives.I0.withOrg O) W (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qIn.body ↔ 0 ∈ O.constSet ⟨0, h0⟩ := by
   simp only [Cascade.Examples.Alternatives.qIn, Cascade.Examples.Alternatives.d0]; rw [fsem]
-  simp only [Tm.eval, hb, withOrg, Option.some.injEq, exists_eq_left']
+  simp only [Tm.eval, hb, Input.withOrg, Option.some.injEq, exists_eq_left']
   constructor
   · rintro ⟨h, hx⟩; exact (Org.mem_constSet O hc ⟨0, h⟩ 0).mpr hx
   · intro hx; exact ⟨h0, (Org.mem_constSet O hc ⟨0, h0⟩ 0).mp hx⟩
@@ -790,18 +790,18 @@ theorem splice_inside_iff (O : Org) (hc : O.H.acyclicCheck = true) (h0 : 0 < O.n
 underdetermined** — yes in `OA` and `OC`, no in `OB`, never inapplicable. -/
 theorem splice_inside_listed :
     semanticAnswerF Cascade.Examples.Alternatives.I0 spliceOrgs Cascade.Examples.Alternatives.qIn = .underdetermined ⟨true, true, false⟩ := by
-  have hpre : ∀ O W, Admissible (withOrg Cascade.Examples.Alternatives.I0 O) W → fsem (withOrg Cascade.Examples.Alternatives.I0 O) W (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qIn.presup := by
+  have hpre : ∀ O W, Admissible (Cascade.Examples.Alternatives.I0.withOrg O) W → fsem (Cascade.Examples.Alternatives.I0.withOrg O) W (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qIn.presup := by
     intro O W hW
     obtain ⟨b, hb, _⟩ := splice_reported hW
     simp only [Cascade.Examples.Alternatives.qIn, Cascade.Examples.Alternatives.d0]; rw [fsem]; simp [Tm.eval, hb]
   have hans : ∀ O, O.H.acyclicCheck = true → ∀ h0 : 0 < O.n,
-      answerOf (withOrg Cascade.Examples.Alternatives.I0 O) Cascade.Examples.Alternatives.qIn wSplice = if 0 ∈ O.constSet ⟨0, h0⟩ then .yes else .no := by
+      answerOf (Cascade.Examples.Alternatives.I0.withOrg O) Cascade.Examples.Alternatives.qIn wSplice = if 0 ∈ O.constSet ⟨0, h0⟩ then .yes else .no := by
     intro O hc h0
     have hp := hpre O wSplice (wSplice_admissible O)
     have hi := splice_inside_iff O hc h0 wSplice rfl
     by_cases hm : 0 ∈ O.constSet ⟨0, h0⟩
     · simp [answerOf, hp, hi.mpr hm, hm]
-    · have : ¬ fsem (withOrg Cascade.Examples.Alternatives.I0 O) wSplice (withOrg Cascade.Examples.Alternatives.I0 O).laws [] Cascade.Examples.Alternatives.qIn.body := fun h => hm (hi.mp h)
+    · have : ¬ fsem (Cascade.Examples.Alternatives.I0.withOrg O) wSplice (Cascade.Examples.Alternatives.I0.withOrg O).laws [] Cascade.Examples.Alternatives.qIn.body := fun h => hm (hi.mp h)
       simp [answerOf, hp, this, hm]
   have hy : (possSemF Cascade.Examples.Alternatives.I0 Cascade.Examples.Alternatives.qIn spliceOrgs).has .yes = true :=
     (possSemF_has Cascade.Examples.Alternatives.I0 Cascade.Examples.Alternatives.qIn .yes spliceOrgs).mpr ⟨OA, by simp [spliceOrgs], wSplice,

@@ -141,12 +141,6 @@ theorem ctT_compTab (O : Org) (t : Tab) : ctT O.n (compTabC O t).val = subTOf O.
   intro i _
   exact compTab_len O t i
 
-/-- The atomic-disjointness conjunct of `Org.wellFormed`, restated literally (value reference). -/
-def atomB (O : Org) : Bool :=
-  (List.finRange O.n).all (fun x => (List.finRange O.n).all (fun y =>
-    x == y || !(O.H.sub x).isEmpty || !(O.H.sub y).isEmpty ||
-      (O.μ x).all (fun b => !(O.μ y).contains b)))
-
 /-- The maximum tabulated member-list length (as in `Ops.paramsC`). -/
 def muMOf (n : Nat) (t : Tab) : Nat := (maxC (fun a => (t.mu.getD a []).length) (List.range n)).val
 
@@ -1697,7 +1691,7 @@ theorem atomPairs_mem (O : Org) (b x : Nat) :
   · rintro ⟨hxn, h⟩; exact ⟨hxn, hxn, h⟩
 
 /-- **Atomic disjointness by sorting equals the atomic clause of `Org.wellFormed`.** -/
-theorem atomSort_eq (O : Org) : (atomSortC O.n (tabC O).val).val = atomB O := by
+theorem atomSort_eq (O : Org) : (atomSortC O.n (tabC O).val).val = O.atomicPairs := by
   simp only [atomSortC, val_bind]
   have hsp := msortC_spec _ (atomPairsC O.n (tabC O).val).val le_rfl
   apply Bool.eq_iff_iff.mpr
@@ -1705,7 +1699,7 @@ theorem atomSort_eq (O : Org) : (atomSortC O.n (tabC O).val).val = atomB O := by
   have hc : Compat (msortC (atomPairsC O.n (tabC O).val).val).val ↔ Compat (atomPairsC O.n (tabC O).val).val := by
     unfold Compat; simp only [hsp.1.mem_iff]
   rw [hc]
-  unfold atomB
+  unfold Org.atomicPairs
   simp only [List.all_eq_true, List.mem_finRange, true_implies, Bool.or_eq_true, beq_iff_eq,
     Bool.not_eq_true', List.isEmpty_eq_false_iff, ne_eq, List.contains_iff_mem, decide_eq_true_eq]
   constructor

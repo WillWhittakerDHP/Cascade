@@ -65,11 +65,11 @@ def appendLaws (I : Input) (M : List Law) : Input := { I with laws := I.laws ++ 
 
 theorem admissible_appendLaws_iff (I : Input) (M : List Law) (hwf : I.checkWF = true)
     (W : World) : Admissible (appendLaws I M) W ↔ Admissible I W := by
-  have hcons : ∀ c ∈ I.constraints, lawsBelow I.laws.length c = true := by
+  have hcons : ∀ c ∈ I.constraints, Reference.callsBelow I.laws.length c = true := by
     intro c hc
     unfold Input.checkWF at hwf
     simp only [Bool.and_eq_true, List.all_eq_true] at hwf
-    exact lawsBelow_of_fmlOK I le_rfl 0 c (hwf.1.2 c hc)
+    exact callsBelow_of_fmlOK I le_rfl 0 c (hwf.1.2 c hc)
   have key : ∀ c ∈ I.constraints,
       fsem (appendLaws I M) W (appendLaws I M).laws [] c ↔ fsem I W I.laws [] c := by
     intro c hc
@@ -81,7 +81,7 @@ theorem admissible_appendLaws_iff (I : Input) (M : List Law) (hwf : I.checkWF = 
 
 /-- Questions that call only the existing laws keep their meaning after a law supply. -/
 theorem answerOf_appendLaws (I : Input) (M : List Law) (q : Question) (W : World)
-    (hp : lawsBelow I.laws.length q.presup = true) (hb : lawsBelow I.laws.length q.body = true) :
+    (hp : Reference.callsBelow I.laws.length q.presup = true) (hb : Reference.callsBelow I.laws.length q.body = true) :
     answerOf (appendLaws I M) q W = answerOf I q W := by
   unfold answerOf
   have e1 : fsem (appendLaws I M) W (appendLaws I M).laws [] q.presup ↔ fsem I W I.laws [] q.presup := by
@@ -95,10 +95,10 @@ theorem answerOf_appendLaws (I : Input) (M : List Law) (q : Question) (W : World
 theorem semanticAnswer_appendLaws (I : Input) (M : List Law) (q : Question)
     (hwf : I.checkWF = true) (hq : I.checkQ q = true) :
     semanticAnswer (appendLaws I M) q = semanticAnswer I q := by
-  have hp : lawsBelow I.laws.length q.presup = true := by
-    simp only [Input.checkQ, Bool.and_eq_true] at hq; exact lawsBelow_of_fmlOK I le_rfl 0 _ hq.1
-  have hb : lawsBelow I.laws.length q.body = true := by
-    simp only [Input.checkQ, Bool.and_eq_true] at hq; exact lawsBelow_of_fmlOK I le_rfl 0 _ hq.2
+  have hp : Reference.callsBelow I.laws.length q.presup = true := by
+    simp only [Input.checkQ, Bool.and_eq_true] at hq; exact callsBelow_of_fmlOK I le_rfl 0 _ hq.1
+  have hb : Reference.callsBelow I.laws.length q.body = true := by
+    simp only [Input.checkQ, Bool.and_eq_true] at hq; exact callsBelow_of_fmlOK I le_rfl 0 _ hq.2
   have hP : ∀ a, PossibleAns (appendLaws I M) q a ↔ PossibleAns I q a := fun a => by
     unfold PossibleAns
     exact exists_congr fun W => and_congr (admissible_appendLaws_iff I M hwf W)

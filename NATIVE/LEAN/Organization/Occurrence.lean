@@ -49,7 +49,7 @@ occurrence realizes a pair.
 ## Three reversals compared
 * **Orientation reversal is the converse** (`upstream_reverse_conv`): reversing a supplied
   orientation turns the upstream relation of an occurrence into its relational converse
-  `Organization.Lift.conv`.
+  `Organization.Incidence.dual`.
 * **Route reversal is the converse** (`walk_swap_iff`, `routeP_swap_iff`,
   `routeP_swap_conv`): on Book I's presentation graphs (`Form.Graph`), routes along the swapped
   connection list are the converse of routes, with source and target predicates exchanged.
@@ -175,7 +175,7 @@ def mid (p : SpanComp e₁ e₂) : B := (e₁ p.1.1).2
 
 /-- **The image of the span composite is the composite of the images.** -/
 theorem img_spanComp (a : A) (c : C) :
-    img (spanEnds e₁ e₂) a c ↔ Lift.comp (img e₁) (img e₂) a c := by
+    img (spanEnds e₁ e₂) a c ↔ Cascade.Relational.comp (img e₁) (img e₂) a c := by
   constructor
   · rintro ⟨⟨⟨o₁, o₂⟩, hm⟩, he⟩
     simp only [spanEnds, Prod.mk.injEq] at he
@@ -225,7 +225,7 @@ theorem upstream_reverse {P : Type} (ends : O → P × P) (ori : O → Bool) (o 
 
 /-- **Reversing a supplied orientation is the converse of the upstream relation.** -/
 theorem upstream_reverse_conv {P : Type} (ends : O → P × P) (ori : O → Bool) (o : O) :
-    upstream ends (fun o => !ori o) o = Lift.conv (upstream ends ori o) := by
+    upstream ends (fun o => !ori o) o = dual (upstream ends ori o) := by
   funext x y; exact propext (upstream_reverse ends ori o x y)
 
 end General
@@ -259,7 +259,7 @@ theorem routeP_swap_iff {E : List Edge} {S T : Nat → Prop} {ℓ : Nat} :
 /-- The same law in the vocabulary of lifts: the route relation of the swapped list is the
 converse of the route relation. -/
 theorem routeP_swap_conv (E : List Edge) (ℓ : Nat) :
-    (fun T S => RouteP (E.map Prod.swap) T S ℓ) = Lift.conv (fun S T => RouteP E S T ℓ) := by
+    (fun T S => RouteP (E.map Prod.swap) T S ℓ) = dual (fun S T => RouteP E S T ℓ) := by
   funext T S; exact propext routeP_swap_iff
 
 end Routes

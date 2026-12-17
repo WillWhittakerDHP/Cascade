@@ -35,14 +35,6 @@ the rank certificate) and request-level outcome precedence are treated in `Combi
 namespace Combined
 open Cascade Prep Reduce Ops Costed Inquiry Cascade.FinHigraph
 
-/-- Number of gate nodes (the traversal charged when reading a gate's descriptions). -/
-def gSize : Gate → Nat
-  | .always => 1
-  | .attr _ _ _ => 1
-  | .not g => gSize g + 1
-  | .and g h => gSize g + gSize h + 1
-  | .or g h => gSize g + gSize h + 1
-
 /-- Problems of one supplied edge (the per-edge clause of `Supply.problems`). -/
 def edgeProblems (I : Input) (name : Nat) (dm : Descent) (e : GEdge) : List PNeed :=
   (if Org.hasEdge I.org e.src e.dst then [] else [PNeed.edgeNotInOrg name e.src e.dst]) ++
@@ -51,7 +43,7 @@ def edgeProblems (I : Input) (name : Nat) (dm : Descent) (e : GEdge) : List PNee
 
 /-- Counted per-edge check: scan the organization's edges, test descent, traverse the gate. -/
 def edgeProblemsC (I : Input) (name : Nat) (dm : Descent) (e : GEdge) : Costed (List PNeed) :=
-  ⟨edgeProblems I name dm e, I.org.H.edge.length + 3 + gSize e.gate + 3⟩
+  ⟨edgeProblems I name dm e, I.org.H.edge.length + 3 + e.gate.gsize + 3⟩
 
 def edgesProblemsC (I : Input) (name : Nat) (dm : Descent) : List GEdge → Costed (List PNeed)
   | [] => ⟨[], 1⟩
@@ -89,7 +81,7 @@ theorem supplyProblemsC_val (I : Input) (name : Nat) (edges : List GEdge) (ℓ :
 
 def totalGate : List GEdge → Nat
   | [] => 0
-  | e :: rest => gSize e.gate + totalGate rest
+  | e :: rest => e.gate.gsize + totalGate rest
 
 theorem edgesProblemsC_work (I : Input) (name : Nat) (dm : Descent) :
     ∀ edges : List GEdge, (edgesProblemsC I name dm edges).work =

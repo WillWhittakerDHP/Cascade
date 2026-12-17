@@ -58,6 +58,6 @@ theorem product_of_orgFree (I : Input) (Os : List Org) (hI : InputOrgFree I) :
     Cascade.Alternatives.Γ I Os = {O | O ∈ Os} ×ˢ {W | Admissible I W} := by
   ext ⟨O, W⟩
   simp only [Cascade.Alternatives.Γ, Set.mem_prod, Set.mem_ofPred_eq]
-  exact and_congr_right fun _ => admissible_withOrg I O hI W
+  exact and_congr_right fun _ => admissible_withOrg O hI.2 hI.1 W
 
 end Cascade.Family.Fitting

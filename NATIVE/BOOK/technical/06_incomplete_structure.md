@@ -940,14 +940,14 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 
 ### Listed organizations → `Cascade.Reference.run` (`Cascade.Alternatives.runF`)
 
-* **Stages:** Cascade.Alternatives.blobsIn → Cascade.Alternatives.withOrg → Cascade.Reference.run → Cascade.Alternatives.combine → Cascade.Alternatives.runF
+* **Stages:** Cascade.Alternatives.blobsIn → Cascade.Input.withOrg → Cascade.Reference.run → Cascade.Alternatives.combine → Cascade.Alternatives.runF
 * **Preconditions:** checkWF/checkQ per alternative — premise of runF_eq; checked inside each core run (a failure is that alternative's refusal); question, laws and constraints name only ports — checked by runF (blobsIn); every alternative contains the k declared ports — checked by runF (malformed otherwise); k is declared with the call; unbudgeted — runF_eq holds at budget none
 * **Fixed:** Base input (descriptions, candidates, reports, constraints, laws) and question; the organization ranges over the listed family.
 * **Preserved:** verdict = semanticAnswerF (exact join of per-alternative possibility sets; core verdicts lossless)
 * **Reuse:** Per-alternative verdicts are reusable while that alternative and the base input are unchanged. Organization-free questions need no alternatives (`orgFree_family`).
 * **Invalidated by:** adding or removing an alternative; any base-input change. Refusals combine with a fixed precedence (unsupported, then exhausted), independent of list order.
 * **Cost:** Sum of per-alternative core runs. The budget is per alternative, so total work is bounded only by the sum.
-* **Lean:** `Cascade.Alternatives.runF_eq`, `Cascade.Alternatives.combine_verdicts`, `Cascade.Alternatives.foldr_semantic`, `Cascade.Alternatives.field_bridge`, `Cascade.Alternatives.toPoss_ofPoss`, `Cascade.Alternatives.orgFree_family`, `Cascade.Examples.Alternatives.motor_undecomposed`
+* **Lean:** `Cascade.Alternatives.runF_eq`, `Cascade.Alternatives.combine_verdicts`, `Cascade.Alternatives.foldr_semantic`, `Cascade.Alternatives.field_bridge`, `Cascade.Verdict.toPoss_ofPoss`, `Cascade.Alternatives.orgFree_family`, `Cascade.Examples.Alternatives.motor_undecomposed`
 
 ### Evidence acceptance → retraction (general core)
 
@@ -1015,7 +1015,7 @@ For gate-free route questions of positive length at most ℓ, *yes* is possible 
 
 `Cascade.Standin.Summary.summarize` records per pair of ports, up to a horizon ℓmax, the least bound at which *yes* becomes possible and the least at which it becomes certain; every gate-free port-to-port question with ℓ ≤ ℓmax is read off them (`Cascade.Standin.Summary.summary_exact`). A threshold is a walk length, not adjacency. The unguarded summary can give thresholds for a port that may not exist (`Cascade.Standin.Summary.summarize_unguarded_example`); the guarded one agrees with `ask` on every pair and bound (`Cascade.Standin.Summary.summarizeG_ask`). The horizon is the caller's to store; reading beyond it is outside the theorem.
 
-When the uncertainty is *which* of finitely many organizations holds, `Cascade.Alternatives` keeps one base input and a listed family, with identity across alternatives declared. If the question, laws and constraints mention only the first *k* blobs, every alternative has them, and each passes the core's checks, running `Cascade.Reference.run` on each alternative and joining the results gives the family's semantic answer (`Cascade.Alternatives.runF_eq`). A question that never consults the organization, over organization-free constraints and laws, has the same answer under every organization (`Cascade.Alternatives.semanticAnswer_orgIndep`); an undecomposed motor needs no decomposition for it (`Cascade.Examples.Alternatives.motor_undecomposed`).
+When the uncertainty is *which* of finitely many organizations holds, `Cascade.Alternatives` keeps one base input and a listed family, with identity across alternatives declared. If the question, laws and constraints mention only the first *k* blobs, every alternative has them, and each passes the core's checks, running `Cascade.Reference.run` on each alternative and joining the results gives the family's semantic answer (`Cascade.Alternatives.runF_eq`). A question that never consults the organization, over organization-free constraints and laws, has the same answer under every organization (`Cascade.semanticAnswer_withOrg`); an undecomposed motor needs no decomposition for it (`Cascade.Examples.Alternatives.motor_undecomposed`).
 
 Forgetting slot presence is a sufficient view for route questions of a given family (`Cascade.Standin.Abstraction.presence_view_sufficient`) but loses member counts irrecoverably (`Cascade.Standin.Abstraction.presence_view_loses_count`).
 

@@ -153,25 +153,29 @@ theorem admissible_withOrg {I : Input} (O : Org) (hc : ∀ c ∈ I.constraints, 
   ⟨fun h => ⟨h.dom, h.exist, fun c hm => (fsem_withOrg I O W _ _ c hL (hc c hm)).mp (h.cons c hm), h.rep⟩,
    fun h => ⟨h.dom, h.exist, fun c hm => (fsem_withOrg I O W _ _ c hL (hc c hm)).mpr (h.cons c hm), h.rep⟩⟩
 
+/-- The answer of an organization-free question in one world does not depend on the organization. -/
+theorem answerOf_withOrg {I : Input} (O : Org) (hL : LawsOrgFree I.laws) {q : Question}
+    (hq : q.presup.orgFree = true ∧ q.body.orgFree = true) (W : World) :
+    answerOf (I.withOrg O) q W = answerOf I q W := by
+  unfold answerOf
+  have e1 : fsem (I.withOrg O) W (I.withOrg O).laws [] q.presup ↔ fsem I W I.laws [] q.presup :=
+    fsem_withOrg I O W I.laws [] q.presup hL hq.1
+  have e2 : fsem (I.withOrg O) W (I.withOrg O).laws [] q.body ↔ fsem I W I.laws [] q.body :=
+    fsem_withOrg I O W I.laws [] q.body hL hq.2
+  by_cases h1 : fsem I W I.laws [] q.presup
+  · rw [ite_eq_left (e1.mpr h1), ite_eq_left h1]
+    by_cases h2 : fsem I W I.laws [] q.body
+    · rw [ite_eq_left (e2.mpr h2), ite_eq_left h2]
+    · rw [ite_eq_right (fun h => h2 (e2.mp h)), ite_eq_right h2]
+  · rw [ite_eq_right (fun h => h1 (e1.mp h)), ite_eq_right h1]
+
 /-- **Organization-free inputs answer the same over every organization**: a refinement, a
 coarsening or a replacement of the organization changes no answer of a question that reads no
 organization. -/
 theorem semanticAnswer_withOrg {I : Input} (O : Org) (hc : ∀ c ∈ I.constraints, c.orgFree = true)
     (hL : LawsOrgFree I.laws) {q : Question} (hq : q.presup.orgFree = true ∧ q.body.orgFree = true) :
     semanticAnswer (I.withOrg O) q = semanticAnswer I q := by
-  have hans : ∀ W, answerOf (I.withOrg O) q W = answerOf I q W := by
-    intro W
-    unfold answerOf
-    have e1 : fsem (I.withOrg O) W (I.withOrg O).laws [] q.presup ↔ fsem I W I.laws [] q.presup :=
-      fsem_withOrg I O W I.laws [] q.presup hL hq.1
-    have e2 : fsem (I.withOrg O) W (I.withOrg O).laws [] q.body ↔ fsem I W I.laws [] q.body :=
-      fsem_withOrg I O W I.laws [] q.body hL hq.2
-    by_cases h1 : fsem I W I.laws [] q.presup
-    · rw [ite_eq_left (e1.mpr h1), ite_eq_left h1]
-      by_cases h2 : fsem I W I.laws [] q.body
-      · rw [ite_eq_left (e2.mpr h2), ite_eq_left h2]
-      · rw [ite_eq_right (fun h => h2 (e2.mp h)), ite_eq_right h2]
-    · rw [ite_eq_right (fun h => h1 (e1.mp h)), ite_eq_right h1]
+  have hans : ∀ W, answerOf (I.withOrg O) q W = answerOf I q W := answerOf_withOrg O hL hq
   have hp : ∀ a, PossibleAns (I.withOrg O) q a ↔ PossibleAns I q a := fun a =>
     ⟨fun ⟨W, hW, he⟩ => ⟨W, (admissible_withOrg O hc hL W).mp hW, (hans W).symm.trans he⟩,
      fun ⟨W, hW, he⟩ => ⟨W, (admissible_withOrg O hc hL W).mpr hW, (hans W).trans he⟩⟩
