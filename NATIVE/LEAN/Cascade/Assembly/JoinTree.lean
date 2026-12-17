@@ -60,6 +60,7 @@ def Tree.cut (T : Tree α) (n : ℕ) : PreSurgery {s | T.Fits s} (α × Labels �
 groups: an inside part and an outside part with the same root value occur together. -/
 theorem Tree.amalg_cut (vals : List α) (F G : Forest α) :
     Amalg (Tree.cut ⟨vals, F.append G⟩ F.len) := by
+  rw [amalg_iff]
   rintro ⟨a, L⟩ ⟨ha, hL⟩ ⟨a', L'⟩ ⟨-, hL'⟩ he
   change a = a' at he
   subst he

@@ -676,7 +676,7 @@ theorem zone_no_uniform_locality {I : Type} :
     have := S.compat (x, z) h; rw [hin, hout] at this; exact this
   have bwd : ∀ x z x₀ z₀, zoneK x z₀ → zoneK x₀ z → S.ι x = S.κ z → zoneK x z := by
     intro x z x₀ z₀ h₁ h₂ he
-    obtain ⟨m'', hm'', e1, e2⟩ := hA (x, z₀) h₁ (x₀, z) h₂ (by rw [hin, hout]; exact he)
+    obtain ⟨m'', hm'', e1, e2⟩ := (amalg_iff S).1 hA (x, z₀) h₁ (x₀, z) h₂ (by rw [hin, hout]; exact he)
     simp only [hin] at e1; simp only [hout] at e2
     have : m'' = (x, z) := Prod.ext e1 e2
     rw [this] at hm''; exact hm''
