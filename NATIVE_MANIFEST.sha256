@@ -26,10 +26,10 @@ f7ff09e365a82b9f7718865838ef5d73ecb19edac80b442c36dbce19357bc0eb  ./BOOK/GENERAT
 0366d9dbab4dd2194ded320aba55c42d7f18769a5b2e287c7210a686b42267f1  ./BOOK/GENERATED/registries.md
 431be2e601d0809877cde6840073bb17da1c1237e6d01b2c5c4e81088d015298  ./BOOK/GENERATED/reserved.md
 ba1fb4961c814424955ae6eac22c10ac4a6cfc05ee35331ece4eeb27839b35a7  ./BOOK/GENERATED/routes.md
-23544fd12f4109d72623df699998caab36e8e52ed8f1bd4fe77263f93dc67dae  ./BOOK/INDEX.md
+1b3eea840747338125c34e8f8a333fac4764ad13093403a58b5cb65cd1a61c03  ./BOOK/INDEX.md
 796d6489aebad69064d6d2b1be8ab8fde49d2c7faf4c605af688abfea37bc596  ./BOOK/OPERATIONS.md
 74859566ee8ca87b9abb2d41dbcbcb4673781a7df3f0c283df9540032e0a8cd1  ./BOOK/PRIOR_ART.md
-67781a5034b76df9856c530ac19af57573c624d9b8a8c8e66e9049cc7820e049  ./BOOK/SOURCES.sha256
+caeabd8f3ed3b6e4e765ded233d275c33b09b54f51f64714fef563784b8ba9cc  ./BOOK/SOURCES.sha256
 1f1ac504ea5d1283927af82889cdba19e257668878eac9b0489a6e0a643e2783  ./BOOK/technical/01_answering.md
 4d5c536b6e264a2923cdeaa262a446c9b686138530218580c6d5a111739d10d9  ./BOOK/technical/02_families.md
 4ceded824a2f0726bc28460bed7629e2e56be36ec0c3ce13413f092d3d549318  ./BOOK/technical/03_reference_and_evidence.md
@@ -171,7 +171,7 @@ fed1dca936c374e0d4036b19ee262d116788529331e9bc4564420f8a0bc72612  ./LEAN/Cascade
 8238befb4e374e6d15c2f68bdaa6c251659180c7f18a2295984ba93039ea6d3d  ./LEAN/Cascade/Standin/Presence.lean
 6208ed011303d2e8e30003c7462d7be5ae87a146dfc3b7ee5e0276cd4c413b9c  ./LEAN/Cascade/Standin/Refine.lean
 1bf7f661dd76ae37b85675806c03986a90c5162c3306fccced324942abe85698  ./LEAN/Cascade/Standin/Summary.lean
-17aa4b4c71d0b02dd5daf40780bd00afd546e276ee03853802d931e48cbede79  ./LEAN/Cascade/Substitution.lean
+a1a2c549af3cc20631c89ebb4b601fcf2515ede7b48a8372d1bebb12f080652f  ./LEAN/Cascade/Substitution.lean
 d2723f4ad344a42977306e717dd1d0a3ab242b08b8e14067607624943812d443  ./LEAN/Cascade/Sufficiency.lean
 0aacdb5b0575cd9938beacfe1fdf958f8821a451ef3a3242634445262840770e  ./LEAN/Cascade/Supply.lean
 90c305ed76774393e8bdad2ac629e25cb091025e449e2c58f57c550f2907c4f9  ./LEAN/Cascade/Support.lean
@@ -289,7 +289,7 @@ ed10790261f68094ebc90b87f30385804650a3c2b7d8ab1b0928fa5ea5a3ebf0  ./LEAN/Organiz
 d523856d25a5d386da465f79cbd488f926496b02c89fffc102afec62e79e7de2  ./LEAN/Organization/Grain.lean
 9f587b8cbd8039d233d0c4abe551186433838feb4806e1577af35ad02e076462  ./LEAN/Organization/Incidence.lean
 ac1db15e134a51f2c7dc9b26df4b71f2120aa11df39fc16fc753e0752b9b8430  ./LEAN/Organization/Indispensable.lean
-cc9bd3596b265456d09668d73465528a39a496bb5e069c23deb037c6ccdf6e31  ./LEAN/Organization/Integrated.lean
+44400e1a9162a585165c836f7a2917759884a666d8b53b1f55c18dc6df81be87  ./LEAN/Organization/Integrated.lean
 6cc84ca81e2e224c523ee18e22584ae46bd52134940073564cd51424be9e713a  ./LEAN/Organization/IntegratedLaws.lean
 5b8502e6bb8718d2a1470363771941df41e22521df8b328e3fcc93303e95088d  ./LEAN/Organization/Language/Connections.lean
 6a3d8f6f6d2728b8e23124a920ff0b9f8c823286521900854a7ec5b2957ecf94  ./LEAN/Organization/Language/Incidence.lean
@@ -364,7 +364,7 @@ ecb7360e74555ba10cd2fdaa8fe6f34a0e01027f582e6bbb8081d030a4e5348a  ./LEAN/scripts
 52753af4504731ef80ee89f84513e0652fe0131da642be2b134a29ba7dc6ba6e  ./LEAN/scripts/book_partition.py
 2ff6ce33b8256eb8f762e7723faa1f1f2acc3798fb051a9d64d4332825b009a4  ./LEAN/scripts/check_books.py
 44af233c5d2bae14ca9a455bde52d48d61b2bd274f1d69bcd0fc73d4208906af  ./LEAN/scripts/check_imports.py
-4ec5fb3bc3aace73bcf7445087de6496f89db4eeb64c0a023bcb6db681ea001b  ./LEAN/tests/CaseBank.lean
+b50b0c29b3705341e6590fd6ec833f3cc1d218f65e44e950e646bfccb5d3c3d7  ./LEAN/tests/CaseBank.lean
 d58d4943d26d965ea8b0a76819186521e1b58c3bdff2a9f975e241a57d17f73f  ./LEAN/tests/CellScope.lean
 c4acd0c989e172c55d892a29bc93984df62134a7968e8a984fd535cb9db59307  ./LEAN/tests/CtorIdxGenuine.lean
 097f83e3a0fa09900fbbb71c640175782f613f734d1e7a7c471cde4dc8a80926  ./LEAN/tests/DocExamples.lean

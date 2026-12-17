@@ -114,6 +114,11 @@ theorem JointlyReplaceable.answer (h : JointlyReplaceable G Γ Rest v q) :
   obtain ⟨hΓ, hne, a, ha⟩ := h
   exact ⟨a, determined_of_subset ha (subset_withTheory hΓ) hne, ha⟩
 
+/-- For a nonempty part of `Rest`, replaceability is the bare clause. -/
+theorem replaceable_iff (hΓ : Γ ⊆ Rest) (hne : Γ.Nonempty) :
+    Replaceable G Γ Rest v q ↔ FactDetermines G Γ Rest v q :=
+  ⟨fun h => h.2.2, fun h => ⟨hΓ, hne, h⟩⟩
+
 /-- For a nonempty part of `Rest`, indispensability is the failure of replaceability. -/
 theorem indispensable_iff (hΓ : Γ ⊆ Rest) (hne : Γ.Nonempty) :
     Indispensable G Γ Rest v q ↔ ¬ Replaceable G Γ Rest v q :=
