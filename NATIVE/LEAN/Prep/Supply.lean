@@ -462,22 +462,51 @@ theorem fsem_gReach1 (I : Input) (W : World) (L : List Law) (env : List Nat) {n 
 
 /-! ## Construction 2: backward frontier (ungated edges, polynomial) -/
 
-/-- Blobs from which `z` is reachable within `k` supplied edges (possibly none), ignoring gates. -/
-def back (n : Nat) (edges : List GEdge) (z : Fin n) : Nat → List (Fin n)
-  | 0 => [z]
+/-- Blobs from which some blob of `T` is reachable within `k` supplied edges (possibly none), ignoring
+gates: the backward conservative frontier.  The frontier construction below uses it at one target
+(`back1`); the route cones use it at the target list of a question (`Reduce.cone`). -/
+def backSet (n : Nat) (es : List GEdge) (T : List (Fin n)) : Nat → List (Fin n)
+  | 0 => T
   | k + 1 =>
     -- `B` is bound once: without this sharing the compiled code would recompute the frontier
     -- for `k` for every blob and every edge, which is exponential in `k`.
-    let B := back n edges z k
+    let B := backSet n es T k
     (List.finRange n).filter (fun a =>
-      decide (a ∈ B) || edges.any (fun e => e.src == a.val && B.any (fun m => e.dst == m.val)))
+      decide (a ∈ B) || es.any (fun e => e.src == a.val && B.any (fun m => e.dst == m.val)))
+
+theorem mem_backSet (n : Nat) (es : List GEdge) (T : List (Fin n)) :
+    ∀ (k : Nat) (a : Fin n),
+      a ∈ backSet n es T k ↔ ∃ z ∈ T, ∃ j, j ≤ k ∧ GEdge.Walk (fun _ => True) n es j a z
+  | 0, a => by
+    simp only [backSet]
+    constructor
+    · intro h; exact ⟨a, h, 0, le_refl _, GEdge.Walk.nil a⟩
+    · rintro ⟨z, hz, j, hj, hw⟩
+      have hj0 : j = 0 := by omega
+      subst hj0
+      cases hw
+      exact hz
+  | k + 1, a => by
+    simp only [backSet, List.mem_filter, List.mem_finRange, true_and, Bool.or_eq_true,
+      decide_eq_true_eq, List.any_eq_true, Bool.and_eq_true, beq_iff_eq]
+    constructor
+    · rintro (h | ⟨e, he, hs, m, hm, hd⟩)
+      · obtain ⟨z, hz, j, hj, hw⟩ := (mem_backSet n es T k a).mp h
+        exact ⟨z, hz, j, by omega, hw⟩
+      · obtain ⟨z, hz, j, hj, hw⟩ := (mem_backSet n es T k m).mp hm
+        exact ⟨z, hz, j + 1, by omega, GEdge.Walk.cons e he hs hd trivial hw⟩
+    · rintro ⟨z, hz, j, hj, hw⟩
+      cases hw with
+      | nil => exact Or.inl ((mem_backSet n es T k _).mpr ⟨_, hz, 0, by omega, GEdge.Walk.nil _⟩)
+      | @cons j' _ m _ e he hs hd _ hw' =>
+        exact Or.inr ⟨e, he, hs, m, (mem_backSet n es T k m).mpr ⟨z, hz, j', by omega, hw'⟩, hd⟩
 
 /-- Blobs from which `z` is reachable by **at least one** and at most `ℓ` supplied edges. -/
 def back1 (n : Nat) (edges : List GEdge) (z : Fin n) (ℓ : Nat) : List (Fin n) :=
   match ℓ with
   | 0 => []
   | k + 1 =>
-    let B := back n edges z k
+    let B := backSet n edges [z] k
     (List.finRange n).filter (fun a =>
       edges.any (fun e => e.src == a.val && B.any (fun m => e.dst == m.val)))
 
@@ -488,33 +517,6 @@ theorem holds_of_allAlways {edges : List GEdge} (h : allAlways edges = true) (W 
     {e : GEdge} (he : e ∈ edges) : e.gate.Holds W := by
   have := List.all_eq_true.mp h e he
   cases hg : e.gate <;> simp_all [Gate.isAlways, Gate.Holds]
-
-theorem mem_back (W : World) {n : Nat} {edges : List GEdge} (hall : allAlways edges = true)
-    (z : Fin n) :
-    ∀ (k : Nat) (a : Fin n), a ∈ back n edges z k ↔ ∃ j, j ≤ k ∧ GEdge.Walk (Gate.Holds W) n edges j a z
-  | 0, a => by
-    simp only [back, List.mem_singleton]
-    constructor
-    · rintro rfl; exact ⟨0, le_refl _, GEdge.Walk.nil _⟩
-    · rintro ⟨j, hj, hw⟩
-      have hj0 : j = 0 := by omega
-      subst hj0
-      cases hw
-      rfl
-  | k + 1, a => by
-    simp only [back, List.mem_filter, List.mem_finRange, true_and, Bool.or_eq_true,
-      decide_eq_true_eq, List.any_eq_true, Bool.and_eq_true, beq_iff_eq]
-    constructor
-    · rintro (h | ⟨e, he, hs, m, hm, hd⟩)
-      · obtain ⟨j, hj, hw⟩ := (mem_back W hall z k a).mp h
-        exact ⟨j, by omega, hw⟩
-      · obtain ⟨j, hj, hw⟩ := (mem_back W hall z k m).mp hm
-        exact ⟨j + 1, by omega, GEdge.Walk.cons e he hs hd (holds_of_allAlways hall W he) hw⟩
-    · rintro ⟨j, hj, hw⟩
-      cases hw with
-      | nil => exact Or.inl ((mem_back W hall _ k _).mpr ⟨0, by omega, GEdge.Walk.nil _⟩)
-      | @cons j' _ m _ e he hs hd hg hw' =>
-        exact Or.inr ⟨e, he, hs, m, (mem_back W hall z k m).mpr ⟨j', by omega, hw'⟩, hd⟩
 
 theorem mem_back1 (W : World) {n : Nat} {edges : List GEdge} (hall : allAlways edges = true)
     (z : Fin n) (ℓ : Nat) (a : Fin n) :
@@ -528,14 +530,18 @@ theorem mem_back1 (W : World) {n : Nat} {edges : List GEdge} (hall : allAlways e
       Bool.and_eq_true, beq_iff_eq]
     constructor
     · rintro ⟨e, he, hs, m, hm, hd⟩
-      obtain ⟨j, hj, hw⟩ := (mem_back W hall z k m).mp hm
+      obtain ⟨z', hz', j, hj, hw⟩ := (mem_backSet n edges [z] k m).mp hm
+      rw [List.mem_singleton] at hz'
+      subst hz'
       exact ⟨j + 1, by omega, by omega,
-        GEdge.Walk.cons e he hs hd (holds_of_allAlways hall W he) hw⟩
+        GEdge.Walk.cons e he hs hd (holds_of_allAlways hall W he)
+          (hw.imp fun _ he _ => holds_of_allAlways hall W he)⟩
     · rintro ⟨j, h1, h2, hw⟩
       cases hw with
       | nil => omega
       | @cons j' _ m _ e he hs hd hg hw' =>
-        exact ⟨e, he, hs, m, (mem_back W hall z k m).mpr ⟨j', by omega, hw'⟩, hd⟩
+        exact ⟨e, he, hs, m, (mem_backSet n edges [z] k m).mpr
+          ⟨z, List.mem_singleton_self z, j', by omega, hw'.imp fun _ _ _ => trivial⟩, hd⟩
 
 /-! ## The constructed link formula -/
 

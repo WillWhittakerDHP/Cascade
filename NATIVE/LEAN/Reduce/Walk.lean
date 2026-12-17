@@ -17,8 +17,9 @@ blob to a possible *target* blob.  This file proves the pruning rule for that fr
 
 * the conservative "may be active" graph is walked by `Prep.GEdge.Walk` at the gate condition
   `fun _ => True` (gates ignored); the gated walk is the same walk at `Gate.Holds W`;
-* `fwdSet` / `backSet` — blobs reachable from the sources / reaching the targets within `k`
-  conservative steps (`mem_fwdSet`, `mem_backSet`);
+* `fwdSet` / `Prep.backSet` — blobs reachable from the sources / reaching the targets within `k`
+  conservative steps (`mem_fwdSet`, `Prep.mem_backSet`; the backward set is defined in
+  `Prep.Supply`, where the frontier construction of a link formula already uses it);
 * `cone` — the supplied edges whose source is forward-reachable within `ℓ-1` steps and whose
   target reaches a target blob within `ℓ-1` steps;
 * `gwalk_cone_aux` / `gwalk_cone_iff` — **every gated walk of length ≤ ℓ from a source to a target
@@ -33,15 +34,7 @@ their own constructions.
 namespace Reduce
 open Cascade Prep
 
-/-! ## Backward and forward conservative reachability (computed with sharing) -/
-
-/-- Blobs from which some blob of `T` is reachable within `k` conservative steps. -/
-def backSet (n : Nat) (es : List GEdge) (T : List (Fin n)) : Nat → List (Fin n)
-  | 0 => T
-  | k + 1 =>
-    let B := backSet n es T k
-    (List.finRange n).filter (fun a =>
-      decide (a ∈ B) || es.any (fun e => e.src == a.val && B.any (fun m => e.dst == m.val)))
+/-! ## Forward conservative reachability (computed with sharing; backward: `Prep.backSet`) -/
 
 /-- Blobs reachable from some blob of `S` within `k` conservative steps. -/
 def fwdSet (n : Nat) (es : List GEdge) (S : List (Fin n)) : Nat → List (Fin n)
@@ -51,34 +44,9 @@ def fwdSet (n : Nat) (es : List GEdge) (S : List (Fin n)) : Nat → List (Fin n)
     (List.finRange n).filter (fun a =>
       decide (a ∈ F) || es.any (fun e => e.dst == a.val && F.any (fun m => e.src == m.val)))
 
-theorem mem_backSet (n : Nat) (es : List GEdge) (T : List (Fin n)) :
-    ∀ (k : Nat) (a : Fin n), a ∈ backSet n es T k ↔ ∃ z ∈ T, ∃ j, j ≤ k ∧ GEdge.Walk (fun _ => True) n es j a z
-  | 0, a => by
-    simp only [backSet]
-    constructor
-    · intro h; exact ⟨a, h, 0, le_refl _, GEdge.Walk.nil a⟩
-    · rintro ⟨z, hz, j, hj, hw⟩
-      have hj0 : j = 0 := by omega
-      subst hj0
-      cases hw
-      exact hz
-  | k + 1, a => by
-    simp only [backSet, List.mem_filter, List.mem_finRange, true_and, Bool.or_eq_true,
-      decide_eq_true_eq, List.any_eq_true, Bool.and_eq_true, beq_iff_eq]
-    constructor
-    · rintro (h | ⟨e, he, hs, m, hm, hd⟩)
-      · obtain ⟨z, hz, j, hj, hw⟩ := (mem_backSet n es T k a).mp h
-        exact ⟨z, hz, j, by omega, hw⟩
-      · obtain ⟨z, hz, j, hj, hw⟩ := (mem_backSet n es T k m).mp hm
-        exact ⟨z, hz, j + 1, by omega, GEdge.Walk.cons e he hs hd trivial hw⟩
-    · rintro ⟨z, hz, j, hj, hw⟩
-      cases hw with
-      | nil => exact Or.inl ((mem_backSet n es T k _).mpr ⟨_, hz, 0, by omega, GEdge.Walk.nil _⟩)
-      | @cons j' _ m _ e he hs hd _ hw' =>
-        exact Or.inr ⟨e, he, hs, m, (mem_backSet n es T k m).mpr ⟨z, hz, j', by omega, hw'⟩, hd⟩
-
 theorem mem_fwdSet (n : Nat) (es : List GEdge) (S : List (Fin n)) :
-    ∀ (k : Nat) (a : Fin n), a ∈ fwdSet n es S k ↔ ∃ s ∈ S, ∃ j, j ≤ k ∧ GEdge.Walk (fun _ => True) n es j s a
+    ∀ (k : Nat) (a : Fin n),
+      a ∈ fwdSet n es S k ↔ ∃ s ∈ S, ∃ j, j ≤ k ∧ GEdge.Walk (fun _ => True) n es j s a
   | 0, a => by
     simp only [fwdSet]
     constructor
