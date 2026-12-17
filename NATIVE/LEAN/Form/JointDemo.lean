@@ -339,7 +339,7 @@ theorem JA_entry_exact : (JA 2 2 2).Entry qOut := by
 situations — gives the same verdict. -/
 theorem any_faithful_meaning_same_verdict (M : JSit → String → List Nat → Prop)
     (hM : ∀ s, (JA 2 2 2).JAdm s → (JA 2 2 2).Within s qOut (M s)) :
-    (JA 2 2 2).jVerdictM qOut M = (JA 2 2 2).jVerdict qOut := by
+    (JA 2 2 2).jVerdict qOut M = (JA 2 2 2).jVerdict qOut := by
   obtain ⟨hf, hi, -⟩ := (JA 2 2 2).adequacy_sound (q := qOut) (v := .determined .yes) (by decide)
   exact (JA 2 2 2).meaning_independent hf hi M hM
 

@@ -514,8 +514,8 @@ reads none (`jholdsS_slotFree`).  `Base` is the conjunction of the conditions of
 admissibility that read no slot as written — reference from the candidate lists,
 denotation-implies-existence, completion, reports under their treatments, type content, and the
 constraints without `.slot`; it mentions no meaning and no contract (`base_supply`).  Admissibility
-is `Base` together with the constraints that read a slot (`JAdm_iff_base`), and under any reading
-(`base_cons_iff`).  When two constraint lists hold together under every reading, the admissible
+under any reading is `Base` together with the constraints that read a slot (`base_cons_iff`; `JAdm s` is
+the case of the supplied meanings).  When two constraint lists hold together under every reading, the admissible
 family and the answers under every reading are the same, and so is the joint verdict
 (`listed_repackage_family`, `listed_repackage_field`, `repackage_jVerdict`).
 

@@ -29,8 +29,8 @@ reads none (`jholdsS_slotFree`).  `Base` is the conjunction of the conditions of
 admissibility that read no slot as written — reference from the candidate lists,
 denotation-implies-existence, completion, reports under their treatments, type content, and the
 constraints without `.slot`; it mentions no meaning and no contract (`base_supply`).  Admissibility
-is `Base` together with the constraints that read a slot (`JAdm_iff_base`), and under any reading
-(`base_cons_iff`).  When two constraint lists hold together under every reading, the admissible
+under any reading is `Base` together with the constraints that read a slot (`base_cons_iff`; `JAdm s` is
+the case of the supplied meanings).  When two constraint lists hold together under every reading, the admissible
 family and the answers under every reading are the same, and so is the joint verdict
 (`listed_repackage_family`, `listed_repackage_field`, `repackage_jVerdict`).
 
@@ -132,21 +132,6 @@ theorem mem_freeCons {c : JF} : c ∈ J.freeCons ↔ c ∈ J.constraints ∧ JF.
 theorem mem_slotCons {c : JF} : c ∈ J.slotCons ↔ c ∈ J.constraints ∧ JF.slots c ≠ [] := by
   simp [slotCons]
 
-/-- **Admissibility splits into the stratum and the slot constraints.** -/
-theorem JAdm_iff_base (s : JSit) :
-    J.JAdm s ↔ J.Base s ∧ ∀ c ∈ J.slotCons, J.jholds s c := by
-  constructor
-  · intro h
-    refine ⟨⟨h.dom, h.exist, h.comp, h.rep, fun c hc => ?_, h.typ⟩, fun c hc =>
-      h.cons c ((J.mem_slotCons).mp hc).1⟩
-    obtain ⟨hc1, hc2⟩ := (J.mem_freeCons).mp hc
-    exact (J.jholdsS_slotFree s hc2 _ _).mp (h.cons c hc1)
-  · rintro ⟨hb, hs⟩
-    refine ⟨hb.dom, hb.exist, hb.comp, hb.rep, fun c hc => ?_, hb.typ⟩
-    by_cases h0 : JF.slots c = []
-    · exact (J.jholdsS_slotFree s h0 _ _).mp (hb.cons c ((J.mem_freeCons).mpr ⟨hc, h0⟩))
-    · exact hs c ((J.mem_slotCons).mpr ⟨hc, h0⟩)
-
 /-- **The stratum does not depend on the supplied meanings or contracts.** -/
 theorem base_supply (ms : List Meaning) (ks : List Contract) (s : JSit) :
     ({ J with meanings := ms, contracts := ks } : JInput).Base s ↔ J.Base s :=
@@ -158,21 +143,11 @@ theorem base_supply (ms : List Meaning) (ks : List Contract) (s : JSit) :
 
 /-! ## Repackaging the constraints -/
 
-/-- Admissibility under an arbitrary reading `σ` of the slot instances: the conditions of `JAdm`,
-with every constraint read under `σ`. -/
-structure AdmUnder (s : JSit) (σ : String → List Nat → Prop) : Prop where
-  dom : ∀ d, s.ref d ∈ J.candOf d
-  exist : ∀ d x, s.ref d = some x → J.pres.Exists s.G x
-  comp : J.pres.Completes s.G
-  rep : ∀ r ∈ J.reports, J.reportOK s r
-  cons : ∀ c ∈ J.constraints, J.jholdsS s σ c
-  typ : J.typingOK s
-
 /-- **The stratum with the slot constraints is admissibility under the reading**: a member of the
 stratum that satisfies the constraints reading a slot under `σ` is admissible under `σ`, and
 conversely. -/
 theorem base_cons_iff (s : JSit) (σ : String → List Nat → Prop) :
-    (J.Base s ∧ ∀ c ∈ J.slotCons, J.jholdsS s σ c) ↔ J.AdmUnder s σ := by
+    (J.Base s ∧ ∀ c ∈ J.slotCons, J.jholdsS s σ c) ↔ J.JAdm s σ := by
   constructor
   · rintro ⟨hb, hs⟩
     refine ⟨hb.dom, hb.exist, hb.comp, hb.rep, fun c hc => ?_, hb.typ⟩
@@ -188,7 +163,7 @@ theorem base_cons_iff (s : JSit) (σ : String → List Nat → Prop) :
 theorem admUnder_repackage (cs : List JF)
     (h : ∀ s σ, (∀ c ∈ J.constraints, J.jholdsS s σ c) ↔ (∀ c ∈ cs, J.jholdsS s σ c))
     (s : JSit) (σ : String → List Nat → Prop) :
-    ({ J with constraints := cs } : JInput).AdmUnder s σ ↔ J.AdmUnder s σ := by
+    ({ J with constraints := cs } : JInput).JAdm s σ ↔ J.JAdm s σ := by
   have hj : ∀ φ, ({ J with constraints := cs } : JInput).jholdsS s σ φ ↔ J.jholdsS s σ φ :=
     J.jholdsS_congr (J' := { J with constraints := cs }) rfl rfl s σ
   constructor
@@ -219,7 +194,7 @@ noncomputable def listedSpace (q : JQ) : Space JSit (String → List Nat → Pro
   base := J.Base
   within := fun s σ => J.WithinAll s q σ
   cons := fun s σ => ∀ c ∈ J.slotCons, J.jholdsS s σ c
-  ans := fun s σ => J.jAnsS s q σ
+  ans := fun s σ => J.jAns s q σ
 
 /-- The supplied meanings are faithful on the listed stratum. -/
 def ListedSuppliedRelative (q : JQ) : Prop := (J.listedSpace q).Relative J.slotSem
@@ -240,10 +215,10 @@ theorem jVerdict_eq_listed (q : JQ) : J.jVerdict q = (J.listedSpace q).verdict J
     rw [Space.field_mem_iff]
     constructor
     · rintro ⟨s, hs, he⟩
-      obtain ⟨hb, hc⟩ := (J.JAdm_iff_base s).mp hs
+      obtain ⟨hb, hc⟩ := (J.base_cons_iff s _).mpr hs
       exact ⟨s, hb, hc, he⟩
     · rintro ⟨s, hb, hc, he⟩
-      exact ⟨s, (J.JAdm_iff_base s).mpr ⟨hb, hc⟩, he⟩
+      exact ⟨s, (J.base_cons_iff s _).mp ⟨hb, hc⟩, he⟩
   unfold jVerdict Space.verdict
   simp only [h]
 
@@ -282,11 +257,11 @@ theorem listed_repackage_field (cs : List JF)
     (h : ∀ s σ, (∀ c ∈ J.constraints, J.jholdsS s σ c) ↔ (∀ c ∈ cs, J.jholdsS s σ c))
     (q : JQ) (M : JSit → String → List Nat → Prop) :
     (({ J with constraints := cs } : JInput).listedSpace q).field M = (J.listedSpace q).field M := by
-  have hans : ∀ s σ, ({ J with constraints := cs } : JInput).jAnsS s q σ = J.jAnsS s q σ := by
+  have hans : ∀ s σ, ({ J with constraints := cs } : JInput).jAns s q σ = J.jAns s q σ := by
     intro s σ
     have e : ∀ φ, ({ J with constraints := cs } : JInput).jholdsS s σ φ = J.jholdsS s σ φ :=
       fun φ => propext (J.jholdsS_congr (J' := { J with constraints := cs }) rfl rfl s σ φ)
-    unfold jAnsS
+    unfold jAns
     have e1 := e q.pre
     have e2 := e q.body
     by_cases h1 : J.jholdsS s σ q.pre
@@ -374,10 +349,10 @@ def ansIs (ρ : Nat → Option Nat) (q : JQ) (β : List (String × List Nat)) : 
   | .inapplicable => .not (J.trF ρ (selLf β) q.pre)
 
 theorem ansIs_iff (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) (β : List (String × List Nat))
-    (a : Ans) : (J.ansIs ρ q β a).holds J.pres G v ↔ J.jAnsS ⟨ρ, G, v⟩ q (selσ β) = a := by
+    (a : Ans) : (J.ansIs ρ q β a).holds J.pres G v ↔ J.jAns ⟨ρ, G, v⟩ q (selσ β) = a := by
   have hp := J.trF_sel ρ G v β q.pre
   have hb := J.trF_sel ρ G v β q.body
-  unfold jAnsS
+  unfold jAns
   by_cases h1 : J.jholdsS ⟨ρ, G, v⟩ (selσ β) q.pre <;>
     by_cases h2 : J.jholdsS ⟨ρ, G, v⟩ (selσ β) q.body <;>
     cases a <;> simp_all [ansIs, Lf.holds]
@@ -466,10 +441,10 @@ theorem cons_assign (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) (σ 
       simp [((J.mem_slotCons).mp hc).1])).mpr (h c hc)
 
 theorem ans_assign (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) (σ : String → List Nat → Prop) :
-    J.jAnsS ⟨ρ, G, v⟩ q σ = J.jAnsS ⟨ρ, G, v⟩ q (selσ (J.assignOf ρ q σ)) := by
+    J.jAns ⟨ρ, G, v⟩ q σ = J.jAns ⟨ρ, G, v⟩ q (selσ (J.assignOf ρ q σ)) := by
   have e1 := J.jholdsS_assign ρ G v q σ (φ := q.pre) (by simp)
   have e2 := J.jholdsS_assign ρ G v q σ (φ := q.body) (by simp)
-  unfold jAnsS
+  unfold jAns
   by_cases h1 : J.jholdsS ⟨ρ, G, v⟩ σ q.pre <;> by_cases h2 : J.jholdsS ⟨ρ, G, v⟩ σ q.body
   · rw [if_pos h1, if_pos h2, if_pos (e1.mp h1), if_pos (e2.mp h2)]
   · rw [if_pos h1, if_neg h2, if_pos (e1.mp h1), if_neg (fun h => h2 (e2.mpr h))]
@@ -1024,7 +999,7 @@ theorem withinAll_iff (hsf : J.slotFree) (s : JSit) (q : JQ) (σ : String → Li
   simp only [J.readInsts_iff hsf]
 
 theorem base_iff_JAdm (hsf : J.slotFree) (s : JSit) : J.Base s ↔ J.JAdm s := by
-  rw [J.JAdm_iff_base, J.slotCons_nil hsf]; simp
+  rw [← J.base_cons_iff s (J.slotSem s), J.slotCons_nil hsf]; simp
 
 theorem supplied_of_entry {q : JQ} (he : J.Entry q) : J.Supplied q := by
   refine ⟨he.wf, he.qok, he.supplied, ?_, ?_, ?_⟩
@@ -1100,15 +1075,15 @@ theorem listedAdequacy_of_progress {q : JQ} {v : Verdict} (h : J.progress q = .v
     (Space.pointwise_invariant (J.listed_pointwise_of_entry he))
 
 /-- With slot-free constraints, the verdict of a reading in the reading space is Book I's verdict
-under that interpretation of the question's slots (`jVerdictM`). -/
+under that interpretation of the question's slots (`jVerdict`). -/
 theorem listed_verdict_eq_jVerdictM (hsf : J.slotFree) (q : JQ) (M : JSit → String → List Nat → Prop) :
-    (J.listedSpace q).verdict M = J.jVerdictM q M := by
-  have h : ∀ a, a ∈ (J.listedSpace q).field M ↔ ∃ s, J.JAdm s ∧ J.jAnsS s q (M s) = a := by
+    (J.listedSpace q).verdict M = J.jVerdict q M := by
+  have h : ∀ a, a ∈ (J.listedSpace q).field M ↔ ∃ s, J.JAdm s ∧ J.jAns s q (M s) = a := by
     intro a
     rw [Space.field_mem_iff]
     simp only [listedSpace, J.slotCons_nil hsf, List.not_mem_nil, false_imp_iff, imp_true_iff, true_and,
       J.base_iff_JAdm hsf]
-  unfold Space.verdict jVerdictM
+  unfold Space.verdict jVerdict
   congr 1
   simp only [Poss.mk.injEq, decide_eq_decide]
   exact ⟨h _, h _, h _⟩

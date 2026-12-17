@@ -125,12 +125,12 @@ def ConsUnder (s : JSit) (σ : String → List Nat → Prop) : Prop := ∀ c ∈
 
 /-- **The potential-admission stratum**: the members that satisfy every condition of joint
 admissibility other than the constraints and that some reading of the slot instances admits. -/
-def Potential (s : JSit) : Prop := ∃ σ, J.AdmUnder s σ
+def Potential (s : JSit) : Prop := ∃ σ, J.JAdm s σ
 
 /-- Two readings give `s` the same contribution to the question: neither admits it, or both admit it
 with the same answer. -/
 def SameOut (s : JSit) (q : JQ) (σ σ' : String → List Nat → Prop) : Prop :=
-  (J.ConsUnder s σ ↔ J.ConsUnder s σ') ∧ (J.ConsUnder s σ → J.jAnsS s q σ = J.jAnsS s q σ')
+  (J.ConsUnder s σ ↔ J.ConsUnder s σ') ∧ (J.ConsUnder s σ → J.jAns s q σ = J.jAns s q σ')
 
 /-- Two readings agree at every instance except `p`. -/
 def AgreeOff (p : String × List Nat) (σ σ' : String → List Nat → Prop) : Prop :=
@@ -153,7 +153,7 @@ noncomputable def crSpace (q : JQ) : Space JSit (String → List Nat → Prop) A
   base := J.Potential
   within := fun s σ => J.WithinEss s q σ
   cons := fun s σ => J.ConsUnder s σ
-  ans := fun s σ => J.jAnsS s q σ
+  ans := fun s σ => J.jAns s q σ
 
 /-- The supplied meaning is within its contracts wherever it matters on the stratum. -/
 def SuppliedRelative (q : JQ) : Prop := (J.crSpace q).Relative J.slotSem
@@ -169,7 +169,7 @@ def CRAdequate (q : JQ) (v : Verdict) : Prop :=
 /-! ## The stratum -/
 
 theorem admUnder_iff (s : JSit) (σ : String → List Nat → Prop) :
-    J.AdmUnder s σ ↔ J.Base s ∧ J.ConsUnder s σ := by
+    J.JAdm s σ ↔ J.Base s ∧ J.ConsUnder s σ := by
   rw [← J.base_cons_iff]
   constructor
   · rintro ⟨hb, hs⟩
@@ -191,7 +191,7 @@ structure Frame (s : JSit) : Prop where
   typ : J.typingOK s
 
 theorem admUnder_frame (s : JSit) (σ : String → List Nat → Prop) :
-    J.AdmUnder s σ ↔ J.Frame s ∧ J.ConsUnder s σ :=
+    J.JAdm s σ ↔ J.Frame s ∧ J.ConsUnder s σ :=
   ⟨fun h => ⟨⟨h.dom, h.exist, h.comp, h.rep, h.typ⟩, h.cons⟩,
    fun ⟨f, c⟩ => ⟨f.dom, f.exist, f.comp, f.rep, c, f.typ⟩⟩
 
@@ -228,13 +228,9 @@ theorem potential_iff (s : JSit) : J.Potential s ↔ J.Base s ∧ ∃ σ, J.Cons
     exact ⟨hb, σ, hc⟩
   · rintro ⟨hb, σ, hc⟩; exact ⟨σ, (J.admUnder_iff s σ).mpr ⟨hb, hc⟩⟩
 
-theorem jAdm_admUnder (s : JSit) : J.JAdm s ↔ J.AdmUnder s (J.slotSem s) :=
-  ⟨fun h => ⟨h.dom, h.exist, h.comp, h.rep, h.cons, h.typ⟩,
-   fun h => ⟨h.dom, h.exist, h.comp, h.rep, h.cons, h.typ⟩⟩
-
 /-- **What the supplied meaning admits is on the stratum.** -/
 theorem jAdm_potential {s : JSit} (h : J.JAdm s) : J.Potential s :=
-  ⟨_, (J.jAdm_admUnder s).mp h⟩
+  ⟨_, h⟩
 
 /-- **The stratum is the union of the admitted families of all readings**: a member is potentially
 admitted iff some reading admits it.  No smaller set contains every reading's family. -/
@@ -274,12 +270,12 @@ theorem SameOut.trans {s : JSit} {q : JQ} {σ σ' σ'' : String → List Nat →
 variable (J)
 
 theorem jAnsS_congr_read {s : JSit} {q : JQ} {σ σ' : String → List Nat → Prop}
-    (h : ∀ p ∈ J.readInsts s.ref q, σ p.1 p.2 ↔ σ' p.1 p.2) : J.jAnsS s q σ = J.jAnsS s q σ' := by
+    (h : ∀ p ∈ J.readInsts s.ref q, σ p.1 p.2 ↔ σ' p.1 p.2) : J.jAns s q σ = J.jAns s q σ' := by
   have e1 : J.jholdsS s σ q.pre ↔ J.jholdsS s σ' q.pre :=
     J.jholdsS_congr_insts s q.pre (fun p hp => h p (J.instsF_sub_read (by simp) hp))
   have e2 : J.jholdsS s σ q.body ↔ J.jholdsS s σ' q.body :=
     J.jholdsS_congr_insts s q.body (fun p hp => h p (J.instsF_sub_read (by simp) hp))
-  unfold jAnsS
+  unfold jAns
   by_cases h1 : J.jholdsS s σ q.pre
   · rw [ite_eq_left h1, ite_eq_left (e1.mp h1)]
     by_cases h2 : J.jholdsS s σ q.body
@@ -341,12 +337,12 @@ theorem sameOut_of_agree_essential {s : JSit} {q : JQ} {σ σ' : String → List
 
 /-- **The reading space depends only on what the constraints, the formulas and the contracts mean.** -/
 theorem crSpace_congr {J' : JInput} (hj : ∀ s σ φ, J'.jholdsS s σ φ ↔ J.jholdsS s σ φ)
-    (hadm : ∀ s σ, J'.AdmUnder s σ ↔ J.AdmUnder s σ) (hcons : ∀ s σ, J'.ConsUnder s σ ↔ J.ConsUnder s σ)
+    (hadm : ∀ s σ, J'.JAdm s σ ↔ J.JAdm s σ) (hcons : ∀ s σ, J'.ConsUnder s σ ↔ J.ConsUnder s σ)
     (hk : ∀ n args, J'.contractLf n args = J.contractLf n args) (hp : J'.pres = J.pres) (q : JQ) :
     J'.crSpace q = J.crSpace q := by
-  have hans : ∀ s q σ, J'.jAnsS s q σ = J.jAnsS s q σ := by
+  have hans : ∀ s q σ, J'.jAns s q σ = J.jAns s q σ := by
     intro s q σ
-    unfold jAnsS
+    unfold jAns
     have e1 := hj s σ q.pre
     have e2 := hj s σ q.body
     by_cases h1 : J.jholdsS s σ q.pre
@@ -420,9 +416,9 @@ theorem crSpace_agreeOn {cs : List JF} (h : J.ConsEquiv cs) (q : JQ) :
     constructor
     · intro hc; exact (h s hf σ).mpr (fun c hcm => (hj s σ c).mp (hc c hcm))
     · intro hc c hcm; exact (hj s σ c).mpr ((h s hf σ).mp hc c hcm)
-  have hans : ∀ s q σ, J'.jAnsS s q σ = J.jAnsS s q σ := by
+  have hans : ∀ s q σ, J'.jAns s q σ = J.jAns s q σ := by
     intro s q σ
-    unfold jAnsS
+    unfold jAns
     have e1 := hj s σ q.pre
     have e2 := hj s σ q.body
     by_cases h1 : J.jholdsS s σ q.pre
@@ -483,9 +479,9 @@ theorem jVerdict_eq (q : JQ) : J.jVerdict q = (J.crSpace q).verdict J.slotSem :=
     rw [Space.field_mem_iff]
     constructor
     · rintro ⟨s, hs, he⟩
-      exact ⟨s, J.jAdm_potential hs, ((J.admUnder_iff s _).mp ((J.jAdm_admUnder s).mp hs)).2, he⟩
+      exact ⟨s, J.jAdm_potential hs, ((J.admUnder_iff s _).mp hs).2, he⟩
     · rintro ⟨s, hb, hc, he⟩
-      exact ⟨s, (J.jAdm_admUnder s).mpr ((J.admUnder_iff s _).mpr ⟨J.potential_base hb, hc⟩), he⟩
+      exact ⟨s, (J.admUnder_iff s _).mpr ⟨J.potential_base hb, hc⟩, he⟩
   unfold jVerdict Space.verdict
   simp only [h]
 
@@ -568,14 +564,14 @@ theorem field_repair (q : JQ) (M : JSit → String → List Nat → Prop) :
     J.sameOut_of_agree_essential (fun p hp => by simp [repairBy, hs, hp])
   constructor
   · rintro ⟨s, hb, hc, he⟩
-    have hadm : J.AdmUnder s (J.repairBy q M s) := (J.base_cons_iff s _).mp ⟨hb, hc⟩
+    have hadm : J.JAdm s (J.repairBy q M s) := (J.base_cons_iff s _).mp ⟨hb, hc⟩
     have hp : J.Potential s := ⟨_, hadm⟩
     have hcr : J.ConsUnder s (J.repairBy q M s) := ((J.admUnder_iff s _).mp hadm).2
     have hcm := (key s hp).1.mpr hcr
     exact ⟨s, hp, hcm, ((key s hp).2 hcm).trans he⟩
   · rintro ⟨s, hp, hc, he⟩
     have hcr := (key s hp).1.mp hc
-    have hadm : J.AdmUnder s (J.repairBy q M s) := (J.admUnder_iff s _).mpr ⟨J.potential_base hp, hcr⟩
+    have hadm : J.JAdm s (J.repairBy q M s) := (J.admUnder_iff s _).mpr ⟨J.potential_base hp, hcr⟩
     obtain ⟨hb, hsc⟩ := (J.base_cons_iff s _).mpr hadm
     exact ⟨s, hb, hsc, ((key s hp).2 hc).symm.trans he⟩
 
@@ -591,10 +587,10 @@ theorem field_listed (q : JQ) (M : JSit → String → List Nat → Prop) :
   rw [Space.field_mem_iff, Space.field_mem_iff]
   constructor
   · rintro ⟨s, hb, hc, he⟩
-    have hadm : J.AdmUnder s (M s) := (J.base_cons_iff s _).mp ⟨hb, hc⟩
+    have hadm : J.JAdm s (M s) := (J.base_cons_iff s _).mp ⟨hb, hc⟩
     exact ⟨s, ⟨_, hadm⟩, ((J.admUnder_iff s _).mp hadm).2, he⟩
   · rintro ⟨s, hp, hc, he⟩
-    have hadm : J.AdmUnder s (M s) := (J.admUnder_iff s _).mpr ⟨J.potential_base hp, hc⟩
+    have hadm : J.JAdm s (M s) := (J.admUnder_iff s _).mpr ⟨J.potential_base hp, hc⟩
     obtain ⟨hb, hsc⟩ := (J.base_cons_iff s _).mpr hadm
     exact ⟨s, hb, hsc, he⟩
 
@@ -636,13 +632,13 @@ def ansEqLf (ρ : Nat → Option Nat) (q : JQ) (β β' : List (String × List Na
 
 theorem ansEqLf_iff (ρ : Nat → Option Nat) (G : Comp) (v : Val) (q : JQ) (β β' : List (String × List Nat)) :
     (J.ansEqLf ρ q β β').holds J.pres G v ↔
-      J.jAnsS ⟨ρ, G, v⟩ q (selσ β) = J.jAnsS ⟨ρ, G, v⟩ q (selσ β') := by
+      J.jAns ⟨ρ, G, v⟩ q (selσ β) = J.jAns ⟨ρ, G, v⟩ q (selσ β') := by
   simp only [ansEqLf, Lf.holds_disj, List.mem_map]
   constructor
   · rintro ⟨_, ⟨a, -, rfl⟩, h1, h2⟩
     exact ((J.ansIs_iff ρ G v q β a).mp h1).trans ((J.ansIs_iff ρ G v q β' a).mp h2).symm
   · intro h
-    refine ⟨_, ⟨J.jAnsS ⟨ρ, G, v⟩ q (selσ β), by cases J.jAnsS ⟨ρ, G, v⟩ q (selσ β) <;> simp, rfl⟩,
+    refine ⟨_, ⟨J.jAns ⟨ρ, G, v⟩ q (selσ β), by cases J.jAns ⟨ρ, G, v⟩ q (selσ β) <;> simp, rfl⟩,
       (J.ansIs_iff ρ G v q β _).mpr rfl, (J.ansIs_iff ρ G v q β' _).mpr h.symm⟩
 
 /-- The two assignments give the same contribution (on the listed slot-free conditions). -/
@@ -909,8 +905,8 @@ def unfaithfulB (q : JQ) : Bool := J.refChoices.any (fun l => J.pres.sat (J.unfa
 contracts at the essential instances iff the member is coherent and some assignment within the
 consistent contracts realizes it. -/
 theorem possible_at (s : JSit) (q : JQ) (a : Ans) :
-    (∃ σ, J.WithinEss s q σ ∧ J.ConsUnder s σ ∧ J.jAnsS s q σ = a) ↔
-      J.Coherent s q ∧ ∃ σ, J.WithinK s q σ ∧ J.ConsUnder s σ ∧ J.jAnsS s q σ = a := by
+    (∃ σ, J.WithinEss s q σ ∧ J.ConsUnder s σ ∧ J.jAns s q σ = a) ↔
+      J.Coherent s q ∧ ∃ σ, J.WithinK s q σ ∧ J.ConsUnder s σ ∧ J.jAns s q σ = a := by
   constructor
   · rintro ⟨σ, hw, hc, he⟩
     have hs := J.fillEss_sameOut s q σ
@@ -919,8 +915,8 @@ theorem possible_at (s : JSit) (q : JQ) (a : Ans) :
     exact ⟨σ, J.withinEss_of_withinK hco hw, hc, he⟩
 
 theorem forced_at (s : JSit) (q : JQ) (a : Ans) :
-    (∀ σ, J.WithinEss s q σ → J.ConsUnder s σ ∧ J.jAnsS s q σ = a) ↔
-      (¬ J.Coherent s q ∨ ∀ σ, J.WithinK s q σ → J.ConsUnder s σ ∧ J.jAnsS s q σ = a) := by
+    (∀ σ, J.WithinEss s q σ → J.ConsUnder s σ ∧ J.jAns s q σ = a) ↔
+      (¬ J.Coherent s q ∨ ∀ σ, J.WithinK s q σ → J.ConsUnder s σ ∧ J.jAns s q σ = a) := by
   constructor
   · intro h
     by_cases hco : J.Coherent s q
@@ -1108,8 +1104,8 @@ theorem mem_neededInsts (hs : J.pres.struct = true) (q : JQ) (p : String × List
   simp [Needed, Lf.holds]
 
 theorem jAnsS_input {J' : JInput} (hj : ∀ s σ φ, J'.jholdsS s σ φ ↔ J.jholdsS s σ φ) (s : JSit) (q : JQ)
-    (σ : String → List Nat → Prop) : J'.jAnsS s q σ = J.jAnsS s q σ := by
-  unfold jAnsS
+    (σ : String → List Nat → Prop) : J'.jAns s q σ = J.jAns s q σ := by
+  unfold jAns
   have e1 := hj s σ q.pre
   have e2 := hj s σ q.body
   by_cases h1 : J.jholdsS s σ q.pre

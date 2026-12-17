@@ -223,12 +223,12 @@ theorem rv_rules_agree_listed (Φ : String → Option (SF Arg)) :
   simp only [Set.mem_singleton_iff, Space.field_mem_iff]
   constructor
   · rintro ⟨x, -, -, rfl⟩
-    simp [listedSpace, jAnsS, JointPotentialDemo.qTT, jholdsS]
+    simp [listedSpace, jAns, JointPotentialDemo.qTT, jholdsS]
   · rintro rfl
     let x1 : JSit := ⟨rhoOf [some 0, some 1], G, v⟩
     let x2 : JSit := ⟨rhoOf [some 0, some 2], G, v⟩
     have hans : ∀ x, (Jrv.listedSpace JointPotentialDemo.qTT).ans x (Jrv.ruleReading Φ x) = .yes := by
-      intro x; simp [listedSpace, jAnsS, JointPotentialDemo.qTT, jholdsS]
+      intro x; simp [listedSpace, jAns, JointPotentialDemo.qTT, jholdsS]
     by_cases t : Jrv.ruleReading Φ x1 "S" [0]
     · refine ⟨x1, hb _ (by decide), ?_, hans x1⟩
       simp only [listedSpace, hsc, List.mem_singleton, forall_eq, cRV, jholdsS]

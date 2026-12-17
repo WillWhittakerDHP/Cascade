@@ -130,7 +130,7 @@ theorem idle_inessential (s : JSit) (args : List Nat) : ¬ (JpackT cIdle).Essent
     split
     · simp_all; tauto
     · simp_all
-  · unfold jAnsS
+  · unfold jAns
     simp [qAttr, jholdsS]
 
 /-! ## §4 — One instance written at two descriptions -/

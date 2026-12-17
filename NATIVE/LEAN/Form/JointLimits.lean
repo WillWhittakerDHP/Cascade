@@ -320,7 +320,7 @@ theorem needed_not_contract_relative :
       (Jrel []).SameOut s qAttr σ σ' := by
   refine ⟨by decide, by decide, by decide, by decide, fun s h0 σ σ' hS hS' => ⟨?_, fun _ => ?_⟩⟩
   · simp [ConsUnder, Jrel, S, T, jholdsS, h0, hS, hS']
-  · simp [jAnsS, qAttr, jholdsS]
+  · simp [jAns, qAttr, jholdsS]
 
 /-- **The refusal is conservative**: the unfaithful input's supplied verdict is the verdict of every
 completion-relative reading; it is refused only because `T`, needed, leaves its contract where it is
@@ -350,7 +350,7 @@ def qTT : JQ := ⟨.tt, .tt⟩
 
 /-- The rival stratum: the members that some reading **within the contracts** admits. -/
 def RestrictedPotential (J : JInput) (q : JQ) (s : JSit) : Prop :=
-  ∃ σ, J.WithinAll s q σ ∧ J.AdmUnder s σ
+  ∃ σ, J.WithinAll s q σ ∧ J.JAdm s σ
 
 /-- The reading space over the rival stratum. -/
 noncomputable def restrictedSpace (J : JInput) (q : JQ) : Space JSit (String → List Nat → Prop) Ans :=

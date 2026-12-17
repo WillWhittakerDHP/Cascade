@@ -100,7 +100,7 @@ the same verdict over the same joint family. -/
 theorem jpVerdict_ofJF (q : JQ) : jpVerdict J ⟨ofJF q.pre, ofJF q.body⟩ = J.jVerdict q := by
   have hans : ∀ s, jpAns J s ⟨ofJF q.pre, ofJF q.body⟩ = J.jAns s q := by
     intro s
-    unfold jpAns PQ.answer JInput.jAns
+    rw [JInput.jAns_eq]; unfold jpAns PQ.answer
     have e1 := pholds_ofJF J s Env.empty q.pre
     have e2 := pholds_ofJF J s Env.empty q.body
     simp only [pholds] at e1 e2
