@@ -12,7 +12,8 @@ candidate are present (`CandidatesPresent`); where that fails the answer is `ina
 target that does not exist, conflating "no route" with "no such endpoint".  The two questions have
 different contracts and both are provided; which one is meant depends on what the speaker names.
 
-* `answerAtCandidates` — the question in one completion and one world.
+* `answerAt … (CandidatesPresent · S T)` — the question in one completion and one world: the route
+  question of `Cascade.Standin.Presence` at the candidate presupposition.
 * `candidatesYes_iff`, `candidatesNo_iff`, `candidatesInap_iff` — per alternative, each answer is
   possible iff it is realized by the same named completions as for named endpoints (the top, the
   middle, the bottom), with the candidate presupposition in place of `AllPresent`.
@@ -50,47 +51,24 @@ theorem candidatesPresent_mono {P Q S T : List (Fin n)} (h : ∀ u ∈ P, u ∈ 
     (hp : CandidatesPresent P S T) : CandidatesPresent Q S T :=
   ⟨let ⟨x, hx, hxP⟩ := hp.1; ⟨x, hx, h x hxP⟩, let ⟨x, hx, hxP⟩ := hp.2; ⟨x, hx, h x hxP⟩⟩
 
-open Classical in
-/-- **The candidate-set route question**, in one completion `c` and one world `W`. -/
-noncomputable def answerAtCandidates (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge)
-    (W : World) : Ans :=
-  if CandidatesPresent c.1 S T then (if Ops.LinkQ W n ℓ S T c.2 then .yes else .no) else .inapplicable
-
-theorem answerAtCandidates_yes {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge}
-    {W : World} : answerAtCandidates S T ℓ c W = .yes ↔ CandidatesPresent c.1 S T ∧ Ops.LinkQ W n ℓ S T c.2 := by
-  unfold answerAtCandidates; split <;> (try split) <;> simp_all
-
-theorem answerAtCandidates_no {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge}
-    {W : World} : answerAtCandidates S T ℓ c W = .no ↔ CandidatesPresent c.1 S T ∧ ¬ Ops.LinkQ W n ℓ S T c.2 := by
-  unfold answerAtCandidates; split <;> (try split) <;> simp_all
-
-theorem answerAtCandidates_inap {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge}
-    {W : World} : answerAtCandidates S T ℓ c W = .inapplicable ↔ ¬ CandidatesPresent c.1 S T := by
-  unfold answerAtCandidates; split <;> (try split) <;> simp_all
-
-theorem answerAtCandidates_cases (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World) :
-    answerAtCandidates S T ℓ c W = .yes ∨ answerAtCandidates S T ℓ c W = .no ∨
-      answerAtCandidates S T ℓ c W = .inapplicable := by
-  cases answerAtCandidates S T ℓ c W <;> simp
-
 /-! ## Comparisons with the named reading -/
 
 /-- **On single endpoints the two readings agree**, in every completion. -/
 theorem candidates_singletons (s t : Fin n) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World) :
-    answerAtCandidates [s] [t] ℓ c W = answerAt [s] [t] ℓ c W := by
-  unfold answerAtCandidates answerAt CandidatesPresent SomePresent AllPresent
+    answerAt [s] [t] ℓ c W (CandidatesPresent · [s] [t]) = answerAt [s] [t] ℓ c W := by
+  unfold answerAt CandidatesPresent SomePresent AllPresent
   congr 1
   simp
 
 /-- **Where every named endpoint is present and both lists are nonempty, they agree.** -/
 theorem candidates_of_allPresent {S T : List (Fin n)} (ℓ : Nat) {c : List (Fin n) × List GEdge}
     (W : World) (hS : S ≠ []) (hT : T ≠ []) (h : AllPresent c.1 (S ++ T)) :
-    answerAtCandidates S T ℓ c W = answerAt S T ℓ c W := by
+    answerAt S T ℓ c W (CandidatesPresent · S T) = answerAt S T ℓ c W := by
   have hc : CandidatesPresent c.1 S T := by
     obtain ⟨s, hs⟩ := List.exists_mem_of_ne_nil S hS
     obtain ⟨t, ht⟩ := List.exists_mem_of_ne_nil T hT
     exact ⟨⟨s, hs, h s (List.mem_append_left _ hs)⟩, ⟨t, ht, h t (List.mem_append_right _ ht)⟩⟩
-  unfold answerAtCandidates answerAt
+  unfold answerAt
   rw [if_pos hc, if_pos h]
 
 /-- **An empty candidate list**: no candidate can be present, so the question is `inapplicable`;
@@ -98,25 +76,25 @@ when every named target is present the named reading's presupposition holds (vac
 sources) and it answers `no`. -/
 theorem empty_sources_differ (T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World)
     (hT : AllPresent c.1 T) :
-    answerAtCandidates [] T ℓ c W = .inapplicable ∧ answerAt [] T ℓ c W = .no := by
-  refine ⟨answerAtCandidates_inap.mpr (fun h => by obtain ⟨x, hx, -⟩ := h.1; cases hx), ?_⟩
+    answerAt [] T ℓ c W (CandidatesPresent · [] T) = .inapplicable ∧ answerAt [] T ℓ c W = .no := by
+  refine ⟨answerAt_inap.mpr (fun h => by obtain ⟨x, hx, -⟩ := h.1; cases hx), ?_⟩
   refine answerAt_no.mpr ⟨fun x hx => hT x (by simpa using hx), ?_⟩
   rintro ⟨a, ha, -⟩; cases ha
 
 /-- **No present target candidate means `inapplicable`, never `no`.** -/
 theorem candidates_absent_inap {S T : List (Fin n)} (ℓ : Nat) {c : List (Fin n) × List GEdge}
-    (W : World) (h : ∀ t ∈ T, t ∉ c.1) : answerAtCandidates S T ℓ c W = .inapplicable :=
-  answerAtCandidates_inap.mpr (fun hc => let ⟨t, ht, htc⟩ := hc.2; h t ht htc)
+    (W : World) (h : ∀ t ∈ T, t ∉ c.1) : answerAt S T ℓ c W (CandidatesPresent · S T) = .inapplicable :=
+  answerAt_inap.mpr (fun hc => let ⟨t, ht, htc⟩ := hc.2; h t ht htc)
 
 /-- **Order and duplicates do not matter.** -/
 theorem candidates_congr {S S' T T' : List (Fin n)} (hS : ∀ x, x ∈ S ↔ x ∈ S')
     (hT : ∀ x, x ∈ T ↔ x ∈ T') (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World) :
-    answerAtCandidates S T ℓ c W = answerAtCandidates S' T' ℓ c W := by
+    answerAt S T ℓ c W (CandidatesPresent · S T) = answerAt S' T' ℓ c W (CandidatesPresent · S' T') := by
   have hp : CandidatesPresent c.1 S T ↔ CandidatesPresent c.1 S' T' := by
     simp only [CandidatesPresent, SomePresent, hS, hT]
   have hl : Ops.LinkQ W n ℓ S T c.2 ↔ Ops.LinkQ W n ℓ S' T' c.2 := by
     simp only [Ops.LinkQ, hS, hT]
-  unfold answerAtCandidates
+  unfold answerAt
   by_cases h1 : CandidatesPresent c.1 S T
   · rw [if_pos h1, if_pos (hp.mp h1)]
     by_cases h2 : Ops.LinkQ W n ℓ S T c.2
@@ -127,36 +105,36 @@ theorem candidates_congr {S S' T T' : List (Fin n)} (hS : ∀ x, x ∈ S ↔ x �
 /-! ## One alternative: the named completions realize every possible answer -/
 
 theorem candidatesYes_iff (p : Standin n) (Wok : World → Prop) (S T : List (Fin n)) (ℓ : Nat) :
-    (∃ x ∈ familyWith p Wok, answerAtCandidates S T ℓ x.1 x.2 = .yes) ↔
+    (∃ x ∈ familyWith p Wok, answerAt S T ℓ x.1 x.2 (CandidatesPresent · S T) = .yes) ↔
       p.loOK = true ∧ CandidatesPresent p.upSlots S T ∧ ∃ W, Wok W ∧ Ops.LinkQ W n ℓ S T p.hiN := by
   constructor
   · rintro ⟨⟨c, W⟩, ⟨hc, hW⟩, h⟩
-    obtain ⟨hp, hq⟩ := answerAtCandidates_yes.mp h
+    obtain ⟨hp, hq⟩ := answerAt_yes.mp h
     obtain ⟨hok, -, hhi⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
     exact ⟨hok, candidatesPresent_mono hc.2.1 hp, W, hW, linkQ_mono hhi hq⟩
   · rintro ⟨hok, hp, W, hW, hq⟩
-    exact ⟨((p.upSlots, p.hiN), W), ⟨top_mem p hok, hW⟩, answerAtCandidates_yes.mpr ⟨hp, hq⟩⟩
+    exact ⟨((p.upSlots, p.hiN), W), ⟨top_mem p hok, hW⟩, answerAt_yes.mpr ⟨hp, hq⟩⟩
 
 theorem candidatesNo_iff (p : Standin n) (Wok : World → Prop) (S T : List (Fin n)) (ℓ : Nat) :
-    (∃ x ∈ familyWith p Wok, answerAtCandidates S T ℓ x.1 x.2 = .no) ↔
+    (∃ x ∈ familyWith p Wok, answerAt S T ℓ x.1 x.2 (CandidatesPresent · S T) = .no) ↔
       p.loOK = true ∧ CandidatesPresent p.upSlots S T ∧ ∃ W, Wok W ∧ ¬ Ops.LinkQ W n ℓ S T p.known := by
   constructor
   · rintro ⟨⟨c, W⟩, ⟨hc, hW⟩, h⟩
-    obtain ⟨hp, hq⟩ := answerAtCandidates_no.mp h
+    obtain ⟨hp, hq⟩ := answerAt_no.mp h
     obtain ⟨hok, hkn, -⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
     exact ⟨hok, candidatesPresent_mono hc.2.1 hp, W, hW, fun h' => hq (linkQ_mono hkn h')⟩
   · rintro ⟨hok, hp, W, hW, hq⟩
-    exact ⟨((p.upSlots, p.known), W), ⟨mid_mem p hok, hW⟩, answerAtCandidates_no.mpr ⟨hp, hq⟩⟩
+    exact ⟨((p.upSlots, p.known), W), ⟨mid_mem p hok, hW⟩, answerAt_no.mpr ⟨hp, hq⟩⟩
 
 theorem candidatesInap_iff (p : Standin n) (Wok : World → Prop) (S T : List (Fin n)) (ℓ : Nat) :
-    (∃ x ∈ familyWith p Wok, answerAtCandidates S T ℓ x.1 x.2 = .inapplicable) ↔
+    (∃ x ∈ familyWith p Wok, answerAt S T ℓ x.1 x.2 (CandidatesPresent · S T) = .inapplicable) ↔
       p.loOK = true ∧ ¬ CandidatesPresent p.minSlots S T ∧ ∃ W, Wok W := by
   constructor
   · rintro ⟨⟨c, W⟩, ⟨hc, hW⟩, h⟩
     obtain ⟨hok, -, -⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-    exact ⟨hok, fun hp => (answerAtCandidates_inap.mp h) (candidatesPresent_mono (minSlots_sub hc) hp), W, hW⟩
+    exact ⟨hok, fun hp => (answerAt_inap.mp h) (candidatesPresent_mono (minSlots_sub hc) hp), W, hW⟩
   · rintro ⟨hok, hp, W, hW⟩
-    exact ⟨((p.minSlots, p.known), W), ⟨bot_mem p hok, hW⟩, answerAtCandidates_inap.mpr hp⟩
+    exact ⟨((p.minSlots, p.known), W), ⟨bot_mem p hok, hW⟩, answerAt_inap.mpr hp⟩
 
 /-! ## Witness triples for a per-member answer -/
 
@@ -218,7 +196,7 @@ theorem witnessesOfCandidates_spec (p : Standin n) (Wok : World → Prop) (S T :
     (hy : yesW = true ↔ ∃ W, Wok W ∧ Ops.LinkQ W n ℓ S T p.hiN)
     (hn : noW = true ↔ ∃ W, Wok W ∧ ¬ Ops.LinkQ W n ℓ S T p.known)
     (he : nonempty = true ↔ ∃ W, Wok W) :
-    WitnessSpecBy (answerAtCandidates S T ℓ) (familyWith p Wok) (witnessesOfCandidates p S T yesW noW nonempty) := by
+    WitnessSpecBy (answerAt S T ℓ (pre := (CandidatesPresent · S T))) (familyWith p Wok) (witnessesOfCandidates p S T yesW noW nonempty) := by
   intro a
   by_cases hok : p.loOK = true
   · have hY := candidatesYes_iff p Wok S T ℓ
@@ -233,7 +211,7 @@ theorem witnessesOfCandidates_spec (p : Standin n) (Wok : World → Prop) (S T :
         refine ⟨fun c h => ?_, fun h => (by cases h)⟩
         cases h
         obtain ⟨W, hW, hq⟩ := hy.mp hc.2
-        exact ⟨W, ⟨top_mem p hok, hW⟩, answerAtCandidates_yes.mpr ⟨hc.1, hq⟩⟩
+        exact ⟨W, ⟨top_mem p hok, hW⟩, answerAt_yes.mpr ⟨hc.1, hq⟩⟩
       · rw [if_neg hc]
         refine ⟨fun c h => (by cases h), fun _ h => hc ?_⟩
         obtain ⟨-, hp, hw⟩ := hY.mp h
@@ -247,7 +225,7 @@ theorem witnessesOfCandidates_spec (p : Standin n) (Wok : World → Prop) (S T :
         refine ⟨fun c h => ?_, fun h => (by cases h)⟩
         cases h
         obtain ⟨W, hW, hq⟩ := hn.mp hc.2
-        exact ⟨W, ⟨mid_mem p hok, hW⟩, answerAtCandidates_no.mpr ⟨hc.1, hq⟩⟩
+        exact ⟨W, ⟨mid_mem p hok, hW⟩, answerAt_no.mpr ⟨hc.1, hq⟩⟩
       · rw [if_neg hc]
         refine ⟨fun c h => (by cases h), fun _ h => hc ?_⟩
         obtain ⟨-, hp, hw⟩ := hN.mp h
@@ -261,7 +239,7 @@ theorem witnessesOfCandidates_spec (p : Standin n) (Wok : World → Prop) (S T :
         refine ⟨fun c h => ?_, fun h => (by cases h)⟩
         cases h
         obtain ⟨W, hW⟩ := he.mp hc.2
-        exact ⟨W, ⟨bot_mem p hok, hW⟩, answerAtCandidates_inap.mpr hc.1⟩
+        exact ⟨W, ⟨bot_mem p hok, hW⟩, answerAt_inap.mpr hc.1⟩
       · rw [if_neg hc]
         refine ⟨fun c h => (by cases h), fun _ h => hc ?_⟩
         obtain ⟨-, hp, hw⟩ := hI.mp h
@@ -308,7 +286,7 @@ def askUnionCandidates (ps : List (Standin n)) (w : Option Worlds) (budget : Nat
 theorem unionWitnessesCandidates_spec (w : Option Worlds) (S T : List (Fin n)) (ℓ b : Nat)
     (hwf : ∀ wd, w = some wd → wd.I.org.H.acyclicCheck = true) :
     ∀ (ps : List (Standin n)) (k : Nat) (t : Witnesses n), unionWitnessesCandidates w S T ℓ b k ps = .ok t →
-      WitnessSpecBy (answerAtCandidates S T ℓ) (unionFamilyFrom ps w k) t
+      WitnessSpecBy (answerAt S T ℓ (pre := (CandidatesPresent · S T))) (unionFamilyFrom ps w k) t
   | [], k, t, h => by
     simp only [unionWitnessesCandidates, Except.ok.injEq] at h; subst h
     rw [unionFamilyFrom_nil]; exact witnessSpecBy_empty
@@ -345,7 +323,7 @@ theorem askUnionCandidates_answered {ps : List (Standin n)} {w : Option Worlds} 
     {S T : List (Fin n)} {ℓ b : Nat} {t : Witnesses n}
     (hwf : ∀ wd, w = some wd → wd.I.org.H.acyclicCheck = true)
     (h : askUnionCandidates ps w budget S T ℓ b = .answered t) :
-    WitnessSpecBy (answerAtCandidates S T ℓ) (unionFamily ps w) t := by
+    WitnessSpecBy (answerAt S T ℓ (pre := (CandidatesPresent · S T))) (unionFamily ps w) t := by
   unfold askUnionCandidates at h
   split at h
   · cases h

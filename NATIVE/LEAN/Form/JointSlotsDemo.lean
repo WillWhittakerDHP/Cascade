@@ -49,7 +49,7 @@ theorem jc_routes :
     (JC 1 2 2).slotAdequacy qFlue = .unfaithful [("vents outdoors", [2])] := by decide
 
 /-- **The supplied formula's verdict is not certified**: completion-relative invariance fails. -/
-theorem jc_not_invariant : ¬ (JC 2 1 3).CRInvariant qFlue :=
+theorem jc_not_invariant : ¬ ((JC 2 1 3).crSpace qFlue).Invariant :=
   ((JC 2 1 3).slotAdequacy_unresolved jc_routes.2.2.2.1).2.1
 
 /-- **An empty family under one faithful reading, a nonempty family under another.** -/
@@ -113,7 +113,7 @@ theorem jb_not_pointwise : ¬ (JB.crSpace qAttr).Pointwise := by
   have hri : JB.readInsts ρ qAttr = [("vents", [2])] := by decide
   have hk : JB.contractLf "vents" [2] =
       some (.atom (.route [2] [4] 1), .atom (.route [2] [4] 2)) := by decide
-  have hw : ∀ b : Bool, JB.WithinAll ⟨ρ, G, v⟩ qAttr (fun _ _ => b = true) := by
+  have hw : ∀ b : Bool, JB.Within ⟨ρ, G, v⟩ (· ∈ JB.readInsts ρ qAttr) (fun _ _ => b = true) := by
     intro b p hp lo hi hc
     rw [hri, List.mem_singleton] at hp
     subst hp
@@ -125,7 +125,7 @@ theorem jb_not_pointwise : ¬ (JB.crSpace qAttr).Pointwise := by
   have hpot : JB.Potential ⟨ρ, G, v⟩ :=
     (JB.potential_iff _).mpr ⟨hb, fun _ _ => True, fun c hc => by
       simp only [JB, List.mem_singleton] at hc; subst hc; simp [jholdsS, h0]⟩
-  have hw' : ∀ b : Bool, JB.WithinEss ⟨ρ, G, v⟩ qAttr (fun _ _ => b = true) :=
+  have hw' : ∀ b : Bool, JB.Within ⟨ρ, G, v⟩ (JB.Essential ⟨ρ, G, v⟩ qAttr) (fun _ _ => b = true) :=
     fun b p he lo hi hc => hw b p (JB.essential_mem he) lo hi hc
   have := (hp ⟨ρ, G, v⟩ hpot (fun _ _ => true = true) (fun _ _ => false = true) (hw' true) (hw' false)).1
   simp [crSpace, ConsUnder, JB, jholdsS, h0] at this
@@ -248,7 +248,7 @@ theorem rv_rules_agree (Φ : String → Option (SF Arg)) :
 /-- **A conservative refusal**: the analysis refuses, completion-relative invariance fails, and
 every faithful assignment of rules gives the same field. -/
 theorem rv_conservative :
-    Jrv.slotAdequacy JointPotentialDemo.qTT = .unresolvedMeaning [("S", [0])] [.yes] ∧ ¬ Jrv.CRInvariant JointPotentialDemo.qTT ∧
+    Jrv.slotAdequacy JointPotentialDemo.qTT = .unresolvedMeaning [("S", [0])] [.yes] ∧ ¬ (Jrv.crSpace JointPotentialDemo.qTT).Invariant ∧
     ∀ Φ Φ', (Jrv.crSpace JointPotentialDemo.qTT).Relative (Jrv.ruleReading Φ) →
       (Jrv.crSpace JointPotentialDemo.qTT).Relative (Jrv.ruleReading Φ') →
       (Jrv.crSpace JointPotentialDemo.qTT).field (Jrv.ruleReading Φ) = (Jrv.crSpace JointPotentialDemo.qTT).field (Jrv.ruleReading Φ') :=
@@ -293,7 +293,7 @@ theorem packaging_routes :
 
 /-- Both lists have a relative supplied reading. -/
 theorem packaging_supplied :
-    (Jpack cJoined).SuppliedRelative qAttr ∧ (Jpack cSplit).SuppliedRelative qAttr :=
+    ((Jpack cJoined).crSpace qAttr).Relative (Jpack cJoined).slotSem ∧ ((Jpack cSplit).crSpace qAttr).Relative (Jpack cSplit).slotSem :=
   ⟨((Jpack cJoined).slotAdequacy_sound packaging_routes.2.2.1).1,
     ((Jpack cSplit).slotAdequacy_sound packaging_routes.2.2.2).1⟩
 

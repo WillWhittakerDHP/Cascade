@@ -1594,8 +1594,8 @@ the family.
 `Form.Joint.JInput.suppliedRelative_of_globallyFaithful`, `Form.JointPotentialDemo.idle_rival_refuses`.  Stratum and adequacy:
 `Form.Joint.JInput.Potential`, `Form.Joint.JInput.potential_supply`, `Form.Joint.JInput.jAdm_potential`,
 `Form.Joint.JInput.Essential`, `Form.Joint.JInput.sameOut_of_agree_essential`, `Form.Joint.JInput.essential_mem`,
-`Form.Joint.JInput.WithinEss`, `Form.Joint.JInput.SuppliedRelative`, `Form.Joint.JInput.crSpace`,
-`Form.Joint.JInput.CRAdequate`, `Form.Joint.JInput.exists_adequate_iff`, `Form.Joint.JInput.jVerdict_of_adequate`,
+`Form.Joint.JInput.Within`, `Cascade.Answer.Readings.Space.Relative`, `Form.Joint.JInput.crSpace`,
+`Cascade.Answer.Readings.Space.Adequate`, `Form.Joint.JInput.exists_adequate_iff`, `Form.Joint.JInput.jVerdict_of_adequate`,
 `Form.Joint.JInput.stratum_insensitive`; the two-slot and idle-slot examples are declared
 in a cases module that imports material outside this book, and are checked in the case atlas (`CASES.md`).  Equivalence: `Form.Joint.JInput.ConsEquiv`,
 `Form.Joint.JInput.crSpace_agreeOn`, `Form.Joint.JInput.slotAdequacy_repackage`,

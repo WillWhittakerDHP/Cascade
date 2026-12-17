@@ -40,7 +40,7 @@ pools, so an answer possible at one member may be forced only at another (`invar
 If at some member of the stratum no reading lies within the contract, there is no relative reading
 at all: invariance then holds vacuously, and so does every `Forced a`.  An adequacy standard built
 on invariance must therefore also ask that some reading — in Cascade, the supplied one — be
-relative (`Form.Joint.JInput.SuppliedRelative`).  A verdict shared by every relative reading is
+relative (`(J.crSpace q).Relative J.slotSem` in `Form.JointPotential`).  A verdict shared by every relative reading is
 invariance (`invariant_of_verdicts`), since a polar verdict determines its field
 (`verdict_eq_iff`).
 
@@ -229,6 +229,10 @@ open Classical in
 noncomputable def verdict (S : Space X Sig Ans) (M : X → Sig) : Verdict :=
   Verdict.ofPoss ⟨decide (.yes ∈ S.field M), decide (.no ∈ S.field M),
     decide (.inapplicable ∈ S.field M)⟩
+
+/-- **Completion-relative adequacy of a verdict**: every completion-relative reading gives the
+verdict `v`. -/
+def Adequate (S : Space X Sig Ans) (v : Verdict) : Prop := ∀ M, S.Relative M → S.verdict M = v
 
 open Classical in
 /-- The verdict of the possible answers. -/

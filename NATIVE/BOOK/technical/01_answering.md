@@ -658,7 +658,7 @@ The question `Cascade.Ask.standinCandidates` carries the same data as `Cascade.A
 union of stand-ins, endpoint lists `S` and `T`, a bound `ℓ`, an optional world input — over the
 same family (`Cascade.Answer.StandinAsk.fam`: completions of the declared alternatives with the
 admissible worlds of each), and reads the endpoint lists as **candidate sets**
-(`Cascade.Standin.answerAtCandidates`).  Its answer is `noAdmissible`, `determined a`, or
+(`Cascade.Standin.answerAt` at `Cascade.Standin.CandidatesPresent`).  Its answer is `noAdmissible`, `determined a`, or
 `underdetermined` with a realized witness completion for each possible answer
 (`StandinCandidatesCorrect`); its image in `Verdict` is the semantic verdict
 (`standinCandidatesCorrect_verdict`).  Gated edges without a world input are a missing meaning.
@@ -788,8 +788,8 @@ A joint input `J` (an open presentation with descriptions, typed accounts, attri
 supplied meanings) and a joint question `q` have the verdict `J.jVerdict q` under the supplied
 meanings (`JointCorrect`).  An **answer** is that verdict when the supplied meaning lies within its
 contracts wherever it matters on the potential-admission stratum
-(`Form.Joint.JInput.SuppliedRelative`) and the verdict is also that of every completion-relative
-reading of the domain slots (`Form.Joint.JInput.CRAdequate`): the joint setting's correctness is
+(`(J.crSpace q).Relative J.slotSem`) and the verdict is also that of every completion-relative
+reading of the domain slots (`(J.crSpace q).Adequate v`): the joint setting's correctness is
 `JointAdequate`, the conjunction of the three.  The second conjunct is not idle: without it the third
 holds for every verdict when no reading is relative.  The stratum and the instances a reading must
 respect are read off the meaning of the constraints, not their wording, so two constraint lists that

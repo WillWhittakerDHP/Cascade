@@ -157,7 +157,8 @@ candidate are present (`CandidatesPresent`); where that fails the answer is `ina
 target that does not exist, conflating "no route" with "no such endpoint".  The two questions have
 different contracts and both are provided; which one is meant depends on what the speaker names.
 
-* `answerAtCandidates` — the question in one completion and one world.
+* `answerAt … (CandidatesPresent · S T)` — the question in one completion and one world: the route
+  question of `Cascade.Standin.Presence` at the candidate presupposition.
 * `candidatesYes_iff`, `candidatesNo_iff`, `candidatesInap_iff` — per alternative, each answer is
   possible iff it is realized by the same named completions as for named endpoints (the top, the
   middle, the bottom), with the candidate presupposition in place of `AllPresent`.

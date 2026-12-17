@@ -141,7 +141,7 @@ theorem self_routes :
 /-- **The circular test passes**: on every member the supplied meaning admits, it is within its
 contract. -/
 theorem self_faithful_on_admitted :
-    ∀ s, (Jself mAttr).JAdm s → (Jself mAttr).WithinAll s qAttr ((Jself mAttr).slotSem s) := by
+    ∀ s, (Jself mAttr).JAdm s → (Jself mAttr).Within s (· ∈ (Jself mAttr).readInsts s.ref qAttr) ((Jself mAttr).slotSem s) := by
   intro s hs p hp lo hi hc
   have hk : ∀ args, (Jself mAttr).contractLf "S" args = some (.tt, .tt) := fun _ => rfl
   have hcons := hs.cons (.slot "S" [0]) (by simp [Jself])
@@ -171,10 +171,10 @@ theorem self_faithful_on_admitted :
 test and its verdict is `determined yes`; every reading faithful on the stratum gives
 `underdetermined [yes, no]`; the analysis reports `unfaithful`. -/
 theorem self_filtering_rejected :
-    (∀ s, (Jself mAttr).JAdm s → (Jself mAttr).WithinAll s qAttr ((Jself mAttr).slotSem s)) ∧
+    (∀ s, (Jself mAttr).JAdm s → (Jself mAttr).Within s (· ∈ (Jself mAttr).readInsts s.ref qAttr) ((Jself mAttr).slotSem s)) ∧
     (Jself mAttr).jVerdict qAttr = .determined .yes ∧
-    ¬ (Jself mAttr).SuppliedRelative qAttr ∧
-    (Jself mAttr).CRAdequate qAttr (.underdetermined ⟨true, true, false⟩) := by
+    ¬ ((Jself mAttr).crSpace qAttr).Relative (Jself mAttr).slotSem ∧
+    ((Jself mAttr).crSpace qAttr).Adequate (.underdetermined ⟨true, true, false⟩) := by
   refine ⟨self_faithful_on_admitted, ?_, ((Jself mAttr).slotAdequacy_unfaithful self_routes.2.1).1, ?_⟩
   · exact ((Jself mAttr).jointAsk_eq self_routes.1).symm
   · have h := ((Jself .tt).slotAdequacy_sound self_routes.2.2).2.2.1
@@ -199,7 +199,7 @@ meaning unfaithful and certifies the separate listing. -/
 theorem packaging_listed :
     (Jpack cJoined).listedAdequacy qAttr = .unfaithful [("S", [0])] ∧
     (Jpack cSplit).listedAdequacy qAttr = .adequate (.determined .yes) ∧
-    ¬ (Jpack cJoined).ListedSuppliedRelative qAttr ∧ (Jpack cSplit).ListedSuppliedRelative qAttr := by
+    ¬ ((Jpack cJoined).listedSpace qAttr).Relative (Jpack cJoined).slotSem ∧ ((Jpack cSplit).listedSpace qAttr).Relative (Jpack cSplit).slotSem := by
   have h : (Jpack cJoined).listedAdequacy qAttr = .unfaithful [("S", [0])] ∧
       (Jpack cSplit).listedAdequacy qAttr = .adequate (.determined .yes) := by decide
   exact ⟨h.1, h.2, ((Jpack cJoined).listedAdequacy_unfaithful h.1).1,
@@ -327,8 +327,8 @@ completion-relative reading; it is refused only because `T`, needed, leaves its 
 essential under readings that `S`'s contract excludes. -/
 theorem conservative_unfaithful :
     (Jrel [⟨"T", .ff⟩]).jVerdict qAttr = .underdetermined ⟨true, true, false⟩ ∧
-    (Jrel [⟨"T", .ff⟩]).CRAdequate qAttr (.underdetermined ⟨true, true, false⟩) ∧
-    ¬ (Jrel [⟨"T", .ff⟩]).SuppliedRelative qAttr := by
+    ((Jrel [⟨"T", .ff⟩]).crSpace qAttr).Adequate (.underdetermined ⟨true, true, false⟩) ∧
+    ¬ ((Jrel [⟨"T", .ff⟩]).crSpace qAttr).Relative (Jrel [⟨"T", .ff⟩]).slotSem := by
   have hg := (Jrel [⟨"T", .tt⟩]).slotAdequacy_sound needed_not_contract_relative.2.2.2.1
   have e : (Jrel [⟨"T", .ff⟩]).crSpace qAttr = (Jrel [⟨"T", .tt⟩]).crSpace qAttr :=
     (Jrel [⟨"T", .tt⟩]).crSpace_meanings [⟨"S", .tt⟩, ⟨"T", .ff⟩] qAttr
@@ -350,7 +350,7 @@ def qTT : JQ := ⟨.tt, .tt⟩
 
 /-- The rival stratum: the members that some reading **within the contracts** admits. -/
 def RestrictedPotential (J : JInput) (q : JQ) (s : JSit) : Prop :=
-  ∃ σ, J.WithinAll s q σ ∧ J.JAdm s σ
+  ∃ σ, J.Within s (· ∈ J.readInsts s.ref q) σ ∧ J.JAdm s σ
 
 /-- The reading space over the rival stratum. -/
 noncomputable def restrictedSpace (J : JInput) (q : JQ) : Space JSit (String → List Nat → Prop) Ans :=
