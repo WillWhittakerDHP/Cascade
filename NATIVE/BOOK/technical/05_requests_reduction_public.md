@@ -754,7 +754,7 @@ Proved here:
   `g` false is empty, recomputation from the source under `g` true keeps two edges, and *no*
   per-edge map of the specialised view can recover them.
 * `retraction_needs_erased_gate` — **retraction** (`g` true → no premise) is not safe either, even though no
-  edge is deleted: in the world `Reduce.worldAny`, where `g` fails, the view specialised to `g` true (its gate
+  edge is deleted: in the world `Cascade.World.empty`, where `g` fails, the view specialised to `g` true (its gate
   erased) has a bounded route and the source has none.
 * `refines_fail_*` — both failing changes violate the refinement premise (it is not vacuous).
 

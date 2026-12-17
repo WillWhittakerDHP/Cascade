@@ -1307,7 +1307,7 @@ structures] is not proved.
 `Cascade.Language.MixedPolarity.mixed_polarity_counterexample`.  Implications: `Cascade.Language.Implication.family`,
 `Cascade.Language.Implication.closure`, `Cascade.Language.Implication.interior`, `Cascade.Language.Implication.Guard`,
 `Cascade.Language.Implication.guard_iff_nonempty`, `Cascade.Language.Implication.verdict_of_not_guard`,
-`Cascade.Language.Implication.upper`, `Cascade.Language.Implication.lower`, `Cascade.Language.Implication.verdict_eq`,
+`Cascade.Language.extreme`, `Cascade.Language.Implication.upper_mem`, `Cascade.Language.Implication.lower_mem`, `Cascade.Language.Implication.verdict_eq`,
 `Cascade.Language.Implication.verdict_eq_interval`.  Horn: `Cascade.Language.Clause.Horn`,
 `Cascade.Language.Clause.horn_forall_iff`, `Cascade.Language.Clause.dualHorn_exists_iff`,
 `Cascade.Language.no_possibility_decider`, `Cascade.Language.no_necessity_decider`,
