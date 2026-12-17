@@ -143,11 +143,10 @@ theorem finer_observation :
       ¬ Agree coord (true, false) (true, true) :=
   ⟨fun _ => rfl, fun h => absurd (h true) (by decide)⟩
 
-/-- The diagonal and the antidiagonal. -/
-def diag : Set (Bool × Bool) := {p | p.1 = p.2}
+/-- The antidiagonal; the diagonal is Mathlib's `Set.diagonal Bool`. -/
 def anti : Set (Bool × Bool) := {p | p.1 ≠ p.2}
 
-theorem field_coord (Γ : Set (Bool × Bool)) (hΓ : Γ = diag ∨ Γ = anti) (i : Bool) :
+theorem field_coord (Γ : Set (Bool × Bool)) (hΓ : Γ = Set.diagonal Bool ∨ Γ = anti) (i : Bool) :
     Field Γ (coord i) = Set.univ := by
   ext b
   simp only [Field, Set.mem_image, Set.mem_univ, iff_true]
@@ -160,16 +159,18 @@ theorem field_coord (Γ : Set (Bool × Bool)) (hΓ : Γ = diag ∨ Γ = anti) (i
 give every coordinate the field `{false, true}`, yet they have disjoint images under the joint view
 and opposite determined answers to "do the coordinates differ?". -/
 theorem marginals_not_joint :
-    (∀ i, Field diag (coord i) = Field anti (coord i)) ∧ view coord '' diag ≠ view coord '' anti ∧
-      Field diag (fun p => p.1 != p.2) = {false} ∧ Field anti (fun p => p.1 != p.2) = {true} := by
-  refine ⟨fun i => by rw [field_coord diag (Or.inl rfl), field_coord anti (Or.inr rfl)], ?_, ?_, ?_⟩
+    (∀ i, Field (Set.diagonal Bool) (coord i) = Field anti (coord i)) ∧
+      view coord '' Set.diagonal Bool ≠ view coord '' anti ∧
+      Field (Set.diagonal Bool) (fun p => p.1 != p.2) = {false} ∧ Field anti (fun p => p.1 != p.2) = {true} := by
+  refine ⟨fun i => by
+    rw [field_coord (Set.diagonal Bool) (Or.inl rfl), field_coord anti (Or.inr rfl)], ?_, ?_, ?_⟩
   · intro h
     have : view coord (false, false) ∈ view coord '' anti := h ▸ ⟨(false, false), rfl, rfl⟩
     obtain ⟨p, hp, he⟩ := this
     have h1 := congrFun he false; have h2 := congrFun he true
     simp only [view, coord] at h1 h2
     exact hp (h1.trans h2.symm)
-  · ext b; simp only [Field, Set.mem_image, Set.mem_singleton_iff, diag, Set.mem_ofPred_eq]
+  · ext b; simp only [Field, Set.mem_image, Set.mem_singleton_iff, Set.diagonal, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨p, hp, rfl⟩; simp [hp]
     · rintro rfl; exact ⟨(false, false), rfl, rfl⟩

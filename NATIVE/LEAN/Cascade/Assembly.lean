@@ -278,14 +278,12 @@ theorem field_of_amalg {Γ : Set M} (S : PreSurgery Γ X Y I) (hA : Amalg S) (q 
 
 /-- Without amalgamation the field equation is false: the diagonal of `Bool × Bool` with a
 one-point interface. -/
-def diag : Set (Bool × Bool) := {p | p.1 = p.2}
-
-def diagS : PreSurgery diag Bool Bool Unit :=
+def diagS : PreSurgery (Set.diagonal Bool) Bool Bool Unit :=
   ⟨Prod.fst, Prod.snd, fun _ => (), fun _ => (), fun _ _ => rfl⟩
 
 theorem diag_not_fieldEq : ¬ FieldEq diagS (fun _ => True) (fun y => y = true) := by
   intro h
-  have : false ∈ Field (restrict diag (fun m => True ∧ diagS.out m = true)) diagS.ins := by
+  have : false ∈ Field (restrict (Set.diagonal Bool) (fun m => True ∧ diagS.out m = true)) diagS.ins := by
     rw [h]
     refine Set.mem_iUnion.2 ⟨(), Set.mem_iUnion.2 ⟨⟨(true, true), rfl, rfl, rfl⟩, ?_⟩⟩
     exact ⟨(false, false), ⟨rfl, trivial, rfl⟩, rfl⟩

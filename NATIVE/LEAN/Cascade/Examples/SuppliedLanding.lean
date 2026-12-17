@@ -1371,19 +1371,15 @@ def orgsReply : Reply → Option (Out OrgsRoute Verdict)
   | .orgs o => some o
   | _ => none
 
-/-- The reply of the public entry over one organization. -/
-def polarReply : Reply → Option (Out PolarRoute Verdict)
-  | .polar o => some o
-  | _ => none
-
 /- The listed organizations through the public entry (executed). -/
 #guard orgsReply (ask (.orgs (orgsAsk .full))) == some (.answered (.determined .yes) .listed)
 
 /- One organization through the public entry (executed): the base cell organization is answered by
 the relevance closure; its product presentation is refused by validation. -/
-#guard polarReply (ask (.polar ⟨inputOrg .full baseOrg, qLand⟩)) ==
+#guard (match ask (.polar ⟨inputOrg .full baseOrg, qLand⟩) with | .polar o => some o | _ => none) ==
   some (.answered (.determined .yes) .closure)
-#guard polarReply (ask (.polar ⟨inputOrg .full (spec [0, 1] [1, 2]).prodOrg, qLand⟩)) ==
+#guard (match ask (.polar ⟨inputOrg .full (spec [0, 1] [1, 2]).prodOrg, qLand⟩) with
+    | .polar o => some o | _ => none) ==
   some (.refused (.invalid (.malformed "input not well formed (Cascade.Input.checkWF)")))
 
 /- The combination family through the public entry (executed); `432` listed tables. -/
