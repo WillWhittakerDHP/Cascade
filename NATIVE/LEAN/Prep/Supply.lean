@@ -126,6 +126,9 @@ structure GEdge where
   gate : Gate
   deriving Repr, Inhabited
 
+/-- The ungated edge from `a` to `b`. -/
+def GEdge.ungated (a b : Nat) : GEdge := ⟨a, b, .always⟩
+
 /-- How a blob-level edge reaches bearers: Harel leaves this to the application. -/
 inductive Descent where
   /-- all-to-all: every σ*-constituent of the source blob relates to every one of the target. -/

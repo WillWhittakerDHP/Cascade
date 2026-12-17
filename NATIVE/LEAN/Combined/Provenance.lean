@@ -108,7 +108,7 @@ def kTrue : List Lit := [⟨0, 0, true, true⟩]
 /-- **Revision deletes what is needed later.** -/
 theorem revision_deletes_needed_edge :
     tcone 3 (ctxEdges kFalse settleChain) [0] [2] 2 = [] ∧
-    tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [ge 0 1, ge 1 2] ∧
+    tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [GEdge.ungated 0 1, GEdge.ungated 1 2] ∧
     ∀ d : GEdge → Option GEdge,
       tcone 3 ((tcone 3 (ctxEdges kFalse settleChain) [0] [2] 2).filterMap d) [0] [2] 2 = [] := by
   refine ⟨by decide, by decide, fun d => ?_⟩
@@ -133,20 +133,20 @@ theorem not_linkQ_settleChain : ¬ LinkQ World.empty 3 2 [0] [2] settleChain := 
     simp only [settleChain, List.mem_cons, List.not_mem_nil, or_false] at he
     rcases he with rfl | rfl
     · simp [gG, Gate.Holds, World.empty] at hg
-    · simp [ge] at hs
+    · simp [GEdge.ungated] at hs
 
 /-- **Retraction needs the erased gate.** -/
 theorem retraction_needs_erased_gate :
-    tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [ge 0 1, ge 1 2] ∧
+    tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [GEdge.ungated 0 1, GEdge.ungated 1 2] ∧
     ctxEdges [] settleChain = settleChain ∧
     LinkQ World.empty 3 2 [0] [2] (tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2) ∧
     ¬ LinkQ World.empty 3 2 [0] [2] (tcone 3 (ctxEdges [] settleChain) [0] [2] 2) := by
   refine ⟨by decide, by decide, ?_, ?_⟩
   · rw [show tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2 =
-      [ge 0 1, ge 1 2] by decide]
+      [GEdge.ungated 0 1, GEdge.ungated 1 2] by decide]
     exact ⟨0, by simp, 2, by simp, 2, by omega, le_refl _,
-      GWalk.cons (m := 1) (ge 0 1) (by simp [ge]) rfl rfl trivial
-        (GWalk.cons (ge 1 2) (by simp [ge]) rfl rfl trivial (GWalk.nil _))⟩
+      GWalk.cons (m := 1) (GEdge.ungated 0 1) (by simp [GEdge.ungated]) rfl rfl trivial
+        (GWalk.cons (GEdge.ungated 1 2) (by simp [GEdge.ungated]) rfl rfl trivial (GWalk.nil _))⟩
   · rw [show ctxEdges [] settleChain = settleChain by decide]
     intro h
     exact not_linkQ_settleChain (linkQ_tcone_iff.mp h)

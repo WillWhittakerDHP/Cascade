@@ -198,7 +198,7 @@ def openCases : List (String × Bool) :=
    caseLine "the same alternatives through the hull: inconclusive"
       (reprStr Outcome.inconclusive) (reprStr (askHull [altA, altB] B R 2))
       "procedure Cascade.Standin.askHull (one-sided; not an exact answer)",
-   let (c, v) := askStandins d [p0.supplyPresent (ed 2 1), p0.supplyAbsent (ed 2 1)] B R 3
+   let (c, v) := askStandins d [p0.supplyPresent (GEdge.ungated 2 1), p0.supplyAbsent (GEdge.ungated 2 1)] B R 3
    caseLine "split on 2→1 and recombined: the unsplit answer"
       (kindOf (reprStr (ask p0 B R 3))) (kindOf c) v]
 

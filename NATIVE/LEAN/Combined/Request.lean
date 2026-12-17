@@ -125,7 +125,7 @@ end Transport
 edge whose gate names description `99` (absent from any candidate list in a typical input) is
 retained by `C` and removed by `T`, so the descriptions inspected differ. -/
 
-def diamond99 : List GEdge := [ge 0 1, ge 1 3, ge 0 2, ge 2 3, ⟨1, 2, .attr 0 99 true⟩]
+def diamond99 : List GEdge := [GEdge.ungated 0 1, GEdge.ungated 1 3, GEdge.ungated 0 2, GEdge.ungated 2 3, ⟨1, 2, .attr 0 99 true⟩]
 
 theorem classFixed_view_dependence :
     (cone 4 diamond99 [0] [3] 2).flatMap (fun e => e.gate.descs) = [99] ∧
