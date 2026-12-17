@@ -10,10 +10,10 @@ relation, a step bound and a descent rule.  It contains **no formula for the slo
 table and no proof**.  Two things are then defined *independently of each other*:
 
 * `Supply.Sem` — the declarative meaning of the relation, over interpretations, the declarative
-  Harel constituency `FinHigraph.ConstituentOf` (σ* via `ReflTransGen`) and an inductive
-  gated walk `GWalk`.  It mentions no formula.  It does use one executable helper, the
-  admitted-edge filter `Descent.edgesOf` (shared with the construction); `mem_edgesOf` states
-  what that filter means as a proposition.
+  Harel constituency `FinHigraph.ConstituentOf` (σ* via `ReflTransGen`) and the inductive
+  walk `GEdge.Walk` at the gate condition `Gate.Holds W` (the gated walk).  It mentions no formula.
+  It does use one executable helper, the admitted-edge filter `Descent.edgesOf` (shared with the
+  construction); `mem_edgesOf` states what that filter means as a proposition.
 * `Supply.compile` — the formula that preparation **constructs** from the supply and the
   input's organization.
 
@@ -36,7 +36,7 @@ supplied edges, every one of whose gates holds **in the same interpretation**.
   ends; `atomic` admits only supplied edges both of whose blobs are atomic.
 * **Edge meaning is application-supplied**: which edges carry the relation, and when (`Gate`).
   The organization's edges are untyped, so the *selection* is not derived from Harel structure;
-  the organization only whitelists it (`Prep.Supply.problems`).  `GWalk` walks the *admitted
+  the organization only whitelists it (`Prep.Supply.problems`).  `GEdge.Walk` walks the *admitted
   supplied* edge list; no theorem here relates it to `Cascade.FinHigraph.Walk` or to the
   `reaches` atom.
 * π (orthogonal components) is **not** used by this construction; it remains available to
@@ -151,12 +151,78 @@ def Supply.arity : Supply → Nat
   | .table _ => 1
   | .link _ _ _ => 2
 
-/-- A walk of exactly `k` supplied edges all of whose gates hold in `W`. -/
-inductive GWalk (W : World) (n : Nat) (edges : List GEdge) : Nat → Fin n → Fin n → Prop
-  | nil (a : Fin n) : GWalk W n edges 0 a a
+/-- A walk of exactly `k` supplied edges from `a` to `z`, the gate of each meeting the condition
+`pass`.  The library uses it at two conditions: `Gate.Holds W`, every gate holds in the one
+interpretation `W` (the gated walk of a supplied link, `LinkSem`); and `fun _ => True`, gates are not
+looked at (the conservative walk of the route cones, `Reduce.cone`).  A condition on the endpoints of
+an edge is not a parameter: it is a restriction of the edge list (`GEdge.Walk.mono`). -/
+inductive GEdge.Walk (pass : Gate → Prop) (n : Nat) (edges : List GEdge) :
+    Nat → Fin n → Fin n → Prop
+  | nil (a : Fin n) : GEdge.Walk pass n edges 0 a a
   | cons {k : Nat} {a m z : Fin n} (e : GEdge) :
-      e ∈ edges → e.src = a.val → e.dst = m.val → e.gate.Holds W →
-      GWalk W n edges k m z → GWalk W n edges (k + 1) a z
+      e ∈ edges → e.src = a.val → e.dst = m.val → pass e.gate →
+      GEdge.Walk pass n edges k m z → GEdge.Walk pass n edges (k + 1) a z
+
+/-- Walks are monotone in the edge list. -/
+theorem GEdge.Walk.mono {pass : Gate → Prop} {n : Nat} {es es' : List GEdge}
+    (hsub : ∀ e ∈ es, e ∈ es') {k : Nat} {a z : Fin n} (h : GEdge.Walk pass n es k a z) :
+    GEdge.Walk pass n es' k a z := by
+  induction h with
+  | nil a => exact GEdge.Walk.nil a
+  | cons e he hs hd hg _ ih => exact GEdge.Walk.cons e (hsub e he) hs hd hg ih
+
+/-- Walks are monotone in the gate condition; it is compared on the gates of the edge list only.  At
+`pass' := fun _ => True` every walk is a conservative walk; from `fun _ => True` to `Gate.Holds W` this
+is the step taken on an edge list all of whose gates hold in `W`. -/
+theorem GEdge.Walk.imp {pass pass' : Gate → Prop} {n : Nat} {es : List GEdge}
+    (hp : ∀ e ∈ es, pass e.gate → pass' e.gate) {k : Nat} {a z : Fin n}
+    (h : GEdge.Walk pass n es k a z) : GEdge.Walk pass' n es k a z := by
+  induction h with
+  | nil a => exact GEdge.Walk.nil a
+  | cons e he hs hd hg _ ih => exact GEdge.Walk.cons e he hs hd (hp e he hg) ih
+
+/-- Two gate conditions that agree on the gates of the edge list have the same walks. -/
+theorem GEdge.Walk.congr_pass {pass pass' : Gate → Prop} {n : Nat} {es : List GEdge}
+    (hp : ∀ e ∈ es, (pass e.gate ↔ pass' e.gate)) {k : Nat} {a z : Fin n} :
+    GEdge.Walk pass n es k a z ↔ GEdge.Walk pass' n es k a z :=
+  ⟨GEdge.Walk.imp fun e he => (hp e he).1, GEdge.Walk.imp fun e he => (hp e he).2⟩
+
+/-- Extending a walk by one edge at its end. -/
+theorem GEdge.Walk.snoc {pass : Gate → Prop} {n : Nat} {es : List GEdge} {e : GEdge} (he : e ∈ es)
+    {z : Fin n} (hd : e.dst = z.val) (hg : pass e.gate) :
+    ∀ {k : Nat} {a m : Fin n}, GEdge.Walk pass n es k a m → e.src = m.val →
+      GEdge.Walk pass n es (k + 1) a z := by
+  intro k a m h
+  induction h with
+  | nil a => intro hs; exact GEdge.Walk.cons e he hs hd hg (GEdge.Walk.nil z)
+  | cons e' he' hs' hd' hg' _ ih => intro hs; exact GEdge.Walk.cons e' he' hs' hd' hg' (ih hs)
+
+/-- The last edge of a non-empty walk. -/
+theorem GEdge.Walk.unsnoc {pass : Gate → Prop} {n : Nat} {es : List GEdge} :
+    ∀ (k : Nat) {a z : Fin n}, GEdge.Walk pass n es (k + 1) a z →
+      ∃ m : Fin n, ∃ e ∈ es,
+        GEdge.Walk pass n es k a m ∧ e.src = m.val ∧ e.dst = z.val ∧ pass e.gate
+  | 0, a, z, h => by
+    cases h with
+    | cons e he hs hd hg hw =>
+      cases hw with
+      | nil => exact ⟨a, e, he, GEdge.Walk.nil a, hs, hd, hg⟩
+  | k + 1, a, z, h => by
+    cases h with
+    | cons e he hs hd hg hw =>
+      obtain ⟨m, e', he', hw', hs', hd', hg'⟩ := GEdge.Walk.unsnoc k hw
+      exact ⟨m, e', he', GEdge.Walk.cons e he hs hd hg hw', hs', hd', hg'⟩
+
+/-- Two walks that meet compose; the lengths add. -/
+theorem GEdge.Walk.append {pass : Gate → Prop} {n : Nat} {es : List GEdge} :
+    ∀ {k k' : Nat} {a b c : Fin n}, GEdge.Walk pass n es k a b → GEdge.Walk pass n es k' b c →
+      GEdge.Walk pass n es (k + k') a c := by
+  intro k k' a b c h1 h2
+  induction h1 with
+  | nil a => simpa using h2
+  | @cons k a m z e he hs hd hg _ ih =>
+    have := GEdge.Walk.cons e he hs hd hg (ih h2)
+    rwa [show k + 1 + k' = k + k' + 1 by omega]
 
 /-- A blob index as a `Fin`, when in range. -/
 def toFin? (n x : Nat) : Option (Fin n) := if h : x < n then some ⟨x, h⟩ else none
@@ -241,7 +307,7 @@ def LinkSem (edges : List GEdge) (ℓ : Nat) (dm : Descent) (I : Input) (W : Wor
   ∃ b c, W.ref x = some b ∧ W.ref y = some c ∧
     ∃ a z : Fin I.org.n, dm.Allows I.org a ∧ dm.Allows I.org z ∧
       ConstituentOf I.org.H I.org.μ a b ∧ ConstituentOf I.org.H I.org.μ z c ∧
-      ∃ k, 1 ≤ k ∧ k ≤ ℓ ∧ GWalk W I.org.n (dm.edgesOf I.org edges) k a z
+      ∃ k, 1 ≤ k ∧ k ≤ ℓ ∧ GEdge.Walk (Gate.Holds W) I.org.n (dm.edgesOf I.org edges) k a z
 
 /-- **The declarative meaning of a supply.**  A supply applied to the wrong number of arguments
 means nothing (`False`); there is no default argument. -/
@@ -252,7 +318,7 @@ def Supply.Sem : Supply → SlotSem
 
 /-- No walk of length ≥ 1 exists over an empty edge list. -/
 theorem not_gwalk_nil_edges (W : World) {n k : Nat} {a z : Fin n}
-    (h : GWalk W n [] (k + 1) a z) : False := by
+    (h : GEdge.Walk (Gate.Holds W) n [] (k + 1) a z) : False := by
   cases h with
   | cons e he _ _ _ _ => cases he
 
@@ -319,14 +385,14 @@ def gReach (n : Nat) (edges : List GEdge) (z : Fin n) : Nat → Fin n → Fml
 theorem fsem_gReach (I : Input) (W : World) (L : List Law) (env : List Nat) {n : Nat}
     (edges : List GEdge) (z : Fin n) :
     ∀ (k : Nat) (a : Fin n),
-      fsem I W L env (gReach n edges z k a) ↔ ∃ j, j ≤ k ∧ GWalk W n edges j a z
+      fsem I W L env (gReach n edges z k a) ↔ ∃ j, j ≤ k ∧ GEdge.Walk (Gate.Holds W) n edges j a z
   | 0, a => by
     simp only [gReach]
     split
     · rename_i h
       subst h
       rw [fsem_tt]
-      exact ⟨fun _ => ⟨0, le_refl _, GWalk.nil _⟩, fun _ => trivial⟩
+      exact ⟨fun _ => ⟨0, le_refl _, GEdge.Walk.nil _⟩, fun _ => trivial⟩
     · rename_i h
       rw [fsem_ff]
       constructor
@@ -342,7 +408,7 @@ theorem fsem_gReach (I : Input) (W : World) (L : List Law) (env : List Nat) {n :
     · rename_i h
       subst h
       rw [fsem_tt]
-      exact ⟨fun _ => ⟨0, by omega, GWalk.nil _⟩, fun _ => trivial⟩
+      exact ⟨fun _ => ⟨0, by omega, GEdge.Walk.nil _⟩, fun _ => trivial⟩
     · rename_i h
       rw [fsem_orFold]
       constructor
@@ -350,7 +416,7 @@ theorem fsem_gReach (I : Input) (W : World) (L : List Law) (env : List Nat) {n :
         rw [fsem_and, Gate.fsem_toFml, fsem_gReach I W L env edges z k p.2] at hf
         obtain ⟨hg, j, hj, hw⟩ := hf
         obtain ⟨e, he, hs, hd, hge⟩ := mem_stepsFrom.mp hp
-        exact ⟨j + 1, by omega, GWalk.cons e he hs hd (by rw [hge]; exact hg) hw⟩
+        exact ⟨j + 1, by omega, GEdge.Walk.cons e he hs hd (by rw [hge]; exact hg) hw⟩
       · rintro ⟨j, hj, hw⟩
         cases hw with
         | nil => exact absurd rfl h
@@ -369,7 +435,7 @@ def gReach1 (n : Nat) (edges : List GEdge) (z : Fin n) (ℓ : Nat) (a : Fin n) :
 
 theorem fsem_gReach1 (I : Input) (W : World) (L : List Law) (env : List Nat) {n : Nat}
     (edges : List GEdge) (z : Fin n) (ℓ : Nat) (a : Fin n) :
-    fsem I W L env (gReach1 n edges z ℓ a) ↔ ∃ j, 1 ≤ j ∧ j ≤ ℓ ∧ GWalk W n edges j a z := by
+    fsem I W L env (gReach1 n edges z ℓ a) ↔ ∃ j, 1 ≤ j ∧ j ≤ ℓ ∧ GEdge.Walk (Gate.Holds W) n edges j a z := by
   cases ℓ with
   | zero =>
     simp only [gReach1]
@@ -385,7 +451,7 @@ theorem fsem_gReach1 (I : Input) (W : World) (L : List Law) (env : List Nat) {n 
       rw [fsem_and, Gate.fsem_toFml, fsem_gReach I W L env edges z k p.2] at hf
       obtain ⟨hg, j, hj, hw⟩ := hf
       obtain ⟨e, he, hs, hd, hge⟩ := mem_stepsFrom.mp hp
-      exact ⟨j + 1, by omega, by omega, GWalk.cons e he hs hd (by rw [hge]; exact hg) hw⟩
+      exact ⟨j + 1, by omega, by omega, GEdge.Walk.cons e he hs hd (by rw [hge]; exact hg) hw⟩
     · rintro ⟨j, h1, h2, hw⟩
       cases hw with
       | nil => omega
@@ -425,11 +491,11 @@ theorem holds_of_allAlways {edges : List GEdge} (h : allAlways edges = true) (W 
 
 theorem mem_back (W : World) {n : Nat} {edges : List GEdge} (hall : allAlways edges = true)
     (z : Fin n) :
-    ∀ (k : Nat) (a : Fin n), a ∈ back n edges z k ↔ ∃ j, j ≤ k ∧ GWalk W n edges j a z
+    ∀ (k : Nat) (a : Fin n), a ∈ back n edges z k ↔ ∃ j, j ≤ k ∧ GEdge.Walk (Gate.Holds W) n edges j a z
   | 0, a => by
     simp only [back, List.mem_singleton]
     constructor
-    · rintro rfl; exact ⟨0, le_refl _, GWalk.nil _⟩
+    · rintro rfl; exact ⟨0, le_refl _, GEdge.Walk.nil _⟩
     · rintro ⟨j, hj, hw⟩
       have hj0 : j = 0 := by omega
       subst hj0
@@ -443,16 +509,16 @@ theorem mem_back (W : World) {n : Nat} {edges : List GEdge} (hall : allAlways ed
       · obtain ⟨j, hj, hw⟩ := (mem_back W hall z k a).mp h
         exact ⟨j, by omega, hw⟩
       · obtain ⟨j, hj, hw⟩ := (mem_back W hall z k m).mp hm
-        exact ⟨j + 1, by omega, GWalk.cons e he hs hd (holds_of_allAlways hall W he) hw⟩
+        exact ⟨j + 1, by omega, GEdge.Walk.cons e he hs hd (holds_of_allAlways hall W he) hw⟩
     · rintro ⟨j, hj, hw⟩
       cases hw with
-      | nil => exact Or.inl ((mem_back W hall _ k _).mpr ⟨0, by omega, GWalk.nil _⟩)
+      | nil => exact Or.inl ((mem_back W hall _ k _).mpr ⟨0, by omega, GEdge.Walk.nil _⟩)
       | @cons j' _ m _ e he hs hd hg hw' =>
         exact Or.inr ⟨e, he, hs, m, (mem_back W hall z k m).mpr ⟨j', by omega, hw'⟩, hd⟩
 
 theorem mem_back1 (W : World) {n : Nat} {edges : List GEdge} (hall : allAlways edges = true)
     (z : Fin n) (ℓ : Nat) (a : Fin n) :
-    a ∈ back1 n edges z ℓ ↔ ∃ j, 1 ≤ j ∧ j ≤ ℓ ∧ GWalk W n edges j a z := by
+    a ∈ back1 n edges z ℓ ↔ ∃ j, 1 ≤ j ∧ j ≤ ℓ ∧ GEdge.Walk (Gate.Holds W) n edges j a z := by
   cases ℓ with
   | zero =>
     simp only [back1, List.not_mem_nil, false_iff]
@@ -464,7 +530,7 @@ theorem mem_back1 (W : World) {n : Nat} {edges : List GEdge} (hall : allAlways e
     · rintro ⟨e, he, hs, m, hm, hd⟩
       obtain ⟨j, hj, hw⟩ := (mem_back W hall z k m).mp hm
       exact ⟨j + 1, by omega, by omega,
-        GWalk.cons e he hs hd (holds_of_allAlways hall W he) hw⟩
+        GEdge.Walk.cons e he hs hd (holds_of_allAlways hall W he) hw⟩
     · rintro ⟨j, h1, h2, hw⟩
       cases hw with
       | nil => omega

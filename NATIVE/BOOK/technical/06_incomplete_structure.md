@@ -858,11 +858,11 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 
 ### LinkQ(S,T,es) / LinkQ(T,S,rev es); symmetry; physical bidirectionality
 
-* **Carrier:** LinkQ : World → (n ℓ : Nat) → List (Fin n) → List (Fin n) → List GEdge → Prop
-* **Relationship:** LinkQ W n ℓ T S (es.map rev) ↔ LinkQ W n ℓ S T es in every interpretation (gwalk_rev_iff). Symmetry (swapping S,T without reversing edges) is false: one edge 0→1, bound 1.
+* **Carrier:** LinkQ : (Gate → Prop) → (n ℓ : Nat) → List (Fin n) → List (Fin n) → List GEdge → Prop, the route question over walks whose gates meet a condition; here at Gate.Holds W, the gated question of the interpretation W
+* **Relationship:** LinkQ (Gate.Holds W) n ℓ T S (es.map rev) ↔ LinkQ (Gate.Holds W) n ℓ S T es in every interpretation (GEdge.Walk.rev_iff: walks reverse under every gate condition, since reversal keeps the gates). Symmetry (swapping S,T without reversing edges) is false: one edge 0→1, bound 1.
 * **Standing:** proved (converse); refuted (symmetry)
 * **Consequence:** Reversing a relation is mathematically available; it is not a warrant that the physical relation runs both ways (physical bidirectionality remains a domain-supplied applicability datum).
-* **Lean:** `Cascade.Reversal.gwalk_snoc`, `Cascade.Reversal.gwalk_rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkQ_not_symmetric` (countermodel)
+* **Lean:** `Prep.GEdge.Walk.snoc`, `Prep.GEdge.Walk.rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkQ_not_symmetric` (countermodel)
 
 ### link supply / transposed link supply (request level)
 
@@ -888,7 +888,7 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 
 * **Stages:** Cascade.Standin.hiN → Cascade.Standin.loOK → Cascade.Standin.edges_family → Cascade.Standin.yesW → Cascade.Standin.noW → Cascade.Standin.askUngated
 * **Preconditions:** facts consistent (loOK) — rechecked by yesW/noW at every call; failure gives noAdmissible; question names ports or named slots only — checked by askUngated (nameable); endpoints known present — checked by askUngated (endpointsPresent); gate-free edges — checked by askUngated (ungated); number of alternatives ≤ budget — checked by askUngated (refused); ports ⊆ presentLo; edges inside the universe — not checked
-* **Fixed:** Question (S, T, ℓ; gate-free `ULinkQ`) and the declared stand-ins; no intentional change.
+* **Fixed:** Question (S, T, ℓ; the gate-free route question, `Ops.LinkQ` at the gate condition `fun _ => True`) and the declared stand-ins; no intentional change.
 * **Preserved:** answer set: exact possible yes/no over the union's family, with realized witness completions; never inconclusive
 * **Reuse:** hiN and the two route bits serve any later question with the same (S, T, ℓ) and the same declarations.
 * **Invalidated by:** any change to known/possible/excluded/presentLo/maybe or to (S, T, ℓ); adding an alternative
@@ -1080,7 +1080,7 @@ Deciders for a *given* complete structure (`Form.Pres.completesB_iff`, `Form.Pre
   reversed edges, for lists, bitmaps with their counted work, and cones
   (`Cascade.Reversal.backSet_eq_fwdSet_rev`, `Cascade.Reversal.backBM_eq_fwdBM_rev`,
   `Cascade.Reversal.cone_rev`, `Combined.tcone_rev`); bounded walks and the route relation reverse
-  (`Cascade.Reversal.gwalk_rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkSem_rev`).  The
+  (`Prep.GEdge.Walk.rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkSem_rev`).  The
   route relation is **not symmetric** (`Cascade.Reversal.linkQ_not_symmetric`): reversing the
   arguments together with the edges is a theorem; swapping the arguments alone is false, and
   physical bidirectionality is a supplied fact.

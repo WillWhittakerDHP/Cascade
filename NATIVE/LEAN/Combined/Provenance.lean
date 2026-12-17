@@ -116,7 +116,7 @@ theorem revision_deletes_needed_edge :
   rfl
 
 theorem linkQ_tcone_iff {W : World} {n ℓ : Nat} {S T : List (Fin n)} {es : List GEdge} :
-    LinkQ W n ℓ S T (tcone n es S T ℓ) ↔ LinkQ W n ℓ S T es := by
+    LinkQ (Gate.Holds W) n ℓ S T (tcone n es S T ℓ) ↔ LinkQ (Gate.Holds W) n ℓ S T es := by
   unfold LinkQ
   constructor
   · rintro ⟨a, ha, z, hz, k, h1, h2, hw⟩
@@ -124,7 +124,7 @@ theorem linkQ_tcone_iff {W : World} {n ℓ : Nat} {S T : List (Fin n)} {es : Lis
   · rintro ⟨a, ha, z, hz, k, h1, h2, hw⟩
     exact ⟨a, ha, z, hz, k, h1, h2, (gwalk_tcone_iff ha hz h2).mpr hw⟩
 
-theorem not_linkQ_settleChain : ¬ LinkQ World.empty 3 2 [0] [2] settleChain := by
+theorem not_linkQ_settleChain : ¬ LinkQ (Gate.Holds World.empty) 3 2 [0] [2] settleChain := by
   rintro ⟨a, ha, z, hz, k, hk1, hk2, hw⟩
   simp only [List.mem_singleton] at ha hz
   subst ha; subst hz
@@ -139,14 +139,14 @@ theorem not_linkQ_settleChain : ¬ LinkQ World.empty 3 2 [0] [2] settleChain := 
 theorem retraction_needs_erased_gate :
     tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2 = [GEdge.ungated 0 1, GEdge.ungated 1 2] ∧
     ctxEdges [] settleChain = settleChain ∧
-    LinkQ World.empty 3 2 [0] [2] (tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2) ∧
-    ¬ LinkQ World.empty 3 2 [0] [2] (tcone 3 (ctxEdges [] settleChain) [0] [2] 2) := by
+    LinkQ (Gate.Holds World.empty) 3 2 [0] [2] (tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2) ∧
+    ¬ LinkQ (Gate.Holds World.empty) 3 2 [0] [2] (tcone 3 (ctxEdges [] settleChain) [0] [2] 2) := by
   refine ⟨by decide, by decide, ?_, ?_⟩
   · rw [show tcone 3 (ctxEdges [] (tcone 3 (ctxEdges kTrue settleChain) [0] [2] 2)) [0] [2] 2 =
       [GEdge.ungated 0 1, GEdge.ungated 1 2] by decide]
     exact ⟨0, by simp, 2, by simp, 2, by omega, le_refl _,
-      GWalk.cons (m := 1) (GEdge.ungated 0 1) (by simp [GEdge.ungated]) rfl rfl trivial
-        (GWalk.cons (GEdge.ungated 1 2) (by simp [GEdge.ungated]) rfl rfl trivial (GWalk.nil _))⟩
+      GEdge.Walk.cons (m := 1) (GEdge.ungated 0 1) (by simp [GEdge.ungated]) rfl rfl trivial
+        (GEdge.Walk.cons (GEdge.ungated 1 2) (by simp [GEdge.ungated]) rfl rfl trivial (GEdge.Walk.nil _))⟩
   · rw [show ctxEdges [] settleChain = settleChain by decide]
     intro h
     exact not_linkQ_settleChain (linkQ_tcone_iff.mp h)

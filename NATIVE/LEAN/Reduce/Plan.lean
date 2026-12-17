@@ -6,7 +6,8 @@ import Reduce.Context
 A **view** `V : View O` is the reduced object the constructions consume: an edge list
 (context-resolved and cone-pruned), the step bound, and explicit lists of candidate source and
 target blobs.  `ViewSem` is its meaning — stated over interpretations, the declarative Harel
-constituency and `GWalk`, mentioning no formula and no construction.
+constituency and the gated walk `GEdge.Walk (Gate.Holds W)`, mentioning no formula and no
+construction.
 
 Three constructions (*plans*) build a formula from a view; each is proved exact for
 `ViewSem` in **every** interpretation (`planFml_correct`), and each has a size bound computed
@@ -42,7 +43,7 @@ walk of `1 … ℓ` edges of the view whose gates all hold in `W` joins them. -/
 def ViewSem (O : Org) (V : View O) (W : World) (x y : Nat) : Prop :=
   ∃ b c, W.ref x = some b ∧ W.ref y = some c ∧
     ∃ a ∈ V.src, ∃ z ∈ V.tgt, ConstituentOf O.H O.μ a b ∧ ConstituentOf O.H O.μ z c ∧
-      ∃ k, 1 ≤ k ∧ k ≤ V.ℓ ∧ GWalk W O.n V.es k a z
+      ∃ k, 1 ≤ k ∧ k ≤ V.ℓ ∧ GEdge.Walk (Gate.Holds W) O.n V.es k a z
 
 /-- The endpoint test of a pair. -/
 def pairTest (n : Nat) (t u : Tm) (p : Fin n × Fin n) : Fml :=
@@ -313,15 +314,15 @@ theorem gateVal_of_holds (W : World) {gs : List Gate} {g : Gate} (hg : g ∈ gs)
 theorem gwalk_active_of {I : Input} {W : World} {L : List Law} {env : List Nat} {V : View I.org}
     {gs : List Gate} {v : List Bool}
     (hpat : ∀ p ∈ (gs.map Gate.toFml).zip v, (fsem I W L env p.1 ↔ p.2 = true))
-    {k : Nat} {a z : Fin I.org.n} (h : GWalk W I.org.n (activeView I.org V gs v).es k a z) :
-    GWalk W I.org.n V.es k a z := by
+    {k : Nat} {a z : Fin I.org.n} (h : GEdge.Walk (Gate.Holds W) I.org.n (activeView I.org V gs v).es k a z) :
+    GEdge.Walk (Gate.Holds W) I.org.n V.es k a z := by
   induction h with
-  | nil a => exact GWalk.nil a
+  | nil a => exact GEdge.Walk.nil a
   | cons e' he' hs hd _ _ ih =>
     simp only [activeView, List.mem_map, List.mem_filter] at he'
     obtain ⟨e, ⟨he, hv⟩, rfl⟩ := he'
     cases ha : e.gate.isAlways with
-    | true => exact GWalk.cons e he hs hd (holds_of_isAlways ha W) ih
+    | true => exact GEdge.Walk.cons e he hs hd (holds_of_isAlways ha W) ih
     | false =>
       have hz := gateVal_true hv ha
       have hz' : (e.gate.toFml, true) ∈ (gs.map Gate.toFml).zip v := by
@@ -329,15 +330,15 @@ theorem gwalk_active_of {I : Input} {W : World} {L : List Law} {env : List Nat} 
         exact List.mem_map.mpr ⟨(e.gate, true), hz, rfl⟩
       have hg : fsem I W L env e.gate.toFml := (hpat _ hz').mpr rfl
       rw [Gate.fsem_toFml] at hg
-      exact GWalk.cons e he hs hd hg ih
+      exact GEdge.Walk.cons e he hs hd hg ih
 
 open Classical in
 theorem gwalk_active_to {I : Input} {W : World} {V : View I.org} {k : Nat} {a z : Fin I.org.n}
-    (h : GWalk W I.org.n V.es k a z) :
-    GWalk W I.org.n (activeView I.org V (gatesOf V.es)
+    (h : GEdge.Walk (Gate.Holds W) I.org.n V.es k a z) :
+    GEdge.Walk (Gate.Holds W) I.org.n (activeView I.org V (gatesOf V.es)
       ((gatesOf V.es).map (fun g => decide (g.Holds W)))).es k a z := by
   induction h with
-  | nil a => exact GWalk.nil a
+  | nil a => exact GEdge.Walk.nil a
   | cons e he hs hd hg _ ih =>
     have hv : gateVal (gatesOf V.es) ((gatesOf V.es).map (fun g => decide (g.Holds W))) e.gate =
         true := by
@@ -349,7 +350,7 @@ theorem gwalk_active_to {I : Input} {W : World} {V : View I.org} {k : Nat} {a z 
             and_true]
           exact ⟨e, he, rfl⟩
         exact gateVal_of_holds W hgm hg
-    refine GWalk.cons (strip e) ?_ hs hd (by simp [strip, Gate.Holds]) ih
+    refine GEdge.Walk.cons (strip e) ?_ hs hd (by simp [strip, Gate.Holds]) ih
     simp only [activeView, List.mem_map, List.mem_filter]
     exact ⟨e, ⟨he, hv⟩, rfl⟩
 

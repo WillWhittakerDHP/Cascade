@@ -1153,7 +1153,7 @@ preparation — are defined from admissibility and ι only; there is no default 
 
 A supply `Prep.Supply` is data: a bearer table, or a link given by gated edges (blob edges of the input's organization, each with a `Prep.Gate`, a condition on attributes of declared descriptions read within one interpretation), a step bound ℓ, and a descent rule `Prep.Descent`, `atomic` or `all`. It contains no formula and no proof.
 
-**Definition.** `Prep.LinkSem` relates descriptions *x*, *y* in *W* when *x* refers to a bearer *b* and *y* to *c*, *b* is a Harel σ*-constituent of a blob *a* and *c* of a blob *z*, both allowed by the descent rule, and a walk `Prep.GWalk` of **at least one** and at most ℓ admitted edges, all gates holding in *W*, joins *a* to *z*. Under `atomic` every edge of the walk joins atomic blobs (`Prep.mem_edgesOf`).
+**Definition.** `Prep.LinkSem` relates descriptions *x*, *y* in *W* when *x* refers to a bearer *b* and *y* to *c*, *b* is a Harel σ*-constituent of a blob *a* and *c* of a blob *z*, both allowed by the descent rule, and a walk `Prep.GEdge.Walk` of **at least one** and at most ℓ admitted edges, taken at the gate condition `Prep.Gate.Holds` of *W* (all gates holding in *W*), joins *a* to *z*. Under `atomic` every edge of the walk joins atomic blobs (`Prep.mem_edgesOf`).
 
 A bound of 0, or a descent rule admitting no edge, gives the empty relation (`Prep.not_linkSem_vacuous`). Descent happens **at the two endpoints only**, so under `all` and ℓ ≥ 2 the relation is in general not the composition of its one-step relation. The atomic reading implies the all-constituents reading, not conversely (`Prep.Descent.linkSem_atomic_all`, `Prep.Descent.descent_converse_fails`).
 

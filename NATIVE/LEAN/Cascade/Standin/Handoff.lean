@@ -32,7 +32,7 @@ theorem linkSem_mono {I : Input} {W : World} {ℓ : Nat} {dm : Descent} {x y : N
     {es es' : List GEdge} (h : ∀ e ∈ es, e ∈ es') :
     LinkSem es ℓ dm I W x y → LinkSem es' ℓ dm I W x y := by
   rintro ⟨b, c, hb, hc, a, z, ha, hz, hca, hcz, k, h1, h2, w⟩
-  refine ⟨b, c, hb, hc, a, z, ha, hz, hca, hcz, k, h1, h2, gwalk_mono (fun e he => ?_) w⟩
+  refine ⟨b, c, hb, hc, a, z, ha, hz, hca, hcz, k, h1, h2, GEdge.Walk.mono (fun e he => ?_) w⟩
   simp only [Descent.edgesOf, List.mem_filter] at he ⊢
   exact ⟨h e he.1, he.2⟩
 

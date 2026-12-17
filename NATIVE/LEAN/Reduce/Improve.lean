@@ -277,7 +277,7 @@ theorem back1_mono_static {n : Nat} {es' es : List GEdge} (hsub : ∀ e ∈ es',
     (h' : allAlways es' = true) (h : allAlways es = true) (z : Fin n) (ℓ : Nat) (a : Fin n)
     (ha : a ∈ back1 n es' z ℓ) : a ∈ back1 n es z ℓ := by
   obtain ⟨j, h1, h2, hw⟩ := (mem_back1 World.empty h' z ℓ a).mp ha
-  exact (mem_back1 World.empty h z ℓ a).mpr ⟨j, h1, h2, gwalk_mono hsub hw⟩
+  exact (mem_back1 World.empty h z ℓ a).mpr ⟨j, h1, h2, GEdge.Walk.mono hsub hw⟩
 
 theorem nodup_finRange_filter (n : Nat) (p : Fin n → Bool) : ((List.finRange n).filter p).Nodup :=
   (List.nodup_finRange n).filter p

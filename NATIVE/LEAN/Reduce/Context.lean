@@ -30,7 +30,8 @@ context-resolved edge list are exactly the gated walks over the unresolved list.
 
 This is the deterministic analogue of context-specific edge deletion (Boutilier et al. 1996,
 Def. 2.3): a context makes a dependency vacuous.  The analogue is adapted, not imported: the
-theorem here is about `GWalk`, not about probabilistic independence.
+theorem here is about the gated walk (`GEdge.Walk` at `Gate.Holds W`), not about probabilistic
+independence.
 -/
 
 namespace Reduce
@@ -334,22 +335,22 @@ theorem ctxEdge_of_holds {K : List Lit} {W : World} (hK : ∀ l ∈ K, l.Holds W
 settled literals (in particular in every admissible interpretation, by `known_sound`). -/
 theorem gwalk_ctx_iff {K : List Lit} {W : World} (hK : ∀ l ∈ K, l.Holds W) {n : Nat}
     {es : List GEdge} {k : Nat} {a z : Fin n} :
-    GWalk W n (ctxEdges K es) k a z ↔ GWalk W n es k a z := by
+    GEdge.Walk (Gate.Holds W) n (ctxEdges K es) k a z ↔ GEdge.Walk (Gate.Holds W) n es k a z := by
   constructor
   · intro h
     induction h with
-    | nil a => exact GWalk.nil a
+    | nil a => exact GEdge.Walk.nil a
     | cons e' he' hs hd hg _ ih =>
       obtain ⟨e, he, hce⟩ := List.mem_filterMap.mp he'
       obtain ⟨h1, h2, h3⟩ := ctxEdge_some hK hce
-      exact GWalk.cons e he (by rw [← h1]; exact hs) (by rw [← h2]; exact hd) (h3.mp hg) ih
+      exact GEdge.Walk.cons e he (by rw [← h1]; exact hs) (by rw [← h2]; exact hd) (h3.mp hg) ih
   · intro h
     induction h with
-    | nil a => exact GWalk.nil a
+    | nil a => exact GEdge.Walk.nil a
     | cons e he hs hd hg _ ih =>
       obtain ⟨e', hce⟩ := ctxEdge_of_holds hK hg
       obtain ⟨h1, h2, h3⟩ := ctxEdge_some hK hce
-      exact GWalk.cons e' (List.mem_filterMap.mpr ⟨e, he, hce⟩) (by rw [h1]; exact hs)
+      exact GEdge.Walk.cons e' (List.mem_filterMap.mpr ⟨e, he, hce⟩) (by rw [h1]; exact hs)
         (by rw [h2]; exact hd) (h3.mpr hg) ih
 
 end Reduce

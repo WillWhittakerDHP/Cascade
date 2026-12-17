@@ -5,8 +5,9 @@ import Ops.Catalogue
 # Combined.Op — `T` against the consuming interfaces, compositions and discriminating cases
 
 * `gwalk_tcone_iff` — `T` preserves **every gated walk of length `≤ ℓ`** between a source and a
-  target, in **every** interpretation (no admissibility premise), by the same induction as
-  `gwalk_cone_aux` for the route cone `C`, carrying the joint budget instead of splitting it.
+  target, in **every** interpretation (no admissibility premise): witness retention
+  (`Combined.walk_retain`, the induction of `gwalk_cone_aux` for the route cone `C` carrying the joint
+  budget instead of splitting it) at the gate condition `Gate.Holds W`.
 * `tconeOp : Ops.EdgeOp` — the operation against the `LinkQ` contract of `Ops.EdgeOp`, with the
   preservation proof supplied (not assumed by the record).
 * Composition laws on the `EdgeOp` interface: `C;T = T`, `T;C = T`, `T;T = T`, and
@@ -25,26 +26,12 @@ open Cascade Prep Reduce Ops
 
 /-! ## Gated walks -/
 
-theorem gwalk_tcone_aux {W : World} {n : Nat} {es : List GEdge} {S T : List (Fin n)} {ℓ : Nat} :
-    ∀ {k : Nat} {m z : Fin n}, GWalk W n es k m z → z ∈ T →
-      ∀ i, ReachF n es S i m → i + k ≤ ℓ → GWalk W n (tcone n es S T ℓ) k m z := by
-  intro k m z h
-  induction h with
-  | nil a => intro _ _ _ _; exact GWalk.nil a
-  | @cons k' a m' z' e he hs hd hg hw ih =>
-    intro hz i hpre hik
-    have hsupp : Supported n es S T ℓ e :=
-      ⟨a, m', hs, hd, i, k', by omega, hpre, ⟨z', hz, gwalk_toU hw⟩⟩
-    have hin : e ∈ tcone n es S T ℓ := mem_tcone.mpr ⟨he, hsupp⟩
-    obtain ⟨s, hsS, hp⟩ := hpre
-    exact GWalk.cons e hin hs hd hg (ih hz (i + 1) ⟨s, hsS, UWalk.snoc he hd hp hs⟩ (by omega))
-
 /-- **`T` preserves bounded gated walks between sources and targets, in every interpretation.** -/
 theorem gwalk_tcone_iff {W : World} {n : Nat} {es : List GEdge} {S T : List (Fin n)} {ℓ k : Nat}
     {a z : Fin n} (ha : a ∈ S) (hz : z ∈ T) (hk : k ≤ ℓ) :
-    GWalk W n (tcone n es S T ℓ) k a z ↔ GWalk W n es k a z :=
-  ⟨gwalk_mono (tcone_sub S T ℓ es),
-   fun h => gwalk_tcone_aux h hz 0 ⟨a, ha, UWalk.nil a⟩ (by omega)⟩
+    GEdge.Walk (Gate.Holds W) n (tcone n es S T ℓ) k a z ↔ GEdge.Walk (Gate.Holds W) n es k a z :=
+  ⟨GEdge.Walk.mono (tcone_sub S T ℓ es),
+   fun h => walk_retain h 0 0 ⟨a, ha, GEdge.Walk.nil a⟩ ⟨z, hz, GEdge.Walk.nil z⟩ (by omega)⟩
 
 /-! ## The edge-operation interface -/
 
@@ -96,7 +83,7 @@ theorem chain4_tcone : tcone 4 chain4 [0] [3] 2 = [] := by decide
 
 /-- The chain has no route of length `≤ 2` in any interpretation (so both passes of `C` preserve
 the answer). -/
-theorem chain4_no_route (I : Input) (W : World) : ¬ LinkQ W 4 2 [0] [3] chain4 := by
+theorem chain4_no_route (I : Input) (W : World) : ¬ LinkQ (Gate.Holds W) 4 2 [0] [3] chain4 := by
   intro h
   have h' := (coneOp_preserves I W 4 2 [0] [3] (cone 4 chain4 [0] [3] 2)).mpr
     ((coneOp_preserves I W 4 2 [0] [3] chain4).mpr h)
@@ -176,7 +163,7 @@ theorem parallel_tcone :
 /-- **Ungated support is not joint gated feasibility.** -/
 theorem gated_support_not_feasible :
     tcone 4 triGatedNoAC [tA] [tC] 2 = triGatedNoAC ∧
-      ∀ W, ¬ LinkQ W 4 2 [tA] [tC] triGatedNoAC :=
+      ∀ W, ¬ LinkQ (Gate.Holds W) 4 2 [tA] [tC] triGatedNoAC :=
   ⟨by decide, triGatedNoAC_no_route⟩
 
 /-- **Settlement and `T` do not commute**; `T ∘ D ∘ T = T ∘ D` still holds. -/

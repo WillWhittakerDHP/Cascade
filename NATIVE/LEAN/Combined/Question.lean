@@ -31,15 +31,17 @@ theorem map_rev_rev (es : List GEdge) : (es.map GEdge.rev).map GEdge.rev = es :=
   conv_rhs => rw [← List.map_id es]
   rfl
 
-theorem uwalk_rev_iff {n : Nat} {es : List GEdge} {k : Nat} {a b : Fin n} :
-    UWalk n (es.map GEdge.rev) k b a ↔ UWalk n es k a b := by
+/-- Reversing every edge reverses every walk, whatever the gate condition (reversal keeps the gates). -/
+theorem _root_.Prep.GEdge.Walk.rev_iff {pass : Gate → Prop} {n : Nat} {es : List GEdge} {k : Nat}
+    {a b : Fin n} :
+    GEdge.Walk pass n (es.map GEdge.rev) k b a ↔ GEdge.Walk pass n es k a b := by
   have rev : ∀ {es : List GEdge} {k : Nat} {a b : Fin n},
-      UWalk n es k a b → UWalk n (es.map GEdge.rev) k b a := by
+      GEdge.Walk pass n es k a b → GEdge.Walk pass n (es.map GEdge.rev) k b a := by
     intro es k a b h
     induction h with
-    | nil a => exact UWalk.nil a
-    | @cons k a m z e he hs hd _ ih =>
-      exact UWalk.snoc (List.mem_map.mpr ⟨e, he, rfl⟩) hs ih hd
+    | nil a => exact GEdge.Walk.nil a
+    | @cons k a m z e he hs hd hg _ ih =>
+      exact GEdge.Walk.snoc (e := e.rev) (List.mem_map.mpr ⟨e, he, rfl⟩) hs hg ih hd
   constructor
   · intro h; have := rev h; rwa [map_rev_rev] at this
   · exact rev
@@ -48,9 +50,9 @@ theorem supported_rev_iff {n : Nat} (es : List GEdge) (S T : List (Fin n)) (ℓ 
     Supported n (es.map GEdge.rev) T S ℓ e.rev ↔ Supported n es S T ℓ e := by
   constructor
   · rintro ⟨u, v, hu, hv, i, j, hij, ⟨z, hz, hp⟩, ⟨s, hs, hq⟩⟩
-    exact ⟨v, u, hv, hu, j, i, by omega, ⟨s, hs, uwalk_rev_iff.mp hq⟩, ⟨z, hz, uwalk_rev_iff.mp hp⟩⟩
+    exact ⟨v, u, hv, hu, j, i, by omega, ⟨s, hs, GEdge.Walk.rev_iff.mp hq⟩, ⟨z, hz, GEdge.Walk.rev_iff.mp hp⟩⟩
   · rintro ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, hp⟩, ⟨z, hz, hq⟩⟩
-    exact ⟨v, u, hv, hu, j, i, by omega, ⟨z, hz, uwalk_rev_iff.mpr hq⟩, ⟨s, hs, uwalk_rev_iff.mpr hp⟩⟩
+    exact ⟨v, u, hv, hu, j, i, by omega, ⟨z, hz, GEdge.Walk.rev_iff.mpr hq⟩, ⟨s, hs, GEdge.Walk.rev_iff.mpr hp⟩⟩
 
 /-- **Directional duality of `T`**, as lists. -/
 theorem tcone_rev {n : Nat} (es : List GEdge) (S T : List (Fin n)) (ℓ : Nat) :
@@ -78,11 +80,11 @@ theorem supported_narrow_retained {n : Nat} {es : List GEdge} {S T S' T' : List 
     (he : e ∈ es) (h : Supported n es S T ℓ e) : Supported n (tcone n es S' T' ℓ') S T ℓ e := by
   obtain ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, hp⟩, ⟨z, hz, hq⟩⟩ := h
   refine ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, ?_⟩, ⟨z, hz, ?_⟩⟩
-  · exact uwalk_retain (S := S') (T := T') hp 0 (1 + j) ⟨s, hS s hs, UWalk.nil s⟩
-      ⟨z, hT z hz, by have := UWalk.cons e he hu hv hq; rwa [show j + 1 = 1 + j by omega] at this⟩
+  · exact walk_retain (S := S') (T := T') hp 0 (1 + j) ⟨s, hS s hs, GEdge.Walk.nil s⟩
+      ⟨z, hT z hz, by have := GEdge.Walk.cons e he hu hv trivial hq; rwa [show j + 1 = 1 + j by omega] at this⟩
       (by omega)
-  · exact uwalk_retain (S := S') (T := T') hq (i + 1) 0
-      ⟨s, hS s hs, UWalk.snoc he hv hp hu⟩ ⟨z, hT z hz, UWalk.nil z⟩ (by omega)
+  · exact walk_retain (S := S') (T := T') hq (i + 1) 0
+      ⟨s, hS s hs, GEdge.Walk.snoc he hv trivial hp hu⟩ ⟨z, hT z hz, GEdge.Walk.nil z⟩ (by omega)
 
 /-- **Reuse after narrowing the question**, as lists. -/
 theorem tcone_narrow {n : Nat} (es : List GEdge) {S T S' T' : List (Fin n)} {ℓ ℓ' : Nat}
@@ -133,10 +135,10 @@ theorem widen_not_reusable :
 connected hidden pair `{1, 2}` into blob `1` (relabel `2 ↦ 1`) with unit-length edges gives a
 two-step route.  Connectivity inside the stand-in is genuine; only its length is lost. -/
 theorem quotient_hidden_length (I : Input) (W : World) :
-    ¬ LinkQ W 4 2 [0] [3] chain4 ∧ LinkQ W 4 2 [0] [3] [GEdge.ungated 0 1, GEdge.ungated 1 3] := by
+    ¬ LinkQ (Gate.Holds W) 4 2 [0] [3] chain4 ∧ LinkQ (Gate.Holds W) 4 2 [0] [3] [GEdge.ungated 0 1, GEdge.ungated 1 3] := by
   refine ⟨chain4_no_route I W, ⟨0, by simp, 3, by simp, 2, by omega, le_refl _, ?_⟩⟩
-  exact GWalk.cons (m := 1) (GEdge.ungated 0 1) (by simp [GEdge.ungated]) rfl rfl trivial
-    (GWalk.cons (GEdge.ungated 1 3) (by simp [GEdge.ungated]) rfl rfl trivial (GWalk.nil _))
+  exact GEdge.Walk.cons (m := 1) (GEdge.ungated 0 1) (by simp [GEdge.ungated]) rfl rfl trivial
+    (GEdge.Walk.cons (GEdge.ungated 1 3) (by simp [GEdge.ungated]) rfl rfl trivial (GEdge.Walk.nil _))
 
 
 /-! ## Which distances survive
@@ -157,18 +159,18 @@ theorem dist_preserved_at_retained {n : Nat} {es : List GEdge} {S T : List (Fin 
   obtain ⟨b, hb, hbj⟩ := dBack_le hj
   obtain ⟨⟨s, hs, hpa⟩, hmina⟩ := (dFwd_eq_some_iff es S u' a).mp ha
   obtain ⟨⟨z, hz, hqb⟩, hminb⟩ := (dBack_eq_some_iff es T v' b).mp hb
-  have hpa' : UWalk n (tcone n es S T ℓ) a s u' :=
-    uwalk_retain hpa 0 (1 + b) ⟨s, hs, UWalk.nil s⟩
-      ⟨z, hz, by have := UWalk.cons e he1 hu' hv' hqb; rwa [show b + 1 = 1 + b by omega] at this⟩
+  have hpa' : GEdge.Walk (fun _ => True) n (tcone n es S T ℓ) a s u' :=
+    walk_retain hpa 0 (1 + b) ⟨s, hs, GEdge.Walk.nil s⟩
+      ⟨z, hz, by have := GEdge.Walk.cons e he1 hu' hv' trivial hqb; rwa [show b + 1 = 1 + b by omega] at this⟩
       (by omega)
-  have hqb' : UWalk n (tcone n es S T ℓ) b v' z :=
-    uwalk_retain hqb (a + 1) 0 ⟨s, hs, UWalk.snoc he1 hv' hpa hu'⟩ ⟨z, hz, UWalk.nil z⟩ (by omega)
+  have hqb' : GEdge.Walk (fun _ => True) n (tcone n es S T ℓ) b v' z :=
+    walk_retain hqb (a + 1) 0 ⟨s, hs, GEdge.Walk.snoc he1 hv' trivial hpa hu'⟩ ⟨z, hz, GEdge.Walk.nil z⟩ (by omega)
   constructor
   · rw [ha]
     apply (dFwd_eq_some_iff _ S u' a).mpr
-    refine ⟨⟨s, hs, hpa'⟩, fun k hk ⟨s', hs', hw⟩ => hmina k hk ⟨s', hs', UWalk.mono (tcone_sub S T ℓ es) hw⟩⟩
+    refine ⟨⟨s, hs, hpa'⟩, fun k hk ⟨s', hs', hw⟩ => hmina k hk ⟨s', hs', GEdge.Walk.mono (tcone_sub S T ℓ es) hw⟩⟩
   · rw [hb]
     apply (dBack_eq_some_iff _ T v' b).mpr
-    refine ⟨⟨z, hz, hqb'⟩, fun k hk ⟨z', hz', hw⟩ => hminb k hk ⟨z', hz', UWalk.mono (tcone_sub S T ℓ es) hw⟩⟩
+    refine ⟨⟨z, hz, hqb'⟩, fun k hk ⟨z', hz', hw⟩ => hminb k hk ⟨z', hz', GEdge.Walk.mono (tcone_sub S T ℓ es) hw⟩⟩
 
 end Combined
