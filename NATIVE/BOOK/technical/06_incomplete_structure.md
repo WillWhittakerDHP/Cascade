@@ -834,7 +834,7 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 * **Preserved:** the whole edge list (reversal is a bijection on edge lists)
 * **Lost:** nothing by the duality; but neither closure is invertible: fwdSet 2 [] [0] 1 = fwdSet 2 [0→… 1→0] [0] 1 with different edge lists
 * **Consequence:** One closure procedure serves both cone tests, as a theorem. A dual is not an inverse (fwdSet_not_injective).
-* **Lean:** `Cascade.Reversal.backSet_eq_fwdSet_rev`, `Cascade.Reversal.fwdSet_eq_backSet_rev`, `Cascade.Reversal.fwdSet_not_injective` (countermodel), `Reduce.mem_fwdSet`, `Reduce.mem_backSet`
+* **Lean:** `Cascade.Reversal.backSet_eq_fwdSet_rev`, `Cascade.Reversal.fwdSet_eq_backSet_rev`, `Cascade.Reversal.fwdSet_not_injective` (countermodel), `Reduce.mem_fwdSet`, `Prep.mem_backSet`
 
 ### fwdBM / backBM (counted bitmap closures)
 
