@@ -245,7 +245,7 @@ list with bound `ℓ ≥ 1` on its own hypothetical organization is prepared by 
 theorem compl_admitted {es : List GEdge} (hr : InRange n es) (hu : Ungated es) (hne : es ≠ [])
     {ℓ : Nat} (hℓ : 1 ≤ ℓ) (s t : Fin n) :
     prepare (linkCat es ℓ) (complInput n es s t) linkReq =
-      .ready (elabQ (linkCat es ℓ) (complInput n es s t) linkReq) := by
+      .ready (elabRequest (cOf (linkCat es ℓ) (complInput n es s t)) linkReq) := by
   have hn : allNeeds (linkCat es ℓ) (complInput n es s t) linkReq = [] := by
     simp only [allNeeds, linkReq, rNeeds, argNeeds, slotNeed, lookup, linkCat, List.find?,
       beq_self_eq_true, Option.map_some, List.length_cons, List.length_nil, Supply.arity,

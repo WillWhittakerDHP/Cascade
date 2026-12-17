@@ -25,8 +25,9 @@ it is a slot interpretation (`Vocab.interp V`, each item's own `Sem`; false at a
 together with a compile function (`Vocab.compile V I`, each item's `translate`; `ff` at a name with
 no item) that is exact at every slot (`Vocab.compile_exact`, from the items' `correct`).  So the
 meaning of an extended formula is `Prep.rsem (Vocab.interp V)`, its elaboration into reference
-syntax is `Prep.elabR (Vocab.compile V I)`, and the elaborated question (`Vocab.question`) is
-answered by the **same** reference evaluator `Cascade.Reference.run`.  `elab_correct` (the case of
+syntax is `Prep.elabR (Vocab.compile V I)`, and the elaborated question
+(`Prep.elabRequest (Vocab.compile V I)`) is answered by the **same** reference evaluator
+`Cascade.Reference.run`.  `elab_correct` (the case of
 `Prep.elabR_correct` whose hypothesis the table discharges) and `Reference.run_ext_eq` give the
 end-to-end statement for extended questions, with answer `Prep.rSemanticAnswer (Vocab.interp V)`;
 `defs_conservative` says that adding vocabulary changes no old answer (it does not touch the input);
@@ -94,35 +95,20 @@ theorem elab_correct (I : Input) (W : World) (L : List Law) (env : List Nat) (x 
   elabR_correct (Vocab.interp V) (Vocab.compile V I) I W L x
     (fun p _ env => Vocab.compile_exact V I W L env p.1 p.2) env
 
-/-- The reference question a vocabulary table makes of a request on an input. -/
-def Vocab.question (I : Input) (r : Request) : Question :=
-  ⟨elabR (Vocab.compile V I) r.presup, elabR (Vocab.compile V I) r.body⟩
-
-/-- In every interpretation, the elaborated question has the answer the request has under the table's
-own meanings. -/
-theorem Vocab.question_answer (I : Input) (r : Request) (W : World) :
-    answerOf I (Vocab.question V I r) W = rAnswerOf (Vocab.interp V) I r W := by
-  unfold rAnswerOf answerOf Vocab.question
-  have h1 := elab_correct V I W I.laws [] r.presup
-  have h2 := elab_correct V I W I.laws [] r.body
-  by_cases a : rsem (Vocab.interp V) I W I.laws [] r.presup <;>
-    by_cases b : rsem (Vocab.interp V) I W I.laws [] r.body <;> simp [a, b, h1, h2]
-
-/-- **End-to-end for extension questions**: the same reference evaluator, run on the elaborated
-question, returns the request's semantic answer under the extension's own meanings. -/
+/-- **End-to-end for extension questions**: the same reference evaluator, run on the question the
+table makes of a request (`Prep.elabRequest` at the table's compile function), returns the request's
+semantic answer under the extension's own meanings. -/
 theorem Reference.run_ext_eq (I : Input) (r : Request) (hwf : I.checkWF = true)
-    (hq : I.checkQ (Vocab.question V I r) = true) :
-    Reference.run I (.polar (Vocab.question V I r)) none =
+    (hq : I.checkQ (elabRequest (Vocab.compile V I) r) = true) :
+    Reference.run I (.polar (elabRequest (Vocab.compile V I) r)) none =
       .verdict (rSemanticAnswer (Vocab.interp V) I r) := by
-  rw [Reference.run_eq_semanticAnswer I _ hwf hq, semanticAnswer, rSemanticAnswer, possSem]
-  have e : answerOf I (Vocab.question V I r) = rAnswerOf (Vocab.interp V) I r :=
-    funext (Vocab.question_answer V I r)
-  unfold PossibleAns RPossible
-  rw [e]
+  rw [Reference.run_eq_semanticAnswer I _ hwf hq]
+  exact congrArg _ (semanticAnswer_eq_rSemanticAnswer fun W _ =>
+    elabRequest_answer (elab_correct V I W I.laws [] r.presup) (elab_correct V I W I.laws [] r.body))
 
 /-- Adding vocabulary is conservative: an old question elaborates to itself. -/
 theorem defs_conservative (I : Input) (q : Question) :
-    Vocab.question V I ⟨.base q.presup, .base q.body⟩ = q := rfl
+    elabRequest (Vocab.compile V I) ⟨.base q.presup, .base q.body⟩ = q := rfl
 
 theorem fsem_withConstraints (I : Input) (cs : List Fml) (W : World) (L : List Law)
     (env : List Nat) (φ : Fml) : fsem { I with constraints := cs } W L env φ ↔ fsem I W L env φ :=

@@ -103,9 +103,6 @@ theorem cOfRS_exact (sel : Selector) {S : Catalogue} {I : Input} {W : World} (hW
       exact Supply.compile_correct I W L env (.link edges ℓ dm) (a :: b :: c :: rest)
   | table bs => exact Supply.compile_correct I W L env (.table bs) args
 
-def elabQRS (sel : Selector) (S : Catalogue) (I : Input) (r : Request) : Question :=
-  ⟨elabR (cOfRS sel S I) r.presup, elabR (cOfRS sel S I) r.body⟩
-
 def questionBoundS (sel : Selector) (S : Catalogue) (I : Input) (r : Request) : Nat :=
   rBound (cBoundRS sel S I) r.presup + rBound (cBoundRS sel S I) r.body
 
@@ -115,7 +112,7 @@ def prepareRS (sel : Selector) (S : Catalogue) (I : Input) (r : Request) (B : Na
     if allNeeds S I r = [] then
       let C := questionBoundS sel S I r
       if C ≤ B then
-        let q := elabQRS sel S I r
+        let q := elabRequest (cOfRS sel S I) r
         if I.checkQ q = true then .ready q C
         else .blocked ((questionNeeds I q).dedup.map PNeed.syn)
       else .notCertified C B
@@ -125,7 +122,8 @@ def prepareRS (sel : Selector) (S : Catalogue) (I : Input) (r : Request) (B : Na
 theorem prepareRS_ready {sel : Selector} {S : Catalogue} {I : Input} {r : Request} {B : Nat}
     {q : Question} {C : Nat} (h : prepareRS sel S I r B = .ready q C) :
     I.checkWF = true ∧ allNeeds S I r = [] ∧ questionBoundS sel S I r ≤ B ∧
-      I.checkQ (elabQRS sel S I r) = true ∧ q = elabQRS sel S I r ∧ C = questionBoundS sel S I r := by
+      I.checkQ (elabRequest (cOfRS sel S I) r) = true ∧ q = elabRequest (cOfRS sel S I) r ∧
+        C = questionBoundS sel S I r := by
   unfold prepareRS at h
   split at h
   · split at h
@@ -144,10 +142,9 @@ theorem prepareRS_size {sel : Selector} {S : Catalogue} {I : Input} {r : Request
   obtain ⟨_, _, hb, _, rfl, rfl⟩ := prepareRS_ready h
   have h1 := elabR_size_le (cOfRS sel S I) (cBoundRS sel S I) (cOfRS_size sel S I) r.presup
   have h2 := elabR_size_le (cOfRS sel S I) (cBoundRS sel S I) (cOfRS_size sel S I) r.body
-  simp only [elabQRS, questionBoundS] at *
+  simp only [elabRequest, questionBoundS] at *
   omega
 
-open Classical in
 /-- **Fidelity for every selector.** -/
 theorem prepareRS_then_run {sel : Selector} {S : Catalogue} {I : Input} {r : Request} {B : Nat}
     {q : Question} {C : Nat} (h : prepareRS sel S I r B = .ready q C) (σ : SlotInterp)
@@ -166,18 +163,8 @@ theorem prepareRS_then_run {sel : Selector} {S : Catalogue} {I : Input} {r : Req
     intro p hp env'
     obtain ⟨s, hs⟩ := slots_supplied S I rr hr p hp
     exact cOfRS_exact sel hW hc I.laws σ hσ p.1 p.2 s hs env'
-  have key : ∀ W, Admissible I W → answerOf I (elabQRS sel S I r) W = rAnswerOf σ I r W := by
-    intro W hW
-    have e1 := fid r.presup hn'.1 W hW
-    have e2 := fid r.body hn'.2 W hW
-    unfold answerOf rAnswerOf elabQRS
-    by_cases a : rsem σ I W I.laws [] r.presup <;> by_cases b : rsem σ I W I.laws [] r.body <;>
-      simp [a, b, e1, e2]
-  have key' : ∀ a, PossibleAns I (elabQRS sel S I r) a ↔ RPossible σ I r a := fun a =>
-    ⟨fun ⟨W, hW, e⟩ => ⟨W, hW, (key W hW) ▸ e⟩, fun ⟨W, hW, e⟩ => ⟨W, hW, (key W hW).symm ▸ e⟩⟩
-  unfold semanticAnswer possSem rSemanticAnswer
-  rw [decide_eq_decide.mpr (key' .yes), decide_eq_decide.mpr (key' .no),
-    decide_eq_decide.mpr (key' .inapplicable)]
+  exact semanticAnswer_eq_rSemanticAnswer fun W hW =>
+    elabRequest_answer (fid r.presup hn'.1 W hW) (fid r.body hn'.2 W hW)
 
 /-! ## The candidate selectors and the bounded search -/
 

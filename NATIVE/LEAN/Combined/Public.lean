@@ -1222,7 +1222,8 @@ theorem fmlOK_presup (I : Input) (nL dep : Nat) :
 /-- **The evaluator's scope check cannot fail on an admitted request of the supported shape**:
 the direct route need not construct the link formula to decide admission. -/
 theorem checkQ_shape {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
-    (hs : shapeOf S r = some sh) (hn : allNeeds S I r = []) : I.checkQ (elabQ S I r) = true := by
+    (hs : shapeOf S r = some sh) (hn : allNeeds S I r = []) :
+    I.checkQ (elabRequest (cOf S I) r) = true := by
   obtain ⟨hp, ha, hds, hb, hl⟩ := shapeOf_spec hs
   rw [allNeeds_shape hs, List.append_eq_nil_iff] at hn
   obtain ⟨hsp, hxy⟩ := hn
@@ -1239,7 +1240,7 @@ theorem checkQ_shape {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
     by_contra h'
     have := gateDesc_problem I sh.name sh.edges sh.ℓ sh.dm he hd h'
     rw [hsp] at this; cases this
-  unfold Input.checkQ elabQ
+  unfold Input.checkQ elabRequest
   rw [hp, hb]
   simp only [elabR, cOf, hl, Supply.compile, Bool.and_eq_true]
   refine ⟨fmlOK_presup I _ 0 sh.φ sh.ds ha (fun i hi => ?_), fmlOK_linkFml I _ 0 _ _ _ _ _ hx hy hg⟩
@@ -1255,7 +1256,7 @@ theorem prepare_shape {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
     prepare S I r =
       if I.checkWF = true then
         (if Supply.problems I sh.name (.link sh.edges sh.ℓ sh.dm) ++ needsXY I sh = [] then
-          .ready (elabQ S I r)
+          .ready (elabRequest (cOf S I) r)
         else .blocked (Supply.problems I sh.name (.link sh.edges sh.ℓ sh.dm) ++ needsXY I sh))
       else .blocked [.inputMalformed] := by
   unfold prepare
@@ -1956,7 +1957,7 @@ exponentially slower). -/
 theorem prepare_eq_admT {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
     (hs : shapeOf S r = some sh) :
     prepare S I r = match (admT I sh (tabC I.org).val).val with
-      | none => .ready (elabQ S I r)
+      | none => .ready (elabRequest (cOf S I) r)
       | some ns => .blocked ns := by
   rw [prepare_shape hs]
   unfold admT
@@ -2669,7 +2670,8 @@ theorem runT_malformed {sh : Shape} (hs : shapeOf S r = some sh) (hwf : I.checkW
 refusal) is reached only for a request that `Prep.prepare` prepares**: a refusal never
 masks a malformed input or a missing/defective supply. -/
 theorem runT_not_blocked_ready {sh : Shape} (hs : shapeOf S r = some sh)
-    (h : ∀ ns, (runT S I r B).val.1 ≠ .blocked ns) : prepare S I r = .ready (elabQ S I r) := by
+    (h : ∀ ns, (runT S I r B).val.1 ≠ .blocked ns) :
+    prepare S I r = .ready (elabRequest (cOf S I) r) := by
   have hprep := prepare_eq_admT (S := S) (r := r) (I := I) hs
   rcases ha : (admT I sh (tabC I.org).val).val with _ | ns
   · rw [ha] at hprep; exact hprep
@@ -3245,7 +3247,7 @@ theorem publicT_outside_shape {B : Nat} {why route : String}
 route applies to the same prepared question. -/
 theorem publicT_outside_cls {B : Nat} {why route : String}
     (h : (publicT S I r B).val = .outsideDirect .cls why route) :
-    (∃ sh, shapeOf S r = some sh) ∧ prepare S I r = .ready (elabQ S I r) := by
+    (∃ sh, shapeOf S r = some sh) ∧ prepare S I r = .ready (elabRequest (cOf S I) r) := by
   simp only [publicT] at h
   rcases hx : (runT S I r (normB B)).val with ⟨o, tr⟩
   rw [hx] at h
@@ -3454,8 +3456,8 @@ theorem publicT_solve_retry {B B' C A : Nat} {cd : Bool}
 def prepareW (S : Catalogue) (I : Input) (r : Request) : Prep.Result :=
   if (wfC I (tabC I.org).val).val = true then
     if allNeeds S I r = [] then
-      if I.checkQ (elabQ S I r) = true then .ready (elabQ S I r)
-      else .blocked ((questionNeeds I (elabQ S I r)).dedup.map PNeed.syn)
+      if I.checkQ (elabRequest (cOf S I) r) = true then .ready (elabRequest (cOf S I) r)
+      else .blocked ((questionNeeds I (elabRequest (cOf S I) r)).dedup.map PNeed.syn)
     else .blocked (allNeeds S I r)
   else .blocked [.inputMalformed]
 
@@ -3489,7 +3491,7 @@ def generalT (S : Catalogue) (I : Input) (r : Request) (budget : Option Nat) : G
   match shapeOf S r with
   | some sh =>
     match (admT I sh (tabC I.org).val).val with
-    | none => .general (runAdmitted I (elabQ S I r) budget)
+    | none => .general (runAdmitted I (elabRequest (cOf S I) r) budget)
     | some ns => .blocked ns
   | none =>
     match prepareW S I r with
@@ -3532,7 +3534,8 @@ theorem generalT_sound {budget : Option Nat} {v : Verdict}
 `Prep.prepare`. -/
 theorem publicT_cls_general {B : Nat} {why route : String} (budget : Option Nat)
     (h : (publicT S I r B).val = .outsideDirect .cls why route) :
-    generalT S I r budget = .general (Cascade.Reference.run I (.polar (elabQ S I r)) budget) := by
+    generalT S I r budget =
+      .general (Cascade.Reference.run I (.polar (elabRequest (cOf S I) r)) budget) := by
   obtain ⟨_, hp⟩ := publicT_outside_cls h
   rw [generalT_eq, hp]
 
