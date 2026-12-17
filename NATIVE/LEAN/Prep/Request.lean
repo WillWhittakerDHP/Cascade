@@ -1,14 +1,4 @@
-import Inquiry.Basic
-import Inquiry.Schema
-import Inquiry.Which
-import Inquiry.Locality
-import Inquiry.Apparent
-import Inquiry.Closure
-import Inquiry.Supply
-import Inquiry.Revision
-import Inquiry.Issue
-import Inquiry.Inspect
-import Inquiry.Resolution
+import Cascade.Semantics
 
 /-!
 # Prep.Request — an inquiry *before* its relations have a supplied meaning
@@ -29,10 +19,17 @@ about, which is a different situation from `underdetermined`.
 the generic correctness statement: if `c` is exact for every slot that occurs in `r` (a hypothesis
 discharged in `Prep.Prepare` from the *constructed* compilations of `Prep.Supply`, never assumed
 there), the elaborated formula means what the request means.
+
+This is the one syntax of formulas with atoms the reference language does not interpret, and the one
+meaning of such formulas.  The module needs only the reference syntax and semantics, so that every
+way of giving slots a meaning is stated over it: the catalogue of inspectable supplies
+(`Prep.Supply`, `Prep.Prepare`), whose compilations are constructed, and an extension's vocabulary
+table (`Cascade.Vocab`, in `Cascade.Extension`), whose items hand over a translation with its proof;
+there a slot name is the position of an item in the table.
 -/
 
 namespace Prep
-open Cascade Inquiry
+open Cascade
 
 /-- Request formulas: core formulas plus open relation slots. -/
 inductive RFml where

@@ -138,6 +138,21 @@ theorem semanticAnswer_determined_iff (I : Input) (q : Question) (a : Ans) :
     · rintro ⟨W, hW, rfl⟩; exact hall W hW
     · rintro rfl; exact ⟨W0, hW0, hall W0 hW0⟩
 
+/-! `fsem` at a connective or a quantifier, as one rewriting step each. -/
+
+theorem fsem_not (I W L env p) : fsem I W L env (.not p) ↔ ¬ fsem I W L env p := by
+  rw [fsem]
+theorem fsem_and (I W L env p q) : fsem I W L env (.and p q) ↔ fsem I W L env p ∧ fsem I W L env q := by
+  rw [fsem]
+theorem fsem_or (I W L env p q) : fsem I W L env (.or p q) ↔ fsem I W L env p ∨ fsem I W L env q := by
+  rw [fsem]
+theorem fsem_allQ (I W L env κ p) : fsem I W L env (.allQ κ p) ↔
+    ∀ x < I.nDesc, fsem I W L (x :: env) κ → fsem I W L (x :: env) p := by
+  rw [fsem]
+theorem fsem_someQ (I W L env κ p) : fsem I W L env (.someQ κ p) ↔
+    ∃ x < I.nDesc, fsem I W L (x :: env) κ ∧ fsem I W L (x :: env) p := by
+  rw [fsem]
+
 /-- The meaning of formulas depends on the input only through `nDesc` and the organisation
 (not on candidates, reports, policies, constraints or the input's law list). -/
 theorem fsem_congr (I I' : Input) (hn : I'.nDesc = I.nDesc) (ho : I'.org = I.org) (W : World) :

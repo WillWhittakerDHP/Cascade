@@ -95,7 +95,7 @@ def procedures : List Procedure := [
   ⟨``Cascade.Decomposition.proj, .unwired, "feasible values at one position of a coupled chain; a decomposition tool"⟩,
   ⟨``Cascade.Abstraction.hubPossible, .unwired, "possible hub values of a star coupling; a decomposition tool"⟩,
   ⟨``Form.Pres.askPublic, .unwired, "the public execution of a route question over a presentation; not wired"⟩,
-  ⟨``Cascade.Reference.run_ext_eq, .unwired, "questions in an extended vocabulary: elaborate (Cascade.XQuestion.toQ), then ask the polar question"⟩]
+  ⟨``Cascade.Reference.run_ext_eq, .unwired, "questions in an extended vocabulary: elaborate (Cascade.Vocab.question), then ask the polar question"⟩]
 
 /-- The route declarations documented by the settings of `Cascade.ask`. -/
 def routeDecls : List Lean.Name :=

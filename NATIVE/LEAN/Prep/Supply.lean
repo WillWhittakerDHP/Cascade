@@ -1,4 +1,15 @@
 import Prep.Request
+import Inquiry.Basic
+import Inquiry.Schema
+import Inquiry.Which
+import Inquiry.Locality
+import Inquiry.Apparent
+import Inquiry.Closure
+import Inquiry.Supply
+import Inquiry.Revision
+import Inquiry.Issue
+import Inquiry.Inspect
+import Inquiry.Resolution
 
 /-!
 # Prep.Supply — inspectable supplies of meaning, and the representations *constructed* from them
