@@ -588,8 +588,8 @@ bank** (group of `tests/CaseBank.lean`).  The case modules are imported by `Casc
 ### H1. A non-difunctional compatibility; shared witnesses
 * **Setup.**  Two inside parts, two outside parts, compatibility `{(x₀,y₀),(x₀,y₁),(x₁,y₁)}`.
 * **Result.**  Not difunctional, so no single interface value represents it; shared witnesses do.
-* **General theorem.**  `Cascade.Assembly.eqRep_iff_difunctional`, `Cascade.Assembly.setRep_always`.
-* **Lean.**  `Cascade.Assembly.NonDifunctional.not_difunctional`, `Cascade.Assembly.NonDifunctional.not_eqRep`,
+* **General theorem.**  `Cascade.Assembly.difunctional_iff_readouts`, `Cascade.Assembly.setRep_always`.
+* **Lean.**  `Cascade.Assembly.NonDifunctional.not_difunctional`,
   `Cascade.Assembly.NonDifunctional.setRep`; reused across point evidences it needs shared witnesses
   (`Cascade.Assembly.NonDifunctional.no_single_valued_for_points`).
 * **Organizational reading.**  Two outside records naming overlapping zones `{p₁, p₂}` and `{p₂, u}`: the

@@ -230,8 +230,9 @@ theorem globalGuard_false {I : Input} (h : globalGuard I = false) : ∃ d < I.nD
 
 /-- **Linear form of the guard.**  `globalGuard` indexes the candidate list once per description
 (`List.getD`, linear each), so it is quadratic in `nDesc`; when the table has exactly `nDesc`
-entries (which `Input.checkWF` checks) one pass over the table suffices; `globalGuardFast_eq`
-makes the change a pure cost change. -/
+entries (which `Input.checkWF` checks) one pass over the table suffices.  Compiled code runs this form
+wherever `globalGuard` is written (`globalGuard_eq_fast`, a `@[csimp]` replacement listed by the build
+audit), so the change is a pure cost change and no caller names it. -/
 def globalGuardFast (I : Input) : Bool :=
   if I.cands.length = I.nDesc then I.cands.all (fun c => !c.isEmpty) else globalGuard I
 
@@ -252,6 +253,9 @@ theorem globalGuardFast_eq (I : Input) : globalGuardFast I = globalGuard I := by
       have := h i (hlen ▸ hi)
       rwa [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some] at this
   · rfl
+
+@[csimp] theorem globalGuard_eq_fast : @globalGuard = @globalGuardFast := by
+  funext I; exact (globalGuardFast_eq I).symm
 
 /-- The candidates of the view. -/
 theorem mentionView_candOf (I : Input) (q : Question) (d : Nat) :

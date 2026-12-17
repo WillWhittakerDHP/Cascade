@@ -265,7 +265,7 @@ value as interface value, the parts on either side of the node amalgamate (`Tree
 (`Tree.cut_image`), so the field equation of `Cascade.Assembly.fieldEq_iff_amalg` holds for every
 inside and outside evidence (`Tree.fieldEq_cut`).  An edge cuts the family into two halves that share
 no node and are joined by the edge's compatibility (`Tree.fits_edge_join`); a single interface value
-at an edge would require that compatibility to be difunctional (`Cascade.Assembly.eqRep_iff_difunctional`).
+at an edge would require that compatibility to be difunctional (`Cascade.Assembly.difunctional_iff_readouts`).
 
 **Join trees of relations.**  Relations (lists of tuples `K → V` over named coordinates, with a
 schema) are placed at the nodes of a tree (`RelTree`); neighbours must agree on their shared
@@ -791,7 +791,7 @@ Sufficiency is relative, and four boundaries make that precise.
   the other, the same view gives the wrong verdict, because the question does not factor through
   the view on all situations (`Cascade.Abstraction.one_shot_not_update_stable`).
 * **Zoom.**  Zooming a graph along a map of its nodes gives the quotient relation
-  (`Cascade.Abstraction.zoomRel`).  It is sound for non-reachability: if the zoomed graph says
+  (`Cascade.Relational.push`).  It is sound for non-reachability: if the zoomed graph says
   "unreachable", so does the original (`zoom_sound_unreachable`).  It is exact for reachability when
   every fibre is internally connected (`zoom_exact`, instance `roomAir_exact_reach`), and it can
   invent passage otherwise: merging the sink and the ceiling of a room into one summary connects an
@@ -825,7 +825,7 @@ can mean.
 | the **input record** (descriptions, candidates, reports, constraints, laws, supplies) | `Inquiry.cond`, `Inquiry.addReport`, `Inquiry.retractSource`, `Inquiry.addCandidate`, catalogue `introduce`/`withdraw`/`replace` | the effect on the admissible family; whether a record-level inverse exists |
 | the **family of situations** | `Cascade.Family.restrict`, `Cascade.Family.split_merge`, `Cascade.Family.expand`, `Cascade.Listed.expand`, `Form.Pres.closeB`/`openBnd` | restriction, widening or expansion; which answers survive |
 | the **representation** of a fixed question | `Reduce.ctxEdges` (settlement), `Combined.tcone`, `Reduce.reduceView`, `Reduce.simpR` | the same answer in every admissible situation; what cannot be reconstructed |
-| a **view** of the family | `Cascade.Abstraction.Sufficient`, `Cascade.Abstraction.zoomRel`, `Cascade.Standin.Summary.summarize`, the presence-forgetting projection | for which questions the view is sufficient; what it loses |
+| a **view** of the family | `Cascade.Abstraction.Sufficient`, `Cascade.Relational.push`, `Cascade.Standin.Summary.summarize`, the presence-forgetting projection | for which questions the view is sufficient; what it loses |
 
 Six families organize the repertoire:
 

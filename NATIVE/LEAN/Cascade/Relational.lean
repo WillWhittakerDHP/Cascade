@@ -24,8 +24,8 @@ Write `R ; S` for relational composition (diagrammatic order) and `ker h` for th
   `Separations.me_neither` has middle exchange with neither saturation.
 * **Recognizing evidence through a view** is right saturation on the whole carrier
   (`recognizes_univ_iff_rightSat`, for `Cascade.Sufficiency.Recognizes`).
-* **Quotients** (`push f R`, the zoom relation `Cascade.Abstraction.zoomRel R f` by definition,
-  `push_eq_zoomRel`):
+* **Quotients** (`push f R`, the image of a relation along a map, defined in `Cascade.Abstraction` where
+  zooming a graph first uses it):
   - `push f (R ; R') = push f R ; push f R'` **iff** the middle exchange of `f` for
     `(f° ; R, R' ; f)` (`push_comp_exact_iff`, by unfolding); the back condition `Back f R'` is the
     right saturation of `R' ; f` (`back_iff_rightSat`), giving `push_comp_eq_of_back`.
@@ -153,14 +153,8 @@ theorem recognizes_univ_iff_rightSat {M V : Type} (α : M → V) (e : M → Prop
 section Quotient
 variable (f : α → β)
 
-/-- The image of a relation along a map (the quotient relation). -/
-def push (R : α → α → Prop) (x y : β) : Prop := ∃ a a', f a = x ∧ f a' = y ∧ R a a'
-
 /-- The pullback of a relation along a map. -/
 def pull (S : β → β → Prop) (a a' : α) : Prop := S (f a) (f a')
-
-/-- `push` is the zoom relation `zoomRel` (arguments reordered), by definition. -/
-theorem push_eq_zoomRel (R : α → α → Prop) : push f R = Cascade.Abstraction.zoomRel R f := rfl
 
 /-- `push f ⊣ pull f` on relations. -/
 theorem push_pull_gc (R : α → α → Prop) (S : β → β → Prop) :
@@ -267,12 +261,12 @@ theorem push_tc_eq_of_back {R : α → α → Prop} (hb : Back f R) (x y : β) :
 the kernel of `f` is absorbed by reachability on the left, and every zoomed path lifts. -/
 theorem zoom_exact_via_exchange {E : α → α → Prop}
     (hconn : ∀ u v, f u = f v → Relation.ReflTransGen E u v) {a b : α}
-    (h : Relation.ReflTransGen (Cascade.Abstraction.zoomRel E f) (f a) (f b)) :
+    (h : Relation.ReflTransGen (push f E) (f a) (f b)) :
     Relation.ReflTransGen E a b := by
   -- `R a m` : `a` reaches `m`.  The kernel is absorbed: `R ; ker f ⊆ R`.
   have hL : LeftSat (fun (a : α) (m : α) => Relation.ReflTransGen E a m) f :=
     absorb_left (K := Relation.ReflTransGen E) hconn (fun _ _ _ h1 h2 => h1.trans h2)
-  have lift : ∀ y', Relation.ReflTransGen (Cascade.Abstraction.zoomRel E f) (f a) y' →
+  have lift : ∀ y', Relation.ReflTransGen (push f E) (f a) y' →
       ∃ y, f y = y' ∧ Relation.ReflTransGen E a y := by
     intro y' hy
     induction hy with
@@ -289,13 +283,13 @@ theorem zoom_exact_via_exchange {E : α → α → Prop}
 
 /-- The re-derivation proves exactly the statement of `Cascade.Abstraction.zoom_exact`. -/
 example {E : α → α → Prop} (hconn : ∀ u v, f u = f v → Relation.ReflTransGen E u v) {a b : α}
-    (h : Relation.ReflTransGen (Cascade.Abstraction.zoomRel E f) (f a) (f b)) :
+    (h : Relation.ReflTransGen (push f E) (f a) (f b)) :
     Relation.ReflTransGen E a b := Cascade.Abstraction.zoom_exact E f hconn h
 
 /-- **Zoom exactness has an exact converse**: zoomed reachability lifts for every pair iff every
 fibre is internally reachable.  (The converse uses the zero-length zoomed path.) -/
 theorem zoom_exact_iff {E : α → α → Prop} :
-    (∀ a b, Relation.ReflTransGen (Cascade.Abstraction.zoomRel E f) (f a) (f b) →
+    (∀ a b, Relation.ReflTransGen (push f E) (f a) (f b) →
       Relation.ReflTransGen E a b) ↔ ∀ u v, f u = f v → Relation.ReflTransGen E u v := by
   constructor
   · intro h u v huv; exact h u v (huv ▸ Relation.ReflTransGen.refl)

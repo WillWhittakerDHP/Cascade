@@ -16,7 +16,7 @@ Four distinctions about answering a question through a coarser description:
    (`marginals_not_sufficient`).  A question about one factor of a product family keeps its local
    verdict only when the other factor is nonempty; an empty factor leaves no admissible
    situation, never a certain answer (`local_needs_global_guard`).
-3. **Zooming a graph** along a map of its nodes (the quotient relation `zoomRel`) is sound for
+3. **Zooming a graph** along a map of its nodes (the quotient relation `Cascade.Relational.push`) is sound for
    non-reachability (`zoom_sound_unreachable`), exact for reachability when every fibre is
    internally connected (`zoom_exact`), and can invent passage otherwise (`zoom_spurious_path`).
    A view that is sufficient for the current family need not remain sufficient after an update
@@ -82,15 +82,18 @@ theorem local_needs_global_guard {X Y : Type} (xs : List X) (ys : List Y) (q : X
 
 /-! ## Zoom as a quotient of a relation -/
 
+/-- The image of a relation along a map (the quotient relation).  For a graph `E` and a map `f` of its nodes
+to summaries these are the edges of the zoomed graph: an edge between summaries iff some member edge.  The
+relational theory of `push` (its adjunction with `pull`, composition, closure) is `Cascade.Relational`. -/
+def _root_.Cascade.Relational.push {N M : Type} (f : N → M) (E : N → N → Prop) (u v : M) : Prop :=
+  ∃ a b, f a = u ∧ f b = v ∧ E a b
+
 section Zoom
 variable {N M : Type} (E : N → N → Prop) (f : N → M)
 
-/-- Edges of the zoomed (quotient) graph: an edge between summaries iff some member edge. -/
-def zoomRel (u v : M) : Prop := ∃ a b, f a = u ∧ f b = v ∧ E a b
-
 /-- Every original path maps to a zoomed path. -/
 theorem zoom_path {a b : N} (h : Relation.ReflTransGen E a b) :
-    Relation.ReflTransGen (zoomRel E f) (f a) (f b) := by
+    Relation.ReflTransGen (Relational.push f E) (f a) (f b) := by
   induction h with
   | refl => exact Relation.ReflTransGen.refl
   | tail _ hbc ih => exact Relation.ReflTransGen.tail ih ⟨_, _, rfl, rfl, hbc⟩
@@ -98,14 +101,14 @@ theorem zoom_path {a b : N} (h : Relation.ReflTransGen E a b) :
 /-- **One-sided soundness.**  If the zoomed view says "unreachable", so does the original: a
 coarse view never produces a false definite negative. -/
 theorem zoom_sound_unreachable {a b : N}
-    (h : ¬ Relation.ReflTransGen (zoomRel E f) (f a) (f b)) : ¬ Relation.ReflTransGen E a b :=
+    (h : ¬ Relation.ReflTransGen (Relational.push f E) (f a) (f b)) : ¬ Relation.ReflTransGen E a b :=
   fun h' => h (zoom_path E f h')
 
 /-- **Exactness condition.**  If the members of every fibre are mutually reachable inside the
 original graph, zoomed reachability lifts to original reachability. -/
 theorem zoom_exact (hconn : ∀ u v, f u = f v → Relation.ReflTransGen E u v) {a b : N}
-    (h : Relation.ReflTransGen (zoomRel E f) (f a) (f b)) : Relation.ReflTransGen E a b := by
-  have lift : ∀ y', Relation.ReflTransGen (zoomRel E f) (f a) y' →
+    (h : Relation.ReflTransGen (Relational.push f E) (f a) (f b)) : Relation.ReflTransGen E a b := by
+  have lift : ∀ y', Relation.ReflTransGen (Relational.push f E) (f a) y' →
       ∃ y, f y = y' ∧ Relation.ReflTransGen E a y := by
     intro y' hy
     induction hy with
@@ -133,7 +136,7 @@ theorem room_unreachable : ¬ Relation.ReflTransGen Eroom 0 3 := by
 
 /-- **Zoom can invent passage.** -/
 theorem zoom_spurious_path :
-    Relation.ReflTransGen (zoomRel Eroom fRoom) (fRoom 0) (fRoom 3) ∧
+    Relation.ReflTransGen (Relational.push fRoom Eroom) (fRoom 0) (fRoom 3) ∧
     ¬ Relation.ReflTransGen Eroom 0 3 := by
   refine ⟨?_, room_unreachable⟩
   refine Relation.ReflTransGen.tail

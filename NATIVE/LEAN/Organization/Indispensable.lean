@@ -374,8 +374,6 @@ theorem not_difunctional : ¬ Difunctional K := by
   have := h 0 1 (0, 0) (0, 1) (by decide) (by decide) (by decide)
   exact absurd this (by decide)
 
-theorem not_eqRep : ¬ EqRep K := fun h => not_difunctional ((eqRep_iff_difunctional K).1 h)
-
 /-- **The shared-witness route is certified for every outside evidence.** -/
 theorem route_agrees (o : Fin 2 × Fin 2 → Bool) (q : Por → Por) :
     Agree (shareRoute xs ys ι κ (fun _ => true) o q)

@@ -1096,7 +1096,7 @@ database schemes [Beeri, Fagin, Maier, Yannakakis 1983] and semijoin reduction [
 `Cascade.Assembly.field_of_amalg`, `Cascade.Assembly.diag_not_fieldEq`, `Cascade.Assembly.ProductGuard.guard_wrong`,
 `Cascade.Assembly.EmptyJoin.no_admissible`, `Cascade.Assembly.CyclicMarginals.cyclic`,
 `Cascade.Assembly.amalg_iff_exchange`, `Cascade.Assembly.Unsaturated.amalg_without_saturation`,
-`Cascade.Assembly.eqRep_iff_difunctional`, `Cascade.Assembly.setRep_always`, `Cascade.Assembly.irect_iff`,
+`Cascade.Assembly.difunctional_iff_readouts`, `Cascade.Assembly.setRep_always`, `Cascade.Assembly.irect_iff`,
 `Cascade.Assembly.rect_iff_product`, `Cascade.Assembly.assembleThen_le`, `Cascade.Assembly.order_exact_iff`, `Cascade.TreeFamily.Tree.amalg_cut`,
 `Cascade.TreeFamily.Tree.fieldEq_cut`.  Routes: `Cascade.Assembly.route_agree`, `Cascade.Assembly.shareRoute_agree`,
 `Cascade.Assembly.route_eq_shareRoute`, `Cascade.Assembly.shareMsg_loses_correlation`,
@@ -1109,7 +1109,7 @@ Further declarations of this chapter, not cited above: `Cascade.Assembly.join_as
 `Cascade.Excursion.Disjunctive.no_bot`, `Cascade.Excursion.Unsealed.enlarged_route`,
 `Cascade.Excursion.route_iff_summary_enlarge`, `Cascade.Excursion.union_exact_of_top`,
 `Cascade.JoinTree.RelTree.runningIntersection_two`, `Cascade.Relational.absorb_right`, `Cascade.Relational.back_tc`,
-`Cascade.Relational.middleExchange_iff_via`, `Cascade.Relational.push_eq_zoomRel`, `Cascade.Relational.push_pull_gc`,
+`Cascade.Relational.middleExchange_iff_via`, `Cascade.Relational.push_pull_gc`,
 `Cascade.Relational.push_tc_eq_of_back`, `Cascade.Relational.push_tc_le`.
 ## 11. A general language of questions
 

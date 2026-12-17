@@ -465,7 +465,7 @@ def varsOf (I : Input) (cs : List G) : List GV := GV.ans :: (cs.flatMap G.vars +
 /-- **The closure procedure.**  (The part and the domains are computed once here, as values;
 `closureRun_eq` identifies them with `partOf` and `Cascade.Input.gdom`.) -/
 def closureRun (I : Input) (q : Question) (b : Option Nat) : Outcome :=
-  let cs0 := constraintsFast I q
+  let cs0 := I.constraintsG2 q
   let σ := (certifiedFixing cs0).1
   let cs := reduceG σ cs0
   let comp := Inquiry.component cs (cs.foldl (fun n c => n + c.vars.length) 1)
@@ -480,7 +480,7 @@ def closureRun (I : Input) (q : Question) (b : Option Nat) : Outcome :=
 /-- **The closure procedure under a counted-work allowance** `w` for both searches together, with
 the operations it counted. -/
 def closureRunW (I : Input) (q : Question) (b w : Option Nat) : Outcome × Nat :=
-  let cs0 := constraintsFast I q
+  let cs0 := I.constraintsG2 q
   let σ := (certifiedFixing cs0).1
   let cs := reduceG σ cs0
   let comp := Inquiry.component cs (cs.foldl (fun n c => n + c.vars.length) 1)
@@ -501,7 +501,7 @@ theorem closureRunW_verdict {I : Input} {q : Question} {b w : Option Nat} {v : V
 
 /-- **The closure procedure**, with instrumentation (counts read off the same computation). -/
 def closureRunStats (I : Input) (q : Question) (b : Option Nat) : Outcome × ClosureStats :=
-  let cs0 := constraintsFast I q
+  let cs0 := I.constraintsG2 q
   let fx := certifiedFixing cs0
   let σ := fx.1
   let cs := reduceG σ cs0
@@ -531,7 +531,6 @@ theorem closureRun_eq (I : Input) (q : Question) (b : Option Nat) :
       (varsOf I (reduceG (certifiedFixing (I.constraintsG2 q)).1 (I.constraintsG2 q)))
       (fastDom I) b).1 := by
   unfold closureRun
-  rw [constraintsFast_eq]
   rfl
 
 /-! ## Correctness -/

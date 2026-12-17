@@ -26,7 +26,9 @@ The module also gives one-pass forms of the existence constraints (`existFrom`,
 `existList_eq_existFrom`, `constraintsFast_eq`) and of the ground domains (`fastDom_eq`): the
 definitions in `Cascade.Pipeline` look a candidate list up by its index, which over all
 descriptions is quadratic; the forms here read the table once and are proved equal, so replacing
-one by the other is a pure cost change.
+one by the other is a pure cost change.  The compiler makes the first replacement itself
+(`constraintsG2_eq_fast`, `@[csimp]`); `fastDom` names the domain function `Inquiry.closureRun` builds
+inline, so that the table is read once for the whole run.
 -/
 
 namespace Inquiry
@@ -409,6 +411,11 @@ theorem constraintsFast_eq (I : Input) (q : Question) : constraintsFast I q = I.
     unfold Input.constraintsG2 Input.constraintsG Input.restG
     rcases hcp : I.chainParts q with _ | ⟨o, gs⟩ <;> simp only
   · rfl
+
+/-- Compiled code runs the one-pass form wherever `Input.constraintsG2` is written (a `@[csimp]` replacement
+listed by the build audit); no caller names `constraintsFast`. -/
+@[csimp] theorem constraintsG2_eq_fast : @Input.constraintsG2 = @constraintsFast := by
+  funext I q; exact (constraintsFast_eq I q).symm
 
 /-- The ground domains with the candidate table read once into an array. -/
 def fastDom (I : Input) : GV → List Nat :=

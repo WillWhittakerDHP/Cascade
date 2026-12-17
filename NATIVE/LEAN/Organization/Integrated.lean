@@ -431,8 +431,6 @@ theorem zone_not_difunctional : ¬ Difunctional zoneK := by
     · exact h2 (Or.inl rfl)
   · exact absurd h1 (by decide)
 
-theorem zone_not_eqRep : ¬ EqRep zoneK := fun h => zone_not_difunctional ((eqRep_iff_difunctional _).1 h)
-
 /-- The zone family of pairs (landing, recorded zone). -/
 def Γz : Set (ℕ × Fin 3) := {p | zoneK p.1 p.2}
 
@@ -563,9 +561,8 @@ theorem zoneK'_iff (x : ℕ) (z : Fin 3) : zoneK' x z ↔ zoneOf x = z := by
       · subst h1; fin_cases z <;> simp
       · fin_cases z <;> simp [h0, h1, h3]
 
-theorem alt_eqRep : EqRep zoneK' := ⟨Fin 3, zoneOf, id, fun x z => zoneK'_iff x z⟩
-
-theorem alt_difunctional : Difunctional zoneK' := (eqRep_iff_difunctional _).1 alt_eqRep
+theorem alt_difunctional : Difunctional zoneK' :=
+  (difunctional_iff_readouts _).2 ⟨Fin 3, zoneOf, id, fun x z => zoneK'_iff x z⟩
 
 def ZΓ' : Set ZSit :=
   {s | (zoneK' s.land s.zone ∧ s.sbit = s.inS s.land) ∧ ZoneEv s ∧ OutEvZ s ∧ InteriorZ s ∧ CrossZ s}

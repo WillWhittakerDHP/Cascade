@@ -13,7 +13,7 @@ situation of `Γ` (`PreSurgery`).
 ## Contents
 
 * **Single interface values are exactly the difunctional compatibilities**
-  (`eqRep_iff_difunctional`; prior art Riguet 1948).  **Shared witnesses represent every
+  (`difunctional_iff_readouts`; prior art Riguet 1948).  **Shared witnesses represent every
   compatibility** (`setRep_always`).
 * **Interface-indexed rectangularity** (`irect_iff`) and its one-point case, the product theorem
   (`rect_iff_product`).
@@ -61,14 +61,14 @@ variable {X Y : Type}
 
 /-! ## Single interface value versus difunctional relations -/
 
-/-- `K` is equality of two single-valued interface readouts. -/
-def EqRep (K : X → Y → Prop) : Prop := ∃ (I : Type) (ι : X → I) (κ : Y → I), ∀ x y, K x y ↔ ι x = κ y
-
 /-- Riguet's difunctionality. -/
 def Difunctional (K : X → Y → Prop) : Prop := ∀ x x' y y', K x y → K x' y → K x' y' → K x y'
 
-/-- **Equality of single interface values represents exactly the difunctional relations.** -/
-theorem eqRep_iff_difunctional (K : X → Y → Prop) : EqRep K ↔ Difunctional K := by
+/-- **Equality of single interface values represents exactly the difunctional relations**: `K` is
+difunctional iff it is equality of two single-valued interface readouts. -/
+theorem difunctional_iff_readouts (K : X → Y → Prop) :
+    Difunctional K ↔ ∃ (I : Type) (ι : X → I) (κ : Y → I), ∀ x y, K x y ↔ ι x = κ y := by
+  refine Iff.symm ?_
   constructor
   · rintro ⟨I, ι, κ, h⟩ x x' y y' h1 h2 h3
     rw [h] at h1 h2 h3 ⊢
@@ -106,12 +106,13 @@ theorem setRep_always (K : X → Y → Prop) :
   · intro h; exact ⟨(x, y), ⟨rfl, h⟩, rfl⟩
   · rintro ⟨⟨x', y'⟩, ⟨rfl, h⟩, rfl⟩; exact h
 
-/-- The empty and the complete relation are single-interface compatibilities. -/
-theorem eqRep_empty : EqRep (fun (_ : X) (_ : Y) => False) :=
-  (eqRep_iff_difunctional _).2 (fun _ _ _ _ h _ _ => h.elim)
+/-- The empty and the complete relation are difunctional: single-interface compatibilities
+(`difunctional_iff_readouts`). -/
+theorem difunctional_empty : Difunctional (fun (_ : X) (_ : Y) => False) :=
+  fun _ _ _ _ h _ _ => h.elim
 
-theorem eqRep_full : EqRep (fun (_ : X) (_ : Y) => True) :=
-  (eqRep_iff_difunctional _).2 (fun _ _ _ _ _ _ _ => trivial)
+theorem difunctional_full : Difunctional (fun (_ : X) (_ : Y) => True) :=
+  fun _ _ _ _ _ _ _ => trivial
 
 /-! ## Compatible joins and interface-indexed rectangularity -/
 
@@ -591,7 +592,7 @@ theorem serves_points_iff_difunctional {X Y : Type} [DecidableEq Y] (xs : List X
     let K' : {x // x ∈ xs} → {y // y ∈ ys} → Prop := fun x y => K x.1 y.1
     have hd' : Difunctional K' := fun x x' y y' h1 h2 h3 =>
       hd x.1 x.2 x'.1 x'.2 y.1 y.2 y'.1 y'.2 h1 h2 h3
-    obtain ⟨J, ι, κ, hJ⟩ := (eqRep_iff_difunctional K').2 hd'
+    obtain ⟨J, ι, κ, hJ⟩ := (difunctional_iff_readouts K').1 hd'
     refine ⟨Option J, inferInstance, fun x => if hx : x ∈ xs then some (ι ⟨x, hx⟩) else none,
       fun y => if hy : y ∈ ys then some (κ ⟨y, hy⟩) else none, fun r hr x hx => ?_⟩
     rw [mem_survivors_point xs ys _ _ hr x]
@@ -606,8 +607,6 @@ def K : Bool → Bool → Prop := fun x y => ¬ (x = true ∧ y = false)
 
 theorem not_difunctional : ¬ Difunctional K := fun h =>
   absurd (h true false true false (by simp [K]) (by simp [K]) (by simp [K])) (by simp [K])
-
-theorem not_eqRep : ¬ EqRep K := fun h => not_difunctional ((eqRep_iff_difunctional K).1 h)
 
 /-- The same compatibility through shared witnesses. -/
 theorem setRep : ∃ (I : Type) (ι : Bool → Set I) (κ : Bool → Set I),
