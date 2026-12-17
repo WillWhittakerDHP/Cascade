@@ -19,7 +19,7 @@ has no formula, no table and no meaning inside the request. ("Is the tub in *dir
 with the ceiling below?" names a relation; it does not say what the relation is.)
 
 The declarative meaning of a request is therefore a **function of a slot interpretation**
-`σ : SlotInterp` (`rsem`, `rAnswerOf`, `rSemanticAnswer`).  Nothing here gives an unsupplied slot
+`σ : SlotInterp` (`rsem`, `rAnswerOf`, `RPossible`).  Nothing here gives an unsupplied slot
 a default meaning: there is no `rsem` without `σ`.  `Prep.Examples.missing_meaning_not_a_value`
 shows two interpretations of one slot under which the same request, on the same input, has two
 different *determined* answers — a request with a missing meaning has no answer to be uncertain
@@ -75,17 +75,12 @@ noncomputable def rAnswerOf (σ : SlotInterp) (I : Input) (r : Request) (W : Wor
     (if rsem σ I W I.laws [] r.body then .yes else .no)
   else .inapplicable
 
-/-- `a` is a possible answer of the request under `σ`. -/
+/-- `a` is a possible answer of the request under `σ`.  **The source-level semantic answer of a
+request under a slot interpretation** is the verdict of its possible answers,
+`Verdict.ofPossible (RPossible σ I r)`: defined from admissible interpretations and `rsem` only; it
+mentions neither `prepare`, nor any compiled formula, nor the evaluator. -/
 def RPossible (σ : SlotInterp) (I : Input) (r : Request) (a : Ans) : Prop :=
   ∃ W, Admissible I W ∧ rAnswerOf σ I r W = a
-
-open Classical in
-/-- **The source-level semantic answer of a request under a slot interpretation.**  Defined from
-admissible interpretations and `rsem` only; it mentions neither `prepare`, nor any compiled
-formula, nor the evaluator. -/
-noncomputable def rSemanticAnswer (σ : SlotInterp) (I : Input) (r : Request) : Verdict :=
-  Verdict.ofPoss ⟨decide (RPossible σ I r .yes), decide (RPossible σ I r .no),
-    decide (RPossible σ I r .inapplicable)⟩
 
 /-- The slot occurrences of a request formula (name, argument terms). -/
 def RFml.slots : RFml → List (Nat × List Tm)

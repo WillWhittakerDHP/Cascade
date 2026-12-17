@@ -138,13 +138,6 @@ noncomputable def xAnswerOf (I : Input) (q : XQuestion) (W : World) : Ans :=
   if xsem V I W I.laws [] q.presup then (if xsem V I W I.laws [] q.body then .yes else .no)
   else .inapplicable
 
-open Classical in
-/-- The declarative answer of an extended question, from the extension's meanings. -/
-noncomputable def xSemanticAnswer (I : Input) (q : XQuestion) : Verdict :=
-  Verdict.ofPoss ⟨decide (∃ W, Admissible I W ∧ xAnswerOf V I q W = .yes),
-    decide (∃ W, Admissible I W ∧ xAnswerOf V I q W = .no),
-    decide (∃ W, Admissible I W ∧ xAnswerOf V I q W = .inapplicable)⟩
-
 theorem xAnswerOf_eq (I : Input) (q : XQuestion) (W : World) :
     xAnswerOf V I q W = answerOf I (q.toQ V I) W := by
   unfold xAnswerOf answerOf XQuestion.toQ
@@ -154,11 +147,13 @@ theorem xAnswerOf_eq (I : Input) (q : XQuestion) (W : World) :
     simp [a, b, h1, h2]
 
 /-- **End-to-end for extension questions**: the same reference evaluator, run on the elaborated
-question, returns the answer defined by the extension's own meanings. -/
+question, returns the declarative answer of the extended question, defined by the extension's own
+meanings: the verdict of the answers `xAnswerOf` gives over the admissible interpretations. -/
 theorem Reference.run_ext_eq (I : Input) (q : XQuestion) (hwf : I.checkWF = true)
     (hq : I.checkQ (q.toQ V I) = true) :
-    Reference.run I (.polar (q.toQ V I)) none = .verdict (xSemanticAnswer V I q) := by
-  rw [Reference.run_eq_semanticAnswer I _ hwf hq, semanticAnswer, xSemanticAnswer, possSem]
+    Reference.run I (.polar (q.toQ V I)) none =
+      .verdict (Verdict.ofPossible fun a => ∃ W, Admissible I W ∧ xAnswerOf V I q W = a) := by
+  rw [Reference.run_eq_semanticAnswer I _ hwf hq, semanticAnswer, Verdict.ofPossible, possSem]
   have e : xAnswerOf V I q = answerOf I (q.toQ V I) := funext (xAnswerOf_eq V I q)
   rw [e]
   rfl

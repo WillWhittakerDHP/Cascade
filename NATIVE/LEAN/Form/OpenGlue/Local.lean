@@ -43,7 +43,7 @@ then answers from
   declared, of settled existence and have no outside holder below them (`innerB`);
 * `askLocal_eq_ask_of_verdict` — it answers only where `ask` answers, with the same outcome: it
   answers no question that `ask` declines;
-* `askLocal_sound` — every verdict it returns is the declarative verdict `Form.Pres.qVerdict` of
+* `askLocal_sound` — every verdict it returns is the declarative verdict (`Cascade.Verdict.ofPossible` of `Form.Pres.QPossible`) of
   the route question;
 * `askLocal_answers` — on its class, for resolved presentations, it never declines.
 
@@ -1028,8 +1028,8 @@ verdict over all completions of the route question.  (Its endpoints are of settl
 they exist in every completion and the route question's presupposition holds throughout.) -/
 theorem askLocal_sound {S T : List Nat} {ℓ : Nat} {v : Cascade.Verdict}
     (h : (σ.askLocal R S T ℓ).verdict? = some v) :
-    v = R.qVerdict .tt (.atom (.route S T ℓ)) := by
-  rw [R.qVerdict_route]
+    v = Cascade.Verdict.ofPossible (R.QPossible .tt (.atom (.route S T ℓ))) := by
+  rw [R.verdict_route]
   unfold askLocal at h
   by_cases hw : R.wellDeclared = true
   swap; · simp [hw, Out.verdict?] at h

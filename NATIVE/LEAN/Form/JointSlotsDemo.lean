@@ -281,9 +281,9 @@ theorem packaging_equivalent (s : JSit) (σ : String → List Nat → Prop) :
 verdict. -/
 theorem packaging_same_space :
     (Jpack cSplit).crSpace qAttr = (Jpack cJoined).crSpace qAttr ∧
-    (Jpack cSplit).jVerdict qAttr = (Jpack cJoined).jVerdict qAttr :=
+    Verdict.ofPossible ((Jpack cSplit).JPossible qAttr) = Verdict.ofPossible ((Jpack cJoined).JPossible qAttr) :=
   ⟨(Jpack cJoined).crSpace_repackage cSplit packaging_equivalent qAttr,
-   (Jpack cJoined).repackage_jVerdict cSplit packaging_equivalent qAttr⟩
+   (Jpack cJoined).repackage_verdict cSplit packaging_equivalent qAttr⟩
 
 theorem packaging_routes :
     (Jpack cJoined).jointAsk qAttr = .verdict (.determined .yes) ∧

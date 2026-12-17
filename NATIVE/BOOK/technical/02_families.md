@@ -642,7 +642,7 @@ for the admissible family of an input (`Cascade.Correspondence.Incomplete.rep`) 
 for the semantics of an incomplete object, not his framework: `⟦I⟧` may be empty.  Given the
 family, Cascade's answer field is Libkin's set of answers (`field_eq_image`), the possible answers
 are its members (`possibleAns_iff_mem_field`), and the verdict is a function of the field
-(`semanticAnswer_eq_ofField`).  The comparison is then exact (all in
+(`semanticAnswer_eq_ofPossible_field`).  The comparison is then exact (all in
 `Cascade.Correspondence.Incomplete`):
 
 * for a single-valued question read as `m ↦ {q m}`, the certain answer is `{a}` exactly when the

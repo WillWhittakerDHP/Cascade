@@ -14,7 +14,7 @@ contract finds the supplied meaning faithful (`Form.Joint.JInput.crAdequate_iff_
 
 A domain slot is supplied by one **meaning** — a formula `SF Arg` over its arguments,
 `Form.Joint.JInput.meaningOf` — and a **contract**, lower and upper bounds that are formulas too.
-Under the supplied meaning the joint verdict is defined (`Form.Joint.JInput.jVerdict`).  Whether
+Under the supplied meaning the joint verdict is defined (`Verdict.ofPossible` of `Form.Joint.JInput.JPossible`).  Whether
 it is an answer about the building depends on the other meanings the contract permits: the
 standard is **completion-relative** (`Cascade.Answer.Readings.Space.Relative`), any reading of the
 slot instances within their contracts at every member of a stratum, possibly different at different
@@ -32,7 +32,7 @@ constraints without `.slot`; it mentions no meaning and no contract (`base_suppl
 under any reading is `Base` together with the constraints that read a slot (`base_cons_iff`; `JAdm s` is
 the case of the supplied meanings).  When two constraint lists hold together under every reading, the admissible
 family and the answers under every reading are the same, and so is the joint verdict
-(`listed_repackage_family`, `listed_repackage_field`, `repackage_jVerdict`).
+(`listed_repackage_family`, `listed_repackage_field`, `repackage_verdict`).
 
 ## The listed stratum (a restricted standard)
 
@@ -44,7 +44,7 @@ holds for every `v` when no reading is relative, and an invariant space can stil
 reading, when it is not relative, a verdict no relative reading gives
 (`Form.JointSlotsDemo.self_filtering_rejected`).  With the supplied reading relative, some verdict
 is adequate iff the space is invariant, and that verdict is the joint verdict
-(`exists_listedAdequate_iff`, `jVerdict_of_listedAdequate`).
+(`exists_listedAdequate_iff`, `verdict_of_listedAdequate`).
 
 This stratum depends on the wording of the constraints: a constraint that mentions a slot anywhere
 is kept out of `Base` whole, so a slot-free conjunct packaged with a slot atom does not narrow it,
@@ -193,7 +193,7 @@ noncomputable def listedSpace (q : JQ) : Space JSit (String → List Nat → Pro
 
 open Classical in
 /-- **The joint verdict is the verdict of the supplied reading** in the reading space. -/
-theorem jVerdict_eq_listed (q : JQ) : J.jVerdict q = (J.listedSpace q).verdict J.slotSem := by
+theorem verdict_eq_listed (q : JQ) : Verdict.ofPossible (J.JPossible q) = Verdict.ofPossible (· ∈ (J.listedSpace q).field J.slotSem) := by
   have h : ∀ a, J.JPossible q a ↔ a ∈ (J.listedSpace q).field J.slotSem := by
     intro a
     rw [Space.field_mem_iff]
@@ -203,13 +203,12 @@ theorem jVerdict_eq_listed (q : JQ) : J.jVerdict q = (J.listedSpace q).verdict J
       exact ⟨s, hb, hc, he⟩
     · rintro ⟨s, hb, hc, he⟩
       exact ⟨s, (J.base_cons_iff s _).mp ⟨hb, hc⟩, he⟩
-  unfold jVerdict Space.verdict
-  simp only [h]
+  exact Verdict.ofPossible_inj.2 h
 
 /-- Under adequacy the joint verdict is the adequate verdict. -/
-theorem jVerdict_of_listedAdequate {q : JQ} {v : Verdict} (hs : (J.listedSpace q).Relative J.slotSem) (h : (J.listedSpace q).Adequate v) :
-    J.jVerdict q = v := by
-  rw [J.jVerdict_eq_listed]; exact h _ hs
+theorem verdict_of_listedAdequate {q : JQ} {v : Verdict} (hs : (J.listedSpace q).Relative J.slotSem) (h : (J.listedSpace q).Adequate v) :
+    Verdict.ofPossible (J.JPossible q) = v := by
+  rw [J.verdict_eq_listed]; exact h _ hs
 
 /-- **Adequacy with a relative supplied reading is invariance**: some verdict is shared by every
 completion-relative reading, the supplied reading among them, iff the supplied reading is
@@ -219,14 +218,14 @@ theorem exists_listedAdequate_iff (q : JQ) :
   constructor
   · rintro ⟨v, hs, h⟩; exact ⟨hs, Space.invariant_of_verdicts h⟩
   · rintro ⟨hs, hi⟩
-    refine ⟨(J.listedSpace q).verdict J.slotSem, hs, fun M hM => ?_⟩
+    refine ⟨Verdict.ofPossible (· ∈ (J.listedSpace q).field J.slotSem), hs, fun M hM => ?_⟩
     have hi' : (J.listedSpace q).Invariant := hi
     rw [Space.verdict_of_invariant hi' hM, Space.verdict_of_invariant hi' hs]
 
 /-- **Repackaging changes no family and no answer**: if two constraint lists hold together under
 every reading, then under every reading of the slots the two inputs admit the same members
 (`listed_repackage_family`) and give them the same answers, so every reading has the same field under
-both (`listed_repackage_field`) and the joint verdicts agree (`repackage_jVerdict`).  What can differ is
+both (`listed_repackage_field`) and the joint verdicts agree (`repackage_verdict`).  What can differ is
 the stratum, and with it which readings are completion-relative and whether the supplied one is
 (`Form.JointSlotsDemo.packaging_listed`). -/
 theorem listed_repackage_family (cs : List JF)
@@ -260,12 +259,10 @@ theorem listed_repackage_field (cs : List JF)
   funext x
   exact hans x (M x)
 
-theorem repackage_jVerdict (cs : List JF)
+theorem repackage_verdict (cs : List JF)
     (h : ∀ s σ, (∀ c ∈ J.constraints, J.jholdsS s σ c) ↔ (∀ c ∈ cs, J.jholdsS s σ c)) (q : JQ) :
-    ({ J with constraints := cs } : JInput).jVerdict q = J.jVerdict q := by
-  rw [jVerdict_eq_listed, jVerdict_eq_listed]
-  unfold Space.verdict
-  rw [J.listed_repackage_field cs h q]
+    Verdict.ofPossible (({ J with constraints := cs } : JInput).JPossible q) = Verdict.ofPossible (J.JPossible q) := by
+  rw [verdict_eq_listed, verdict_eq_listed, J.listed_repackage_field cs h q]
   rfl
 
 /-! ## The finite expansion: one formula per assignment of the instances read -/
@@ -783,7 +780,7 @@ theorem listedAdequacy_supplied {q : JQ} {o : SlotAdqOut} (h : J.listedAdequacy 
 /-- **Soundness**: an adequate verdict is certified under every completion-relative reading, the
 supplied meaning is faithful on the stratum, and the verdict is the joint verdict. -/
 theorem listedAdequacy_sound {q : JQ} {v : Verdict} (h : J.listedAdequacy q = .adequate v) :
-    (J.listedSpace q).Relative J.slotSem ∧ (J.listedSpace q).Invariant ∧ (J.listedSpace q).Adequate v ∧ v = J.jVerdict q := by
+    (J.listedSpace q).Relative J.slotSem ∧ (J.listedSpace q).Invariant ∧ (J.listedSpace q).Adequate v ∧ v = Verdict.ofPossible (J.JPossible q) := by
   have hsup := J.listedAdequacy_supplied h (Or.inr (Or.inr ⟨v, rfl⟩))
   have hs := J.wf_struct hsup.wf
   unfold listedAdequacy at h
@@ -805,7 +802,7 @@ theorem listedAdequacy_sound {q : JQ} {v : Verdict} (h : J.listedAdequacy q = .a
     intro M hM
     rw [Space.verdict_of_invariant hinv hM, J.listedPossibleP_eq hs q]
     rfl
-  exact ⟨hrel, hinv, hadq, (J.jVerdict_of_listedAdequate hrel hadq).symm⟩
+  exact ⟨hrel, hinv, hadq, (J.verdict_of_listedAdequate hrel hadq).symm⟩
 
 /-- **`unfaithful` names exactly the culprits**: the supplied meaning is not faithful on the listed
 stratum, and the instances named are those read at which it leaves its contract at a member of the
@@ -857,7 +854,7 @@ theorem listedAdequacy_unresolved {q : JQ} {ns : List (String × List Nat)} {cs 
 /-- **Completeness**: with the supplies in place, a faithful supplied meaning and completion-relative
 invariance, the analysis answers, with the joint verdict. -/
 theorem listedAdequacy_complete {q : JQ} (hsup : J.Supplied q) (hrel : (J.listedSpace q).Relative J.slotSem)
-    (hinv : (J.listedSpace q).Invariant) : J.listedAdequacy q = .adequate (J.jVerdict q) := by
+    (hinv : (J.listedSpace q).Invariant) : J.listedAdequacy q = .adequate (Verdict.ofPossible (J.JPossible q)) := by
   have hs := J.wf_struct hsup.wf
   have hu : J.listedUnfaithfulB q = false := by
     cases e : J.listedUnfaithfulB q
@@ -895,7 +892,7 @@ theorem listedAdequacy_noAdmissible {q : JQ} (h : J.listedAdequacy q = .adequate
 
 theorem listedAdequacy_determined {q : JQ} {a : Ans} (h : J.listedAdequacy q = .adequate (.determined a)) :
     ∀ M, (J.listedSpace q).Relative M → (J.listedSpace q).field M = {a} := fun M hM =>
-  Space.verdict_determined_iff.mp ((J.listedAdequacy_sound h).2.2.1 M hM)
+  Set.ext (Verdict.ofPossible_determined_iff.mp ((J.listedAdequacy_sound h).2.2.1 M hM))
 
 /-! ## Uniform rules: one formula per slot, evaluated member by member -/
 
@@ -921,8 +918,8 @@ theorem ruleReading_factors (Φ : String → Option (SF Arg)) :
 every faithful assignment of rules gives the joint verdict. -/
 theorem listed_rule_verdict {q : JQ} {v : Verdict} (hrel : (J.listedSpace q).Relative J.slotSem) (h : (J.listedSpace q).Adequate v)
     (Φ : String → Option (SF Arg)) (hΦ : (J.listedSpace q).Relative (J.ruleReading Φ)) :
-    (J.listedSpace q).verdict (J.ruleReading Φ) = J.jVerdict q := by
-  rw [h _ hΦ, J.jVerdict_of_listedAdequate hrel h]
+    Verdict.ofPossible (· ∈ (J.listedSpace q).field (J.ruleReading Φ)) = Verdict.ofPossible (J.JPossible q) := by
+  rw [h _ hΦ, J.verdict_of_listedAdequate hrel h]
 
 /-! ## The finite expansion -/
 
@@ -1052,25 +1049,22 @@ verdict, `listedAdequacy` reaches the same verdict. -/
 theorem listedAdequacy_of_progress {q : JQ} {v : Verdict} (h : J.progress q = .verdict v) :
     J.listedAdequacy q = .adequate v := by
   have he := (J.progress_verdict_iff q).mp ⟨v, h⟩
-  have hv : v = J.jVerdict q := by
+  have hv : v = Verdict.ofPossible (J.JPossible q) := by
     have := J.progress_reaches he; rw [h] at this; exact ProgOut.verdict.inj this
   subst hv
   exact J.listedAdequacy_complete (J.supplied_of_entry he) (J.progress_listedSupplied h)
     (Space.pointwise_invariant (J.listed_pointwise_of_entry he))
 
 /-- With slot-free constraints, the verdict of a reading in the reading space is Book I's verdict
-under that interpretation of the question's slots (`jVerdict`). -/
-theorem listed_verdict_eq_jVerdictM (hsf : J.slotFree) (q : JQ) (M : JSit → String → List Nat → Prop) :
-    (J.listedSpace q).verdict M = J.jVerdict q M := by
+under that interpretation of the question's slots (the verdict of `JPossible q · M`). -/
+theorem listed_verdict_eq (hsf : J.slotFree) (q : JQ) (M : JSit → String → List Nat → Prop) :
+    Verdict.ofPossible (· ∈ (J.listedSpace q).field M) = Verdict.ofPossible (J.JPossible q · M) := by
   have h : ∀ a, a ∈ (J.listedSpace q).field M ↔ ∃ s, J.JAdm s ∧ J.jAns s q (M s) = a := by
     intro a
     rw [Space.field_mem_iff]
     simp only [listedSpace, J.slotCons_nil hsf, List.not_mem_nil, false_imp_iff, imp_true_iff, true_and,
       J.base_iff_JAdm hsf]
-  unfold Space.verdict jVerdict
-  congr 1
-  simp only [Poss.mk.injEq, decide_eq_decide]
-  exact ⟨h _, h _, h _⟩
+  exact Verdict.ofPossible_inj.2 h
 
 /-- **Book I's slot-free verdicts are completion-relative adequate**, by Book I's own sufficiency
 theorem `meaning_independent`: on slot-free inputs the readings of the reading space are exactly
@@ -1078,10 +1072,10 @@ the interpretations it quantifies over. -/
 theorem progress_listedAdequate {q : JQ} {v : Verdict} (h : J.progress q = .verdict v) :
     (J.listedSpace q).Adequate v := by
   have he := (J.progress_verdict_iff q).mp ⟨v, h⟩
-  have hv : v = J.jVerdict q := by
+  have hv : v = Verdict.ofPossible (J.JPossible q) := by
     have := J.progress_reaches he; rw [h] at this; exact ProgOut.verdict.inj this
   intro M hM
-  rw [J.listed_verdict_eq_jVerdictM he.slotFree, hv]
+  rw [J.listed_verdict_eq he.slotFree, hv]
   exact J.meaning_independent he.faithful he.invariant M (fun s hs =>
     (J.withinAll_iff he.slotFree s q _).mp (hM s ((J.base_iff_JAdm he.slotFree s).mpr hs)))
 

@@ -42,7 +42,7 @@ at all: invariance then holds vacuously, and so does every `Forced a`.  An adequ
 on invariance must therefore also ask that some reading — in Cascade, the supplied one — be
 relative (`(J.crSpace q).Relative J.slotSem` in `Form.JointPotential`).  A verdict shared by every relative reading is
 invariance (`invariant_of_verdicts`), since a polar verdict determines its field
-(`verdict_eq_iff`).
+(`Verdict.ofPossible_inj`).
 
 ## Inclusions and separations
 
@@ -62,10 +62,10 @@ invariance (`invariant_of_verdicts`), since a polar verdict determines its field
 * `exEmpty`, `exShift_differ`: an empty family under one faithful reading and a nonempty one under
   another; two nonempty families with different possible answers.
 
-For polar answers, `verdict` classifies a field; under invariance every relative reading has the
-verdict of the possible answers (`verdict_of_invariant`), and the three cases — no admissible
-member, determined, underdetermined — are the same under every reading
-(`verdict_noAdmissible_iff`, `verdict_determined_iff`).
+For polar answers, `Verdict.ofPossible (· ∈ S.field M)` classifies the field of a reading; under
+invariance every relative reading has the verdict of the possible answers
+(`verdict_of_invariant`), and the three cases — no admissible member, determined, underdetermined —
+are the same under every reading (`verdict_noAdmissible_iff`, `Verdict.ofPossible_determined_iff`).
 -/
 
 namespace Cascade.Answer.Readings
@@ -222,92 +222,44 @@ theorem fixed_factors {Y : Type} (π : X → Y) (σ : Sig) : Factors π (fun _ :
 /-- Faithful only on the members the reading itself admits (circular). -/
 def SelfFaithful (S : Space X Sig A) (M : X → Sig) : Prop := ∀ x ∈ S.family M, S.within x (M x)
 
-/-! ## Polar verdicts of fields -/
+/-! ## Polar verdicts of fields
 
-open Classical in
-/-- The verdict of a field of polar answers. -/
-noncomputable def verdict (S : Space X Sig Ans) (M : X → Sig) : Verdict :=
-  Verdict.ofPoss ⟨decide (.yes ∈ S.field M), decide (.no ∈ S.field M),
-    decide (.inapplicable ∈ S.field M)⟩
+The verdict of a field of polar answers is `Verdict.ofPossible (· ∈ S.field M)`, the core's verdict of
+a set of answers at the field of the reading; the verdict of the possible answers is
+`Verdict.ofPossible S.Possible`. -/
 
 /-- **Completion-relative adequacy of a verdict**: every completion-relative reading gives the
 verdict `v`. -/
-def Adequate (S : Space X Sig Ans) (v : Verdict) : Prop := ∀ M, S.Relative M → S.verdict M = v
+def Adequate (S : Space X Sig Ans) (v : Verdict) : Prop :=
+  ∀ M, S.Relative M → Verdict.ofPossible (· ∈ S.field M) = v
 
-open Classical in
-/-- The verdict of the possible answers. -/
-noncomputable def possibleVerdict (S : Space X Sig Ans) : Verdict :=
-  Verdict.ofPoss ⟨decide (S.Possible .yes), decide (S.Possible .no), decide (S.Possible .inapplicable)⟩
-
-/-- **A polar verdict determines its field, and conversely**: `Verdict.ofPoss` forgets nothing. -/
-theorem verdict_eq_iff {S : Space X Sig Ans} {M M' : X → Sig} :
-    S.verdict M = S.verdict M' ↔ S.field M = S.field M' := by
-  refine ⟨fun h => ?_, fun h => by unfold verdict; rw [h]⟩
-  have hinj : ∀ p q : Poss, Verdict.ofPoss p = Verdict.ofPoss q → p = q := by
-    rintro ⟨a, b, c⟩ ⟨d, e, f⟩ h
-    cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
-      (revert h; decide)
-  unfold verdict at h
-  have hp := hinj _ _ h
-  simp only [Poss.mk.injEq, decide_eq_decide] at hp
-  obtain ⟨hy, hn, hi⟩ := hp
-  ext a
-  cases a
-  · exact hy
-  · exact hn
-  · exact hi
-
-/-- **A verdict shared by every relative reading is invariance.** -/
+/-- **A verdict shared by every relative reading is invariance**: a polar verdict determines its
+field (`Verdict.ofPossible_inj`). -/
 theorem invariant_of_verdicts {S : Space X Sig Ans} {v : Verdict}
-    (h : ∀ M, S.Relative M → S.verdict M = v) : S.Invariant :=
-  fun M M' hM hM' => verdict_eq_iff.1 ((h M hM).trans (h M' hM').symm)
+    (h : ∀ M, S.Relative M → Verdict.ofPossible (· ∈ S.field M) = v) : S.Invariant :=
+  fun M M' hM hM' =>
+    Set.ext (Verdict.ofPossible_inj.1 ((h M hM).trans (h M' hM').symm))
 
 /-- **Under invariance every relative reading has the verdict of the possible answers.** -/
 theorem verdict_of_invariant {S : Space X Sig Ans} (hi : S.Invariant) {M : X → Sig}
-    (hM : S.Relative M) : S.verdict M = S.possibleVerdict := by
-  unfold verdict possibleVerdict
+    (hM : S.Relative M) : Verdict.ofPossible (· ∈ S.field M) = Verdict.ofPossible S.Possible := by
   rw [field_eq_possible hi hM]
   rfl
 
 /-- No admissible member, in terms of the verdict. -/
 theorem verdict_noAdmissible_iff {S : Space X Sig Ans} {M : X → Sig} :
-    S.verdict M = .noAdmissible ↔ S.family M = ∅ := by
-  unfold verdict
-  rw [Verdict.ofPoss_noAdmissible_iff]
-  simp only [decide_eq_false_iff_not]
+    Verdict.ofPossible (· ∈ S.field M) = .noAdmissible ↔ S.family M = ∅ := by
+  rw [Verdict.ofPossible_noAdmissible_iff]
   constructor
-  · rintro ⟨h1, h2, h3⟩
+  · intro h
     ext x
     simp only [Set.mem_empty_iff_false, iff_false]
     intro hx
-    have : S.ans x (M x) ∈ S.field M := S.field_mem_iff.mpr ⟨x, hx.1, hx.2, rfl⟩
-    cases e : S.ans x (M x) <;> rw [e] at this
-    · exact h1 this
-    · exact h2 this
-    · exact h3 this
-  · intro he
-    have hn : ∀ a, a ∉ S.field M := by
-      intro a ha
-      obtain ⟨x, hb, hc, -⟩ := S.field_mem_iff.mp ha
-      have : x ∈ S.family M := ⟨hb, hc⟩
-      rw [he] at this; exact this
-    exact ⟨hn _, hn _, hn _⟩
-
-/-- Determined, in terms of the verdict. -/
-theorem verdict_determined_iff {S : Space X Sig Ans} {M : X → Sig} {a : Ans} :
-    S.verdict M = .determined a ↔ S.field M = {a} := by
-  unfold verdict
-  rw [Verdict.ofPoss_determined_iff, Ans.forall_iff]
-  constructor
-  · rintro ⟨h1, h2, h3⟩
-    ext b
-    simp only [Set.mem_singleton_iff]
-    cases b
-    · simpa [Poss.has] using h1
-    · simpa [Poss.has] using h2
-    · simpa [Poss.has] using h3
-  · intro h
-    simp [Poss.has, h]
+    exact h _ (S.field_mem_iff.mpr ⟨x, hx.1, hx.2, rfl⟩)
+  · intro he a ha
+    obtain ⟨x, hb, hc, -⟩ := S.field_mem_iff.mp ha
+    have : x ∈ S.family M := ⟨hb, hc⟩
+    rw [he] at this; exact this
 
 /-! ## Spaces that agree on their stratum -/
 
@@ -342,9 +294,6 @@ theorem invariant_iff (h : S.AgreeOn T) : S.Invariant ↔ T.Invariant :=
       rw [← h.field_eq, ← h.field_eq]; exact hi M M' ((h.relative_iff M).mpr hM) ((h.relative_iff M').mpr hM'),
    fun hi M M' hM hM' => by
       rw [h.field_eq, h.field_eq]; exact hi M M' ((h.relative_iff M).mp hM) ((h.relative_iff M').mp hM')⟩
-
-theorem verdict_eq {S T : Space X Sig Ans} (h : S.AgreeOn T) (M : X → Sig) : S.verdict M = T.verdict M := by
-  unfold verdict; rw [h.field_eq]
 
 end AgreeOn
 

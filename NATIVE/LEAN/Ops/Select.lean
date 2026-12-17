@@ -151,7 +151,7 @@ open Classical in
 /-- **Fidelity for every selector.** -/
 theorem prepareRS_then_run {sel : Selector} {S : Catalogue} {I : Input} {r : Request} {B : Nat}
     {q : Question} {C : Nat} (h : prepareRS sel S I r B = .ready q C) (σ : SlotInterp)
-    (hσ : ExtendsAt σ S I) : Reference.run I (.polar q) none = .verdict (rSemanticAnswer σ I r) := by
+    (hσ : ExtendsAt σ S I) : Reference.run I (.polar q) none = .verdict (Verdict.ofPossible (RPossible σ I r)) := by
   obtain ⟨hwf, hn, _, hq, rfl, _⟩ := prepareRS_ready h
   rw [Reference.run_eq_semanticAnswer I _ hwf hq]
   congr 1
@@ -175,7 +175,7 @@ theorem prepareRS_then_run {sel : Selector} {S : Catalogue} {I : Input} {r : Req
       simp [a, b, e1, e2]
   have key' : ∀ a, PossibleAns I (elabQRS sel S I r) a ↔ RPossible σ I r a := fun a =>
     ⟨fun ⟨W, hW, e⟩ => ⟨W, hW, (key W hW) ▸ e⟩, fun ⟨W, hW, e⟩ => ⟨W, hW, (key W hW).symm ▸ e⟩⟩
-  unfold semanticAnswer possSem rSemanticAnswer
+  unfold semanticAnswer possSem Verdict.ofPossible
   rw [decide_eq_decide.mpr (key' .yes), decide_eq_decide.mpr (key' .no),
     decide_eq_decide.mpr (key' .inapplicable)]
 
@@ -265,7 +265,7 @@ def assessSelect (S : Catalogue) (I : Input) (r : Request) (B₁ B₂ K : Nat) :
 theorem tryCands_sound {S : Catalogue} {I : Input} {r : Request} {B₁ B₂ : Nat} :
     ∀ (K : Nat) (cs : List (String × Selector × Nat)) (acc : List Attempt) {nm q o C bp ops},
       (tryCands S I r B₁ B₂ K cs acc).1 = .answered nm q o C bp ops →
-      (∀ σ, ExtendsAt σ S I → o = .verdict (rSemanticAnswer σ I r)) ∧
+      (∀ σ, ExtendsAt σ S I → o = .verdict (Verdict.ofPossible (RPossible σ I r))) ∧
         q.presup.size + q.body.size ≤ C ∧ C ≤ B₁ ∧ ops ≤ bp ∧ bp ≤ B₂
   | _, [], acc, _, _, _, _, _, _, h => by simp [tryCands] at h
   | 0, _ :: _, acc, _, _, _, _, _, _, h => by simp [tryCands] at h
@@ -292,7 +292,7 @@ theorem tryCands_sound {S : Catalogue} {I : Input} {r : Request} {B₁ B₂ : Na
 /-- **Soundness of the assessment with plan search.** -/
 theorem assessSelect_sound {S : Catalogue} {I : Input} {r : Request} {B₁ B₂ K : Nat} {nm q o C bp ops}
     (h : (assessSelect S I r B₁ B₂ K).1 = .answered nm q o C bp ops) :
-    (∀ σ, ExtendsAt σ S I → o = .verdict (rSemanticAnswer σ I r)) ∧
+    (∀ σ, ExtendsAt σ S I → o = .verdict (Verdict.ofPossible (RPossible σ I r))) ∧
       q.presup.size + q.body.size ≤ C ∧ C ≤ B₁ ∧ ops ≤ bp ∧ bp ≤ B₂ := by
   unfold assessSelect at h
   simp only at h

@@ -52,12 +52,6 @@ def StandinCandidatesCorrect (a : StandinAsk n) : StandinAns n → Prop
       WitnessSpecBy (answerAt a.S a.T a.ℓ (pre := (CandidatesPresent · a.S a.T))) a.fam ⟨y, z, i⟩ ∧
       2 ≤ y.isSome.toNat + z.isSome.toNat + i.isSome.toNat
 
-open Classical in
-/-- The semantic verdict of the candidate-set question. -/
-noncomputable def standinCandidatesVerdict (a : StandinAsk n) : Verdict :=
-  Verdict.ofPoss ⟨decide (a.PossibleCandidates .yes), decide (a.PossibleCandidates .no),
-    decide (a.PossibleCandidates .inapplicable)⟩
-
 theorem witnessSpecBy_possible {a : StandinAsk n} {t : Witnesses n}
     (h : WitnessSpecBy (answerAt a.S a.T a.ℓ (pre := (CandidatesPresent · a.S a.T))) a.fam t) (x : Ans) :
     a.PossibleCandidates x ↔ (t.get x).isSome = true := by
@@ -100,11 +94,12 @@ theorem ofWitnesses_candidates {a : StandinAsk n} {t : Witnesses n}
   · exact ⟨hs, h, by simp⟩
   · exact ⟨hs, h, by simp⟩
 
-/-- **A correct answer's possible-answer set is the semantic verdict.** -/
+/-- **A correct answer's possible-answer set is the semantic verdict** of the candidate-set
+question, the verdict of its possible answers. -/
 theorem standinCandidatesCorrect_verdict {a : StandinAsk n} {v : StandinAns n}
-    (h : StandinCandidatesCorrect a v) : v.verdict = standinCandidatesVerdict a := by
+    (h : StandinCandidatesCorrect a v) : v.verdict = Verdict.ofPossible a.PossibleCandidates := by
   classical
-  unfold standinCandidatesVerdict
+  unfold Verdict.ofPossible
   cases v with
   | noAdmissible =>
     obtain ⟨-, he⟩ := h

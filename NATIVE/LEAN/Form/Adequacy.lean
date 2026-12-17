@@ -107,12 +107,13 @@ def MeaningInvariant (q : JQ) : Prop :=
 the verdict of the supplied meanings, provided those are faithful. -/
 theorem meaning_independent {q : JQ} (hf : J.Faithful q) (hi : J.MeaningInvariant q)
     (M : JSit → String → List Nat → Prop) (hM : ∀ s, J.JAdm s → J.Within s (· ∈ insts s.ref q) (M s)) :
-    J.jVerdict q M = J.jVerdict q := by
+    Cascade.Verdict.ofPossible (J.JPossible q · M) = Cascade.Verdict.ofPossible (J.JPossible q) := by
   have key : ∀ s, J.JAdm s → J.jAns s q (M s) = J.jAns s q := fun s hs =>
     hi s hs _ _ (hM s hs) (hf s hs)
-  unfold jVerdict JPossible
-  congr 2 <;> (rw [decide_eq_decide]; constructor <;> rintro ⟨s, hs, h⟩ <;>
-    exact ⟨s, hs, by rw [← h]; first | exact (key s hs).symm | exact key s hs⟩)
+  refine Cascade.Verdict.ofPossible_inj.2 fun a => ?_
+  unfold JPossible
+  constructor <;> rintro ⟨s, hs, h⟩ <;>
+    exact ⟨s, hs, by rw [← h]; first | exact (key s hs).symm | exact key s hs⟩
 
 /-! ## The per-assignment formulas -/
 
@@ -685,7 +686,7 @@ theorem adequacy_unresolved {q : JQ} {ns : List String} (h : J.adequacy q = .unr
 /-- **`adequate` is sound**: the supplied meanings are faithful, the inquiry is meaning-invariant,
 and the verdict is the joint verdict. -/
 theorem adequacy_sound {q : JQ} {v : Cascade.Verdict} (h : J.adequacy q = .adequate v) :
-    J.Faithful q ∧ J.MeaningInvariant q ∧ v = J.jVerdict q := by
+    J.Faithful q ∧ J.MeaningInvariant q ∧ v = Cascade.Verdict.ofPossible (J.JPossible q) := by
   obtain ⟨hw, -, -, -, -, -, -⟩ := J.adequacy_wf h (Or.inr (Or.inr ⟨v, rfl⟩))
   have hs := J.wf_struct hw
   unfold adequacy at h
@@ -731,7 +732,7 @@ theorem adequacy_sound {q : JQ} {v : Cascade.Verdict} (h : J.adequacy q = .adequ
       by rw [hρ]; exact hw1, by rw [hρ]; exact hd'⟩
     rw [hv _ hl] at this; cases this
   · subst h
-    unfold jVerdict
+    unfold Cascade.Verdict.ofPossible
     congr 1
     rcases hp : J.possAll q with ⟨y, n, i⟩
     have hy := J.possAll_yes q; have hn' := J.possAll_no q; have hi := J.possAll_inap q

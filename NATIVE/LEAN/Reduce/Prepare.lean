@@ -380,11 +380,11 @@ open Classical in
 the reduced question's semantic answer is the request's semantic answer under the supply. -/
 theorem prepareR_fidelity {S : Catalogue} {I : Input} {r : Request} {B : Nat} {q : Question}
     {C : Nat} (h : prepareR S I r B = .ready q C) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    semanticAnswer I q = rSemanticAnswer σ I r := by
+    semanticAnswer I q = Verdict.ofPossible (RPossible σ I r) := by
   have key : ∀ a, PossibleAns I q a ↔ RPossible σ I r a := fun a =>
     ⟨fun ⟨W, hW, e⟩ => ⟨W, hW, (prepareR_fidelity_answer h σ hσ hW) ▸ e⟩,
      fun ⟨W, hW, e⟩ => ⟨W, hW, (prepareR_fidelity_answer h σ hσ hW).symm ▸ e⟩⟩
-  unfold semanticAnswer possSem rSemanticAnswer
+  unfold semanticAnswer possSem Verdict.ofPossible
   rw [decide_eq_decide.mpr (key .yes), decide_eq_decide.mpr (key .no),
     decide_eq_decide.mpr (key .inapplicable)]
 
@@ -397,7 +397,7 @@ theorem prepareR_ready_checks {S : Catalogue} {I : Input} {r : Request} {B : Nat
 /-- **Reduce, then assess** with the public evaluator `Cascade.Reference.run`. -/
 theorem prepareR_then_run {S : Catalogue} {I : Input} {r : Request} {B : Nat} {q : Question}
     {C : Nat} (h : prepareR S I r B = .ready q C) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    Reference.run I (.polar q) none = .verdict (rSemanticAnswer σ I r) := by
+    Reference.run I (.polar q) none = .verdict (Verdict.ofPossible (RPossible σ I r)) := by
   obtain ⟨hwf, hq⟩ := prepareR_ready_checks h
   rw [Reference.run_eq_semanticAnswer I q hwf hq, prepareR_fidelity h σ hσ]
 
@@ -439,7 +439,7 @@ verdict under the supply, the representation is within its certified size and al
 frontier program's reported counter is within its certified bound and allowance. -/
 theorem assessR_sound {S : Catalogue} {I : Input} {r : Request} {B₁ B₂ : Nat} {q : Question}
     {o : Outcome} {C bp ops : Nat} (h : assessR S I r B₁ B₂ = .answered q o C bp ops) :
-    (∀ σ, ExtendsAt σ S I → o = .verdict (rSemanticAnswer σ I r)) ∧
+    (∀ σ, ExtendsAt σ S I → o = .verdict (Verdict.ofPossible (RPossible σ I r))) ∧
       q.presup.size + q.body.size ≤ C ∧ C ≤ B₁ ∧ ops ≤ bp ∧ bp ≤ B₂ := by
   unfold assessR at h
   cases hp : prepareR S I r B₁ with

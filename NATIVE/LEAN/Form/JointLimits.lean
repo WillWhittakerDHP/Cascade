@@ -71,7 +71,7 @@ def qReach : JQ := ⟨.tt, .route [0] [2] 2⟩
 /-- **No false possibility**: in the strict family "does the leaking pipe reach the furnace?" is
 determined *no* (the semantic verdict over the joint family), where pairing the family's possible
 reference with its possible structure would admit *yes*. -/
-theorem reach_determined_no : (Jd .strict).jVerdict qReach = .determined .no :=
+theorem reach_determined_no : Cascade.Verdict.ofPossible ((Jd .strict).JPossible qReach) = .determined .no :=
   ((Jd .strict).jointAsk_eq (by decide : (Jd .strict).jointAsk qReach = .verdict (.determined .no))).symm
 
 /-- … **but not together**: no admissible situation of that family has the leaking pipe be B *and*
@@ -172,7 +172,7 @@ test and its verdict is `determined yes`; every reading faithful on the stratum 
 `underdetermined [yes, no]`; the analysis reports `unfaithful`. -/
 theorem self_filtering_rejected :
     (∀ s, (Jself mAttr).JAdm s → (Jself mAttr).Within s (· ∈ (Jself mAttr).readInsts s.ref qAttr) ((Jself mAttr).slotSem s)) ∧
-    (Jself mAttr).jVerdict qAttr = .determined .yes ∧
+    Verdict.ofPossible ((Jself mAttr).JPossible qAttr) = .determined .yes ∧
     ¬ ((Jself mAttr).crSpace qAttr).Relative (Jself mAttr).slotSem ∧
     ((Jself mAttr).crSpace qAttr).Adequate (.underdetermined ⟨true, true, false⟩) := by
   refine ⟨self_faithful_on_admitted, ?_, ((Jself mAttr).slotAdequacy_unfaithful self_routes.2.1).1, ?_⟩
@@ -285,14 +285,9 @@ theorem idle_rival_refuses :
     (JpackT cJoined).slotAdequacy qAttr = .adequate (.determined .yes) ∧ ¬ (JpackT cJoined).GloballyFaithful := by
   refine ⟨by decide, fun hg => ?_⟩
   have hj : (JpackT cJoined).jointAsk qAttr = .verdict (.determined .yes) := by decide
-  have hv : (JpackT cJoined).jVerdict qAttr = .determined .yes := ((JpackT cJoined).jointAsk_eq hj).symm
-  have hp : (JpackT cJoined).JPossible qAttr .yes := by
-    by_contra hn
-    unfold jVerdict at hv
-    rw [decide_eq_false hn] at hv
-    generalize decide ((JpackT cJoined).JPossible qAttr .no) = x at hv
-    generalize decide ((JpackT cJoined).JPossible qAttr .inapplicable) = y at hv
-    revert hv; cases x <;> cases y <;> decide
+  have hv : Verdict.ofPossible ((JpackT cJoined).JPossible qAttr) = .determined .yes := ((JpackT cJoined).jointAsk_eq hj).symm
+  have hp : (JpackT cJoined).JPossible qAttr .yes :=
+    (Verdict.ofPossible_determined_iff.1 hv .yes).2 rfl
   obtain ⟨s, hs, -⟩ := hp
   have hk : (JpackT cJoined).contractLf "T" [0] = some (.tt, .tt) := by decide
   obtain ⟨φ, hφ, hh⟩ := (hg s ((JpackT cJoined).jAdm_potential hs) "T" [0] .tt .tt hk).1 trivial
@@ -326,7 +321,7 @@ theorem needed_not_contract_relative :
 completion-relative reading; it is refused only because `T`, needed, leaves its contract where it is
 essential under readings that `S`'s contract excludes. -/
 theorem conservative_unfaithful :
-    (Jrel [⟨"T", .ff⟩]).jVerdict qAttr = .underdetermined ⟨true, true, false⟩ ∧
+    Verdict.ofPossible ((Jrel [⟨"T", .ff⟩]).JPossible qAttr) = .underdetermined ⟨true, true, false⟩ ∧
     ((Jrel [⟨"T", .ff⟩]).crSpace qAttr).Adequate (.underdetermined ⟨true, true, false⟩) ∧
     ¬ ((Jrel [⟨"T", .ff⟩]).crSpace qAttr).Relative (Jrel [⟨"T", .ff⟩]).slotSem := by
   have hg := (Jrel [⟨"T", .tt⟩]).slotAdequacy_sound needed_not_contract_relative.2.2.2.1
@@ -338,7 +333,7 @@ theorem conservative_unfaithful :
   have hM' : ((Jrel [⟨"T", .tt⟩]).crSpace qAttr).Relative M := by
     have : ((Jrel [⟨"T", .ff⟩]).crSpace qAttr).Relative M := hM
     rw [e] at this; exact this
-  show ((Jrel [⟨"T", .ff⟩]).crSpace qAttr).verdict M = _
+  show Verdict.ofPossible (· ∈ ((Jrel [⟨"T", .ff⟩]).crSpace qAttr).field M) = _
   rw [e]; exact hg.2.2.1 M hM'
 
 /-- The contract fixes `S` true; the constraint requires it false; the supplied meaning is `ff`. -/
@@ -363,8 +358,8 @@ and the input is refused. -/
 theorem restricted_projection_misses :
     (∀ s, ¬ RestrictedPotential JK qTT s) ∧
     (restrictedSpace JK qTT).Relative JK.slotSem ∧
-    (∀ M, (restrictedSpace JK qTT).Relative M → (restrictedSpace JK qTT).verdict M = .noAdmissible) ∧
-    JK.jVerdict qTT = .determined .yes ∧
+    (∀ M, (restrictedSpace JK qTT).Relative M → Verdict.ofPossible (· ∈ (restrictedSpace JK qTT).field M) = .noAdmissible) ∧
+    Verdict.ofPossible (JK.JPossible qTT) = .determined .yes ∧
     JK.slotAdequacy qTT = .unfaithful [("S", [0])] := by
   have hempty : ∀ s, ¬ RestrictedPotential JK qTT s := by
     rintro s ⟨σ, hw, h⟩

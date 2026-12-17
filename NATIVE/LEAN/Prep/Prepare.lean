@@ -22,7 +22,7 @@ The theorems, in the order they compose:
 | `prepare_ready_iff` | `ready q` ⇔ the input validates, no slot or slot-argument need remains, `q` is the constructed question and it passes the evaluator's own scope check | characterization of the procedure |
 | `prepare_fidelity_answer` / `prepare_fidelity` | if `ready q`, then for **every** slot interpretation `σ` extending the catalogue at `I`, `q` has the request's answer in every interpretation, hence the request's semantic answer | **preparation fidelity** (source request ↔ prepared question) |
 | `Cascade.Reference.run_eq_semanticAnswer` | (core theorem) | evaluator correctness |
-| `prepare_then_run` | `ready q` ⇒ `Reference.run I (.polar q) none = verdict (rSemanticAnswer σ I r)` | **composition**: the source request under the stated supply |
+| `prepare_then_run` | `ready q` ⇒ `Reference.run I (.polar q) none = verdict (Verdict.ofPossible (RPossible σ I r))` | **composition**: the source request under the stated supply |
 | `prepare_then_run_budget`, `prepare_then_local` | budgeted and local-slice forms | |
 | `prepare_blocked_ne_nil`, `prepare_missing_meaning`, `prepare_blocked_or_ready` | blocked results are never empty; an unsupplied slot is reported as `meaning`; every result is `ready` or `blocked` | blocked side |
 | `prepare_mono` | adding supplies never changes an already-prepared question | supplies compose |
@@ -306,9 +306,9 @@ theorem prepare_fidelity_answer {S : Catalogue} {I : Input} {r : Request} {q : Q
 request's source-level semantic answer under the supplied interpretation. -/
 theorem prepare_fidelity {S : Catalogue} {I : Input} {r : Request} {q : Question}
     (h : prepare S I r = .ready q) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    semanticAnswer I q = rSemanticAnswer σ I r := by
+    semanticAnswer I q = Verdict.ofPossible (RPossible σ I r) := by
   have e : answerOf I q = rAnswerOf σ I r := funext (prepare_fidelity_answer h σ hσ)
-  unfold semanticAnswer possSem rSemanticAnswer PossibleAns RPossible
+  unfold semanticAnswer possSem Verdict.ofPossible PossibleAns RPossible
   rw [e]
 
 /-! ## Composition with the evaluator -/
@@ -318,14 +318,14 @@ on `q` returns the semantic answer of the *source request* under the supplied in
 Composition of `prepare_fidelity` with `Cascade.Reference.run_eq_semanticAnswer`. -/
 theorem prepare_then_run {S : Catalogue} {I : Input} {r : Request} {q : Question}
     (h : prepare S I r = .ready q) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    Reference.run I (.polar q) none = .verdict (rSemanticAnswer σ I r) := by
+    Reference.run I (.polar q) none = .verdict (Verdict.ofPossible (RPossible σ I r)) := by
   obtain ⟨hwf, hq⟩ := prepare_ready_checks h
   rw [Reference.run_eq_semanticAnswer I q hwf hq, prepare_fidelity h σ hσ]
 
 /-- Budgeted form: the request's semantic verdict, or `exhausted`; never a wrong verdict. -/
 theorem prepare_then_run_budget {S : Catalogue} {I : Input} {r : Request} {q : Question}
     (h : prepare S I r = .ready q) (σ : SlotInterp) (hσ : ExtendsAt σ S I) (b : Option Nat) :
-    Reference.run I (.polar q) b = .verdict (rSemanticAnswer σ I r) ∨
+    Reference.run I (.polar q) b = .verdict (Verdict.ofPossible (RPossible σ I r)) ∨
       ∃ k i, Reference.run I (.polar q) b = .exhausted k i := by
   obtain ⟨hwf, hq⟩ := prepare_ready_checks h
   rw [← prepare_fidelity h σ hσ]
@@ -335,7 +335,7 @@ theorem prepare_then_run_budget {S : Catalogue} {I : Input} {r : Request} {q : Q
 result on a prepared question. -/
 theorem prepare_then_local {S : Catalogue} {I : Input} {r : Request} {q : Question}
     (h : prepare S I r = .ready q) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    localSolver I q none = .verdict (rSemanticAnswer σ I r) := by
+    localSolver I q none = .verdict (Verdict.ofPossible (RPossible σ I r)) := by
   obtain ⟨hwf, hq⟩ := prepare_ready_checks h
   rw [localSolver_eq I q hwf hq, prepare_then_run h σ hσ]
 

@@ -658,7 +658,7 @@ bank** (group of `tests/CaseBank.lean`).  The case modules are imported by `Casc
   beyond the presentation versus the presentation as the only evidence.
 * **Refutes.**  "The top of an enclosing scope, or the union of the alternatives' tops, decides a disjunction of
   scopes."
-* **General theorem.**  `Form.Pres.Open.Cut.qVerdict_extremal`, `Form.Pres.Open.Cut.top_pair_max`,
+* **General theorem.**  `Form.Pres.Open.Cut.verdict_extremal`, `Form.Pres.Open.Cut.top_pair_max`,
   `Form.Pres.Open.Cut.bot_pair_min`; generic `Cascade.Excursion.Correlated.union_not_exact`.
 * **Limits.**  That the family of (a) has no dominating member is not proved as a theorem.
 * **Lean.**  `Form.Pres.Open.Alternatives.top_destroyed`, `Form.Pres.Open.Alternatives.union_answers_yes`,

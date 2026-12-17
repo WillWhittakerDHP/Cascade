@@ -102,8 +102,8 @@ theorem ans_ofPres (P : Pres) (xs : List Nat) (ds es : List Nat) (hd : ∀ d ∈
 /-- **Open presentations are recovered**: the joint verdict equals the presentation's exact verdict. -/
 theorem form_overlap (P : Pres) (xs : List Nat) (hx : ∀ x ∈ xs, x ∈ P.refs ∧ x ∉ P.unsettled)
     (ds es : List Nat) (hd : ∀ d ∈ ds, d < xs.length) (he : ∀ d ∈ es, d < xs.length) (ℓ : Nat) :
-    (ofPres P xs).jVerdict ⟨.tt, .route ds es ℓ⟩ =
-      P.qVerdict .tt (.atom (.route (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ)) := by
+    Cascade.Verdict.ofPossible ((ofPres P xs).JPossible ⟨.tt, .route ds es ℓ⟩) =
+      Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ))) := by
   classical
   have key : ∀ a, (ofPres P xs).JPossible ⟨.tt, .route ds es ℓ⟩ a ↔
       P.QPossible .tt (.atom (.route (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ)) a := by
@@ -130,16 +130,15 @@ theorem form_overlap (P : Pres) (xs : List Nat) (hx : ∀ x ∈ xs, x ∈ P.refs
           obtain ⟨hr, hu⟩ := hx _ hm
           exact hG.pres _ hr hu
         · cases hdx
-  unfold JInput.jVerdict Pres.qVerdict
-  congr 2 <;> rw [decide_eq_decide] <;> exact key _
+  exact Cascade.Verdict.ofPossible_inj.2 key
 
 /-! ## Agreement with `ask` where it decides -/
 
 theorem ask_agrees_determined {P : Pres} {S T : List Nat} {ℓ : Nat} {b : Bool}
     (h : P.ask S T ℓ = .determined b) :
-    P.qVerdict .tt (.atom (.route S T ℓ)) = .determined (if b then .yes else .no) := by
+    Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route S T ℓ))) = .determined (if b then .yes else .no) := by
   obtain ⟨hne, hall⟩ := P.ask_determined h
-  rw [P.qVerdict_determined_iff]
+  rw [P.verdict_determined_iff]
   refine ⟨hne, fun G v hG => ?_⟩
   simp only [Pres.qAns, Lf.holds, Pres.AHolds]
   have := hall G hG
@@ -147,7 +146,7 @@ theorem ask_agrees_determined {P : Pres} {S T : List Nat} {ℓ : Nat} {b : Bool}
 
 theorem ask_agrees_underdetermined {P : Pres} {S T : List Nat} {ℓ : Nat}
     (h : P.ask S T ℓ = .underdetermined) :
-    P.qVerdict .tt (.atom (.route S T ℓ)) = .underdetermined ⟨true, true, false⟩ := by
+    Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route S T ℓ))) = .underdetermined ⟨true, true, false⟩ := by
   classical
   obtain ⟨h1, h2, h3, h4⟩ := P.ask_underdetermined h
   have hy : P.QPossible .tt (.atom (.route S T ℓ)) .yes :=
@@ -159,13 +158,13 @@ theorem ask_agrees_underdetermined {P : Pres} {S T : List Nat} {ℓ : Nat}
     unfold Pres.qAns at ha
     rw [ite_eq_left (show Lf.holds P G v .tt from trivial)] at ha
     split at ha <;> cases ha
-  unfold Pres.qVerdict
+  unfold Cascade.Verdict.ofPossible
   simp [hy, hn, hi, Cascade.Verdict.ofPoss]
 
 theorem ask_agrees_noAdmissible {P : Pres} {S T : List Nat} {ℓ : Nat}
     (h : P.ask S T ℓ = .noAdmissible) :
-    P.qVerdict .tt (.atom (.route S T ℓ)) = .noAdmissible :=
-  (P.qVerdict_noAdmissible_iff _ _).2 (P.ask_noAdmissible h)
+    Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route S T ℓ))) = .noAdmissible :=
+  (P.verdict_noAdmissible_iff _ _).2 (P.ask_noAdmissible h)
 
 /-! ## The core -/
 
@@ -285,7 +284,7 @@ theorem report_frag (I : Cascade.Input) (P : Pres) (W : Cascade.World) (G : Comp
 theorem core_bridge (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I.constraints = [])
     (q : Cascade.Question) (q' : JQ) (hpre : ofCoreFml q.presup = some q'.pre)
     (hbody : ofCoreFml q.body = some q'.body) :
-    (ofCore I P).jVerdict q' = Cascade.semanticAnswer I q := by
+    Cascade.Verdict.ofPossible ((ofCore I P).JPossible q') = Cascade.semanticAnswer I q := by
   classical
   obtain ⟨h1, h2, hreal⟩ := hP
   have htop : P.Completes P.top := P.top_completes h1 h2
@@ -325,14 +324,14 @@ theorem core_bridge (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I
         have e2 : Cascade.fsem I W I.laws [] q.body ↔ (ofCore I P).jholds ⟨W.ref, P.top, v⟩ q'.body :=
           fsem_frag I P W P.top v rfl _ _ hbody
         simp only [e1, e2]
-  unfold JInput.jVerdict Cascade.semanticAnswer Cascade.possSem
+  unfold Cascade.Verdict.ofPossible Cascade.semanticAnswer Cascade.possSem
   congr 2 <;> rw [decide_eq_decide] <;> exact key _
 
 /-- **Through `Cascade.Reference.run`**: on admitted core inputs the core evaluator returns the joint verdict. -/
 theorem core_bridge_run (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I.constraints = [])
     (q : Cascade.Question) (q' : JQ) (hpre : ofCoreFml q.presup = some q'.pre)
     (hbody : ofCoreFml q.body = some q'.body) (hwf : I.checkWF = true) (hq : I.checkQ q = true) :
-    Cascade.Reference.run I (.polar q) none = .verdict ((ofCore I P).jVerdict q') := by
+    Cascade.Reference.run I (.polar q) none = .verdict (Cascade.Verdict.ofPossible ((ofCore I P).JPossible q')) := by
   rw [Cascade.Reference.run_eq_semanticAnswer I q hwf hq, core_bridge I P hP hc q q' hpre hbody]
 
 end Joint

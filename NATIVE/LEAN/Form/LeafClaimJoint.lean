@@ -12,7 +12,7 @@ the drain and the furnace" quantifies over the leaves of whichever pipe the desc
 that situation.  A leaf is a leaf of one completion; it is never identified with a bearer or with a
 leaf of another situation.
 
-* **Conservativity** (`pholds_ofJF`, `jpVerdict_ofJF`, `jointAsk_eq_jp`).  Every joint question is a
+* **Conservativity** (`pholds_ofJF`, `verdict_ofJF`, `jointAsk_eq_jp`).  Every joint question is a
   joint leaf question (`ofJF`: route atoms natively, everything else as a base atom), with the same
   answer in every joint situation and the same verdict over the same joint family: the leaf form
   is a conservative enrichment of the joint language, not a further constraint, and the exact joint
@@ -86,18 +86,16 @@ theorem pholds_ofJF (s : JSit) (ρ : Env) : ∀ φ : JF, pholds J s ρ (ofJF φ)
 /-- The answer of a joint leaf question in one joint situation. -/
 noncomputable def jpAns (s : JSit) (q : PQ JF) : Cascade.Ans := q.answer J.pres s.G s.ref (J.jholds s)
 
-/-- `a` is a possible answer over the joint family. -/
+/-- `a` is a possible answer over the joint family.  **The semantic verdict of a joint leaf
+question** over the joint family is the verdict of its possible answers,
+`Cascade.Verdict.ofPossible (JPPossible J q)`. -/
 def JPPossible (q : PQ JF) (a : Cascade.Ans) : Prop := ∃ s, J.JAdm s ∧ jpAns J s q = a
-
-open Classical in
-/-- **The semantic verdict of a joint leaf question** over the joint family. -/
-noncomputable def jpVerdict (q : PQ JF) : Cascade.Verdict :=
-  Cascade.Verdict.ofPoss ⟨decide (JPPossible J q .yes), decide (JPPossible J q .no),
-    decide (JPPossible J q .inapplicable)⟩
 
 /-- **Conservativity over joint questions.** A joint question asked as a joint leaf question has
 the same verdict over the same joint family. -/
-theorem jpVerdict_ofJF (q : JQ) : jpVerdict J ⟨ofJF q.pre, ofJF q.body⟩ = J.jVerdict q := by
+theorem verdict_ofJF (q : JQ) :
+    Cascade.Verdict.ofPossible (JPPossible J ⟨ofJF q.pre, ofJF q.body⟩) =
+      Cascade.Verdict.ofPossible (J.JPossible q) := by
   have hans : ∀ s, jpAns J s ⟨ofJF q.pre, ofJF q.body⟩ = J.jAns s q := by
     intro s
     rw [JInput.jAns_eq]; unfold jpAns PQ.answer
@@ -105,15 +103,13 @@ theorem jpVerdict_ofJF (q : JQ) : jpVerdict J ⟨ofJF q.pre, ofJF q.body⟩ = J.
     have e2 := pholds_ofJF J s Env.empty q.body
     simp only [pholds] at e1 e2
     split_ifs <;> simp_all
-  have e : ∀ a, JPPossible J ⟨ofJF q.pre, ofJF q.body⟩ a = J.JPossible q a := by
-    intro a; apply propext; simp only [JPPossible, JInput.JPossible, hans]
-  unfold jpVerdict JInput.jVerdict
-  rw [e .yes, e .no, e .inapplicable]
+  refine Cascade.Verdict.ofPossible_inj.2 fun a => ?_
+  simp only [JPPossible, JInput.JPossible, hans]
 
 /-- The exact joint procedure answers the embedded question. -/
 theorem jointAsk_eq_jp {q : JQ} {v : Cascade.Verdict} (h : J.jointAsk q = .verdict v) :
-    v = jpVerdict J ⟨ofJF q.pre, ofJF q.body⟩ := by
-  rw [jpVerdict_ofJF]; exact J.jointAsk_eq h
+    v = Cascade.Verdict.ofPossible (JPPossible J ⟨ofJF q.pre, ofJF q.body⟩) := by
+  rw [verdict_ofJF]; exact J.jointAsk_eq h
 
 /-- **Presupposition is denotation.** In an admissible joint situation, a description has a leaf
 iff it denotes. -/

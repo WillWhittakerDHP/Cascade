@@ -163,7 +163,7 @@ L. Libkin.  How to define certain answers.  *Proceedings of IJCAI 2015*, 4282–
 
 Relation to Cascade (`Cascade.Correspondence.Incomplete`): with `⟦I⟧` the admissible family of an
 input, Cascade's answer field is Libkin's set of answers (`field_eq_image`), and the verdict is a
-function of it (`semanticAnswer_eq_ofField`).  For single-valued questions, *determined a* ↔ certain
+function of it (`semanticAnswer_eq_ofPossible_field`).  For single-valued questions, *determined a* ↔ certain
 answer `{a}`, *no admissible situation* ↔ certain answer = everything, *underdetermined* ↔ certain
 answer empty (`semanticAnswer_determined_iff_certVal`, `semanticAnswer_noAdmissible_iff_certVal`,
 `semanticAnswer_under_iff_certVal`); the certain answer forgets which answers occur

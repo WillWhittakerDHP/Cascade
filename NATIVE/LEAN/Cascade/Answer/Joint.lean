@@ -5,8 +5,8 @@ import Form.JointPotential
 # Cascade.Answer.Joint — a joint question over structure, reference and attributed claims
 
 A joint input `J` (an open presentation with descriptions, typed accounts, attributed reports and
-supplied meanings) and a joint question `q` have the verdict `J.jVerdict q` under the supplied
-meanings (`JointCorrect`).  An **answer** is that verdict when the supplied meaning lies within its
+supplied meanings) and a joint question `q` have the verdict of the possible answers under the
+supplied meanings, `Verdict.ofPossible` of `Form.Joint.JInput.JPossible` (`JointCorrect`).  An **answer** is that verdict when the supplied meaning lies within its
 contracts wherever it matters on the potential-admission stratum
 (`(J.crSpace q).Relative J.slotSem`) and the verdict is also that of every completion-relative
 reading of the domain slots (`(J.crSpace q).Adequate v`): the joint setting's correctness is
@@ -59,7 +59,7 @@ structure JointAsk where
   J : Form.Joint.JInput
   q : Form.Joint.JQ
 
-def JointCorrect (a : JointAsk) (v : Verdict) : Prop := v = a.J.jVerdict a.q
+def JointCorrect (a : JointAsk) (v : Verdict) : Prop := v = Verdict.ofPossible (a.J.JPossible a.q)
 
 theorem jointCorrect_functional : ∀ a v w, JointCorrect a v → JointCorrect a w → v = w := by
   intro a v w h1 h2; rw [h1, h2]
@@ -81,7 +81,7 @@ theorem jointAdequate_repackage (J : Form.Joint.JInput) (q : Form.Joint.JQ) {cs 
     JointAdequate ⟨{ J with constraints := cs }, q⟩ v ↔ JointAdequate ⟨J, q⟩ v := by
   unfold JointAdequate JointCorrect
   simp only
-  rw [J.jVerdict_repackage h q, J.suppliedRelative_repackage h q, J.crAdequate_repackage h q v]
+  rw [J.verdict_repackage h q, J.suppliedRelative_repackage h q, J.crAdequate_repackage h q v]
 
 /-- Constraints use no domain slots. -/
 def jointSlotFree (a : JointAsk) : Bool := (a.J.constraints.flatMap Form.Joint.JInput.JF.slots).isEmpty
@@ -218,7 +218,7 @@ theorem jointCompletionRelative_exact (a : JointAsk) :
   simp only [jointSlotsExec_answer_iff]
   rw [a.J.slotAdequacy_decides]
   constructor
-  · rintro ⟨hs, v, hr, ha⟩; exact ⟨hs, v, (a.J.jVerdict_of_adequate hr ha).symm, hr, ha⟩
+  · rintro ⟨hs, v, hr, ha⟩; exact ⟨hs, v, (a.J.verdict_of_adequate hr ha).symm, hr, ha⟩
   · rintro ⟨hs, v, -, hr, ha⟩; exact ⟨hs, v, hr, ha⟩
 
 /-- On validated questions the route declines only for missing, unusable, unfaithful or unresolved

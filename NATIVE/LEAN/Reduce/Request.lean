@@ -9,7 +9,7 @@ a requirement of *this procedure*, not a proof that the answer depends on the sl
 
 `simpR` folds syntactic constants (`base tt`, `base ff`) through `not`, `and`, `or`. It gives no
 slot a meaning and inspects no answer. `rsem_simpR`: for **every** slot interpretation σ the folded
-request means what the given request means; hence (`rSemanticAnswer_simpR`) the two have the same
+request means what the given request means; hence (`verdict_simpR`) the two have the same
 semantic answer under every σ, and a slot removed by folding is genuinely not needed for this
 request. `prepareS` prepares the folded request; `prepareS_fidelity` states the result for the
 *given* (unfolded) request. Folding is incomplete by design: it does not detect semantic invariance
@@ -180,15 +180,12 @@ theorem rAnswerOf_simp (σ : SlotInterp) (I : Input) (r : Request) (W : World) :
   by_cases a : rsem σ I W I.laws [] r.presup <;> by_cases b : rsem σ I W I.laws [] r.body <;>
     simp [a, b, e1, e2]
 
-open Classical in
 /-- Same semantic answer under **every** slot interpretation. -/
-theorem rSemanticAnswer_simpR (σ : SlotInterp) (I : Input) (r : Request) :
-    rSemanticAnswer σ I (simpRequest r) = rSemanticAnswer σ I r := by
+theorem verdict_simpR (σ : SlotInterp) (I : Input) (r : Request) :
+    Verdict.ofPossible (RPossible σ I (simpRequest r)) = Verdict.ofPossible (RPossible σ I r) := by
   have key : ∀ a, RPossible σ I (simpRequest r) a ↔ RPossible σ I r a := fun a => by
     unfold RPossible; simp only [rAnswerOf_simp]
-  unfold rSemanticAnswer
-  rw [decide_eq_decide.mpr (key .yes), decide_eq_decide.mpr (key .no),
-    decide_eq_decide.mpr (key .inapplicable)]
+  exact Verdict.ofPossible_inj.2 key
 
 /-- Reduced preparation of the folded request. -/
 def prepareS (S : Catalogue) (I : Input) (r : Request) (B : Nat) : RResult :=
@@ -197,12 +194,12 @@ def prepareS (S : Catalogue) (I : Input) (r : Request) (B : Nat) : RResult :=
 /-- **Fidelity for the given request**, although its folded form is what is prepared. -/
 theorem prepareS_fidelity {S : Catalogue} {I : Input} {r : Request} {B : Nat} {q : Question}
     {C : Nat} (h : prepareS S I r B = .ready q C) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    semanticAnswer I q = rSemanticAnswer σ I r := by
-  rw [prepareR_fidelity h σ hσ, rSemanticAnswer_simpR]
+    semanticAnswer I q = Verdict.ofPossible (RPossible σ I r) := by
+  rw [prepareR_fidelity h σ hσ, verdict_simpR]
 
 theorem prepareS_then_run {S : Catalogue} {I : Input} {r : Request} {B : Nat} {q : Question}
     {C : Nat} (h : prepareS S I r B = .ready q C) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    Reference.run I (.polar q) none = .verdict (rSemanticAnswer σ I r) := by
-  rw [prepareR_then_run h σ hσ, rSemanticAnswer_simpR]
+    Reference.run I (.polar q) none = .verdict (Verdict.ofPossible (RPossible σ I r)) := by
+  rw [prepareR_then_run h σ hσ, verdict_simpR]
 
 end Reduce

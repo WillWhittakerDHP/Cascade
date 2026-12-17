@@ -1471,7 +1471,7 @@ identity without a naming discipline are outside that class.
 `Form.glue_exact`, `Form.reuse_of_summary`, `Form.Pres.ask_glue`, `Form.Pres.ask_glue_reuse`,
 `Form.Pres.Open.Cut.recomb_completes`, `Form.Pres.Open.Cut.amalg`, `Form.Pres.Open.Cut.field_local`,
 `Form.Pres.Open.Cut.fibre_product`, `Form.Pres.Open.Reentry.inside_route_not_inside_question`,
-`Form.Pres.Open.Cut.field_inside_route`, `Form.Pres.Open.Cut.qVerdict_extremal`, `Form.Pres.Open.Cut.qVerdict_extremal_resolved`, `Form.Pres.Open.Split.askLocal_sound`,
+`Form.Pres.Open.Cut.field_inside_route`, `Form.Pres.Open.Cut.verdict_extremal`, `Form.Pres.Open.Cut.verdict_extremal_resolved`, `Form.Pres.Open.Split.askLocal_sound`,
 `Form.Pres.Open.Split.askLocal_eq_ask`, `Form.Pres.Open.Straddle.no_recombination`.
 Further declarations of this chapter, not cited above: `Cascade.Language.Completions.possNo_iff_of_hom`,
 `Cascade.Language.Completions.possYes_iff_of_hom`, `Form.LeafClaim.Claim.possNo_bot`,
@@ -1598,7 +1598,7 @@ the family.
 `Form.Joint.JInput.Potential`, `Form.Joint.JInput.potential_supply`, `Form.Joint.JInput.jAdm_potential`,
 `Form.Joint.JInput.Essential`, `Form.Joint.JInput.sameOut_of_agree_essential`, `Form.Joint.JInput.essential_mem`,
 `Form.Joint.JInput.Within`, `Cascade.Answer.Readings.Space.Relative`, `Form.Joint.JInput.crSpace`,
-`Cascade.Answer.Readings.Space.Adequate`, `Form.Joint.JInput.exists_adequate_iff`, `Form.Joint.JInput.jVerdict_of_adequate`,
+`Cascade.Answer.Readings.Space.Adequate`, `Form.Joint.JInput.exists_adequate_iff`, `Form.Joint.JInput.verdict_of_adequate`,
 `Form.Joint.JInput.stratum_insensitive`; the two-slot and idle-slot examples are declared
 in a cases module that imports material outside this book, and are checked in the case atlas (`CASES.md`).  Equivalence: `Form.Joint.JInput.ConsEquiv`,
 `Form.Joint.JInput.crSpace_agreeOn`, `Form.Joint.JInput.slotAdequacy_repackage`,
@@ -1610,7 +1610,7 @@ in a cases module that imports material outside this book, and are checked in th
 `Form.JointPotentialDemo.needed_not_contract_relative`,
 `Form.JointPotentialDemo.conservative_unfaithful`.  The procedure: `Form.Joint.JInput.slotAdequacy`,
 `Form.Joint.JInput.slotAdequacy_decides`, `Form.Joint.JInput.slotAdequacy_sound`, `Form.Joint.JInput.slotAdequacy_unfaithful`,
-`Form.Joint.JInput.slotAdequacy_unresolved`; leaf claims `Form.LeafClaim.JLeafClaim.jpVerdict_ofJF`.
+`Form.Joint.JInput.slotAdequacy_unresolved`; leaf claims `Form.LeafClaim.JLeafClaim.verdict_ofJF`.
 Further declarations of this chapter, not cited above: `Form.LeafClaim.JLeafClaim.std_inapplicable_iff_not_denotes`.
 ## 15. Exact answers and executable reasoning
 

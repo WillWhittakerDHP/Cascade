@@ -813,7 +813,7 @@ theorem splice_inside_listed :
 /-- [kernel] **"Does 2 reach 2 in one step?" over every completion of `Form.ContractChecks.Pd`
 (a whole realized by part 5 or part 6, neither of which is settled to exist): underdetermined.** -/
 theorem Pd_route_verdict :
-    Form.ContractChecks.Pd.qVerdict .tt (.atom (.route [2] [2] 1)) =
+    Verdict.ofPossible (Form.ContractChecks.Pd.QPossible .tt (.atom (.route [2] [2] 1))) =
       .underdetermined ⟨true, true, false⟩ := by
   have h : Form.ContractChecks.Pd.askQ .tt (.atom (.route [2] [2] 1)) =
       some (.underdetermined ⟨true, true, false⟩) := by
@@ -825,7 +825,7 @@ theorem Pd_route_verdict :
 determined yes**,
 though neither part alone is settled. -/
 theorem Pd_either_verdict :
-    Form.ContractChecks.Pd.qVerdict .tt (.or (.atom (.ex 5)) (.atom (.ex 6))) = .determined .yes := by
+    Verdict.ofPossible (Form.ContractChecks.Pd.QPossible .tt (.or (.atom (.ex 5)) (.atom (.ex 6)))) = .determined .yes := by
   have h : Form.ContractChecks.Pd.askQ .tt (.or (.atom (.ex 5)) (.atom (.ex 6))) =
       some (.determined .yes) := by decide
   rw [Form.ContractChecks.Pd.askQ_eq (by decide) (by decide) (by decide)] at h

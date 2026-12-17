@@ -110,7 +110,7 @@ structure Entry (q : JQ) : Prop where
   faithful : J.Faithful q
   invariant : J.MeaningInvariant q
 
-theorem adequacy_complete {q : JQ} (he : J.Entry q) : J.adequacy q = .adequate (J.jVerdict q) := by
+theorem adequacy_complete {q : JQ} (he : J.Entry q) : J.adequacy q = .adequate (Cascade.Verdict.ofPossible (J.JPossible q)) := by
   have hs := J.wf_struct he.wf
   have hu : ∀ l ∈ J.refChoices, J.unfaithfulAt q l = false := by
     intro l hl
@@ -144,7 +144,7 @@ theorem adequacy_complete {q : JQ} (he : J.Entry q) : J.adequacy q = .adequate (
   rw [h, (J.adequacy_sound h).2.2]
 
 /-- **The guarantee**: under the entry conditions the route reaches the exact verdict. -/
-theorem progress_reaches {q : JQ} (he : J.Entry q) : J.progress q = .verdict (J.jVerdict q) := by
+theorem progress_reaches {q : JQ} (he : J.Entry q) : J.progress q = .verdict (Cascade.Verdict.ofPossible (J.JPossible q)) := by
   rw [progress, J.adequacy_complete he]; rfl
 
 /-- A verdict is reached only under the entry conditions, and it is the joint verdict. -/

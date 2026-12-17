@@ -4,8 +4,9 @@ import Form.Witness
 /-!
 # Cascade.Answer.Presentation — a Boolean question over an open presentation
 
-A Boolean question `⟨pre, body⟩` over an open partial presentation `P` has the verdict
-`P.qVerdict pre body` over **every completion** of the presentation (`PresentationCorrect`).  The
+A Boolean question `⟨pre, body⟩` over an open partial presentation `P` has the verdict of its
+possible answers over **every completion** of the presentation, `Verdict.ofPossible` of
+`Form.Pres.QPossible` (`PresentationCorrect`).  The
 route `presentationBooleanRoute` wraps `Form.Pres.askQ`, proved by `Form.Pres.askQ_eq`.  Validation
 refuses a presentation that is not well declared and a question naming an undeclared name, so on
 validated questions the route always answers (`presentationBoolean_answers`).  The procedure
@@ -26,7 +27,7 @@ structure PresentationAsk where
   presup : Form.Lf
   body : Form.Lf
 
-def PresentationCorrect (a : PresentationAsk) (v : Verdict) : Prop := v = a.P.qVerdict a.presup a.body
+def PresentationCorrect (a : PresentationAsk) (v : Verdict) : Prop := v = Verdict.ofPossible (a.P.QPossible a.presup a.body)
 
 theorem presentationCorrect_functional :
     ∀ a v w, PresentationCorrect a v → PresentationCorrect a w → v = w := by

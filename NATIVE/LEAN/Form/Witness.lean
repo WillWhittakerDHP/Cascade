@@ -1256,15 +1256,13 @@ open Classical in
 noncomputable def qAns (G : Comp) (v : Val) (pre body : Lf) : Cascade.Ans :=
   if pre.holds P G v then (if body.holds P G v then .yes else .no) else .inapplicable
 
-/-- `a` is a possible answer: some situation of the family gives it. -/
+/-- `a` is a possible answer: some situation of the family gives it.  **The declarative verdict**
+of the question is the verdict of its possible answers,
+`Cascade.Verdict.ofPossible (P.QPossible pre body)`: defined from the family, never from a
+procedure. -/
 def QPossible (pre body : Lf) (a : Cascade.Ans) : Prop :=
   ∃ G v, P.Completes G ∧ P.qAns G v pre body = a
 
-open Classical in
-/-- **The declarative verdict** (defined from the family, never from a procedure). -/
-noncomputable def qVerdict (pre body : Lf) : Cascade.Verdict :=
-  Cascade.Verdict.ofPoss ⟨decide (P.QPossible pre body .yes), decide (P.QPossible pre body .no),
-    decide (P.QPossible pre body .inapplicable)⟩
 
 /-- The referents an atom names. -/
 def _root_.Form.Atom.names : Atom → List Nat
@@ -1324,18 +1322,12 @@ theorem qPossible_inap (pre body : Lf) :
   · rintro ⟨G, v, hG, h⟩; exact ⟨G, v, hG, by simp only [Lf.holds] at h; simp [h]⟩
 
 open Classical in
-theorem qPoss_has (pre body : Lf) (b : Cascade.Ans) :
-    (Cascade.Poss.mk (decide (P.QPossible pre body .yes)) (decide (P.QPossible pre body .no))
-      (decide (P.QPossible pre body .inapplicable))).has b = true ↔ P.QPossible pre body b := by
-  cases b <;> simp [Cascade.Poss.has]
-
-open Classical in
 /-- **`askQ` is exact**: on well-declared presentations it returns the declarative verdict. -/
 theorem askQ_eq (hw : P.wellDeclared = true) {pre body : Lf} (hp : P.namesDeclared pre = true)
     (hb : P.namesDeclared body = true) :
-    P.askQ pre body = some (P.qVerdict pre body) := by
+    P.askQ pre body = some (Cascade.Verdict.ofPossible (P.QPossible pre body)) := by
   have hs := P.wellDeclared_struct hw
-  simp only [askQ, hw, hp, hb, Bool.and_self, ite_true, qVerdict, Option.some.injEq]
+  simp only [askQ, hw, hp, hb, Bool.and_self, ite_true, Cascade.Verdict.ofPossible, Option.some.injEq]
   congr 2
   · rw [Bool.eq_iff_iff, decide_eq_true_iff, P.sat_iff hs, P.qPossible_yes]
   · rw [Bool.eq_iff_iff, decide_eq_true_iff, P.sat_iff hs, P.qPossible_no]
@@ -1348,32 +1340,26 @@ theorem askQ_isSome (hw : P.wellDeclared = true) {pre body : Lf} (hp : P.namesDe
   rw [P.askQ_eq hw hp hb]; rfl
 
 /-- The empty-family verdict means exactly: no completion. -/
-theorem qVerdict_noAdmissible_iff (pre body : Lf) :
-    P.qVerdict pre body = .noAdmissible ↔ ¬ ∃ G, P.Completes G := by
-  rw [qVerdict, Cascade.Verdict.ofPoss_noAdmissible_iff]
-  simp only [decide_eq_false_iff_not]
+theorem verdict_noAdmissible_iff (pre body : Lf) :
+    Cascade.Verdict.ofPossible (P.QPossible pre body) = .noAdmissible ↔ ¬ ∃ G, P.Completes G := by
+  rw [Cascade.Verdict.ofPossible_noAdmissible_iff]
   constructor
-  · rintro ⟨h1, h2, h3⟩ ⟨G, hG⟩
-    cases e : P.qAns G val0 pre body
-    · exact h1 ⟨G, val0, hG, e⟩
-    · exact h2 ⟨G, val0, hG, e⟩
-    · exact h3 ⟨G, val0, hG, e⟩
-  · intro hn
-    exact ⟨fun ⟨G, _, hG, _⟩ => hn ⟨G, hG⟩, fun ⟨G, _, hG, _⟩ => hn ⟨G, hG⟩,
-      fun ⟨G, _, hG, _⟩ => hn ⟨G, hG⟩⟩
+  · rintro h ⟨G, hG⟩
+    exact h _ ⟨G, val0, hG, rfl⟩
+  · rintro hn a ⟨G, _, hG, _⟩
+    exact hn ⟨G, hG⟩
 
 /-- A determined verdict means exactly: the family is nonempty and every situation gives the
 answer. -/
-theorem qVerdict_determined_iff (pre body : Lf) (a : Cascade.Ans) :
-    P.qVerdict pre body = .determined a ↔
+theorem verdict_determined_iff (pre body : Lf) (a : Cascade.Ans) :
+    Cascade.Verdict.ofPossible (P.QPossible pre body) = .determined a ↔
       (∃ G, P.Completes G) ∧ ∀ G v, P.Completes G → P.qAns G v pre body = a := by
-  rw [qVerdict, Cascade.Verdict.ofPoss_determined_iff]
+  rw [Cascade.Verdict.ofPossible_determined_iff]
   constructor
   · intro h
-    obtain ⟨G, v, hG, _⟩ := (P.qPoss_has pre body a).1 ((h a).2 rfl)
-    exact ⟨⟨G, hG⟩, fun G' v' hG' => (h _).1 ((P.qPoss_has pre body _).2 ⟨G', v', hG', rfl⟩)⟩
+    obtain ⟨G, v, hG, _⟩ := (h a).2 rfl
+    exact ⟨⟨G, hG⟩, fun G' v' hG' => (h _).1 ⟨G', v', hG', rfl⟩⟩
   · rintro ⟨⟨G0, hG0⟩, hall⟩ b
-    rw [P.qPoss_has pre body b]
     constructor
     · rintro ⟨G, v, hG, rfl⟩; exact hall G v hG
     · rintro rfl; exact ⟨G0, val0, hG0, hall G0 val0 hG0⟩

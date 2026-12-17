@@ -274,8 +274,8 @@ is the semantic answer of the original request. -/
 theorem evalPossT_correct {S : Catalogue} {I : Input} {r : Request} {sh : Shape} {h : Array Nat}
     (hc : ClassT S I r sh h) (p : DPlan) (hp : DPlan.OKT I sh p) (feas : Bool)
     (hfeas : feas = true ↔ Feasible I (known I)) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    Verdict.ofPoss (evalPossT I sh p feas) = rSemanticAnswer σ I r := by
-  unfold rSemanticAnswer
+    Verdict.ofPoss (evalPossT I sh p feas) = Verdict.ofPossible (RPossible σ I r) := by
+  unfold Verdict.ofPossible
   congr 1
   have key : ∀ a, RPossible σ I r a ↔ feas = true ∧ ∃ c ∈ choices I sh, ∃ m,
       m < 2 ^ (UT I sh).length ∧ ansAtT I sh c.1 c.2 m = a := by
@@ -2405,7 +2405,7 @@ theorem runCore_answered {S : Catalogue} {I : Input} {r : Request} {sh : Shape} 
     (hs : shapeOf S r = some sh) (hfs : fs = sh.φ.size)
     (h : (runCore I sh j fs dl (pOf I sh) (tabC I.org).val (subPairs I.org) I.cands.toArray ap B).val =
       (.answered v pl C, tr)) :
-    (∀ σ, ExtendsAt σ S I → v = rSemanticAnswer σ I r) ∧
+    (∀ σ, ExtendsAt σ S I → v = Verdict.ofPossible (RPossible σ I r)) ∧
       (∀ W, W ≤ (prefE (pOf I sh) ap j fs dl).eval →
         W + (runCore I sh j fs dl (pOf I sh) (tabC I.org).val (subPairs I.org) I.cands.toArray ap B).work ≤ C) ∧
       C ≤ B := by
@@ -2518,7 +2518,7 @@ the cone; input reading (`tabC`, `compTabC`) and the other stages, those of `Ops
 annotations (`Combined.CostAudit`, §2).  Not a machine-cost theorem. -/
 theorem runT_answered {v : Verdict} {pl : DPlan} {C : Nat} {tr : Option Trace}
     (h : (runT S I r B).val = (.answered v pl C, tr)) :
-    (∀ σ, ExtendsAt σ S I → v = rSemanticAnswer σ I r) ∧ (runT S I r B).work ≤ C ∧ C ≤ B := by
+    (∀ σ, ExtendsAt σ S I → v = Verdict.ofPossible (RPossible σ I r)) ∧ (runT S I r B).work ≤ C ∧ C ≤ B := by
   unfold runT at h ⊢
   dsimp only at h ⊢
   rcases hs : (shapeT S r).val with _ | ⟨sh, j, fs, dl⟩
@@ -3161,7 +3161,7 @@ theorem pubOf_answered {x : TOut × Option Trace} {v : Verdict} {pl : DPlan} {C 
 /-- **Answers are correct and within their certificate and the allowance.** -/
 theorem publicT_answered {B : Nat} {v : Verdict} {pl : DPlan} {C : Nat}
     (h : (publicT S I r B).val = .answered v pl C) :
-    (∀ σ, ExtendsAt σ S I → v = rSemanticAnswer σ I r) ∧ (publicT S I r B).work ≤ C ∧ C ≤ B := by
+    (∀ σ, ExtendsAt σ S I → v = Verdict.ofPossible (RPossible σ I r)) ∧ (publicT S I r B).work ≤ C ∧ C ≤ B := by
   have h1 := pubOf_answered h
   rcases hx : runT S I r (normB B) with ⟨⟨o, tr⟩, w⟩
   simp only [hx] at h1
@@ -3176,7 +3176,7 @@ theorem publicT_answered {B : Nat} {v : Verdict} {pl : DPlan} {C : Nat}
 completion of the catalogue (only direct answers are verdicts of `publicT`). -/
 theorem publicT_sound {B : Nat} {v : Verdict} {pl : DPlan} {C : Nat}
     (h : (publicT S I r B).val = .answered v pl C) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    v = rSemanticAnswer σ I r := (publicT_answered h).1 σ hσ
+    v = Verdict.ofPossible (RPossible σ I r) := (publicT_answered h).1 σ hσ
 
 /-- **The resource contract**: every call costs at most `max B (prefixBound S I r)`. -/
 theorem publicT_work_le (B : Nat) : (publicT S I r B).work ≤ max B (prefixBound S I r) := by
@@ -3518,7 +3518,7 @@ theorem generalT_eq (S : Catalogue) (I : Input) (r : Request) (budget : Option N
 /-- **Soundness of the general route.** -/
 theorem generalT_sound {budget : Option Nat} {v : Verdict}
     (h : generalT S I r budget = .general (.verdict v)) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    v = rSemanticAnswer σ I r := by
+    v = Verdict.ofPossible (RPossible σ I r) := by
   rw [generalT_eq] at h
   rcases hp : prepare S I r with q | ns
   · rw [hp] at h

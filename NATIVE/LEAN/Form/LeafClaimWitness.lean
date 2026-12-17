@@ -36,7 +36,7 @@ or `h` itself if `h` is a point.  Its possible yes is decided by the restricted 
 
 For a question presupposing that the listed holders have leaves, whose body is positive
 existential or a universal claim over a positive existential matrix, `Claim.ask` returns the
-semantic verdict (`PQ.verdict`) — yes from the top (or one restricted top), no from the bottoms of
+semantic verdict (`Cascade.Verdict.ofPossible` of `PQ.Possible`) — yes from the top (or one restricted top), no from the bottoms of
 the resolved alternatives of the settled presentation (with idle leaves for universal bodies),
 inapplicability from the bottoms of the resolved alternatives.  For a universal body, yes is decided
 at the top restricted to the largest self-consistent set of holders (`Form.LeafClaim.possYes_all`).  It refuses malformed declarations,
@@ -44,11 +44,11 @@ undeclared holders or endpoints and unbound leaf variables as such, and bodies o
 classes as unsupported (`Claim.ask_refuses_unsupported`); it never answers outside its class.  The
 number of resolved alternatives and of restricted tops can be exponential.
 
-## Conservativity over Boolean questions (`ofLf`, `lVerdict_ofLf`)
+## Conservativity over Boolean questions (`ofLf`, `verdict_ofLf`)
 
 Every Boolean question over route, existence and free atoms (`Form.Lf`) is a leaf question whose
 base atoms are the free atoms (`ofLf`), with the same answer in every situation (`holds_ofLf`) and
-therefore the same verdict (`lVerdict_ofLf`): the leaf form changes no answer of a Boolean
+therefore the same verdict (`verdict_ofLf`): the leaf form changes no answer of a Boolean
 question, and the family of situations is the same.
 -/
 
@@ -393,7 +393,8 @@ def Claim.askStd (P : Pres) (φ : Claim) : Cascade.Outcome := Claim.ask P φ.hol
 /-- **The procedure is exact**: every verdict it returns is the semantic verdict of the presupposing
 question over the completions. -/
 theorem Claim.ask_eq {P : Pres} {xs : List Nat} {φ : Claim} {v : Cascade.Verdict}
-    (h : Claim.ask P xs φ = .verdict v) : v = (PQ.presupposing xs φ).verdict P := by
+    (h : Claim.ask P xs φ = .verdict v) :
+    v = Cascade.Verdict.ofPossible ((PQ.presupposing xs φ).Possible P) := by
   unfold Claim.ask at h
   split at h; · cases h
   rename_i hw
@@ -411,7 +412,8 @@ theorem Claim.ask_eq {P : Pres} {xs : List Nat} {φ : Claim} {v : Cascade.Verdic
     have hcn : Claim.bodyClass φ ≠ none := by rw [hc]; simp
     have hxs : ∀ x ∈ xs, x ∈ P.refs := fun x hx => hn x (List.mem_append_left _ hx)
     symm
-    apply PQ.verdict_eq_ofPoss
+    refine Cascade.Verdict.ofPossible_eq_ofPoss fun a => ?_
+    cases a <;> simp only [Cascade.Poss.has]
     · rw [Claim.possYesB_iff _ hcn, presupposing_yes_iff φ hxs]
       simp only [Claim.holds_settle]
     · rw [Claim.possNoB_iff (by rw [settle_struct]; exact hs) hcn, presupposing_no_iff φ hxs]
@@ -420,7 +422,7 @@ theorem Claim.ask_eq {P : Pres} {xs : List Nat} {φ : Claim} {v : Cascade.Verdic
 
 /-- The procedure on the standard question is exact. -/
 theorem Claim.askStd_eq {P : Pres} {φ : Claim} {v : Cascade.Verdict}
-    (h : Claim.askStd P φ = .verdict v) : v = (PQ.std φ).verdict P :=
+    (h : Claim.askStd P φ = .verdict v) : v = Cascade.Verdict.ofPossible ((PQ.std φ).Possible P) :=
   Claim.ask_eq h
 
 /-- **Within its class the procedure answers.** -/
@@ -489,37 +491,31 @@ theorem holds_ofLf (P : Pres) (G : Comp) (v : Val) (ρ : Env) :
   | .or p q => or_congr (holds_ofLf P G v ρ p) (holds_ofLf P G v ρ q)
 
 /-- `a` is a possible answer of a leaf question over Boolean atoms: some completion and some
-valuation of the free atoms give it. -/
+valuation of the free atoms give it.  The semantic verdict of the question is the verdict of its
+possible answers, `Cascade.Verdict.ofPossible (LPossible P q)`. -/
 def LPossible (P : Pres) (q : PQ Atom) (a : Cascade.Ans) : Prop :=
   ∃ G v, P.Completes G ∧ q.answer P G some (P.AHolds G v) = a
 
-open Classical in
-/-- The semantic verdict of a leaf question over Boolean atoms. -/
-noncomputable def lVerdict (P : Pres) (q : PQ Atom) : Cascade.Verdict :=
-  Cascade.Verdict.ofPoss ⟨decide (LPossible P q .yes), decide (LPossible P q .no),
-    decide (LPossible P q .inapplicable)⟩
-
 /-- **Conservativity.** A Boolean question, asked as a leaf question, has the same
 verdict over the same family of situations. -/
-theorem lVerdict_ofLf (P : Pres) (pre body : Lf) :
-    lVerdict P ⟨ofLf pre, ofLf body⟩ = P.qVerdict pre body := by
+theorem verdict_ofLf (P : Pres) (pre body : Lf) :
+    Cascade.Verdict.ofPossible (LPossible P ⟨ofLf pre, ofLf body⟩) =
+      Cascade.Verdict.ofPossible (P.QPossible pre body) := by
   have hans : ∀ G v, PQ.answer P G some (P.AHolds G v) ⟨ofLf pre, ofLf body⟩ = P.qAns G v pre body := by
     intro G v
     unfold PQ.answer Pres.qAns
     have e1 := holds_ofLf P G v Env.empty pre
     have e2 := holds_ofLf P G v Env.empty body
     split_ifs <;> simp_all
-  have e : ∀ a, LPossible P ⟨ofLf pre, ofLf body⟩ a = P.QPossible pre body a := by
-    intro a; apply propext; simp only [LPossible, Pres.QPossible, hans]
-  unfold lVerdict Pres.qVerdict
-  rw [e .yes, e .no, e .inapplicable]
+  refine Cascade.Verdict.ofPossible_inj.2 fun a => ?_
+  simp only [LPossible, Pres.QPossible, hans]
 
 /-- The exact procedure for Boolean questions (`Form.Pres.askQ`) returns the verdict of the embedded leaf
 question. -/
-theorem askQ_eq_lVerdict {P : Pres} (hw : P.wellDeclared = true) {pre body : Lf}
+theorem askQ_eq_verdict_ofLf {P : Pres} (hw : P.wellDeclared = true) {pre body : Lf}
     (hp : P.namesDeclared pre = true) (hb : P.namesDeclared body = true) :
-    P.askQ pre body = some (lVerdict P ⟨ofLf pre, ofLf body⟩) := by
-  rw [lVerdict_ofLf]; exact P.askQ_eq hw hp hb
+    P.askQ pre body = some (Cascade.Verdict.ofPossible (LPossible P ⟨ofLf pre, ofLf body⟩)) := by
+  rw [verdict_ofLf]; exact P.askQ_eq hw hp hb
 
 end LeafClaim
 end Form

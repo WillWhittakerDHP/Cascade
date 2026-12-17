@@ -6,7 +6,6 @@ import Inquiry.Countermodels
 
 Kernel-checked examples about the source-level meaning of requests.
 
-* `rSemanticAnswer_determined` — the determined case of the source-level answer, spelled out.
 * `missing_meaning_not_a_value` — **a request with an unsupplied slot has no answer to be
   uncertain about**: on one fixed input, the same request is *determined yes* under one slot
   interpretation and *determined no* under another.  So "meaning not supplied" cannot be
@@ -19,24 +18,6 @@ Kernel-checked examples about the source-level meaning of requests.
 
 namespace Prep.Examples
 open Cascade Inquiry Prep Inquiry.Examples
-
-open Classical in
-/-- If the family is non-empty and every admissible interpretation gives `a`, the request's
-source-level answer is `determined a`. -/
-theorem rSemanticAnswer_determined (σ : SlotInterp) (I : Input) (r : Request) (a : Ans)
-    (hne : ∃ W, Admissible I W) (hall : ∀ W, Admissible I W → rAnswerOf σ I r W = a) :
-    rSemanticAnswer σ I r = .determined a := by
-  rw [rSemanticAnswer, Verdict.ofPoss_determined_iff]
-  intro b
-  have hb : (Poss.mk (decide (RPossible σ I r .yes)) (decide (RPossible σ I r .no))
-      (decide (RPossible σ I r .inapplicable))).has b = decide (RPossible σ I r b) := by
-    cases b <;> rfl
-  rw [hb, decide_eq_true_iff]
-  constructor
-  · rintro ⟨W, hW, rfl⟩; exact hall W hW
-  · rintro rfl
-    obtain ⟨W, hW⟩ := hne
-    exact ⟨W, hW, hall W hW⟩
 
 /-- "Is description 0 related (by relation 0) to itself?" — a request with one open slot. -/
 def rOpen : Request := ⟨.base .tt, .slot 0 [.d 0]⟩
@@ -63,12 +44,12 @@ theorem answer_open_fails (W : World) : rAnswerOf σFails Ifree rOpen W = .no :=
 
 /-- **Missing meaning is not an unknown value.** -/
 theorem missing_meaning_not_a_value :
-    rSemanticAnswer σHolds Ifree rOpen = .determined .yes ∧
-    rSemanticAnswer σFails Ifree rOpen = .determined .no :=
-  ⟨rSemanticAnswer_determined σHolds Ifree rOpen .yes ⟨_, adm_free true true true⟩
-      (fun W _ => answer_open_holds W),
-   rSemanticAnswer_determined σFails Ifree rOpen .no ⟨_, adm_free true true true⟩
-      (fun W _ => answer_open_fails W)⟩
+    Verdict.ofPossible (RPossible σHolds Ifree rOpen) = .determined .yes ∧
+    Verdict.ofPossible (RPossible σFails Ifree rOpen) = .determined .no :=
+  ⟨Verdict.ofPossible_exists_determined_iff.2 ⟨⟨_, adm_free true true true⟩,
+      fun W _ => answer_open_holds W⟩,
+   Verdict.ofPossible_exists_determined_iff.2 ⟨⟨_, adm_free true true true⟩,
+      fun W _ => answer_open_fails W⟩⟩
 
 /-- **No supply-independent procedure is correct** (bookkeeping corollary of
 `missing_meaning_not_a_value`: a function that is not given `σ` cannot compute a `σ`-dependent
@@ -76,8 +57,8 @@ value). Any function of the input and request alone disagrees with the request's
 under at least one of two slot interpretations. So an evaluator must consult a supply; with none, it
 must decline. -/
 theorem no_supply_free_procedure (f : Input → Request → Verdict) :
-    f Ifree rOpen ≠ rSemanticAnswer σHolds Ifree rOpen ∨
-    f Ifree rOpen ≠ rSemanticAnswer σFails Ifree rOpen := by
+    f Ifree rOpen ≠ Verdict.ofPossible (RPossible σHolds Ifree rOpen) ∨
+    f Ifree rOpen ≠ Verdict.ofPossible (RPossible σFails Ifree rOpen) := by
   rw [missing_meaning_not_a_value.1, missing_meaning_not_a_value.2]
   by_cases h : f Ifree rOpen = .determined .yes
   · right; rw [h]; decide

@@ -33,7 +33,7 @@ A **joint situation** `JSit` fixes three things at once:
   every declared supertype needs its own typing entry, `needs_nil_inherit`).
 
 A question `⟨pre, body⟩` over descriptions has one answer per situation (`jAns`) and the joint
-verdict `jVerdict` is the core's `Verdict.ofPoss` of the possible answers.
+verdict is the core's verdict of the possible answers, `Verdict.ofPossible (J.JPossible q)`.
 
 ## The procedure and its correctness
 
@@ -67,7 +67,7 @@ for the same bearer (`supNeed`: the whole chain at once), and every slot left un
 interpretation identifies it with a bound slot of the same bearer (`slotBinding`).  A membership
 read for a type whose slot maps would identify roles the bearer's bindings give different referents
 is named as such (`noCoherentEntry`): no entry for that type could be supplied, and the reading is
-not answered.  Otherwise the procedure returns the verdict, which is **exactly** `jVerdict` (`jointAsk_eq`).  Obligations concern the whole input,
+not answered.  Otherwise the procedure returns the verdict, which is **exactly** the joint verdict (`jointAsk_eq`).  Obligations concern the whole input,
 not only the question: every typing entry's content enters the evaluated formula and can empty
 the family, so a missing supertype entry blocks every question.  **Supply
 completeness is proved, not asserted**: when `needs` is empty, no slot instance or role reading
@@ -690,16 +690,11 @@ theorem jAns_eq (s : JSit) (q : JQ) :
   rfl
 
 /-- `a` is the answer in some admissible joint situation, the slot instances of the question read from
-the interpretation `M` (the supplied meanings unless one is given). -/
+the interpretation `M` (the supplied meanings unless one is given).  **The joint semantic verdict**
+is the verdict of these possible answers: `Cascade.Verdict.ofPossible (J.JPossible q)` under the
+supplied meanings, `Cascade.Verdict.ofPossible (J.JPossible q · M)` under the interpretation `M`. -/
 def JPossible (q : JQ) (a : Cascade.Ans) (M : JSit → String → List Nat → Prop := J.slotSem) : Prop :=
   ∃ s, J.JAdm s ∧ J.jAns s q (M s) = a
-
-open Classical in
-/-- **The joint semantic verdict**, the slot instances of the question read from the interpretation
-`M`: the supplied meanings unless one is given. -/
-noncomputable def jVerdict (q : JQ) (M : JSit → String → List Nat → Prop := J.slotSem) : Cascade.Verdict :=
-  Cascade.Verdict.ofPoss ⟨decide (J.JPossible q .yes M), decide (J.JPossible q .no M),
-    decide (J.JPossible q .inapplicable M)⟩
 
 /-! ## Translation for one reference assignment -/
 
@@ -1746,7 +1741,7 @@ open Classical in
 /-- **The joint procedure is exact**: whenever it returns a verdict, that verdict is the joint
 semantic verdict. -/
 theorem jointAsk_eq {q : JQ} {v : Cascade.Verdict} (h : J.jointAsk q = .verdict v) :
-    v = J.jVerdict q := by
+    v = Cascade.Verdict.ofPossible (J.JPossible q) := by
   unfold jointAsk at h
   split at h; · cases h
   rename_i hw
@@ -1754,7 +1749,7 @@ theorem jointAsk_eq {q : JQ} {v : Cascade.Verdict} (h : J.jointAsk q = .verdict 
   split at h; · cases h
   simp only [JOut.verdict.injEq] at h; subst h
   have hs := J.wf_struct hw.1
-  unfold jVerdict
+  unfold Cascade.Verdict.ofPossible
   congr 1
   rcases hp : J.possAll q with ⟨y, n, i⟩
   have hy := J.possAll_yes q; have hn := J.possAll_no q; have hi := J.possAll_inap q

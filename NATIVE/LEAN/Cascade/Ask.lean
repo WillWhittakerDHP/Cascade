@@ -41,17 +41,17 @@ and `Reply` have one constructor per setting and a reply is always in its questi
 |---|---|---|---|
 | `polar` | `Verdict` | `semanticAnswer I q` | `ask_sound_polar` |
 | `which` | the status of every description | `Answer.WhichCorrect` (exact, canonical) | `ask_sound_which` |
-| `request` | `Verdict` | `Prep.rSemanticAnswer σ I r` for every extending `σ` | `ask_sound_request` |
+| `request` | `Verdict` | the verdict of `Prep.RPossible σ I r` for every extending `σ` | `ask_sound_request` |
 | `standins` | `noAdmissible`, `determined a` (`yes`, `no` or `inapplicable`), or a witness completion per possible answer; every named endpoint a definite referent | `Answer.StandinCorrect` | `ask_sound_standins` |
 | `standinCandidates` | the same, with the endpoint lists read as candidate sets | `Answer.StandinCandidatesCorrect` | `ask_sound_standinCandidates` |
 | `orgs` | `Verdict` | `Cascade.Alternatives.semanticAnswerF` | `ask_sound_orgs` |
-| `presentation` | `Verdict` | `Form.Pres.qVerdict` over all completions | `ask_sound_presentation` |
+| `presentation` | `Verdict` | the verdict of `Form.Pres.QPossible` over all completions | `ask_sound_presentation` |
 | `leafClaim` | `Verdict` | the verdict of the presupposing leaf question over all completions (`Answer.LeafClaimCorrect`) | `ask_sound_leafClaim` |
-| `split` | `Verdict` | `Form.Pres.qVerdict` of the route atom over all completions; the split changes where the work lies, not the answer (`Answer.SplitCorrect`) | `ask_sound_split` |
+| `split` | `Verdict` | the verdict of `Form.Pres.QPossible` of the route atom over all completions; the split changes where the work lies, not the answer (`Answer.SplitCorrect`) | `ask_sound_split` |
 | `relational` | `Verdict` | `a.q.verdict a.family.denote`: the semantic verdict over the declared family of finite relational structures (`Answer.RelationalCorrect`) | `ask_sound_relational` |
 | `supplied` | `Verdict` | the semantic verdict over the declared family of suppliers of the structural relations (`Answer.SuppliedCorrect`) | `ask_sound_supplied` |
 | `tree` | a guarded verdict with answers numbered | agreement with the verdict over the explicit joint family of the tree (`TreeFamily.NodeQuestion.Correct`) | `ask_sound_tree` |
-| `joint` | `Verdict` | `Form.Joint.JInput.jVerdict`, with the supplied meanings within their contracts wherever they matter on the potential-admission stratum, and the verdict of every completion-relative reading of the domain slots (`Answer.JointAdequate`; the same for constraint lists that hold together under every reading, `Answer.jointAdequate_repackage`) | `ask_sound_joint` |
+| `joint` | `Verdict` | the verdict of `Form.Joint.JInput.JPossible`, with the supplied meanings within their contracts wherever they matter on the potential-admission stratum, and the verdict of every completion-relative reading of the domain slots (`Answer.JointAdequate`; the same for constraint lists that hold together under every reading, `Answer.jointAdequate_repackage`) | `ask_sound_joint` |
 
 `noAdmissible` and `underdetermined` are answers.  A refusal (`Answer.Out.refused`) is a different
 constructor (`Answer.Out.refused_ne_answered`): validation failed, or every registered route declined,
@@ -391,13 +391,13 @@ theorem ask_sound_relational {a : RelationalAsk} {v : Verdict} {r : RelationalRo
 completions. -/
 theorem ask_sound_leafClaim {a : LeafClaimAsk} {v : Verdict} {r : LeafClaimRoute}
     (h : ask (.leafClaim a) = .leafClaim (.answered v r)) :
-    v = (Form.LeafClaim.PQ.presupposing a.presup a.claim).verdict a.P := askWith_sound_leafClaim h
+    v = Verdict.ofPossible ((Form.LeafClaim.PQ.presupposing a.presup a.claim).Possible a.P) := askWith_sound_leafClaim h
 
 /-- **Route questions through a split**: every answer is the verdict of the route atom over all
 completions, whatever the split. -/
 theorem ask_sound_split {a : SplitAsk} {v : Verdict} {r : SplitRoute}
     (h : ask (.split a) = .split (.answered v r)) :
-    v = a.R.qVerdict .tt (.atom (.route a.S a.T a.ℓ)) := askWith_sound_split h
+    v = Verdict.ofPossible (a.R.QPossible .tt (.atom (.route a.S a.T a.ℓ))) := askWith_sound_split h
 
 /-- **Reference questions over declared suppliers**: every answer is the semantic verdict over the
 family's suppliers. -/

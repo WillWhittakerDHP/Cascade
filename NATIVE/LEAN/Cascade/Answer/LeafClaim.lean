@@ -8,7 +8,7 @@ A question of this setting (`LeafClaimAsk`) gives a presentation `P`, the holder
 question presupposes (`presup`) and a leaf claim (`Form.LeafClaim.Claim`: route atoms between named
 referents or bound leaves, membership and identity of bound leaves, quantifiers over the leaves of a
 declared holder).  The answer is correct when it is the semantic verdict of the presupposing question
-over every completion of `P` (`LeafClaimCorrect`, `Form.LeafClaim.PQ.verdict`, functional): *yes* or
+over every completion of `P` (`LeafClaimCorrect`, `Verdict.ofPossible` of `Form.LeafClaim.PQ.Possible`, functional): *yes* or
 *no* where the presupposed holders have leaves, *inapplicable* where one of them has none.  The
 standard question of a claim presupposes the holders its quantifiers range over
 (`Form.LeafClaim.PF.holderNames`).
@@ -46,7 +46,7 @@ structure LeafClaimAsk where
 
 /-- Correct: the semantic verdict of the presupposing question over all completions. -/
 def LeafClaimCorrect (a : LeafClaimAsk) (v : Verdict) : Prop :=
-  v = (PQ.presupposing a.presup a.claim).verdict a.P
+  v = Verdict.ofPossible ((PQ.presupposing a.presup a.claim).Possible a.P)
 
 theorem leafClaimCorrect_functional :
     ∀ a v w, LeafClaimCorrect a v → LeafClaimCorrect a w → v = w := by

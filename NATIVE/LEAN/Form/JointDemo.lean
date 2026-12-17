@@ -96,8 +96,7 @@ theorem Jid_empty : ¬ ∃ s, Jid.JAdm s := by
   have hv := Jid.jointAsk_eq h
   intro ⟨s, hs⟩
   have : Jid.JPossible qReach (Jid.jAns s qReach) := ⟨s, hs, rfl⟩
-  have hn := (Cascade.Verdict.ofPoss_noAdmissible_iff _).1 (hv.symm.trans rfl : Jid.jVerdict qReach = _)
-  cases e : Jid.jAns s qReach <;> rw [e] at this <;> simp_all
+  exact Cascade.Verdict.ofPossible_noAdmissible_iff.1 hv.symm _ this
 
 /-! ### Overlap with the presentation procedure -/
 
@@ -319,7 +318,7 @@ example : ({ JA 2 2 2 with pres := { PA with known := [] } } : JInput).adequacy 
 obligation; after it the entry conditions hold and the route reaches the verdict. -/
 theorem supply_changes_contract :
     (JA 2 1 3).progress qOut = .unresolvedMeaning ["vents outdoors"] ∧
-      (JA 2 2 2).Entry qOut ∧ (JA 2 2 2).progress qOut = .verdict ((JA 2 2 2).jVerdict qOut) := by
+      (JA 2 2 2).Entry qOut ∧ (JA 2 2 2).progress qOut = .verdict (Cascade.Verdict.ofPossible ((JA 2 2 2).JPossible qOut)) := by
   have he : (JA 2 2 2).Entry qOut := ((JA 2 2 2).progress_verdict_iff qOut).1 ⟨.determined .yes, by decide⟩
   exact ⟨by decide, he, (JA 2 2 2).progress_reaches he⟩
 
@@ -339,7 +338,7 @@ theorem JA_entry_exact : (JA 2 2 2).Entry qOut := by
 situations — gives the same verdict. -/
 theorem any_faithful_meaning_same_verdict (M : JSit → String → List Nat → Prop)
     (hM : ∀ s, (JA 2 2 2).JAdm s → (JA 2 2 2).Within s (· ∈ insts s.ref qOut) (M s)) :
-    (JA 2 2 2).jVerdict qOut M = (JA 2 2 2).jVerdict qOut := by
+    Cascade.Verdict.ofPossible ((JA 2 2 2).JPossible qOut · M) = Cascade.Verdict.ofPossible ((JA 2 2 2).JPossible qOut) := by
   obtain ⟨hf, hi, -⟩ := (JA 2 2 2).adequacy_sound (q := qOut) (v := .determined .yes) (by decide)
   exact (JA 2 2 2).meaning_independent hf hi M hM
 
@@ -369,7 +368,7 @@ successful computation — with no existence evidence supplied. -/
 example : ContractChecks.Pd.askQ .tt (.atom (.route [2] [2] 1)) = some (.underdetermined ⟨true, true, false⟩) := by
   decide
 theorem Pd_exact : ContractChecks.Pd.askQ .tt (.atom (.route [2] [2] 1)) =
-    some (ContractChecks.Pd.qVerdict .tt (.atom (.route [2] [2] 1))) :=
+    some (Cascade.Verdict.ofPossible (ContractChecks.Pd.QPossible .tt (.atom (.route [2] [2] 1)))) :=
   ContractChecks.Pd.askQ_eq (by decide) (by decide) (by decide)
 -- the correlation is kept: one of the parts must exist, neither must
 example : ContractChecks.Pd.askQ .tt (.or (.atom (.ex 5)) (.atom (.ex 6))) = some (.determined .yes) ∧
@@ -935,10 +934,10 @@ def qT' : JQ := ⟨.denotes 0, .attrIs 0 0 true⟩
 /-- **Recovered**: reference + testimony under `record`, `ifDenotes` and `strict` — the joint
 procedure, the joint semantics, the core semantics and `Cascade.Reference.run` agree. -/
 theorem testimony_recovered (p : Cascade.Policy) :
-    (ofCore (Cascade.Examples.Inference.Itest p) JointSlotsDemo.Pone).jVerdict qT' =
+    Cascade.Verdict.ofPossible ((ofCore (Cascade.Examples.Inference.Itest p) JointSlotsDemo.Pone).JPossible qT') =
       Cascade.semanticAnswer (Cascade.Examples.Inference.Itest p) Cascade.Examples.Inference.qT ∧
     Cascade.Reference.run (Cascade.Examples.Inference.Itest p) (.polar Cascade.Examples.Inference.qT) none =
-      .verdict ((ofCore (Cascade.Examples.Inference.Itest p) JointSlotsDemo.Pone).jVerdict qT') :=
+      .verdict (Cascade.Verdict.ofPossible ((ofCore (Cascade.Examples.Inference.Itest p) JointSlotsDemo.Pone).JPossible qT')) :=
   ⟨core_bridge _ _ (Pone_realizable p) rfl _ _ rfl rfl,
    core_bridge_run _ _ (Pone_realizable p) rfl _ _ rfl rfl (by cases p <;> decide) (by cases p <;> decide)⟩
 

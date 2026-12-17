@@ -188,7 +188,7 @@ theorem admissible_w0 (es : List GEdge) (s t : Fin n) : Admissible (complInput n
 catalogue: determined yes iff the route exists on `es`, determined no otherwise. -/
 theorem rSem_compl {es : List GEdge} (hr : InRange n es) (hu : Ungated es) (s t : Fin n) (ℓ : Nat)
     (σ : SlotInterp) (hσ : ExtendsAt σ (linkCat es ℓ) (complInput n es s t)) :
-    rSemanticAnswer σ (complInput n es s t) linkReq =
+    Verdict.ofPossible (RPossible σ (complInput n es s t) linkReq) =
       .determined (if routeB n es [s] [t] ℓ then .yes else .no) := by
   have hsem : ∀ W, Admissible (complInput n es s t) W →
       rAnswerOf σ (complInput n es s t) linkReq W = if routeB n es [s] [t] ℓ then .yes else .no := by
@@ -205,15 +205,7 @@ theorem rSem_compl {es : List GEdge} (hr : InRange n es) (hu : Ungated es) (s t 
     · have : ULinkQ n ℓ [s] [t] es := routeB_iff.mp hb
       simp [hl, this]
   have hex := admissible_w0 es s t
-  unfold rSemanticAnswer RPossible
-  apply (Verdict.ofPoss_determined_iff _ _).mpr
-  intro b
-  cases b <;> cases hb : routeB n es [s] [t] ℓ <;>
-    simp only [Poss.has, decide_eq_true_eq, reduceCtorEq, iff_false, iff_true, not_exists, not_and,
-      ite_true, ite_false, Bool.false_eq_true] <;>
-    first
-    | (intro W hW; rw [hsem W hW, hb]; simp)
-    | exact ⟨w0 s t, hex, by rw [hsem _ hex, hb]; rfl⟩
+  exact Verdict.ofPossible_exists_determined_iff.2 ⟨⟨_, hex⟩, hsem⟩
 
 /-! ## Admission of the fixed input -/
 

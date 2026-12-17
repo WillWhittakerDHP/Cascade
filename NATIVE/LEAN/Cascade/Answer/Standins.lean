@@ -90,11 +90,6 @@ def StandinAns.verdict : StandinAns n → Verdict
   | .determined x => .determined x
   | .underdetermined y z i => .underdetermined ⟨y.isSome, z.isSome, i.isSome⟩
 
-open Classical in
-/-- **The semantic verdict of a stand-in question**: the classification of its possible answers. -/
-noncomputable def standinVerdict (a : StandinAsk n) : Verdict :=
-  Verdict.ofPoss ⟨decide (a.Possible .yes), decide (a.Possible .no), decide (a.Possible .inapplicable)⟩
-
 theorem witnessSpec_possible {a : StandinAsk n} {t : Witnesses n} (h : WitnessSpec a.fam a.S a.T a.ℓ t) (x : Ans) :
     a.Possible x ↔ (t.get x).isSome = true := by
   constructor
@@ -107,12 +102,12 @@ theorem witnessSpec_possible {a : StandinAsk n} {t : Witnesses n} (h : WitnessSp
     obtain ⟨W, hW, hx⟩ := (h x).1 c hc
     exact ⟨(c, W), hW, hx⟩
 
-/-- **A correct answer's possible-answer set is the semantic verdict** (the witnesses are a
-refinement). -/
+/-- **A correct answer's possible-answer set is the semantic verdict** of the stand-in question,
+the verdict of its possible answers (the witnesses are a refinement). -/
 theorem standinCorrect_verdict {a : StandinAsk n} {v : StandinAns n} (h : StandinCorrect a v) :
-    v.verdict = standinVerdict a := by
+    v.verdict = Verdict.ofPossible a.Possible := by
   classical
-  unfold standinVerdict
+  unfold Verdict.ofPossible
   cases v with
   | noAdmissible =>
     obtain ⟨-, he⟩ := h

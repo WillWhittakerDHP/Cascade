@@ -6,7 +6,8 @@ import Form.OpenGlue.Local
 
 A question `⟨R, split, S, T, ℓ⟩` (`SplitAsk`) asks whether some leaf of a referent of `S` reaches some
 leaf of a referent of `T` by `1 … ℓ` connections, over **every completion** of the presentation `R`;
-its correct answer is the declarative verdict `R.qVerdict .tt (.atom (.route S T ℓ))` (`SplitCorrect`,
+its correct answer is the declarative verdict of the route atom, `Verdict.ofPossible` of
+`Form.Pres.QPossible` at `.tt` and `.atom (.route S T ℓ)` (`SplitCorrect`,
 functional: no presupposition, so *inapplicable* never occurs).  The split names the holders to be
 read locally; it does not change the answer, only where the work lies.
 
@@ -51,7 +52,7 @@ structure SplitAsk where
 
 /-- The correct answer: the declarative verdict of the route atom over all completions. -/
 def SplitCorrect (q : SplitAsk) (v : Verdict) : Prop :=
-  v = q.R.qVerdict .tt (.atom (.route q.S q.T q.ℓ))
+  v = Verdict.ofPossible (q.R.QPossible .tt (.atom (.route q.S q.T q.ℓ)))
 
 theorem splitCorrect_functional :
     ∀ q v w, SplitCorrect q v → SplitCorrect q w → v = w := by

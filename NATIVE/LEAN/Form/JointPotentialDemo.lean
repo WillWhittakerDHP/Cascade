@@ -206,7 +206,7 @@ theorem pack_unfaithful :
 trivial question, gives the verdict every faithful reading gives, a faithful reading exists, and the
 input is still refused, because the supplied meaning leaves its contract on the stratum. -/
 theorem agreement_not_faithfulness :
-    (Jself mAttr).jVerdict ⟨.tt, .tt⟩ = .determined .yes ∧
+    Verdict.ofPossible ((Jself mAttr).JPossible ⟨.tt, .tt⟩) = .determined .yes ∧
     ((Jself mAttr).crSpace ⟨.tt, .tt⟩).Adequate (.determined .yes) ∧
     (∃ M, ((Jself mAttr).crSpace ⟨.tt, .tt⟩).Relative M) ∧
     ¬ ((Jself mAttr).crSpace ⟨.tt, .tt⟩).Relative (Jself mAttr).slotSem ∧
@@ -378,7 +378,7 @@ open Classical in
 /-- **The supplied verdict of `JnoS` is the empty family**: the joint semantics reads the missing
 meaning of `S` as false, which no situation satisfies together with the constraint; answering from it
 would be wrong, which is why the missing supply is refused (`needed_supply_refused`). -/
-theorem missing_meaning_reads_false : JnoS.jVerdict qAttr = .noAdmissible := by
+theorem missing_meaning_reads_false : Verdict.ofPossible (JnoS.JPossible qAttr) = .noAdmissible := by
   have hn : ∀ a, ¬ JnoS.JPossible qAttr a := by
     rintro a ⟨s, hs, -⟩
     have hc := hs.cons _ (List.mem_singleton_self _)
@@ -388,8 +388,6 @@ theorem missing_meaning_reads_false : JnoS.jVerdict qAttr = .noAdmissible := by
     · obtain ⟨φ, hφ, -⟩ := hc
       simp [slotLf, meaningOf] at hφ
     · exact hc
-  unfold jVerdict
-  rw [decide_eq_false (hn _), decide_eq_false (hn _), decide_eq_false (hn _)]
-  rfl
+  exact Verdict.ofPossible_noAdmissible_iff.2 hn
 
 end Form.JointPotentialDemo
