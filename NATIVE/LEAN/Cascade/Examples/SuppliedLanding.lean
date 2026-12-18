@@ -78,7 +78,6 @@ general theorem.
 
 namespace Cascade.Examples.SuppliedLanding
 open Cascade Cascade.Reference Cascade.Supplied Cascade.Answer
-open Cascade.Examples.Supplied (verdict_of verdictOver_of)
 
 /-! ## The case -/
 
@@ -524,20 +523,20 @@ theorem no_upper (P : Premises) (h : P.all = false) :
 /-- **Every selection of premises**: with all nine present the occurrence
 is determined to land on `p₂`; with any of them deleted both answers occur. -/
 theorem verdict (P : Premises) :
-    semanticAnswerOver (family P).denote (input P) qLand =
+    Verdict.ofPossible (PossibleAnsOver (family P).denote (input P) qLand) =
       if P.all then .determined .yes else .underdetermined ⟨true, true, false⟩ := by
   have hyes : PossibleAnsOver (family P).denote (input P) qLand .yes := ⟨_, upper_mem P, yes_upper P⟩
   have hinap : ¬ PossibleAnsOver (family P).denote (input P) qLand .inapplicable :=
     fun ⟨A, _, h⟩ => not_inapplicable A P h
   cases hP : P.all
-  · rw [ite_eq_right Bool.false_ne_true, verdictOver_of ⟨true, true, false⟩]
+  · rw [ite_eq_right Bool.false_ne_true, Verdict.ofPossible_eq_ofPoss (p := ⟨true, true, false⟩)]
     · rfl
     intro a
     cases a
     · simpa [Poss.has] using hyes
     · simp only [Poss.has, true_iff]; exact ⟨_, upper_mem P, no_upper P hP⟩
     · simpa [Poss.has] using hinap
-  · rw [ite_eq_left rfl, verdictOver_of ⟨true, false, false⟩]
+  · rw [ite_eq_left rfl, Verdict.ofPossible_eq_ofPoss (p := ⟨true, false, false⟩)]
     · rfl
     obtain rfl := Premises.eq_full_of_all hP
     intro a
@@ -551,7 +550,7 @@ theorem verdict (P : Premises) :
 /-- **The inference**: over the family of suppliers the perspectives' laws admit, the occurrence is
 determined to land on `p₂`. -/
 theorem landing_determined :
-    semanticAnswerOver (family .full).denote (input .full) qLand = .determined .yes := by
+    Verdict.ofPossible (PossibleAnsOver (family .full).denote (input .full) qLand) = .determined .yes := by
   rw [verdict]; rfl
 
 /-- One premise deleted. -/
@@ -568,7 +567,7 @@ def Premises.drop (P : Premises) : Fin 9 → Premises
 
 /-- The premises leave the landing open: both answers occur. -/
 def LandingOpen (P : Premises) : Prop :=
-  semanticAnswerOver (family P).denote (input P) qLand = .underdetermined ⟨true, true, false⟩
+  Verdict.ofPossible (PossibleAnsOver (family P).denote (input P) qLand) = .underdetermined ⟨true, true, false⟩
 
 /-- **Each premise is necessary**: deleting any one of the nine leaves the landing open. -/
 theorem drop_each (i : Fin 9) : LandingOpen (Premises.full.drop i) := by
@@ -602,7 +601,7 @@ theorem landing_run :
     runFamily (input .full) (family .full) (.polar qLand) none 16 =
       some (.verdict (.determined .yes)) := by
   have h := (validateSupplied_eq_none_iff _).1 landing_valid
-  rw [runFamily_eq_semanticAnswerOver (input .full) (family .full) qLand 16 h.1 h.2.1 h.2.2
+  rw [runFamily_eq_verdictOver (input .full) (family .full) qLand 16 h.1 h.2.1 h.2.2
     (fun V hV => by cases hV; decide), landing_determined]
 
 /-- **The route** of the setting, without a state budget, answers it. -/
@@ -722,9 +721,8 @@ theorem possible_sameClasses {A A' : Atoms} (h : SameClasses A A') (P : Premises
 theorem over_sameClasses {𝒜 𝒜' : Set Atoms} (h1 : ∀ A ∈ 𝒜, ∃ A' ∈ 𝒜', SameClasses A A')
     (h2 : ∀ A' ∈ 𝒜', ∃ A ∈ 𝒜, SameClasses A A') (P : Premises) {q : Question}
     (hq : q.presup.keys = [] ∧ q.body.keys = []) :
-    semanticAnswerOver 𝒜 (input P) q = semanticAnswerOver 𝒜' (input P) q := by
-  apply semanticAnswerOver_congr
-  intro a
+    Verdict.ofPossible (PossibleAnsOver 𝒜 (input P) q) = Verdict.ofPossible (PossibleAnsOver 𝒜' (input P) q) := by
+  refine Verdict.ofPossible_inj.2 fun a => ?_
   constructor
   · rintro ⟨A, hA, hp⟩
     obtain ⟨A', hA', hs⟩ := h1 A hA
@@ -777,7 +775,7 @@ over the listed cell organizations of the admissible classifications (`Cascade.A
 verdict over the declared family of suppliers. -/
 theorem orgs_eq (P : Premises) (O : Org) :
     Alternatives.semanticAnswerF (inputOrg P O) (cellOrgs P) qLand =
-      semanticAnswerOver (family P).denote (input P) qLand := by
+      Verdict.ofPossible (PossibleAnsOver (family P).denote (input P) qLand) := by
   rw [Organization.Supplier.alternatives_eq_over, inputOrg_toA]
   exact over_sameClasses (cells_family P).1 (cells_family P).2 P ⟨rfl, rfl⟩
 
@@ -800,8 +798,8 @@ theorem orgs_ask_sound {v : Verdict} {r : OrgsRoute}
 family's verdict. -/
 theorem fixed_yes {A : Atoms} (hS : ∀ b ∈ portions, A.constituent 3 b → b ∈ supplyRange .full)
     (hB : ∀ b ∈ portions, A.constituent 4 b → b ∈ bodyRange .full) (h3 : A.constituent 3 1)
-    (h4 : A.constituent 4 1) : semanticAnswerA A (input .full) qLand = .determined .yes := by
-  rw [verdict_of ⟨true, false, false⟩]
+    (h4 : A.constituent 4 1) : Verdict.ofPossible (PossibleAnsA A (input .full) qLand) = .determined .yes := by
+  rw [Verdict.ofPossible_eq_ofPoss (p := ⟨true, false, false⟩)]
   · rfl
   intro a
   cases a
@@ -817,8 +815,8 @@ theorem fixed_yes {A : Atoms} (hS : ∀ b ∈ portions, A.constituent 3 b → b 
 theorem fixed_none {A : Atoms} (hS : ∀ b ∈ portions, A.constituent 3 b → b ∈ supplyRange .full)
     (hB : ∀ b ∈ portions, A.constituent 4 b → b ∈ bodyRange .full)
     (h : ¬ (A.constituent 3 1 ∧ A.constituent 4 1)) :
-    semanticAnswerA A (input .full) qLand = .noAdmissible := by
-  rw [verdict_of ⟨false, false, false⟩]
+    Verdict.ofPossible (PossibleAnsA A (input .full) qLand) = .noAdmissible := by
+  rw [Verdict.ofPossible_eq_ofPoss (p := ⟨false, false, false⟩)]
   · rfl
   intro a
   have : ¬ PossibleAnsA A (input .full) qLand a := by
@@ -831,28 +829,26 @@ theorem fixed_none {A : Atoms} (hS : ∀ b ∈ portions, A.constituent 3 b → b
 situation** — so a determined verdict is always some fixed supplier's, and the family's content is
 that every member admitting a situation agrees. -/
 theorem member_of_determined {𝒜 : Set Atoms} {I : InputA} {q : Question} {a : Ans}
-    (h : semanticAnswerOver 𝒜 I q = .determined a) {A : Atoms} (hA : A ∈ 𝒜)
-    (hW : ∃ W, AdmissibleA A I W) : semanticAnswerA A I q = .determined a := by
-  have hf := (Verdict.ofPoss_determined_iff _ _).1 h
-  unfold semanticAnswerA
-  rw [Verdict.ofPoss_determined_iff]
+    (h : Verdict.ofPossible (PossibleAnsOver 𝒜 I q) = .determined a) {A : Atoms} (hA : A ∈ 𝒜)
+    (hW : ∃ W, AdmissibleA A I W) : Verdict.ofPossible (PossibleAnsA A I q) = .determined a := by
+  have hf := Verdict.ofPossible_determined_iff.1 h
+  rw [Verdict.ofPossible_determined_iff]
   intro b
-  rw [possSemA_has]
   constructor
   · intro hb
-    exact (hf b).1 ((possSemOver_has _ _ _ _).2 ⟨A, hA, hb⟩)
+    exact (hf b).1 ⟨A, hA, hb⟩
   · rintro rfl
     obtain ⟨W, hW⟩ := hW
     have : PossibleAnsA A I q (answerOfA A I q W) := ⟨W, hW, rfl⟩
-    have e := (hf _).1 ((possSemOver_has _ _ _ _).2 ⟨A, hA, this⟩)
+    have e := (hf _).1 ⟨A, hA, this⟩
     rwa [e] at this
 
 /-- **One fixed member**: its verdict is *yes* exactly when `p₂` occupies the cell below both
 classes, and *no admissible situation* otherwise. -/
 theorem fixed_member {A : Atoms} (hA : A ∈ (family .full).denote) :
-    (semanticAnswerA A (input .full) qLand = .determined .yes ↔ A.constituent 3 1 ∧ A.constituent 4 1) ∧
-      (semanticAnswerA A (input .full) qLand = .determined .yes ∨
-        semanticAnswerA A (input .full) qLand = .noAdmissible) := by
+    (Verdict.ofPossible (PossibleAnsA A (input .full) qLand) = .determined .yes ↔ A.constituent 3 1 ∧ A.constituent 4 1) ∧
+      (Verdict.ofPossible (PossibleAnsA A (input .full) qLand) = .determined .yes ∨
+        Verdict.ofPossible (PossibleAnsA A (input .full) qLand) = .noAdmissible) := by
   have hS : ∀ b ∈ portions, A.constituent 3 b → b ∈ supplyRange .full := fun _ _ h => family_supply hA h
   have hB : ∀ b ∈ portions, A.constituent 4 b → b ∈ bodyRange .full := fun _ _ h => family_body hA h
   by_cases h : A.constituent 3 1 ∧ A.constituent 4 1
@@ -864,7 +860,7 @@ theorem fixed_member {A : Atoms} (hA : A ∈ (family .full).denote) :
 *determined yes*, the family's verdict. -/
 theorem polar_landing : semanticAnswer (inputOrg .full baseOrg) qLand = .determined .yes := by
   rw [Organization.Atoms.semanticAnswer_eq]
-  show semanticAnswerA baseOrg.atoms (input .full) qLand = _
+  show Verdict.ofPossible (PossibleAnsA baseOrg.atoms (input .full) qLand) = _
   refine fixed_yes (fun b _ h => ?_) (fun b _ h => ?_) ((cellOrg_supply _ _ _).2 (by decide))
     ((cellOrg_body _ _ _).2 (by decide))
   · have := ((cellOrg_supply _ _ _).1 h).2
@@ -881,11 +877,11 @@ theorem polar_ask_sound {v : Verdict} {r : PolarRoute}
 for every selection of premises.**  For this inference the variation of the suppliers can be
 replaced by the most permissive one. -/
 theorem union_agrees (P : Premises) :
-    semanticAnswerA (upper P).toAtoms (input P) qLand =
-      semanticAnswerOver (family P).denote (input P) qLand := by
+    Verdict.ofPossible (PossibleAnsA (upper P).toAtoms (input P) qLand) =
+      Verdict.ofPossible (PossibleAnsOver (family P).denote (input P) qLand) := by
   rw [verdict]
   cases hP : P.all
-  · rw [ite_eq_right Bool.false_ne_true, verdict_of ⟨true, true, false⟩]
+  · rw [ite_eq_right Bool.false_ne_true, Verdict.ofPossible_eq_ofPoss (p := ⟨true, true, false⟩)]
     · rfl
     intro a
     cases a
@@ -910,7 +906,7 @@ theorem lower_is_intersection (P : Premises) (k : Key) (b : Nat) :
 
 /-- **The intersection of the members** admits no situation: it puts no portion in either class. -/
 theorem intersection_differs :
-    semanticAnswerA lower.toAtoms (input .full) qLand = .noAdmissible :=
+    Verdict.ofPossible (PossibleAnsA lower.toAtoms (input .full) qLand) = .noAdmissible :=
   fixed_none (fun _ _ h => by simp [lower, tbl_supply] at h) (fun _ _ h => by simp [lower, tbl_body] at h)
     (fun h => by simp [lower, tbl_supply] at h)
 
@@ -949,10 +945,10 @@ theorem answer_world1 (A : Atoms) (P : Premises) (r0 r1 : Nat) (v0 v1 : Bool) :
 identified, determine it. -/
 theorem perspectives_apart :
     LandingOpen sideA ∧
-      semanticAnswerOver (family sideB).denote (input sideB) qLand1 = .underdetermined ⟨true, true, false⟩ ∧
-      semanticAnswerOver (family .full).denote (input .full) qLand = .determined .yes := by
+      Verdict.ofPossible (PossibleAnsOver (family sideB).denote (input sideB) qLand1) = .underdetermined ⟨true, true, false⟩ ∧
+      Verdict.ofPossible (PossibleAnsOver (family .full).denote (input .full) qLand) = .determined .yes := by
   refine ⟨by unfold LandingOpen; rw [verdict]; rfl, ?_, landing_determined⟩
-  rw [verdictOver_of ⟨true, true, false⟩]
+  rw [Verdict.ofPossible_eq_ofPoss (p := ⟨true, true, false⟩)]
   · rfl
   have hS : ∀ b, (upper sideB).toAtoms.constituent 3 b ↔ b ∈ supplyRange sideB := tbl_supply _ _
   have hB : ∀ b, (upper sideB).toAtoms.constituent 4 b ↔ b ∈ bodyRange sideB := tbl_body _ _
@@ -1008,8 +1004,8 @@ theorem combination_weaker :
 /-- **The combination fact replaces the perspectives' three laws**: over its family the occurrence
 is determined to land on `p₂`. -/
 theorem combination_same :
-    semanticAnswerOver combFamily (input .full) qLand = .determined .yes := by
-  rw [verdictOver_of ⟨true, false, false⟩]
+    Verdict.ofPossible (PossibleAnsOver combFamily (input .full) qLand) = .determined .yes := by
+  rw [Verdict.ofPossible_eq_ofPoss (p := ⟨true, false, false⟩)]
   · rfl
   intro a
   cases a
@@ -1056,8 +1052,8 @@ theorem combUpper_is_union (k : Key) (b : Nat) :
 /-- **…but the union of that family's members leaves the landing open**: reading the combination
 family by its union admits a landing on `p₁`. -/
 theorem combination_union_differs :
-    semanticAnswerA combUpper.toAtoms (input .full) qLand = .underdetermined ⟨true, true, false⟩ := by
-  rw [verdict_of ⟨true, true, false⟩]
+    Verdict.ofPossible (PossibleAnsA combUpper.toAtoms (input .full) qLand) = .underdetermined ⟨true, true, false⟩ := by
+  rw [Verdict.ofPossible_eq_ofPoss (p := ⟨true, true, false⟩)]
   · rfl
   have hS : ∀ b, combUpper.toAtoms.constituent 3 b ↔ b ∈ portions := tbl_supply _ _
   have hB : ∀ b, combUpper.toAtoms.constituent 4 b ↔ b ∈ portions := tbl_body _ _
@@ -1126,8 +1122,8 @@ theorem combOK_iff (S B : List Nat) :
 open Classical in
 /-- **The declared combination family has the verdict of the combination family.** -/
 theorem combListed_eq :
-    semanticAnswerOver combListed.denote (input .full) qLand =
-      semanticAnswerOver combFamily (input .full) qLand := by
+    Verdict.ofPossible (PossibleAnsOver combListed.denote (input .full) qLand) =
+      Verdict.ofPossible (PossibleAnsOver combFamily (input .full) qLand) := by
   refine over_sameClasses (fun A hA => ?_) (fun A hA => ?_) .full ⟨rfl, rfl⟩
   · obtain ⟨T, hT, rfl⟩ := hA
     simp only [combTables, List.mem_map, List.mem_filter, List.mem_flatMap] at hT
@@ -1159,7 +1155,7 @@ theorem combListed_eq :
       exact ⟨⟨fun h => h.2, fun h => ⟨hb, h⟩⟩, ⟨fun h => h.2, fun h => ⟨hb, h⟩⟩⟩
 
 theorem combListed_landing :
-    semanticAnswerOver combListed.denote (input .full) qLand = .determined .yes := by
+    Verdict.ofPossible (PossibleAnsOver combListed.denote (input .full) qLand) = .determined .yes := by
   rw [combListed_eq]; exact combination_same
 
 /-- Whatever the public entry answers over the declared combination family is *determined yes*. -/

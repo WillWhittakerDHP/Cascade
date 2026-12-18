@@ -58,7 +58,7 @@ def MarkedAsk.family (a : MarkedAsk) : Set Atoms :=
   {A | ∃ T ∈ a.base, ∃ m ∈ a.markings, A = (marked T a.mark m).toAtoms}
 
 /-- **The semantics of the new setting**, stated with Book I's semantic verdict. -/
-def MarkedCorrect (a : MarkedAsk) (v : Verdict) : Prop := v = semanticAnswerOver a.family a.input a.q
+def MarkedCorrect (a : MarkedAsk) (v : Verdict) : Prop := v = Verdict.ofPossible (PossibleAnsOver a.family a.input a.q)
 
 /-- The marked tables, listed. -/
 def MarkedAsk.tables (a : MarkedAsk) : List AtomTable :=
@@ -152,7 +152,7 @@ def account : markedSetting.Account where
 
 /-- **Soundness, by the generic theorem.** -/
 theorem marked_sound {a : MarkedAsk} {v : Verdict} {r : MarkedRoute} (h : askIn markedSetting a = .answered v r) :
-    v = semanticAnswerOver a.family a.input a.q :=
+    v = Verdict.ofPossible (PossibleAnsOver a.family a.input a.q) :=
   askIn_sound h
 
 /-! ## What the extension keeps -/
@@ -171,11 +171,9 @@ of the fresh whole — through its presupposition, body, the constraints or the 
 the verdict it has over the base suppliers alone. -/
 theorem conservative (a : MarkedAsk) (hm : a.markings ≠ [])
     (hq : Key.constituent a.mark ∉ relevantKeys a.input a.q) :
-    semanticAnswerOver a.family a.input a.q = semanticAnswerOver {A | ∃ T ∈ a.base, A = T.toAtoms} a.input a.q := by
-  unfold semanticAnswerOver
-  apply ofPoss_eq_of_has
-  intro x
-  rw [possSemOver_has, possSemOver_has, possibleAnsOver_iff, possibleAnsOver_iff]
+    Verdict.ofPossible (PossibleAnsOver a.family a.input a.q) = Verdict.ofPossible (PossibleAnsOver {A | ∃ T ∈ a.base, A = T.toAtoms} a.input a.q) := by
+  refine Verdict.ofPossible_inj.2 fun x => ?_
+  rw [possibleAnsOver_iff, possibleAnsOver_iff]
   have agree : ∀ T m, PossibleAnsA (marked T a.mark m).toAtoms a.input a.q x ↔ PossibleAnsA T.toAtoms a.input a.q x :=
     fun T m => possibleAnsA_congr (fun k hk b _ => marked_holds T a.mark m (fun e => hq (e ▸ hk)) b) x
   constructor
@@ -188,10 +186,10 @@ theorem conservative (a : MarkedAsk) (hm : a.markings ≠ [])
 /-- **Coverage is needed**: with no marking alternative the family is empty, and every question — old ones
 included — has no admissible situation. -/
 theorem needs_coverage (a : MarkedAsk) (hm : a.markings = []) :
-    semanticAnswerOver a.family a.input a.q = .noAdmissible := by
+    Verdict.ofPossible (PossibleAnsOver a.family a.input a.q) = .noAdmissible := by
   have : a.family = ∅ := by
     ext A; simp [MarkedAsk.family, hm]
-  rw [this]; exact semanticAnswerOver_empty _ _
+  rw [this]; exact verdictOver_empty _ _
 
 /-! ## Asked through the generic entry, with one supplier taken from an organization -/
 

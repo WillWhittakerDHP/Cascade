@@ -24,12 +24,12 @@ four structural relations are supplied by a decider `D`.  Its stages:
 
 **End-to-end theorems.**  For every decider `D` that decides a supplier `A`
 (`Reference.Decider.Decides`): every verdict returned, under any budget, is
-`semanticAnswerA A I q` (`Supplied.run_sound`); without a budget every well-formed input and
+`Verdict.ofPossible (PossibleAnsA A I q)` (`Supplied.run_sound`); without a budget every well-formed input and
 in-scope polar question receives a verdict (`Supplied.run_complete`), so
-`Supplied.run I D (.polar q) none = .verdict (semanticAnswerA A I q)`
-(`Supplied.run_eq_semanticAnswerA`).  The procedure never consults `A`: it reads the structural
+`Supplied.run I D (.polar q) none = .verdict (Verdict.ofPossible (PossibleAnsA A I q))`
+(`Supplied.run_eq_verdictA`).  The procedure never consults `A`: it reads the structural
 relations only through `D.test`.  Over an atom table the supplier is `AtomTable.toAtoms`
-(`Supplied.runTable_eq_semanticAnswerA`).
+(`Supplied.runTable_eq_verdictA`).
 -/
 
 namespace Cascade
@@ -592,24 +592,16 @@ theorem runPolar_ordering (I : InputA) (D : Decider) {A : Atoms} (hD : D.Decides
     (vs : List GV) (hvs : ∀ u ∈ allVars2 I D q, u ∈ vs) {pos lastPos : GV → Nat}
     (hp : (problemWith2 I D q vs).PosOK pos lastPos) {budget F S ops mx}
     (h : (problemWith2 I D q vs).run pos lastPos budget = .done F S ops mx) :
-    Verdict.ofPoss (Reference.possOf F S) = semanticAnswerA A I q := by
-  rw [semanticAnswerA]
-  congr 1
-  have key : ∀ a, (Reference.possOf F S).has a = (possSemA A I q).has a := by
-    intro a
-    rw [Bool.eq_iff_iff, Reference.possOf_has hp h rfl (hvs _ (by simp [allVars2])) a,
-      possSemA_has]
-    exact ground2_iff_semantic I D hD q vs hvs a
-  have k1 := key .yes; have k2 := key .no; have k3 := key .inapplicable
-  simp only [Poss.has] at k1 k2 k3
-  cases h' : Reference.possOf F S; cases h'' : possSemA A I q
-  simp_all
+    Verdict.ofPoss (Reference.possOf F S) = Verdict.ofPossible (PossibleAnsA A I q) := by
+  refine (Verdict.ofPossible_eq_ofPoss fun a => ?_).symm
+  rw [Reference.possOf_has hp h rfl (hvs _ (by simp [allVars2])) a]
+  exact ground2_iff_semantic I D hD q vs hvs a
 
 /-- Correctness of the solving stage: every verdict of `runPolar`, under any budget, is the
 semantic verdict. -/
 theorem runPolar_sound (I : InputA) (D : Decider) {A : Atoms} (hD : D.Decides A) (q : Question)
     (budget : Option Nat) (v : Verdict) (h : (runPolar I D q budget).1 = .verdict v) :
-    v = semanticAnswerA A I q := by
+    v = Verdict.ofPossible (PossibleAnsA A I q) := by
   simp only [runPolar] at h
   split at h
   · rename_i hfast
@@ -643,7 +635,7 @@ theorem runPolar_not_unsupported (I : InputA) (D : Decider) (q : Question) (budg
 is the semantic verdict under every supplier the decider decides. -/
 theorem run_sound (I : InputA) (D : Decider) {A : Atoms} (hD : D.Decides A) (q : Question)
     (budget : Option Nat) (v : Verdict) (h : run I D (.polar q) budget = .verdict v) :
-    v = semanticAnswerA A I q := by
+    v = Verdict.ofPossible (PossibleAnsA A I q) := by
   simp only [run, runStats] at h
   split at h
   · split at h
@@ -659,16 +651,16 @@ theorem run_complete (I : InputA) (D : Decider) (q : Question) (hwf : checkWF I 
   exact runPolar_complete I D q
 
 /-- **The reference evaluator over a certified supplier returns the semantic verdict.** -/
-theorem run_eq_semanticAnswerA (I : InputA) (D : Decider) {A : Atoms} (hD : D.Decides A)
+theorem run_eq_verdictA (I : InputA) (D : Decider) {A : Atoms} (hD : D.Decides A)
     (q : Question) (hwf : checkWF I D.wholes = true) (hq : checkQ I D.wholes q = true) :
-    run I D (.polar q) none = .verdict (semanticAnswerA A I q) := by
+    run I D (.polar q) none = .verdict (Verdict.ofPossible (PossibleAnsA A I q)) := by
   obtain ⟨v, hv⟩ := run_complete I D q hwf hq
   rw [hv, run_sound I D hD q none v hv]
 
 /-- Budgeted form: whatever the budget, the outcome is the semantic verdict or `exhausted`. -/
 theorem run_budget_cases (I : InputA) (D : Decider) {A : Atoms} (hD : D.Decides A) (q : Question)
     (hwf : checkWF I D.wholes = true) (hq : checkQ I D.wholes q = true) (b : Option Nat) :
-    run I D (.polar q) b = .verdict (semanticAnswerA A I q) ∨
+    run I D (.polar q) b = .verdict (Verdict.ofPossible (PossibleAnsA A I q)) ∨
       ∃ k i, run I D (.polar q) b = .exhausted k i := by
   cases h : run I D (.polar q) b with
   | verdict v => exact Or.inl (by rw [run_sound I D hD q b v h])
@@ -712,12 +704,12 @@ theorem runTable_malformed (I : InputA) (T : AtomTable) (Q : Query) (budget : Op
 
 /-- Over an admitted atom table the evaluator returns the semantic verdict under the table's
 supplier. -/
-theorem runTable_eq_semanticAnswerA (I : InputA) (T : AtomTable) (q : Question)
+theorem runTable_eq_verdictA (I : InputA) (T : AtomTable) (q : Question)
     (hT : T.InVocabulary) (hwf : checkWF I T.wholes = true) (hq : checkQ I T.wholes q = true) :
-    runTable I T (.polar q) none = .verdict (semanticAnswerA T.toAtoms I q) := by
+    runTable I T (.polar q) none = .verdict (Verdict.ofPossible (PossibleAnsA T.toAtoms I q)) := by
   have : T.problems.isEmpty = true := List.isEmpty_iff.2 ((T.problems_eq_nil_iff).2 hT)
   simp only [runTable, this, ite_true]
-  exact run_eq_semanticAnswerA I T.decider T.decides q hwf hq
+  exact run_eq_verdictA I T.decider T.decides q hwf hq
 
 end Supplied
 end Cascade

@@ -403,7 +403,7 @@ theorem ask_sound_split {a : SplitAsk} {v : Verdict} {r : SplitRoute}
 family's suppliers. -/
 theorem ask_sound_supplied {a : SuppliedAsk} {v : Verdict} {r : SuppliedRoute}
     (h : ask (.supplied a) = .supplied (.answered v r)) :
-    v = Reference.semanticAnswerOver a.family.denote a.input a.q := askWith_sound_supplied h
+    v = Verdict.ofPossible (Reference.PossibleAnsOver a.family.denote a.input a.q) := askWith_sound_supplied h
 
 /-- **Questions about one node of a tree family**: every answer agrees with the verdict over the
 explicit joint family. -/

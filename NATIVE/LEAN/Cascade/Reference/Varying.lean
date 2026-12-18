@@ -11,13 +11,13 @@ admissible interpretations.  Here the structural relations may differ between me
 
 * **Semantics.**  Over a set `𝒜` of suppliers, the admissible situations are the pairs `(A, W)` with
   `A ∈ 𝒜` and `W` admissible under `A`; the possible answers (`PossibleAnsOver`) and the semantic
-  verdict (`semanticAnswerOver`) are read over these pairs.  The possible answers are the union over
+  verdict (`Verdict.ofPossible` of them) are read over these pairs.  The possible answers are the union over
   the members (`possibleAnsOver_iff`); one supplier gives back the fixed semantics
-  (`semanticAnswerOver_singleton`); an empty set of suppliers gives no admissible situation
-  (`semanticAnswerOver_empty`).
+  (`verdictOver_singleton`); an empty set of suppliers gives no admissible situation
+  (`verdictOver_empty`).
 * **The general language.**  Lifted pointwise, the translation of `Cascade.Language.Referential`
   makes the verdict over a family of suppliers the general language's verdict over the union of
-  the reference interpretations of its members (`semanticAnswerOver_eq`): a family of
+  the reference interpretations of its members (`verdictOver_eq`): a family of
   interpretations of `refSig` in which the extents of the structural symbols vary.
 * **Declared families** (`SupplierFamily`): one atom table, a **listed** family of atom tables, or an
   **interval** (`AtomInterval`) of known and possible (key, bearer) entries, every supplier between
@@ -41,22 +41,10 @@ namespace Reference
 
 /-! ## The semantics over a family of suppliers -/
 
-/-- `a` is a possible answer over the pairs (supplier in `𝒜`, admissible interpretation). -/
+/-- `a` is a possible answer over the pairs (supplier in `𝒜`, admissible interpretation).  **The
+semantic verdict over a family of suppliers** is `Verdict.ofPossible (PossibleAnsOver 𝒜 I q)`. -/
 def PossibleAnsOver (𝒜 : Set Atoms) (I : InputA) (q : Question) (a : Ans) : Prop :=
   ∃ A ∈ 𝒜, ∃ W, AdmissibleA A I W ∧ answerOfA A I q W = a
-
-open Classical in
-noncomputable def possSemOver (𝒜 : Set Atoms) (I : InputA) (q : Question) : Poss :=
-  ⟨decide (PossibleAnsOver 𝒜 I q .yes), decide (PossibleAnsOver 𝒜 I q .no),
-   decide (PossibleAnsOver 𝒜 I q .inapplicable)⟩
-
-/-- **The semantic verdict over a family of suppliers.** -/
-noncomputable def semanticAnswerOver (𝒜 : Set Atoms) (I : InputA) (q : Question) : Verdict :=
-  Verdict.ofPoss (possSemOver 𝒜 I q)
-
-theorem possSemOver_has (𝒜 : Set Atoms) (I : InputA) (q : Question) (a : Ans) :
-    (possSemOver 𝒜 I q).has a = true ↔ PossibleAnsOver 𝒜 I q a := by
-  cases a <;> simp [possSemOver, Poss.has]
 
 /-- The possible answers over a family of suppliers are the union of the members'. -/
 theorem possibleAnsOver_iff (𝒜 : Set Atoms) (I : InputA) (q : Question) (a : Ans) :
@@ -70,42 +58,21 @@ theorem ofPoss_eq_of_has {p p' : Poss} (h : ∀ a, p.has a = true ↔ p'.has a =
   simp only [Poss.has] at h1 h2 h3
   cases y <;> cases y' <;> cases n <;> cases n' <;> cases i <;> cases i' <;> simp_all
 
-/-- Two families with the same possible answers have the same verdict. -/
-theorem semanticAnswerOver_congr {𝒜 𝒜' : Set Atoms} {I : InputA} {q : Question}
-    (h : ∀ a, PossibleAnsOver 𝒜 I q a ↔ PossibleAnsOver 𝒜' I q a) :
-    semanticAnswerOver 𝒜 I q = semanticAnswerOver 𝒜' I q :=
-  ofPoss_eq_of_has fun a => by rw [possSemOver_has, possSemOver_has]; exact h a
-
 /-- **One supplier gives back the fixed semantics.** -/
-theorem semanticAnswerOver_singleton (A : Atoms) (I : InputA) (q : Question) :
-    semanticAnswerOver {A} I q = semanticAnswerA A I q := by
-  unfold semanticAnswerA
-  apply ofPoss_eq_of_has
-  intro a
-  rw [possSemOver_has, possSemA_has]
-  simp [PossibleAnsOver, PossibleAnsA]
+theorem verdictOver_singleton (A : Atoms) (I : InputA) (q : Question) :
+    Verdict.ofPossible (PossibleAnsOver {A} I q) = Verdict.ofPossible (PossibleAnsA A I q) :=
+  Verdict.ofPossible_inj.2 fun a => by simp [PossibleAnsOver, PossibleAnsA]
 
 /-- **No supplier, no admissible situation.** -/
-theorem semanticAnswerOver_empty (I : InputA) (q : Question) :
-    semanticAnswerOver ∅ I q = .noAdmissible := by
-  unfold semanticAnswerOver possSemOver
-  simp [PossibleAnsOver, Verdict.ofPoss]
+theorem verdictOver_empty (I : InputA) (q : Question) :
+    Verdict.ofPossible (PossibleAnsOver ∅ I q) = .noAdmissible :=
+  Verdict.ofPossible_noAdmissible_iff.2 fun a => by simp [PossibleAnsOver]
 
 /-- *No admissible situation* over a family of suppliers: no member admits an interpretation. -/
-theorem semanticAnswerOver_noAdmissible_iff (𝒜 : Set Atoms) (I : InputA) (q : Question) :
-    semanticAnswerOver 𝒜 I q = .noAdmissible ↔ ∀ A ∈ 𝒜, ∀ W, ¬ AdmissibleA A I W := by
-  unfold semanticAnswerOver
-  rw [Verdict.ofPoss_noAdmissible_iff]
-  constructor
-  · rintro ⟨h1, h2, h3⟩ A hA W hW
-    have hp : PossibleAnsOver 𝒜 I q (answerOfA A I q W) := ⟨A, hA, W, hW, rfl⟩
-    cases e : answerOfA A I q W <;> rw [e] at hp
-    · simp [possSemOver, hp] at h1
-    · simp [possSemOver, hp] at h2
-    · simp [possSemOver, hp] at h3
-  · intro hno
-    have hn : ∀ a, ¬ PossibleAnsOver 𝒜 I q a := fun a ⟨A, hA, W, hW, _⟩ => hno A hA W hW
-    simp [possSemOver, hn]
+theorem verdictOver_noAdmissible_iff (𝒜 : Set Atoms) (I : InputA) (q : Question) :
+    Verdict.ofPossible (PossibleAnsOver 𝒜 I q) = .noAdmissible ↔ ∀ A ∈ 𝒜, ∀ W, ¬ AdmissibleA A I W := by
+  rw [Verdict.ofPossible_noAdmissible_iff]
+  exact ⟨fun h A hA W hW => h _ ⟨A, hA, W, hW, rfl⟩, fun hno a ⟨A, hA, W, hW, _⟩ => hno A hA W hW⟩
 
 /-! ## The general language: the union of the reference interpretations -/
 
@@ -118,13 +85,13 @@ def refFamilyOver (𝒜 : Set Atoms) (I : InputA) : Set (Interp refSig RefElem) 
 open Language Language.Referential in
 /-- **The verdict over a family of suppliers is the general language's verdict of the
 translation over the union of the reference interpretations.** -/
-theorem semanticAnswerOver_eq (𝒜 : Set Atoms) (I : InputA) (q : Question) :
-    semanticAnswerOver 𝒜 I q = (translateQ I.laws q).verdict (refFamilyOver 𝒜 I) := by
-  symm
-  apply Language.Question.verdict_eq_ofPoss
-  intro a
+theorem verdictOver_eq (𝒜 : Set Atoms) (I : InputA) (q : Question) :
+    Verdict.ofPossible (PossibleAnsOver 𝒜 I q) = (translateQ I.laws q).verdict (refFamilyOver 𝒜 I) := by
+  unfold Language.Question.verdict
+  refine Verdict.ofPossible_eq_ofPoss fun a => ?_
+  rw [Language.Question.poss_has_iff]
   simp only [Language.Question.field, Cascade.Answer.Field.mem_iff, refFamilyOver, refFamily]
-  rw [possSemOver_has]
+  symm
   constructor
   · rintro ⟨A, hA, W, hW, rfl⟩
     exact ⟨_, ⟨A, hA, W, hW, rfl⟩, (answerOfA_eq A I q W).symm⟩

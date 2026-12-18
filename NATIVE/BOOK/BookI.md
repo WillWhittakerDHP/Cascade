@@ -336,7 +336,7 @@ lists are finite, so infinitely many bearers are reached by no description, and 
 **Map.**  What a formula can see: `Cascade.Reference.fsemA_local`, `Cascade.Reference.unreferred_invisibleA`.
 Interpretations and admissibility: `Cascade.World`, `Cascade.Reference.InputA`,
 `Cascade.Reference.AdmissibleA`, `Cascade.Reference.fsemA`, `Cascade.Reference.answerOfA`,
-`Cascade.Reference.semanticAnswerA`; closed lists and laws: `Cascade.Reference.AdmissibleA.dom`,
+`Cascade.Reference.PossibleAnsA`, `Cascade.Verdict.ofPossible`; closed lists and laws: `Cascade.Reference.AdmissibleA.dom`,
 `Cascade.Reference.admissibleA_addCandidate`, `Cascade.Reference.admissibleA_appendLaws_iff`,
 `Cascade.Reference.answerOfA_appendLaws`.  Policies: `Cascade.Policy`, `Cascade.reportHolds`, and their consequences
 (`Cascade.Reference.admissibleA_record_inert`,
@@ -345,7 +345,7 @@ Interpretations and admissibility: `Cascade.World`, `Cascade.Reference.InputA`,
 `Cascade.Reference.corefA`, `Cascade.Reference.corefA_symm`, `Cascade.Reference.corefA_trans`,
 `Cascade.Reference.corefA_refl_iff`, `Cascade.Reference.CorefOpen.coref_certain_bearer_open`.  Structure:
 `Cascade.Fml`, `Cascade.Reference.Atoms`, `Cascade.Reference.Key`, `Cascade.Reference.Atoms.holds`; locality
-`Cascade.Reference.fsemA_congr`, `Cascade.Reference.semanticAnswerA_congr`.
+`Cascade.Reference.fsemA_congr`, `Cascade.Reference.verdictA_congr`.
 Further declarations of this chapter, not cited above: `Cascade.Reference.fsemA_coref_iff`.
 ## 4. The algebra of families
 
@@ -1176,7 +1176,7 @@ are vocabulary of one signature, not part of the definition of inquiry.
 `Cascade.Language.Referential.refSig`, `Cascade.Language.Referential.refInterp`, `Cascade.Language.Referential.tr`,
 `Cascade.Language.Referential.tr_correct`, `Cascade.Language.Referential.fsemA_iff_sat`,
 `Cascade.Language.Referential.refFamily`, `Cascade.Language.Referential.answerOfA_eq`,
-`Cascade.Language.Referential.semanticAnswerA_eq`.
+`Cascade.Language.Referential.verdictA_eq`.
 Further declarations of this chapter, not cited above: `Cascade.Language.Iso.homEquiv`, `Cascade.Language.bottoms_homLE_iff`,
 `Cascade.Language.tops_homLE_iff`.
 ## 12. Two searches along homomorphisms and polarities
@@ -1769,12 +1769,12 @@ enumerates the library's own settings; a new setting is asked through `Cascade.a
 **Map.**  Joint routes: `Cascade.Answer.jointRoutes_answers_iff`, `Cascade.Answer.jointRoutes_repackage`.  Route order: `Cascade.Answer.tryRoutes_answered_iff`, `Cascade.Answer.dispatch_answered_perm`.  Evaluation over
 suppliers: `Cascade.Reference.Decider`, `Cascade.Reference.Decider.Decides`,
 `Cascade.Reference.Decider.Decides.eq_toAtoms`, `Cascade.Reference.AtomTable`, `Cascade.Reference.AtomTable.decides`,
-`Cascade.Reference.AtomTable.problems_eq_nil_iff`, `Cascade.Supplied.run`, `Cascade.Supplied.run_eq_semanticAnswerA`,
+`Cascade.Reference.AtomTable.problems_eq_nil_iff`, `Cascade.Supplied.run`, `Cascade.Supplied.run_eq_verdictA`,
 `Cascade.Supplied.run_sound`, `Cascade.Supplied.run_budget_cases`, `Cascade.Supplied.run_malformed_reason`,
-`Cascade.Supplied.runTable_eq_semanticAnswerA`.  Varying suppliers: `Cascade.Reference.PossibleAnsOver`,
-`Cascade.Reference.semanticAnswerOver`, `Cascade.Reference.semanticAnswerOver_eq`, `Cascade.Reference.SupplierFamily`,
+`Cascade.Supplied.runTable_eq_verdictA`.  Varying suppliers: `Cascade.Reference.PossibleAnsOver`,
+`Cascade.Reference.verdictOver_eq`, `Cascade.Reference.SupplierFamily`,
 `Cascade.Reference.AtomInterval.family_nonempty_iff`, `Cascade.Reference.AtomInterval.possibleAnsOver_iff_members`,
-`Cascade.Supplied.runFamily`, `Cascade.Supplied.runFamily_eq_semanticAnswerOver`, `Cascade.Supplied.runFamily_cases`,
+`Cascade.Supplied.runFamily`, `Cascade.Supplied.runFamily_eq_verdictOver`, `Cascade.Supplied.runFamily_cases`,
 `Cascade.Examples.Supplied.varying_family`, `Cascade.Examples.Supplied.interval_mixed`.  Routes:
 `Cascade.Answer.Route`, `Cascade.Answer.Route.sound`, `Cascade.Answer.Decline`, `Cascade.Answer.Out.refused_ne_answered`,
 `Cascade.Answer.dispatch`, `Cascade.Answer.dispatch_sound`, `Cascade.Answer.dispatch_append`,

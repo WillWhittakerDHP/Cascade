@@ -25,7 +25,7 @@ existential over the bearer sort, unfolds definitional laws (laws refer only to 
 turns description quantifiers into sorted quantifiers.  It is **exact**: a reference formula holds
 under `fsemA` iff its translation holds in the reference interpretation (`fsemA_iff_sat`); so the
 answer of a reference question in one interpretation (`answerOfA_eq`) and its semantic verdict
-(`semanticAnswerA_eq`) are the general answer and verdict over the family of reference
+(`verdictA_eq`) are the general answer and verdict over the family of reference
 interpretations of the admissible worlds.  The general language therefore does not depend on four
 fixed relations: they are one signature among others, and the reference semantics is a
 conservative instance of general inquiry.
@@ -366,15 +366,13 @@ theorem answerOfA_eq (A : Atoms) (I : InputA) (q : Cascade.Question) (W : World)
 
 /-- **The semantic verdict of a reference question is the general verdict of its translation over the
 reference interpretations of the admissible worlds.** -/
-theorem semanticAnswerA_eq (A : Atoms) (I : InputA) (q : Cascade.Question) :
-    semanticAnswerA A I q = (translateQ I.laws q).verdict (refFamily A I) := by
-  symm
-  apply Language.Question.verdict_eq_ofPoss
-  intro a
+theorem verdictA_eq (A : Atoms) (I : InputA) (q : Cascade.Question) :
+    Verdict.ofPossible (PossibleAnsA A I q) = (translateQ I.laws q).verdict (refFamily A I) := by
+  unfold Language.Question.verdict
+  refine Verdict.ofPossible_eq_ofPoss fun a => ?_
+  rw [Language.Question.poss_has_iff]
   simp only [Language.Question.field, Cascade.Answer.Field.mem_iff, refFamily]
-  have key : (possSemA A I q).has a = true ↔ PossibleAnsA A I q a := by
-    cases a <;> simp [possSemA, Cascade.Poss.has]
-  rw [key]
+  symm
   constructor
   · rintro ⟨W, hW, rfl⟩; exact ⟨_, ⟨W, hW, rfl⟩, (answerOfA_eq A I q W).symm⟩
   · rintro ⟨_, ⟨W, hW, rfl⟩, h⟩; exact ⟨W, hW, by rw [answerOfA_eq]; exact h⟩

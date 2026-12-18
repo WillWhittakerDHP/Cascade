@@ -65,16 +65,6 @@ theorem answer_tt {A : Atoms} {I : InputA} {q : Question} (hq : q.presup = .tt) 
   have : fsemA A I.nDesc W I.laws [] q.presup := by rw [hq, fsemA]; trivial
   rw [ite_eq_left this]
 
-/-- A verdict is computed from any possible-answer set that is exact. -/
-theorem verdict_of {A : Atoms} {I : InputA} {q : Question} (p : Poss)
-    (h : ∀ a, p.has a = true ↔ PossibleAnsA A I q a) : semanticAnswerA A I q = Verdict.ofPoss p :=
-  ofPoss_eq_of_has fun a => by rw [possSemA_has, h a]
-
-theorem verdictOver_of {𝒜 : Set Atoms} {I : InputA} {q : Question} (p : Poss)
-    (h : ∀ a, p.has a = true ↔ PossibleAnsOver 𝒜 I q a) :
-    semanticAnswerOver 𝒜 I q = Verdict.ofPoss p :=
-  ofPoss_eq_of_has fun a => by rw [possSemOver_has, h a]
-
 /-- A refused family. -/
 theorem refusedF (F : SupplierFamily) (h : F.problems ≠ []) : ¬ F.Admitted :=
   fun hF => h ((F.problems_eq_nil_iff).2 hF)
@@ -108,8 +98,8 @@ theorem fsem_qRoom (W : World) :
 
 /-- **The incidence table leaves the room open**: both answers occur. -/
 theorem room_semantic :
-    semanticAnswerA Troom.toAtoms Iroom qRoom = .underdetermined ⟨true, true, false⟩ := by
-  rw [verdict_of ⟨true, true, false⟩]; · rfl
+    Verdict.ofPossible (PossibleAnsA Troom.toAtoms Iroom qRoom) = .underdetermined ⟨true, true, false⟩ := by
+  rw [Verdict.ofPossible_eq_ofPoss (p := ⟨true, true, false⟩)]; · rfl
   intro a
   have hadm : ∀ l : List (Option Nat), l.length = 1 → (∀ i (hi : i < l.length),
       l[i] ∈ Iroom.cands.getD i []) → AdmissibleA Troom.toAtoms Iroom (world l) :=
@@ -128,7 +118,7 @@ theorem room_semantic :
 /-- **The evaluator over the incidence table**: the semantic verdict. -/
 theorem room_run :
     runTable Iroom Troom (.polar qRoom) none = .verdict (.underdetermined ⟨true, true, false⟩) := by
-  rw [runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide), room_semantic]
+  rw [runTable_eq_verdictA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide), room_semantic]
 
 /-! ## Two suppliers that agree on the old vocabulary -/
 
@@ -140,8 +130,8 @@ def Text : AtomTable := ⟨2, [(.constituent 0, 0), (.constituent 1, 0)]⟩
 /-- **Every question that reads only the old whole has one verdict under both suppliers.** -/
 theorem old_vocabulary_agree (I : InputA) (q : Question)
     (h : ∀ k ∈ relevantKeys I q, k.whole = 0) :
-    semanticAnswerA Told.toAtoms I q = semanticAnswerA Text.toAtoms I q := by
-  apply semanticAnswerA_congr
+    Verdict.ofPossible (PossibleAnsA Told.toAtoms I q) = Verdict.ofPossible (PossibleAnsA Text.toAtoms I q) := by
+  apply verdictA_congr
   intro k hk b _
   have hw := h k hk
   simp only [AtomTable.toAtoms, Atoms.holds_ofHolds, Told, Text, List.mem_cons, List.not_mem_nil,
@@ -164,14 +154,14 @@ theorem ref_Ione {A : Atoms} {W : World} (hW : AdmissibleA A Ione W) : W.ref 0 =
 
 /-- Under any supplier, the extended question about `Ione` is determined by one atom. -/
 theorem qExt_semantic (A : Atoms) :
-    semanticAnswerA A Ione qExt = .determined (if A.constituent 1 0 then .yes else .no) := by
+    Verdict.ofPossible (PossibleAnsA A Ione qExt) = .determined (if A.constituent 1 0 then .yes else .no) := by
   have hb : ∀ W, AdmissibleA A Ione W →
       (fsemA A Ione.nDesc W Ione.laws [] qExt.body ↔ A.constituent 1 0) := by
     intro W hW
     simp only [qExt, fsemA, Tm.eval, ref_Ione hW, Option.some.injEq, exists_eq_left']
   have hadm : AdmissibleA A Ione (world [some 0]) := world_admissible rfl rfl _ rfl (by decide)
   by_cases hA : A.constituent 1 0
-  · rw [if_pos hA, verdict_of ⟨true, false, false⟩]; · rfl
+  · rw [if_pos hA, Verdict.ofPossible_eq_ofPoss (p := ⟨true, false, false⟩)]; · rfl
     intro a
     cases a
     · simp only [Poss.has, true_iff]
@@ -182,7 +172,7 @@ theorem qExt_semantic (A : Atoms) :
     · simp only [Poss.has, Bool.false_eq_true, false_iff]
       rintro ⟨W, -, h⟩
       rw [answer_tt rfl] at h; split at h <;> cases h
-  · rw [if_neg hA, verdict_of ⟨false, true, false⟩]; · rfl
+  · rw [if_neg hA, Verdict.ofPossible_eq_ofPoss (p := ⟨false, true, false⟩)]; · rfl
     intro a
     cases a
     · simp only [Poss.has, Bool.false_eq_true, false_iff]
@@ -196,8 +186,8 @@ theorem qExt_semantic (A : Atoms) :
 
 /-- **The two suppliers differ on the extended question**: `yes` under `Text`, `no` under `Told`. -/
 theorem extended_differs :
-    semanticAnswerA Text.toAtoms Ione qExt = .determined .yes ∧
-      semanticAnswerA Told.toAtoms Ione qExt = .determined .no := by
+    Verdict.ofPossible (PossibleAnsA Text.toAtoms Ione qExt) = .determined .yes ∧
+      Verdict.ofPossible (PossibleAnsA Told.toAtoms Ione qExt) = .determined .no := by
   have hT : Text.toAtoms.constituent 1 0 := (table_constituent _ _ _).2 (by decide)
   have hO : ¬ Told.toAtoms.constituent 1 0 := fun h => by
     have := (table_constituent _ _ _).1 h; revert this; decide
@@ -207,8 +197,8 @@ theorem extended_differs :
 theorem extended_run :
     runTable Ione Text (.polar qExt) none = .verdict (.determined .yes) ∧
       runTable Ione Told (.polar qExt) none = .verdict (.determined .no) := by
-  rw [runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
-    runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)]
+  rw [runTable_eq_verdictA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
+    runTable_eq_verdictA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)]
   exact ⟨congrArg _ extended_differs.1, congrArg _ extended_differs.2⟩
 
 /-! ## A family that varies in the structural relations -/
@@ -218,21 +208,18 @@ def Fpair : SupplierFamily := .listed 2 [Told, Text]
 
 /-- **Over the family the extended question is open.** -/
 theorem varying_semantic :
-    semanticAnswerOver Fpair.denote Ione qExt = .underdetermined ⟨true, true, false⟩ := by
-  rw [verdictOver_of ⟨true, true, false⟩]; · rfl
+    Verdict.ofPossible (PossibleAnsOver Fpair.denote Ione qExt) = .underdetermined ⟨true, true, false⟩ := by
+  rw [Verdict.ofPossible_eq_ofPoss (p := ⟨true, true, false⟩)]; · rfl
   intro a
   rw [possibleAnsOver_iff]
   have hT : Text.toAtoms ∈ Fpair.denote := ⟨Text, by simp [Fpair], rfl⟩
   have hO : Told.toAtoms ∈ Fpair.denote := ⟨Told, by simp [Fpair], rfl⟩
   have pos : ∀ A, PossibleAnsA A Ione qExt (if A.constituent 1 0 then .yes else .no) := by
     intro A
-    have : (Verdict.ofPoss (possSemA A Ione qExt)) = _ := qExt_semantic A
-    have h := (Verdict.ofPoss_determined_iff _ _).1 this (if A.constituent 1 0 then .yes else .no)
-    exact (possSemA_has _ _ _ _).1 (h.2 rfl)
+    exact (Verdict.ofPossible_determined_iff.1 (qExt_semantic A) _).2 rfl
   have only : ∀ A a, PossibleAnsA A Ione qExt a → a ≠ .inapplicable := by
     intro A a h
-    have : (Verdict.ofPoss (possSemA A Ione qExt)) = _ := qExt_semantic A
-    have h' := ((Verdict.ofPoss_determined_iff _ _).1 this a).1 ((possSemA_has _ _ _ _).2 h)
+    have h' := (Verdict.ofPossible_determined_iff.1 (qExt_semantic A) a).1 h
     subst h'; split <;> simp
   cases a
   · simp only [Poss.has, true_iff]
@@ -250,10 +237,10 @@ theorem varying_semantic :
 /-- **No fixed supplier gives the family's verdict**, whatever the supplier: the union reading
 (`Text`, the union of the two tables), the intersection reading (`Told`) and every other one. -/
 theorem varying_family :
-    semanticAnswerOver Fpair.denote Ione qExt = .underdetermined ⟨true, true, false⟩ ∧
-      semanticAnswerA Text.toAtoms Ione qExt = .determined .yes ∧
-      semanticAnswerA Told.toAtoms Ione qExt = .determined .no ∧
-      ∀ A : Atoms, semanticAnswerA A Ione qExt ≠ semanticAnswerOver Fpair.denote Ione qExt := by
+    Verdict.ofPossible (PossibleAnsOver Fpair.denote Ione qExt) = .underdetermined ⟨true, true, false⟩ ∧
+      Verdict.ofPossible (PossibleAnsA Text.toAtoms Ione qExt) = .determined .yes ∧
+      Verdict.ofPossible (PossibleAnsA Told.toAtoms Ione qExt) = .determined .no ∧
+      ∀ A : Atoms, Verdict.ofPossible (PossibleAnsA A Ione qExt) ≠ Verdict.ofPossible (PossibleAnsOver Fpair.denote Ione qExt) := by
   refine ⟨varying_semantic, extended_differs.1, extended_differs.2, fun A => ?_⟩
   rw [qExt_semantic, varying_semantic]
   intro h; cases h
@@ -261,7 +248,7 @@ theorem varying_family :
 /-- **The evaluator over the listed family** returns the family's verdict. -/
 theorem varying_run :
     runFamily Ione Fpair (.polar qExt) none 0 = some (.verdict (.underdetermined ⟨true, true, false⟩)) := by
-  rw [runFamily_eq_semanticAnswerOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
+  rw [runFamily_eq_verdictOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
     (by intro V h; cases h), varying_semantic]
 
 /-! ## An interval, and the reading by its extremes -/
@@ -301,11 +288,11 @@ def Tmid : AtomTable := ⟨3, [(.constituent 1, 0)]⟩
 /-- **The interval leaves the question open, while both extremes answer `no`.**  Reading an interval
 of suppliers by its extremes is wrong for a question of mixed polarity. -/
 theorem interval_mixed :
-    semanticAnswerOver (SupplierFamily.interval Vmix).denote Ione qMix =
+    Verdict.ofPossible (PossibleAnsOver (SupplierFamily.interval Vmix).denote Ione qMix) =
         .underdetermined ⟨true, true, false⟩ ∧
-      semanticAnswerOver {Tlo.toAtoms, Thi.toAtoms} Ione qMix = .determined .no := by
+      Verdict.ofPossible (PossibleAnsOver {Tlo.toAtoms, Thi.toAtoms} Ione qMix) = .determined .no := by
   constructor
-  · rw [verdictOver_of ⟨true, true, false⟩]; · rfl
+  · rw [Verdict.ofPossible_eq_ofPoss (p := ⟨true, true, false⟩)]; · rfl
     intro a
     rw [possibleAnsOver_iff]
     have hmid : Tmid.toAtoms ∈ (SupplierFamily.interval Vmix).denote := by
@@ -324,7 +311,7 @@ theorem interval_mixed :
       rintro ⟨A, -, h⟩
       have := (qMix_possible A _).1 h
       split at this <;> cases this
-  · rw [verdictOver_of ⟨false, true, false⟩]; · rfl
+  · rw [Verdict.ofPossible_eq_ofPoss (p := ⟨false, true, false⟩)]; · rfl
     intro a
     rw [possibleAnsOver_iff]
     have no : ∀ A ∈ ({Tlo.toAtoms, Thi.toAtoms} : Set Atoms), ¬ (A.constituent 1 0 ∧ ¬ A.constituent 2 0) := by
@@ -354,7 +341,7 @@ theorem interval_run :
         some (.verdict (.underdetermined ⟨true, true, false⟩)) ∧
       runFamily Ione (.interval Vmix) (.polar qMix) none 1 = none := by
   constructor
-  · rw [runFamily_eq_semanticAnswerOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
+  · rw [runFamily_eq_verdictOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
       (by intro V h; cases h; rw [Vmix_relevant]), interval_mixed.1]
   · have h1 : (SupplierFamily.interval Vmix).problems.isEmpty = true := by decide
     have h2 : checkWF Ione (SupplierFamily.interval Vmix).wholes = true := by decide
@@ -429,20 +416,18 @@ theorem qual_body {W : World} (hW : AdmissibleA Tqual.toAtoms Iqual W) :
     · omega
 
 theorem qual_semantic :
-    semanticAnswerA Tqual.toAtoms Iqual qInRoom = .determined .yes ∧
-      semanticAnswerA Tqual.toAtoms Iqual qDenoting = .determined .no ∧
-      semanticAnswerA Tqual.toAtoms Iqual qOutside = .determined .yes := by
+    Verdict.ofPossible (PossibleAnsA Tqual.toAtoms Iqual qInRoom) = .determined .yes ∧
+      Verdict.ofPossible (PossibleAnsA Tqual.toAtoms Iqual qDenoting) = .determined .no ∧
+      Verdict.ofPossible (PossibleAnsA Tqual.toAtoms Iqual qOutside) = .determined .yes := by
   have hadm : AdmissibleA Tqual.toAtoms Iqual (world [some 0, some 2, none]) :=
     world_admissible rfl rfl _ rfl (by decide)
   have det : ∀ (q : Question) (hq : q.presup = .tt) (a : Ans),
       (∀ W, AdmissibleA Tqual.toAtoms Iqual W →
         answerOfA Tqual.toAtoms Iqual q W = a) →
-      semanticAnswerA Tqual.toAtoms Iqual q = .determined a := by
+      Verdict.ofPossible (PossibleAnsA Tqual.toAtoms Iqual q) = .determined a := by
     intro q hq a h
-    unfold semanticAnswerA
-    rw [Verdict.ofPoss_determined_iff]
+    rw [Verdict.ofPossible_determined_iff]
     intro b
-    rw [possSemA_has]
     constructor
     · rintro ⟨W, hW, rfl⟩; exact h W hW
     · rintro rfl; exact ⟨_, hadm, h _ hadm⟩
@@ -456,9 +441,9 @@ theorem qualification_run :
     runTable Iqual Tqual (.polar qInRoom) none = .verdict (.determined .yes) ∧
       runTable Iqual Tqual (.polar qDenoting) none = .verdict (.determined .no) ∧
       runTable Iqual Tqual (.polar qOutside) none = .verdict (.determined .yes) := by
-  rw [runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
-    runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
-    runTable_eq_semanticAnswerA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
+  rw [runTable_eq_verdictA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
+    runTable_eq_verdictA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
+    runTable_eq_verdictA _ _ _ ((AtomTable.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
     qual_semantic.1, qual_semantic.2.1, qual_semantic.2.2]
   exact ⟨rfl, rfl, rfl⟩
 
@@ -491,13 +476,13 @@ theorem empty_answered :
     runFamily Inone (.fixed Told) (.polar qExt) none 0 = some (.verdict .noAdmissible) := by
   refine ⟨?_, ?_, ?_⟩
   · rw [AtomInterval.family_nonempty_iff]; unfold AtomInterval.Consistent; decide
-  · rw [runFamily_eq_semanticAnswerOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
+  · rw [runFamily_eq_verdictOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
       (by intro V h; cases h)]
     have : (SupplierFamily.listed 2 []).denote = ∅ := by
       ext A; simp [SupplierFamily.denote]
-    rw [this, semanticAnswerOver_empty]
-  · rw [runFamily_eq_semanticAnswerOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
-      (by intro V h; cases h), (semanticAnswerOver_noAdmissible_iff _ _ _).2]
+    rw [this, verdictOver_empty]
+  · rw [runFamily_eq_verdictOver _ _ _ _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide)
+      (by intro V h; cases h), (verdictOver_noAdmissible_iff _ _ _).2]
     rintro A - W hW
     have := hW.cons .ff (by simp [Inone])
     rw [fsemA] at this; exact this
