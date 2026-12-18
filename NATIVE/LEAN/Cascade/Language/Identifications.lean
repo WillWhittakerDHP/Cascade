@@ -162,8 +162,6 @@ namespace TwoLoops
 open Form.Pres.TwoLoops
 open Form.Pres.OneHolder (P G₁)
 
-theorem struct_P : P.struct = true := by decide
-
 theorem hom₁₂ : Nonempty (Hom (compInterp P G₁) (compInterp P G₂)) :=
   ⟨homOfMap id (by decide) (by decide) (fun x a ha hd => den_of_owner (P := P)
     ((show ∀ a ∈ G₁.leaves, G₁.owner a = none ∨ G₂.owner (id a) = G₁.owner a by decide) a ha) hd)⟩
