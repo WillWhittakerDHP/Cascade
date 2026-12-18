@@ -272,7 +272,7 @@ def AtomInterval.relevantOpen (V : AtomInterval) (I : InputA) (q : Question) : L
 
 /-- The tables that add to the known entries one subset of the relevant open entries. -/
 def AtomInterval.members (V : AtomInterval) (I : InputA) (q : Question) : List AtomTable :=
-  (Language.subsets (V.relevantOpen I q)).map (fun S => ⟨V.wholes, V.known ++ S⟩)
+  (V.relevantOpen I q).sublists'.map (fun S => ⟨V.wholes, V.known ++ S⟩)
 
 theorem AtomInterval.members_wholes (V : AtomInterval) (I : InputA) (q : Question) :
     ∀ T ∈ V.members I q, T.wholes = V.wholes := by
@@ -282,7 +282,7 @@ theorem AtomInterval.members_wholes (V : AtomInterval) (I : InputA) (q : Questio
 
 theorem AtomInterval.length_members (V : AtomInterval) (I : InputA) (q : Question) :
     (V.members I q).length = 2 ^ (V.relevantOpen I q).length := by
-  simp [members, Language.length_subsets]
+  simp [members, List.length_sublists']
 
 /-- The member tables of a family for one question, or `none` when an interval has more relevant
 open entries than the allowance. -/
@@ -338,7 +338,7 @@ theorem AtomInterval.possibleAnsOver_iff_members {V : AtomInterval} (hV : V.Cons
   constructor
   · rintro ⟨A, ⟨hlo, hup⟩, hposs⟩
     let S := (V.relevantOpen I q).filter (fun e => decide (A.holds e.1 e.2))
-    refine ⟨⟨V.wholes, V.known ++ S⟩, List.mem_map.2 ⟨S, Language.mem_subsets
+    refine ⟨⟨V.wholes, V.known ++ S⟩, List.mem_map.2 ⟨S, List.mem_sublists'.2
       List.filter_sublist, rfl⟩, ?_⟩
     refine (possibleAnsA_congr (fun k hk b hb => ?_) a).1 hposs
     simp only [AtomTable.toAtoms, Atoms.holds_ofHolds, List.mem_append]
@@ -363,7 +363,7 @@ theorem AtomInterval.possibleAnsOver_iff_members {V : AtomInterval} (hV : V.Cons
     · simp only [AtomTable.toAtoms, Atoms.holds_ofHolds, List.mem_append] at h
       rcases h with h | h
       · exact hV _ h
-      · have h1 := (Language.sublist_of_mem_subsets hS).subset h
+      · have h1 := (List.mem_sublists'.1 hS).subset h
         have h2 : (k, b) ∈ V.openEntries := (List.mem_filter.1 (List.mem_dedup.1 h1)).1
         exact (List.mem_filter.1 h2).1
 

@@ -674,14 +674,14 @@ theorem cellOrg_wellFormed (S B : List Nat) : (cellOrg S B).wellFormed = true :=
 /-- The classifications the laws admit: a supply class within the supply range and a body class
 within the body range. -/
 def classifications (P : Premises) : List (List Nat × List Nat) :=
-  (Language.subsets (supplyRange P)).flatMap fun S => (Language.subsets (bodyRange P)).map fun B => (S, B)
+  (supplyRange P).sublists'.flatMap fun S => (bodyRange P).sublists'.map fun B => (S, B)
 
 /-- **The listed cell organizations** of the admissible classifications. -/
 def cellOrgs (P : Premises) : List Org := (classifications P).map fun c => cellOrg c.1 c.2
 
 theorem mem_classifications {P : Premises} {S B : List Nat} :
     (S, B) ∈ classifications P ↔
-      S ∈ Language.subsets (supplyRange P) ∧ B ∈ Language.subsets (bodyRange P) := by
+      S ∈ (supplyRange P).sublists' ∧ B ∈ (bodyRange P).sublists' := by
   simp [classifications]
 
 /-- Two suppliers classify the portions alike. -/
@@ -744,16 +744,16 @@ theorem cells_family (P : Premises) :
     obtain ⟨⟨S, B⟩, hc, rfl⟩ := hO
     obtain ⟨hS, hB⟩ := mem_classifications.1 hc
     refine ⟨(tbl S B).toAtoms,
-      tbl_mem (fun b h => (Language.sublist_of_mem_subsets hS).subset h)
-        (fun b h => (Language.sublist_of_mem_subsets hB).subset h), fun b hb => ?_⟩
+      tbl_mem (fun b h => (List.mem_sublists'.1 hS).subset h)
+        (fun b h => (List.mem_sublists'.1 hB).subset h), fun b hb => ?_⟩
     rw [cellOrg_supply, cellOrg_body, tbl_supply, tbl_body]
     exact ⟨⟨fun h => h.2, fun h => ⟨hb, h⟩⟩, ⟨fun h => h.2, fun h => ⟨hb, h⟩⟩⟩
   · intro A' hA'
     let S := (supplyRange P).filter fun b => decide (A'.constituent 3 b)
     let B := (bodyRange P).filter fun b => decide (A'.constituent 4 b)
     have hc : (S, B) ∈ classifications P :=
-      mem_classifications.2 ⟨Language.mem_subsets List.filter_sublist,
-        Language.mem_subsets List.filter_sublist⟩
+      mem_classifications.2 ⟨List.mem_sublists'.2 List.filter_sublist,
+        List.mem_sublists'.2 List.filter_sublist⟩
     refine ⟨(cellOrg S B).atoms, ⟨cellOrg S B, List.mem_map.2 ⟨(S, B), hc, rfl⟩, rfl⟩, fun b hb => ?_⟩
     rw [cellOrg_supply, cellOrg_body]
     simp only [S, B, List.mem_filter, decide_eq_true_eq]
@@ -1110,7 +1110,7 @@ def combOK (S B : List Nat) : Bool :=
 /-- **The combination family, declared**: the listed tables of the classifications of the portions
 that satisfy the combination fact. -/
 def combTables : List AtomTable :=
-  ((((Language.subsets portions).flatMap fun S => (Language.subsets portions).map fun B => (S, B)).filter
+  (((portions.sublists'.flatMap fun S => portions.sublists'.map fun B => (S, B)).filter
     fun c => combOK c.1 c.2).map fun c => tbl c.1 c.2)
 
 def combListed : SupplierFamily := .listed 5 combTables
@@ -1135,8 +1135,8 @@ theorem combListed_eq :
     obtain ⟨B', hB'', he⟩ := hB'
     simp only [Prod.mk.injEq] at he
     obtain ⟨rfl, rfl⟩ := he
-    have sS := Language.sublist_of_mem_subsets hS'
-    have sB := Language.sublist_of_mem_subsets hB''
+    have sS := List.mem_sublists'.1 hS'
+    have sB := List.mem_sublists'.1 hB''
     refine ⟨(tbl S' B').toAtoms, ⟨fun k b h => ?_, fun b hb h3 h4 => ?_⟩, fun _ _ => ⟨Iff.rfl, Iff.rfl⟩⟩
     · simp only [tbl, AtomTable.toAtoms, Atoms.holds_ofHolds, mem_classEntries] at h ⊢
       rcases h with ⟨rfl, h⟩ | ⟨rfl, h⟩
@@ -1148,8 +1148,8 @@ theorem combListed_eq :
     let B := portions.filter fun b => decide (A.constituent 4 b)
     refine ⟨(tbl S B).toAtoms, ⟨tbl S B, ?_, rfl⟩, fun b hb => ?_⟩
     · simp only [combTables, List.mem_map, List.mem_filter, List.mem_flatMap]
-      refine ⟨(S, B), ⟨⟨S, Language.mem_subsets List.filter_sublist,
-        ⟨B, Language.mem_subsets List.filter_sublist, rfl⟩⟩, ?_⟩, rfl⟩
+      refine ⟨(S, B), ⟨⟨S, List.mem_sublists'.2 List.filter_sublist,
+        ⟨B, List.mem_sublists'.2 List.filter_sublist, rfl⟩⟩, ?_⟩, rfl⟩
       rw [combOK_iff]
       intro b hb h3 h4
       simp only [S, B, List.mem_filter, decide_eq_true_eq] at h3 h4
