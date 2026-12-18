@@ -159,7 +159,7 @@ A **joint situation** `JSit` fixes three things at once:
   every declared supertype needs its own typing entry, `needs_nil_inherit`).
 
 A question `⟨pre, body⟩` over descriptions has one answer per situation (`jAns`) and the joint
-verdict `jVerdict` is the core's `Verdict.ofPoss` of the possible answers.
+verdict is the core's verdict of the possible answers, `Verdict.ofPossible (J.JPossible q)`.
 
 #### The procedure and its correctness
 
@@ -193,7 +193,7 @@ for the same bearer (`supNeed`: the whole chain at once), and every slot left un
 interpretation identifies it with a bound slot of the same bearer (`slotBinding`).  A membership
 read for a type whose slot maps would identify roles the bearer's bindings give different referents
 is named as such (`noCoherentEntry`): no entry for that type could be supplied, and the reading is
-not answered.  Otherwise the procedure returns the verdict, which is **exactly** `jVerdict` (`jointAsk_eq`).  Obligations concern the whole input,
+not answered.  Otherwise the procedure returns the verdict, which is **exactly** the joint verdict (`jointAsk_eq`).  Obligations concern the whole input,
 not only the question: every typing entry's content enters the evaluated formula and can empty
 the family, so a missing supertype entry blocks every question.  **Supply
 completeness is proved, not asserted**: when `needs` is empty, no slot instance or role reading
@@ -499,7 +499,7 @@ contract finds the supplied meaning faithful (`Form.Joint.JInput.crAdequate_iff_
 
 A domain slot is supplied by one **meaning** — a formula `SF Arg` over its arguments,
 `Form.Joint.JInput.meaningOf` — and a **contract**, lower and upper bounds that are formulas too.
-Under the supplied meaning the joint verdict is defined (`Form.Joint.JInput.jVerdict`).  Whether
+Under the supplied meaning the joint verdict is defined (`Verdict.ofPossible` of `Form.Joint.JInput.JPossible`).  Whether
 it is an answer about the building depends on the other meanings the contract permits: the
 standard is **completion-relative** (`Cascade.Answer.Readings.Space.Relative`), any reading of the
 slot instances within their contracts at every member of a stratum, possibly different at different
@@ -517,7 +517,7 @@ constraints without `.slot`; it mentions no meaning and no contract (`base_suppl
 under any reading is `Base` together with the constraints that read a slot (`base_cons_iff`; `JAdm s` is
 the case of the supplied meanings).  When two constraint lists hold together under every reading, the admissible
 family and the answers under every reading are the same, and so is the joint verdict
-(`listed_repackage_family`, `listed_repackage_field`, `repackage_jVerdict`).
+(`listed_repackage_family`, `listed_repackage_field`, `repackage_verdict`).
 
 #### The listed stratum (a restricted standard)
 
@@ -529,7 +529,7 @@ holds for every `v` when no reading is relative, and an invariant space can stil
 reading, when it is not relative, a verdict no relative reading gives
 (`Form.JointSlotsDemo.self_filtering_rejected`).  With the supplied reading relative, some verdict
 is adequate iff the space is invariant, and that verdict is the joint verdict
-(`exists_listedAdequate_iff`, `jVerdict_of_listedAdequate`).
+(`exists_listedAdequate_iff`, `verdict_of_listedAdequate`).
 
 This stratum depends on the wording of the constraints: a constraint that mentions a slot anywhere
 is kept out of `Base` whole, so a slot-free conjunct packaged with a slot atom does not narrow it,
@@ -567,7 +567,7 @@ work.
 #### The principle
 
 A joint question whose constraints read domain slots has a verdict under the supplied meanings
-(`Form.Joint.JInput.jVerdict`).  Whether that verdict is an *answer* depends on the other meanings
+(`Verdict.ofPossible` of `Form.Joint.JInput.JPossible`).  Whether that verdict is an *answer* depends on the other meanings
 the contracts permit.  The standard must not depend on how the constraints happen to be written:
 two constraint lists that hold together under **every** reading of the slot instances
 (`ConsUnder`, the hypothesis of `crSpace_repackage`) must give the same adequacy, and the same
@@ -610,16 +610,16 @@ contract's bounds at every instance essential there (`Within` at `Essential`).
 `crSpace J q` (`Cascade.Answer.Readings.Space`): the stratum, within-the-contracts at the essential
 instances, the constraints, the answer.  `(J.crSpace q).Relative J.slotSem`: the supplied meaning is within its
 contracts wherever it matters on the stratum.  `(J.crSpace q).Adequate v`: every completion-relative reading
-gives `v`.  The supplied reading's verdict is the joint verdict (`jVerdict_eq`); with it relative,
+gives `v`.  The supplied reading's verdict is the joint verdict (`verdict_eq`); with it relative,
 some verdict is adequate iff the space is invariant, and that verdict is the joint verdict
-(`exists_adequate_iff`, `jVerdict_of_adequate`).
+(`exists_adequate_iff`, `verdict_of_adequate`).
 
 **Representation independence.**  Every ingredient of the space is defined from the meaning of the
 constraint list, not its syntax.  Two lists are **equivalent** (`ConsEquiv`) when they hold together
 under every reading of the slot instances at every situation that meets the other conditions of
 admissibility (`Frame`).  Equivalent lists have reading spaces that agree on their stratum
 (`crSpace_agreeOn`), hence the same supplied verdict, faithfulness, invariance and adequate verdicts
-(`jVerdict_repackage`, `suppliedRelative_repackage`, `crInvariant_repackage`,
+(`verdict_repackage`, `suppliedRelative_repackage`, `crInvariant_repackage`,
 `crAdequate_repackage`), and, under two further hypotheses, outcomes of the procedure of the same kind (`slotAdequacy_repackage`).  Lists that hold together at every situation have literally the same
 space (`crSpace_repackage`).  The readings of the space range over all valuations of the slot instances,
 and equivalence is required under all of them.

@@ -150,13 +150,22 @@ It does so by supplying a `Vocab` item:
   in terms of the input.  (No free-standing cost number: `size_le` is a theorem about the
   actual `translate` function.)
 
-Formulas mixing reference syntax and extension atoms (`XFml`) are elaborated to reference formulas
-(`elabX`) and then answered by the **same** reference evaluator `Cascade.Reference.run`.  `elab_correct` and
-`Reference.run_ext_eq` give the end-to-end statement for extended questions; `defs_conservative` says that
-adding vocabulary changes no old answer (it does not touch the input); `constraint_monotone`
-says what a *world-restricting* supplied law can do (only remove possible answers), and
-`Cascade.filter_changes_answer` shows it can change answers, so it must be represented as
-a separate operation on the input.
+Formulas mixing reference syntax and extension atoms are **request formulas** (`Prep.RFml`): an
+extension atom is an open relation slot `slot i args` whose name `i` is the position of its item in
+the vocabulary table `V : List Vocab`.  The table is one way of giving a request's slots a meaning:
+it is a slot interpretation (`Vocab.interp V`, each item's own `Sem`; false at a name with no item)
+together with a compile function (`Vocab.compile V I`, each item's `translate`; `ff` at a name with
+no item) that is exact at every slot (`Vocab.compile_exact`, from the items' `correct`).  So the
+meaning of an extended formula is `Prep.rsem (Vocab.interp V)`, its elaboration into reference
+syntax is `Prep.elabR (Vocab.compile V I)`, and the elaborated question
+(`Prep.elabRequest (Vocab.compile V I)`) is answered by the **same** reference evaluator
+`Cascade.Reference.run`.  `elab_correct` (the case of
+`Prep.elabR_correct` whose hypothesis the table discharges) and `Reference.run_ext_eq` give the
+end-to-end statement for extended questions, whose answer is `Verdict.ofPossible` of `Prep.RPossible (Vocab.interp V)`;
+`defs_conservative` says that adding vocabulary changes no old answer (it does not touch the input);
+`constraint_monotone` says what a *world-restricting* supplied law can do (only remove possible
+answers), and `Cascade.filter_changes_answer` shows it can change answers, so it must be represented
+as a separate operation on the input.
 <!-- END GENERATED: moduledoc Cascade.Extension -->
 
 <!-- BEGIN GENERATED: moduledoc Cascade.Json -->

@@ -17,7 +17,7 @@ has no formula, no table and no meaning inside the request. ("Is the tub in *dir
 with the ceiling below?" names a relation; it does not say what the relation is.)
 
 The declarative meaning of a request is therefore a **function of a slot interpretation**
-`σ : SlotInterp` (`rsem`, `rAnswerOf`, `rSemanticAnswer`).  Nothing here gives an unsupplied slot
+`σ : SlotInterp` (`rsem`, `rAnswerOf`, `RPossible`).  Nothing here gives an unsupplied slot
 a default meaning: there is no `rsem` without `σ`.  `Prep.Examples.missing_meaning_not_a_value`
 shows two interpretations of one slot under which the same request, on the same input, has two
 different *determined* answers — a request with a missing meaning has no answer to be uncertain
@@ -26,7 +26,17 @@ about, which is a different situation from `underdetermined`.
 `elabR c r` replaces every slot by the formula a compile function `c` returns. `elabR_correct` is
 the generic correctness statement: if `c` is exact for every slot that occurs in `r` (a hypothesis
 discharged in `Prep.Prepare` from the *constructed* compilations of `Prep.Supply`, never assumed
-there), the elaborated formula means what the request means.
+there), the elaborated formula means what the request means.  `elabRequest c r` is the question
+`c` makes of a request (presupposition and body elaborated); `elabRequest_answer` and
+`semanticAnswer_eq_ofPossible_rPossible` carry the correctness of the formulas to the answer in one
+interpretation and to the semantic answer.
+
+This is the one syntax of formulas with atoms the reference language does not interpret, and the one
+meaning of such formulas.  The module needs only the reference syntax and semantics, so that every
+way of giving slots a meaning is stated over it: the catalogue of inspectable supplies
+(`Prep.Supply`, `Prep.Prepare`), whose compilations are constructed, and an extension's vocabulary
+table (`Cascade.Vocab`, in `Cascade.Extension`), whose items hand over a translation with its proof;
+there a slot name is the position of an item in the table.
 <!-- END GENERATED: moduledoc Prep.Request -->
 
 <!-- BEGIN GENERATED: moduledoc Prep.Supply -->
@@ -39,10 +49,10 @@ relation, a step bound and a descent rule.  It contains **no formula for the slo
 table and no proof**.  Two things are then defined *independently of each other*:
 
 * `Supply.Sem` — the declarative meaning of the relation, over interpretations, the declarative
-  Harel constituency `FinHigraph.ConstituentOf` (σ* via `ReflTransGen`) and an inductive
-  gated walk `GWalk`.  It mentions no formula.  It does use one executable helper, the
-  admitted-edge filter `Descent.edgesOf` (shared with the construction); `mem_edgesOf` states
-  what that filter means as a proposition.
+  Harel constituency `FinHigraph.ConstituentOf` (σ* via `ReflTransGen`) and the inductive
+  walk `GEdge.Walk` at the gate condition `Gate.Holds W` (the gated walk).  It mentions no formula.
+  It does use one executable helper, the admitted-edge filter `Descent.edgesOf` (shared with the
+  construction); `mem_edgesOf` states what that filter means as a proposition.
 * `Supply.compile` — the formula that preparation **constructs** from the supply and the
   input's organization.
 
@@ -65,7 +75,7 @@ supplied edges, every one of whose gates holds **in the same interpretation**.
   ends; `atomic` admits only supplied edges both of whose blobs are atomic.
 * **Edge meaning is application-supplied**: which edges carry the relation, and when (`Gate`).
   The organization's edges are untyped, so the *selection* is not derived from Harel structure;
-  the organization only whitelists it (`Prep.Supply.problems`).  `GWalk` walks the *admitted
+  the organization only whitelists it (`Prep.Supply.problems`).  `GEdge.Walk` walks the *admitted
   supplied* edge list; no theorem here relates it to `Cascade.FinHigraph.Walk` or to the
   `reaches` atom.
 * π (orthogonal components) is **not** used by this construction; it remains available to
@@ -125,7 +135,7 @@ The theorems, in the order they compose:
 | `prepare_ready_iff` | `ready q` ⇔ the input validates, no slot or slot-argument need remains, `q` is the constructed question and it passes the evaluator's own scope check | characterization of the procedure |
 | `prepare_fidelity_answer` / `prepare_fidelity` | if `ready q`, then for **every** slot interpretation `σ` extending the catalogue at `I`, `q` has the request's answer in every interpretation, hence the request's semantic answer | **preparation fidelity** (source request ↔ prepared question) |
 | `Cascade.Reference.run_eq_semanticAnswer` | (core theorem) | evaluator correctness |
-| `prepare_then_run` | `ready q` ⇒ `Reference.run I (.polar q) none = verdict (rSemanticAnswer σ I r)` | **composition**: the source request under the stated supply |
+| `prepare_then_run` | `ready q` ⇒ `Reference.run I (.polar q) none = verdict (Verdict.ofPossible (RPossible σ I r))` | **composition**: the source request under the stated supply |
 | `prepare_then_run_budget`, `prepare_then_local` | budgeted and local-slice forms | |
 | `prepare_blocked_ne_nil`, `prepare_missing_meaning`, `prepare_blocked_or_ready` | blocked results are never empty; an unsupplied slot is reported as `meaning`; every result is `ready` or `blocked` | blocked side |
 | `prepare_mono` | adding supplies never changes an already-prepared question | supplies compose |
@@ -223,18 +233,20 @@ interpretation**, joins a blob holding the first referent to a blob holding the 
 For such a relation an edge can contribute only if it lies on a walk from a possible *source*
 blob to a possible *target* blob.  This file proves the pruning rule for that fragment:
 
-* `UWalk` — a walk that ignores gates (the conservative "may be active" graph);
-* `fwdSet` / `backSet` — blobs reachable from the sources / reaching the targets within `k`
-  conservative steps (`mem_fwdSet`, `mem_backSet`);
+* the conservative "may be active" graph is walked by `Prep.GEdge.Walk` at the gate condition
+  `fun _ => True` (gates ignored); the gated walk is the same walk at `Gate.Holds W`;
+* `fwdSet` / `Prep.backSet` — blobs reachable from the sources / reaching the targets within `k`
+  conservative steps (`mem_fwdSet`, `Prep.mem_backSet`; the backward set is defined in
+  `Prep.Supply`, where the frontier construction of a link formula already uses it);
 * `cone` — the supplied edges whose source is forward-reachable within `ℓ-1` steps and whose
   target reaches a target blob within `ℓ-1` steps;
 * `gwalk_cone_aux` / `gwalk_cone_iff` — **every gated walk of length ≤ ℓ from a source to a target
   uses only cone edges**, so the cone preserves the walk relation between those endpoints in
   *every* interpretation (no admissibility hypothesis is needed for this step).
 
-Scope.  This rule is proved for the existential binary-route reading of `GWalk` only.  It is not
-claimed for conjunctive prerequisites, simultaneous distribution or hyperedges, which need their
-own constructions.
+Scope.  This rule is proved for the existential binary-route reading of the gated walk only.  It is
+not claimed for conjunctive prerequisites, simultaneous distribution or hyperedges, which need
+their own constructions.
 <!-- END GENERATED: moduledoc Reduce.Walk -->
 
 <!-- BEGIN GENERATED: moduledoc Reduce.Context -->
@@ -267,7 +279,8 @@ context-resolved edge list are exactly the gated walks over the unresolved list.
 
 This is the deterministic analogue of context-specific edge deletion (Boutilier et al. 1996,
 Def. 2.3): a context makes a dependency vacuous.  The analogue is adapted, not imported: the
-theorem here is about `GWalk`, not about probabilistic independence.
+theorem here is about the gated walk (`GEdge.Walk` at `Gate.Holds W`), not about probabilistic
+independence.
 <!-- END GENERATED: moduledoc Reduce.Context -->
 
 <!-- BEGIN GENERATED: moduledoc Reduce.Settlement -->
@@ -332,7 +345,7 @@ a requirement of *this procedure*, not a proof that the answer depends on the sl
 
 `simpR` folds syntactic constants (`base tt`, `base ff`) through `not`, `and`, `or`. It gives no
 slot a meaning and inspects no answer. `rsem_simpR`: for **every** slot interpretation σ the folded
-request means what the given request means; hence (`rSemanticAnswer_simpR`) the two have the same
+request means what the given request means; hence (`verdict_simpR`) the two have the same
 semantic answer under every σ, and a slot removed by folding is genuinely not needed for this
 request. `prepareS` prepares the folded request; `prepareS_fidelity` states the result for the
 *given* (unfolded) request. Folding is incomplete by design: it does not detect semantic invariance
@@ -345,7 +358,8 @@ request. `prepareS` prepares the folded request; `prepareS_fidelity` states the 
 A **view** `V : View O` is the reduced object the constructions consume: an edge list
 (context-resolved and cone-pruned), the step bound, and explicit lists of candidate source and
 target blobs.  `ViewSem` is its meaning — stated over interpretations, the declarative Harel
-constituency and `GWalk`, mentioning no formula and no construction.
+constituency and the gated walk `GEdge.Walk (Gate.Holds W)`, mentioning no formula and no
+construction.
 
 Three constructions (*plans*) build a formula from a view; each is proved exact for
 `ViewSem` in **every** interpretation (`planFml_correct`), and each has a size bound computed
@@ -427,7 +441,8 @@ This module gives a common interface to the *edge* operations only; heterogeneou
 (endpoint regions, plans, request folding) keep their own types and are not forced into one type.
 The `id` field of an operation is a label only.
 
-* `LinkQ` — the bounded-route question an edge operation must preserve in one interpretation.
+* `LinkQ` — the bounded-route question over `Prep.GEdge.Walk` at a gate condition; an edge operation
+  must preserve it at `Gate.Holds W`, the gated question of one interpretation.
 * `EdgeOp` — an operation on a supplied edge list with an explicit premise on the interpretation
   and its preservation contract.  `settleOp` (context settlement) and `coneOp` (route cone) are
   instances, each proved from its own theorem (`Reduce.gwalk_ctx_iff`, `Reduce.gwalk_cone_iff`).
@@ -564,7 +579,7 @@ estimated after the fact.
 <!-- BEGIN GENERATED: moduledoc Ops.Bitmap -->
 ### Ops.Bitmap — blob sets as bitmaps, and counted bounded reachability
 
-The list-based cone of `Reduce.Walk` (`Reduce.fwdSet`, `Reduce.backSet`) represents blob sets as
+The list-based cone of `Reduce.Walk` (`Reduce.fwdSet`, `Prep.backSet`) represents blob sets as
 lists and tests membership by scanning (`O(ℓ·n²·|E|)` list operations). Here a blob set is an `Array
 Bool` of size `n` and one relaxation step costs `O(n + |E|)` counted steps. The membership theorems
 are stated for an arbitrary step relation given by an edge list, a source/target projection and a
@@ -635,7 +650,7 @@ Proved here, at fixed `n`, `S`, `T`, `ℓ` (no `sorry`, standard axioms only):
   means that `e`'s endpoints split a conservative source-to-target walk of `i + 1 + j ≤ ℓ` edges
   (`mem_tcone`; `supported_iff_occurs` shows this is occurrence on a walk of positive length
   `≤ ℓ`, vertices and edges may repeat);
-* **witness retention**: every edge of such a witness walk is itself retained (`uwalk_retain`);
+* **witness retention**: every edge of such a witness walk is itself retained (`walk_retain`);
 * contractive (`tcone_sublist`), monotone under edge-set inclusion (`tcone_mono`), idempotent as a
   list (`tcone_idem`), absorbing `C` on either side as lists (`tcone_cone`, `cone_tcone`),
   contained in every iterate of `C` (`tcone_sublist_iterate`);
@@ -653,8 +668,9 @@ it is not simple-path membership and not joint gated feasibility (see `Combined.
 ### Combined.Op — `T` against the consuming interfaces, compositions and discriminating cases
 
 * `gwalk_tcone_iff` — `T` preserves **every gated walk of length `≤ ℓ`** between a source and a
-  target, in **every** interpretation (no admissibility premise), by the same induction as
-  `gwalk_cone_aux` for the route cone `C`, carrying the joint budget instead of splitting it.
+  target, in **every** interpretation (no admissibility premise): witness retention
+  (`Combined.walk_retain`, the induction of `gwalk_cone_aux` for the route cone `C` carrying the joint
+  budget instead of splitting it) at the gate condition `Gate.Holds W`.
 * `tconeOp : Ops.EdgeOp` — the operation against the `LinkQ` contract of `Ops.EdgeOp`, with the
   preservation proof supplied (not assumed by the record).
 * Composition laws on the `EdgeOp` interface: `C;T = T`, `T;C = T`, `T;T = T`, and

@@ -43,4 +43,4 @@
 | `Cascade.Decomposition.proj` | not a setting | feasible values at one position of a coupled chain; a decomposition tool |
 | `Cascade.Abstraction.hubPossible` | not a setting | possible hub values of a star coupling; a decomposition tool |
 | `Form.Pres.askPublic` | not a setting | the public execution of a route question over a presentation; not wired |
-| `Cascade.Reference.run_ext_eq` | not a setting | questions in an extended vocabulary: elaborate (Cascade.XQuestion.toQ), then ask the polar question |
+| `Cascade.Reference.run_ext_eq` | not a setting | questions in an extended vocabulary: elaborate (Prep.elabRequest at Cascade.Vocab.compile), then ask the polar question |

@@ -62,7 +62,8 @@ known.  `n` is a *declared ambient slot universe* (a scope restriction, stated a
 
 A **completion** `(P, es)` chooses the present slots and the present edges, every edge lying on
 present slots.  `Γ p` is the family of completions.  The question is the bounded route
-question (positive length `1 … ℓ`, `Ops.LinkQ`, or its gate-free form `ULinkQ`).
+question (positive length `1 … ℓ`, `Ops.LinkQ`: at `Gate.Holds W` with gates, at `fun _ => True`
+gate-free).
 
 Proved here:
 
@@ -71,7 +72,8 @@ Proved here:
 * `interval_possYes` / `interval_possNo` — **with gates and worlds**: over an edge interval the
   possible answers of the gated route question are those of the fixed-graph semantics
   on the top and the bottom graph (structure and world independent);
-* `routeB_iff` — the executable route test via the combined cone `tcone` decides `ULinkQ`;
+* `routeB_iff` — the executable route test via the combined cone `tcone` decides the gate-free question
+  `Ops.LinkQ (fun _ => True)`;
 * `possYes_iff` / `possNo_iff` — the two-search characterization of one stand-in;
 * `askUngated_*` — the stand-in procedure is sound for its supported class (determined answers hold in
   every completion; `underdetermined` carries two **realized** completions; `noAdmissible` implies an
@@ -110,8 +112,8 @@ changing what the question asks.
 **The question.**  The route question from `S` to `T` presupposes that **its endpoints exist** (the
 presupposition named by `Standin.endpointsPresent`): in a completion where some named endpoint is
 absent its answer is `inapplicable`; where they are all present it is `yes` or `no` according to
-the gated walk (`Ops.LinkQ`) in the world at hand (`answerAt`).  "No route" and "no such endpoint"
-are therefore never conflated.
+the gated walk (`Ops.LinkQ` at `Gate.Holds W`) in the world `W` at hand (`answerAt`).  "No route" and
+"no such endpoint" are therefore never conflated.
 
 **The family.**  A question ranges over the alternatives of a union; each alternative is a stand-in
 together with a condition on the worlds that go with it (`Alt`).  With a world input `I`, the family
@@ -665,8 +667,8 @@ evidence beyond the presentation**, two pairs suffice, and each comes from **one
   equal interface values) that has the route is dominated by the top pair; no naming discipline is
   needed;
 * `bot_pair_min` — every compatible disciplined pair has the route when the bottom pair has it;
-* `qVerdict_route`, `qVerdict_extremal` — **end to end**: the declarative verdict over all
-  completions (`Form.Pres.qVerdict`) of the inside route question is the extremal reading, with
+* `verdict_route`, `verdict_extremal` — **end to end**: the declarative verdict over all
+  completions (`Cascade.Verdict.ofPossible` of `Form.Pres.QPossible`) of the inside route question is the extremal reading, with
   *no admissible situation* exactly when the global guard (`presOK`, `knownOK`) fails;
   `inapplicable` never occurs (the route question has no presupposition).
 
@@ -734,7 +736,7 @@ then answers from
   declared, of settled existence and have no outside holder below them (`innerB`);
 * `askLocal_eq_ask_of_verdict` — it answers only where `ask` answers, with the same outcome: it
   answers no question that `ask` declines;
-* `askLocal_sound` — every verdict it returns is the declarative verdict `Form.Pres.qVerdict` of
+* `askLocal_sound` — every verdict it returns is the declarative verdict (`Cascade.Verdict.ofPossible` of `Form.Pres.QPossible`) of
   the route question;
 * `askLocal_answers` — on its class, for resolved presentations, it never declines.
 

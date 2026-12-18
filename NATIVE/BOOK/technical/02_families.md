@@ -18,6 +18,10 @@ paired operation entries — each operation with its counterpart, its standing a
 * `Verdict` — the *semantic* classification of a `Poss`: `noAdmissible` (empty family, a
   guard, never an answer), `determined a`, or `underdetermined p` (≥ 2 answers occur).
   `Verdict.ofPoss` classifies; `Verdict.toPoss` reads the possible answers back (`Verdict.toPoss_ofPoss`).
+* `Verdict.ofPossible` — the verdict of a set of answers (a predicate of answers): the one
+  definition of a declarative verdict, taken at the possible answers of the question at hand.
+  `Poss.ofPossible` is the `Poss` of the set, which it classifies; the core's `possSem` and the
+  general language's `Question.poss` are that `Poss` at their possible answers.
 * `Outcome` — what a *procedure* returned: a verdict, or `unsupported` / `exhausted`, which
   carry no semantic claim (distinct constructors from `verdict`).
 <!-- END GENERATED: moduledoc Cascade.Verdict -->
@@ -356,7 +360,7 @@ at all: invariance then holds vacuously, and so does every `Forced a`.  An adequ
 on invariance must therefore also ask that some reading — in Cascade, the supplied one — be
 relative (`(J.crSpace q).Relative J.slotSem` in `Form.JointPotential`).  A verdict shared by every relative reading is
 invariance (`invariant_of_verdicts`), since a polar verdict determines its field
-(`verdict_eq_iff`).
+(`Verdict.ofPossible_inj`).
 
 #### Inclusions and separations
 
@@ -376,10 +380,10 @@ invariance (`invariant_of_verdicts`), since a polar verdict determines its field
 * `exEmpty`, `exShift_differ`: an empty family under one faithful reading and a nonempty one under
   another; two nonempty families with different possible answers.
 
-For polar answers, `verdict` classifies a field; under invariance every relative reading has the
-verdict of the possible answers (`verdict_of_invariant`), and the three cases — no admissible
-member, determined, underdetermined — are the same under every reading
-(`verdict_noAdmissible_iff`, `verdict_determined_iff`).
+For polar answers, `Verdict.ofPossible (· ∈ S.field M)` classifies the field of a reading; under
+invariance every relative reading has the verdict of the possible answers
+(`verdict_of_invariant`), and the three cases — no admissible member, determined, underdetermined —
+are the same under every reading (`verdict_noAdmissible_iff`, `Verdict.ofPossible_determined_iff`).
 <!-- END GENERATED: moduledoc Cascade.Answer.Readings -->
 
 <!-- BEGIN GENERATED: moduledoc Cascade.Exact -->
