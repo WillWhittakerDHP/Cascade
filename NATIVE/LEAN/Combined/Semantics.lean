@@ -26,7 +26,7 @@ Proved here, at fixed `n`, `S`, `T`, `ℓ` (no `sorry`, standard axioms only):
   means that `e`'s endpoints split a conservative source-to-target walk of `i + 1 + j ≤ ℓ` edges
   (`mem_tcone`; `supported_iff_occurs` shows this is occurrence on a walk of positive length
   `≤ ℓ`, vertices and edges may repeat);
-* **witness retention**: every edge of such a witness walk is itself retained (`uwalk_retain`);
+* **witness retention**: every edge of such a witness walk is itself retained (`walk_retain`);
 * contractive (`tcone_sublist`), monotone under edge-set inclusion (`tcone_mono`), idempotent as a
   list (`tcone_idem`), absorbing `C` on either side as lists (`tcone_cone`, `cone_tcone`),
   contained in every iterate of `C` (`tcone_sublist_iterate`);
@@ -46,22 +46,6 @@ open Cascade Prep Reduce
 deriving instance DecidableEq for Prep.GEdge
 
 /-! ## Walk utilities -/
-
-theorem UWalk.append {n : Nat} {es : List GEdge} :
-    ∀ {k k' : Nat} {a b c : Fin n}, UWalk n es k a b → UWalk n es k' b c → UWalk n es (k + k') a c := by
-  intro k k' a b c h1 h2
-  induction h1 with
-  | nil a => simpa using h2
-  | @cons k a m z e he hs hd _ ih =>
-    have := UWalk.cons e he hs hd (ih h2)
-    rwa [show k + 1 + k' = k + k' + 1 by omega]
-
-theorem UWalk.mono {n : Nat} {es es' : List GEdge} (hsub : ∀ e ∈ es, e ∈ es') :
-    ∀ {k : Nat} {a b : Fin n}, UWalk n es k a b → UWalk n es' k a b := by
-  intro k a b h
-  induction h with
-  | nil a => exact UWalk.nil a
-  | cons e he hs hd _ ih => exact UWalk.cons e (hsub e he) hs hd ih
 
 theorem mem_fwdSet_mono {n : Nat} {es : List GEdge} {S : List (Fin n)} {k k' : Nat} (hk : k ≤ k')
     {a : Fin n} (h : a ∈ fwdSet n es S k) : a ∈ fwdSet n es S k' := by
@@ -317,11 +301,11 @@ def dBack (n : Nat) (es : List GEdge) (T : List (Fin n)) (a : Fin n) : Option Na
 
 /-- Walk-reachability from `S` in exactly `k` steps. -/
 def ReachF (n : Nat) (es : List GEdge) (S : List (Fin n)) (k : Nat) (a : Fin n) : Prop :=
-  ∃ s ∈ S, UWalk n es k s a
+  ∃ s ∈ S, GEdge.Walk (fun _ => True) n es k s a
 
 /-- Walk-reachability to `T` in exactly `k` steps. -/
 def ReachB (n : Nat) (es : List GEdge) (T : List (Fin n)) (k : Nat) (a : Fin n) : Prop :=
-  ∃ z ∈ T, UWalk n es k a z
+  ∃ z ∈ T, GEdge.Walk (fun _ => True) n es k a z
 
 /-- **Distance semantics (forward).** `dFwd a = some k` iff `k` is the length of a shortest
 conservative walk from a source to `a`. -/
@@ -506,11 +490,12 @@ theorem supported_iff_occurs {n : Nat} (es : List GEdge) (S T : List (Fin n)) (�
     {e : GEdge} (he : e ∈ es) :
     Supported n es S T ℓ e ↔
       ∃ s ∈ S, ∃ z ∈ T, ∃ u v : Fin n, e.src = u.val ∧ e.dst = v.val ∧ ∃ i j, 1 ≤ i + 1 + j ∧
-        i + 1 + j ≤ ℓ ∧ UWalk n es i s u ∧ UWalk n es j v z ∧ UWalk n es (i + 1 + j) s z := by
+        i + 1 + j ≤ ℓ ∧ GEdge.Walk (fun _ => True) n es i s u ∧ GEdge.Walk (fun _ => True) n es j v z ∧
+        GEdge.Walk (fun _ => True) n es (i + 1 + j) s z := by
   constructor
   · rintro ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, hp⟩, ⟨z, hz, hq⟩⟩
     refine ⟨s, hs, z, hz, u, v, hu, hv, i, j, by omega, hij, hp, hq, ?_⟩
-    have := UWalk.append hp (UWalk.cons e he hu hv hq)
+    have := GEdge.Walk.append hp (GEdge.Walk.cons e he hu hv trivial hq)
     rwa [show i + (j + 1) = i + 1 + j by omega] at this
   · rintro ⟨s, hs, z, hz, u, v, hu, hv, i, j, _, hij, hp, hq, _⟩
     exact ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, hp⟩, ⟨z, hz, hq⟩⟩
@@ -519,7 +504,7 @@ theorem supported_mono {n : Nat} {es es' : List GEdge} {S T : List (Fin n)} {ℓ
     (hsub : ∀ e ∈ es, e ∈ es') {e : GEdge} (h : Supported n es S T ℓ e) :
     Supported n es' S T ℓ e := by
   obtain ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, hp⟩, ⟨z, hz, hq⟩⟩ := h
-  exact ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, UWalk.mono hsub hp⟩, ⟨z, hz, UWalk.mono hsub hq⟩⟩
+  exact ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, GEdge.Walk.mono hsub hp⟩, ⟨z, hz, GEdge.Walk.mono hsub hq⟩⟩
 
 /-- Support depends on the edge only through its endpoints. -/
 theorem supported_of_endpoints {n : Nat} {es : List GEdge} {S T : List (Fin n)} {ℓ : Nat}
@@ -530,35 +515,39 @@ theorem supported_of_endpoints {n : Nat} {es : List GEdge} {S T : List (Fin n)} 
 
 /-! ## Witness retention -/
 
-/-- **Witness retention.** Every edge of a conservative walk that can be extended backwards to a
-source by `t` edges and forwards to a target by `r` edges, within the joint budget, is retained. -/
-theorem uwalk_retain {n : Nat} {es : List GEdge} {S T : List (Fin n)} {ℓ : Nat} :
-    ∀ {k : Nat} {m z : Fin n}, UWalk n es k m z → ∀ t r : Nat, ReachF n es S t m →
-      ReachB n es T r z → t + k + r ≤ ℓ → UWalk n (tcone n es S T ℓ) k m z := by
+/-- **Witness retention.** Every edge of a walk that can be extended backwards to a source by `t`
+conservative edges and forwards to a target by `r` conservative edges, within the joint budget, is
+retained.  The walk may carry any gate condition (`T` does not look at gates): at `fun _ => True` it is
+a conservative witness walk, at `Gate.Holds W` a gated walk of the interpretation `W`
+(`Combined.gwalk_tcone_iff`). -/
+theorem walk_retain {pass : Gate → Prop} {n : Nat} {es : List GEdge} {S T : List (Fin n)} {ℓ : Nat} :
+    ∀ {k : Nat} {m z : Fin n}, GEdge.Walk pass n es k m z → ∀ t r : Nat, ReachF n es S t m →
+      ReachB n es T r z → t + k + r ≤ ℓ → GEdge.Walk pass n (tcone n es S T ℓ) k m z := by
   intro k m z w
   induction w with
-  | nil a => intro _ _ _ _ _; exact UWalk.nil a
-  | @cons k a m1 z e he hs hd w' ih =>
+  | nil a => intro _ _ _ _ _; exact GEdge.Walk.nil a
+  | @cons k a m1 z e he hs hd hg w' ih =>
     intro t r hpre hsuf hb
     have hsupp : Supported n es S T ℓ e := by
       obtain ⟨z', hz', hq⟩ := hsuf
-      exact ⟨a, m1, hs, hd, t, k + r, by omega, hpre, ⟨z', hz', UWalk.append w' hq⟩⟩
+      exact ⟨a, m1, hs, hd, t, k + r, by omega, hpre,
+        ⟨z', hz', GEdge.Walk.append (w'.imp fun _ _ _ => trivial) hq⟩⟩
     have hin : e ∈ tcone n es S T ℓ := mem_tcone.mpr ⟨he, hsupp⟩
     have hpre' : ReachF n es S (t + 1) m1 := by
       obtain ⟨s, hs', hp⟩ := hpre
-      exact ⟨s, hs', UWalk.snoc he hd hp hs⟩
-    exact UWalk.cons e hin hs hd (ih (t + 1) r hpre' hsuf (by omega))
+      exact ⟨s, hs', GEdge.Walk.snoc he hd trivial hp hs⟩
+    exact GEdge.Walk.cons e hin hs hd hg (ih (t + 1) r hpre' hsuf (by omega))
 
 /-- A supported edge of `es` remains supported in `tcone es`. -/
 theorem supported_tcone {n : Nat} {es : List GEdge} {S T : List (Fin n)} {ℓ : Nat} {e : GEdge}
     (he : e ∈ es) (h : Supported n es S T ℓ e) : Supported n (tcone n es S T ℓ) S T ℓ e := by
   obtain ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, hp⟩, ⟨z, hz, hq⟩⟩ := h
   refine ⟨u, v, hu, hv, i, j, hij, ⟨s, hs, ?_⟩, ⟨z, hz, ?_⟩⟩
-  · exact uwalk_retain hp 0 (1 + j) ⟨s, hs, UWalk.nil s⟩
-      ⟨z, hz, by have := UWalk.cons e he hu hv hq; rwa [show j + 1 = 1 + j by omega] at this⟩
+  · exact walk_retain hp 0 (1 + j) ⟨s, hs, GEdge.Walk.nil s⟩
+      ⟨z, hz, by have := GEdge.Walk.cons e he hu hv trivial hq; rwa [show j + 1 = 1 + j by omega] at this⟩
       (by omega)
-  · exact uwalk_retain hq (i + 1) 0
-      ⟨s, hs, UWalk.snoc he hv hp hu⟩ ⟨z, hz, UWalk.nil z⟩ (by omega)
+  · exact walk_retain hq (i + 1) 0
+      ⟨s, hs, GEdge.Walk.snoc he hv trivial hp hu⟩ ⟨z, hz, GEdge.Walk.nil z⟩ (by omega)
 
 /-! ## Operation laws -/
 
@@ -649,14 +638,15 @@ def EndpointPreserving (d : GEdge → Option GEdge) : Prop :=
   ∀ e e', d e = some e' → e'.src = e.src ∧ e'.dst = e.dst
 
 theorem uwalk_filterMap_back {n : Nat} {d : GEdge → Option GEdge} (hd : EndpointPreserving d)
-    {es : List GEdge} : ∀ {k : Nat} {a b : Fin n}, UWalk n (es.filterMap d) k a b → UWalk n es k a b := by
+    {es : List GEdge} : ∀ {k : Nat} {a b : Fin n},
+      GEdge.Walk (fun _ => True) n (es.filterMap d) k a b → GEdge.Walk (fun _ => True) n es k a b := by
   intro k a b h
   induction h with
-  | nil a => exact UWalk.nil a
-  | cons e he hs hdst _ ih =>
+  | nil a => exact GEdge.Walk.nil a
+  | cons e he hs hdst _ _ ih =>
     obtain ⟨f, hf, hfe⟩ := List.mem_filterMap.mp he
     obtain ⟨h1, h2⟩ := hd f e hfe
-    exact UWalk.cons f hf (h1 ▸ hs) (h2 ▸ hdst) ih
+    exact GEdge.Walk.cons f hf (h1 ▸ hs) (h2 ▸ hdst) trivial ih
 
 theorem supported_filterMap_back {n : Nat} {d : GEdge → Option GEdge} (hd : EndpointPreserving d)
     {es : List GEdge} {S T : List (Fin n)} {ℓ : Nat} {e : GEdge}

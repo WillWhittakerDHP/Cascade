@@ -92,12 +92,12 @@ theorem candidates_congr {S S' T T' : List (Fin n)} (hS : ∀ x, x ∈ S ↔ x �
     answerAt S T ℓ c W (CandidatesPresent · S T) = answerAt S' T' ℓ c W (CandidatesPresent · S' T') := by
   have hp : CandidatesPresent c.1 S T ↔ CandidatesPresent c.1 S' T' := by
     simp only [CandidatesPresent, SomePresent, hS, hT]
-  have hl : Ops.LinkQ W n ℓ S T c.2 ↔ Ops.LinkQ W n ℓ S' T' c.2 := by
+  have hl : Ops.LinkQ (Gate.Holds W) n ℓ S T c.2 ↔ Ops.LinkQ (Gate.Holds W) n ℓ S' T' c.2 := by
     simp only [Ops.LinkQ, hS, hT]
   unfold answerAt
   by_cases h1 : CandidatesPresent c.1 S T
   · rw [if_pos h1, if_pos (hp.mp h1)]
-    by_cases h2 : Ops.LinkQ W n ℓ S T c.2
+    by_cases h2 : Ops.LinkQ (Gate.Holds W) n ℓ S T c.2
     · rw [if_pos h2, if_pos (hl.mp h2)]
     · rw [if_neg h2, if_neg (fun h => h2 (hl.mpr h))]
   · rw [if_neg h1, if_neg (fun h => h1 (hp.mpr h))]
@@ -106,23 +106,23 @@ theorem candidates_congr {S S' T T' : List (Fin n)} (hS : ∀ x, x ∈ S ↔ x �
 
 theorem candidatesYes_iff (p : Standin n) (Wok : World → Prop) (S T : List (Fin n)) (ℓ : Nat) :
     (∃ x ∈ familyWith p Wok, answerAt S T ℓ x.1 x.2 (CandidatesPresent · S T) = .yes) ↔
-      p.loOK = true ∧ CandidatesPresent p.upSlots S T ∧ ∃ W, Wok W ∧ Ops.LinkQ W n ℓ S T p.hiN := by
+      p.loOK = true ∧ CandidatesPresent p.upSlots S T ∧ ∃ W, Wok W ∧ Ops.LinkQ (Gate.Holds W) n ℓ S T p.hiN := by
   constructor
   · rintro ⟨⟨c, W⟩, ⟨hc, hW⟩, h⟩
     obtain ⟨hp, hq⟩ := answerAt_yes.mp h
     obtain ⟨hok, -, hhi⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-    exact ⟨hok, candidatesPresent_mono hc.2.1 hp, W, hW, linkQ_mono hhi hq⟩
+    exact ⟨hok, candidatesPresent_mono hc.2.1 hp, W, hW, Ops.LinkQ.mono hhi hq⟩
   · rintro ⟨hok, hp, W, hW, hq⟩
     exact ⟨((p.upSlots, p.hiN), W), ⟨top_mem p hok, hW⟩, answerAt_yes.mpr ⟨hp, hq⟩⟩
 
 theorem candidatesNo_iff (p : Standin n) (Wok : World → Prop) (S T : List (Fin n)) (ℓ : Nat) :
     (∃ x ∈ familyWith p Wok, answerAt S T ℓ x.1 x.2 (CandidatesPresent · S T) = .no) ↔
-      p.loOK = true ∧ CandidatesPresent p.upSlots S T ∧ ∃ W, Wok W ∧ ¬ Ops.LinkQ W n ℓ S T p.known := by
+      p.loOK = true ∧ CandidatesPresent p.upSlots S T ∧ ∃ W, Wok W ∧ ¬ Ops.LinkQ (Gate.Holds W) n ℓ S T p.known := by
   constructor
   · rintro ⟨⟨c, W⟩, ⟨hc, hW⟩, h⟩
     obtain ⟨hp, hq⟩ := answerAt_no.mp h
     obtain ⟨hok, hkn, -⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-    exact ⟨hok, candidatesPresent_mono hc.2.1 hp, W, hW, fun h' => hq (linkQ_mono hkn h')⟩
+    exact ⟨hok, candidatesPresent_mono hc.2.1 hp, W, hW, fun h' => hq (Ops.LinkQ.mono hkn h')⟩
   · rintro ⟨hok, hp, W, hW, hq⟩
     exact ⟨((p.upSlots, p.known), W), ⟨mid_mem p hok, hW⟩, answerAt_no.mpr ⟨hp, hq⟩⟩
 
@@ -193,8 +193,8 @@ def witnessesOfCandidates (p : Standin n) (S T : List (Fin n)) (yesW noW nonempt
 
 theorem witnessesOfCandidates_spec (p : Standin n) (Wok : World → Prop) (S T : List (Fin n)) (ℓ : Nat)
     (yesW noW nonempty : Bool)
-    (hy : yesW = true ↔ ∃ W, Wok W ∧ Ops.LinkQ W n ℓ S T p.hiN)
-    (hn : noW = true ↔ ∃ W, Wok W ∧ ¬ Ops.LinkQ W n ℓ S T p.known)
+    (hy : yesW = true ↔ ∃ W, Wok W ∧ Ops.LinkQ (Gate.Holds W) n ℓ S T p.hiN)
+    (hn : noW = true ↔ ∃ W, Wok W ∧ ¬ Ops.LinkQ (Gate.Holds W) n ℓ S T p.known)
     (he : nonempty = true ↔ ∃ W, Wok W) :
     WitnessSpecBy (answerAt S T ℓ (pre := (CandidatesPresent · S T))) (familyWith p Wok) (witnessesOfCandidates p S T yesW noW nonempty) := by
   intro a

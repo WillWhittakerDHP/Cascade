@@ -144,10 +144,6 @@ def cOf (S : Catalogue) (I : Input) (n : Nat) (args : List Tm) : Fml :=
   | some s => s.compile I args
   | none => .ff
 
-/-- The question constructed from a request. -/
-def elabQ (S : Catalogue) (I : Input) (r : Request) : Question :=
-  ⟨elabR (cOf S I) r.presup, elabR (cOf S I) r.body⟩
-
 /-- Result of preparation. -/
 inductive Result where
   | ready (q : Question)
@@ -160,8 +156,8 @@ fails it, `questionNeeds_nil_iff`; duplicates are removed from the report). -/
 def prepare (S : Catalogue) (I : Input) (r : Request) : Result :=
   if I.checkWF = true then
     if allNeeds S I r = [] then
-      if I.checkQ (elabQ S I r) = true then .ready (elabQ S I r)
-      else .blocked ((questionNeeds I (elabQ S I r)).dedup.map PNeed.syn)
+      if I.checkQ (elabRequest (cOf S I) r) = true then .ready (elabRequest (cOf S I) r)
+      else .blocked ((questionNeeds I (elabRequest (cOf S I) r)).dedup.map PNeed.syn)
     else .blocked (allNeeds S I r)
   else .blocked [.inputMalformed]
 
@@ -171,7 +167,8 @@ def prepare (S : Catalogue) (I : Input) (r : Request) : Result :=
 theorem prepare_ready_iff (S : Catalogue) (I : Input) (r : Request) (q : Question) :
     prepare S I r = .ready q ↔
       I.checkWF = true ∧ rNeeds S I r.presup = [] ∧ rNeeds S I r.body = [] ∧
-        allNeeds S I r = [] ∧ I.checkQ (elabQ S I r) = true ∧ q = elabQ S I r := by
+        allNeeds S I r = [] ∧ I.checkQ (elabRequest (cOf S I) r) = true ∧
+          q = elabRequest (cOf S I) r := by
   unfold prepare
   by_cases hwf : I.checkWF = true
   · rw [ite_eq_left hwf]
@@ -180,11 +177,11 @@ theorem prepare_ready_iff (S : Catalogue) (I : Input) (r : Request) (q : Questio
       have hn' : rNeeds S I r.presup = [] ∧ rNeeds S I r.body = [] := by
         have := (List.append_eq_nil_iff.mp hn).1
         exact List.append_eq_nil_iff.mp this
-      by_cases hq : I.checkQ (elabQ S I r) = true
+      by_cases hq : I.checkQ (elabRequest (cOf S I) r) = true
       · rw [ite_eq_left hq]
         constructor
         · intro h
-          have e : elabQ S I r = q := by injection h
+          have e : elabRequest (cOf S I) r = q := by injection h
           exact ⟨hwf, hn'.1, hn'.2, hn, hq, e.symm⟩
         · rintro ⟨_, _, _, _, _, e⟩; rw [e]
       · rw [ite_eq_right hq]
@@ -214,13 +211,14 @@ theorem prepare_blocked_ne_nil {S : Catalogue} {I : Input} {r : Request} {ns : L
   · rw [ite_eq_left hwf] at h
     by_cases hn : allNeeds S I r = []
     · rw [ite_eq_left hn] at h
-      by_cases hq : I.checkQ (elabQ S I r) = true
+      by_cases hq : I.checkQ (elabRequest (cOf S I) r) = true
       · rw [ite_eq_left hq] at h; cases h
       · rw [ite_eq_right hq] at h
-        have e : (questionNeeds I (elabQ S I r)).dedup.map PNeed.syn = ns := by injection h
+        have e : (questionNeeds I (elabRequest (cOf S I) r)).dedup.map PNeed.syn = ns := by
+          injection h
         intro hm
         rw [hm] at e
-        have e' : questionNeeds I (elabQ S I r) = [] := by simpa using e
+        have e' : questionNeeds I (elabRequest (cOf S I) r) = [] := by simpa using e
         exact hq ((questionNeeds_nil_iff I _).mp e')
     · rw [ite_eq_right hn] at h
       have e : allNeeds S I r = ns := by injection h
@@ -296,20 +294,15 @@ theorem prepare_fidelity_answer {S : Catalogue} {I : Input} {r : Request} {q : Q
     (h : prepare S I r = .ready q) (σ : SlotInterp) (hσ : ExtendsAt σ S I) (W : World) :
     answerOf I q W = rAnswerOf σ I r W := by
   obtain ⟨_, hp, hb, _, _, rfl⟩ := (prepare_ready_iff S I r q).mp h
-  have e1 := elab_fidelity S I W I.laws σ hσ r.presup hp []
-  have e2 := elab_fidelity S I W I.laws σ hσ r.body hb []
-  unfold answerOf rAnswerOf elabQ
-  by_cases a : rsem σ I W I.laws [] r.presup <;> by_cases b : rsem σ I W I.laws [] r.body <;>
-    simp [a, b, e1, e2]
+  exact elabRequest_answer (elab_fidelity S I W I.laws σ hσ r.presup hp [])
+    (elab_fidelity S I W I.laws σ hσ r.body hb [])
 
 /-- **Preparation fidelity.**  The prepared question's declarative semantic answer is the
 request's source-level semantic answer under the supplied interpretation. -/
 theorem prepare_fidelity {S : Catalogue} {I : Input} {r : Request} {q : Question}
     (h : prepare S I r = .ready q) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    semanticAnswer I q = Verdict.ofPossible (RPossible σ I r) := by
-  have e : answerOf I q = rAnswerOf σ I r := funext (prepare_fidelity_answer h σ hσ)
-  unfold semanticAnswer possSem Verdict.ofPossible PossibleAns RPossible
-  rw [e]
+    semanticAnswer I q = Verdict.ofPossible (RPossible σ I r) :=
+  semanticAnswer_eq_ofPossible_rPossible fun W _ => prepare_fidelity_answer h σ hσ W
 
 /-! ## Composition with the evaluator -/
 
@@ -497,7 +490,7 @@ theorem prepare_mono {S S' : Catalogue} (hk : Keeps S S') {I : Input} {r : Reque
   obtain ⟨hwf, hp, hb, hall, hq, rfl⟩ := (prepare_ready_iff S I r _).mp h
   obtain ⟨p1, p2⟩ := rNeeds_elab_keeps hk I r.presup hp
   obtain ⟨b1, b2⟩ := rNeeds_elab_keeps hk I r.body hb
-  have e : elabQ S' I r = elabQ S I r := by simp only [elabQ, p2, b2]
+  have e : elabRequest (cOf S' I) r = elabRequest (cOf S I) r := by simp only [elabRequest, p2, b2]
   have hall' : allNeeds S' I r = [] := by
     unfold allNeeds at hall ⊢
     have h2 := (List.append_eq_nil_iff.mp hall).2

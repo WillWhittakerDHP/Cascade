@@ -364,7 +364,12 @@ alternatives that make the solver expensive: correctness does not imply scalabil
 **Extension by definitions.**  New vocabulary is added without changing the core.  A
 `Cascade.Vocab` item carries an arity, an independent semantic predicate, a translation into core
 formulas, **a proof** that the translation agrees with the predicate, and **a proof** bounding the
-translation's size.  From these, `Cascade.elab_correct` and `Cascade.Reference.run_ext_eq` show that
+translation's size.  A question in the extended language is a request (`Prep.Request`): a new atom is
+an open relation slot whose name is the position of its item in the vocabulary table, and the table
+is one slot interpretation (`Cascade.Vocab.interp`) with a compile function that is exact at every
+slot (`Cascade.Vocab.compile`, `Cascade.Vocab.compile_exact`); there is no second formula syntax and
+no second meaning function for extensions.  From these, `Cascade.elab_correct` (the case of
+`Prep.elabR_correct` at the table) and `Cascade.Reference.run_ext_eq` show that
 questions in the extended language are answered by the same procedure with the extended meaning; a
 question that uses no new vocabulary translates to itself (`Cascade.defs_conservative`).  Zones
 (`Cascade.zoneVocab`) and a supplied behavioral law (`Cascade.lawVocab`) are examples.  The two proofs

@@ -31,17 +31,13 @@ open Cascade Prep Reduce Combined Cascade.Standin
 
 variable {n : Nat}
 
-theorem ulinkQ_mono_bound {ℓ ℓ' : Nat} (h : ℓ ≤ ℓ') {S T : List (Fin n)} {es : List GEdge} :
-    ULinkQ n ℓ S T es → ULinkQ n ℓ' S T es := by
-  rintro ⟨a, ha, z, hz, k, h1, h2, w⟩; exact ⟨a, ha, z, hz, k, h1, by omega, w⟩
-
 /-- Least bound `< ℓmax + 1` with a route on `es`. -/
 def thr (es : List GEdge) (s t : Fin n) (ℓmax : Nat) : Option Nat :=
   firstIdx (fun ℓ => routeB n es [s] [t] ℓ) (ℓmax + 1)
 
 /-- **Threshold reading** of a bounded route question. -/
 theorem thr_spec (es : List GEdge) (s t : Fin n) {ℓ ℓmax : Nat} (hℓ : ℓ ≤ ℓmax) :
-    ULinkQ n ℓ [s] [t] es ↔ ∃ d, thr es s t ℓmax = some d ∧ d ≤ ℓ := by
+    Ops.LinkQ (fun _ => True) n ℓ [s] [t] es ↔ ∃ d, thr es s t ℓmax = some d ∧ d ≤ ℓ := by
   constructor
   · intro hq
     cases hf : thr es s t ℓmax with
@@ -55,7 +51,7 @@ theorem thr_spec (es : List GEdge) (s t : Fin n) {ℓ ℓmax : Nat} (hℓ : ℓ 
       have := (firstIdx_none _ (ℓmax + 1)).mp hf ℓ (by omega)
       rw [routeB_iff.mpr hq] at this; cases this
   · rintro ⟨d, hd, hle⟩
-    exact ulinkQ_mono_bound hle (routeB_iff.mp ((firstIdx_spec _ _ d).mp hd).2.1)
+    exact Ops.LinkQ.mono_bound hle (routeB_iff.mp ((firstIdx_spec _ _ d).mp hd).2.1)
 
 /-- The summary entry of one port pair: `(thrLo, thrHi)`. -/
 def entry (p : Standin n) (s t : Fin n) (ℓmax : Nat) : Option Nat × Option Nat :=
@@ -73,8 +69,8 @@ consistent stand-in, `yes` is possible iff the upper threshold is reached by `�
 possible iff the lower threshold is not. -/
 theorem summary_exact (p : Standin n) (hok : p.loOK = true) (s t : Fin n) {ℓ ℓmax : Nat}
     (hℓ : ℓ ≤ ℓmax) :
-    ((∃ c ∈ p.Γ, ULinkQ n ℓ [s] [t] c.2) ↔ ∃ d, (entry p s t ℓmax).2 = some d ∧ d ≤ ℓ) ∧
-    ((∃ c ∈ p.Γ, ¬ ULinkQ n ℓ [s] [t] c.2) ↔ ¬ ∃ d, (entry p s t ℓmax).1 = some d ∧ d ≤ ℓ) := by
+    ((∃ c ∈ p.Γ, Ops.LinkQ (fun _ => True) n ℓ [s] [t] c.2) ↔ ∃ d, (entry p s t ℓmax).2 = some d ∧ d ≤ ℓ) ∧
+    ((∃ c ∈ p.Γ, ¬ Ops.LinkQ (fun _ => True) n ℓ [s] [t] c.2) ↔ ¬ ∃ d, (entry p s t ℓmax).1 = some d ∧ d ≤ ℓ) := by
   have hhi : (∃ P, (P, p.hiN) ∈ p.Γ) :=
     (edges_family p _).mpr ⟨hok, known_sub_hiN p hok, fun e he => he⟩
   have hlo : (∃ P, (P, p.known) ∈ p.Γ) :=
@@ -82,13 +78,13 @@ theorem summary_exact (p : Standin n) (hok : p.loOK = true) (s t : Fin n) {ℓ �
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
   · rintro ⟨c, hc, hq⟩
     obtain ⟨_, _, hsub⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-    exact (thr_spec p.hiN s t hℓ).mp (ulinkQ_mono hsub hq)
+    exact (thr_spec p.hiN s t hℓ).mp (Ops.LinkQ.mono hsub hq)
   · intro h
     obtain ⟨P, hP⟩ := hhi
     exact ⟨_, hP, (thr_spec p.hiN s t hℓ).mpr h⟩
   · rintro ⟨c, hc, hq⟩ h
     obtain ⟨_, hkn, _⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-    exact hq (ulinkQ_mono hkn ((thr_spec p.known s t hℓ).mpr h))
+    exact hq (Ops.LinkQ.mono hkn ((thr_spec p.known s t hℓ).mpr h))
   · intro h
     obtain ⟨P, hP⟩ := hlo
     exact ⟨_, hP, fun hq => h ((thr_spec p.known s t hℓ).mp hq)⟩
@@ -98,7 +94,7 @@ theorem summary_exact (p : Standin n) (hok : p.loOK = true) (s t : Fin n) {ℓ �
 `summarize` checks consistency and gate-freedom but not that a port is **known to exist**, so it
 can emit thresholds for a possibly absent port although `ask` declines that route question
 (`summarize_unguarded_example`).  `summary_exact` above is a correct statement about the
-edge-only predicate `ULinkQ`; it is not, on its own, parity with the answering procedure.
+gate-free question `Ops.LinkQ (fun _ => True)`; it is not, on its own, parity with the answering procedure.
 
 The guarded form below:
 
@@ -200,7 +196,7 @@ theorem summarizeG_ask (p : Standin n) {ℓmax : Nat} {es : List ((Fin n × Fin 
       subst hsum
       refine ⟨List.mem_flatMap.mpr ⟨s, hs, List.mem_map.mpr ⟨t, ht, rfl⟩⟩, ?_⟩
       have hkn : routeB n p.known [s] [t] ℓ = true → routeB n p.hiN [s] [t] ℓ = true := fun h =>
-        routeB_iff.mpr (ulinkQ_mono (known_sub_hiN p hok) (routeB_iff.mp h))
+        routeB_iff.mpr (Ops.LinkQ.mono (known_sub_hiN p hok) (routeB_iff.mp h))
       unfold gentry ask askUngated
       simp only [nameable_ports p hs ht, List.all_cons, List.all_nil, Bool.and_true, Bool.not_true,
         Bool.false_eq_true, ite_false, hu, List.length_cons, List.length_nil]

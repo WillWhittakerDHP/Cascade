@@ -56,42 +56,20 @@ theorem cone_rev (n : Nat) (es : List GEdge) (S T : List (Fin n)) (ℓ : Nat) :
   intro e _
   simp only [inCone, Function.comp_def, GEdge.rev, Bool.and_comm]
 
-/-- Gated walks reverse. -/
-theorem gwalk_snoc {W : World} {n : Nat} {es : List GEdge} {e : GEdge} (he : e ∈ es) {z : Fin n}
-    (hd : e.dst = z.val) (hg : e.gate.Holds W) : ∀ {k : Nat} {a m : Fin n}, GWalk W n es k a m →
-    e.src = m.val → GWalk W n es (k + 1) a z := by
-  intro k a m h
-  induction h with
-  | nil a => intro hs; exact GWalk.cons e he hs hd hg (GWalk.nil z)
-  | cons e' he' hs' hd' hg' _ ih => intro hs; exact GWalk.cons e' he' hs' hd' hg' (ih hs)
-
-theorem gwalk_rev_iff {W : World} {n : Nat} {es : List GEdge} {k : Nat} {a b : Fin n} :
-    GWalk W n (es.map GEdge.rev) k b a ↔ GWalk W n es k a b := by
-  have rev : ∀ {es : List GEdge} {k : Nat} {a b : Fin n},
-      GWalk W n es k a b → GWalk W n (es.map GEdge.rev) k b a := by
-    intro es k a b h
-    induction h with
-    | nil a => exact GWalk.nil a
-    | cons e he hs hd hg _ ih =>
-      exact gwalk_snoc (e := e.rev) (List.mem_map.mpr ⟨e, he, rfl⟩) hs hg ih hd
-  constructor
-  · intro h; have := rev h; rwa [Combined.map_rev_rev] at this
-  · exact rev
-
 /-- **Relational converse of the bounded gated route question**, in every interpretation. -/
 theorem linkQ_rev (W : World) (n ℓ : Nat) (S T : List (Fin n)) (es : List GEdge) :
-    LinkQ W n ℓ T S (es.map GEdge.rev) ↔ LinkQ W n ℓ S T es := by
+    LinkQ (Gate.Holds W) n ℓ T S (es.map GEdge.rev) ↔ LinkQ (Gate.Holds W) n ℓ S T es := by
   unfold LinkQ
   constructor
-  · rintro ⟨z, hz, a, ha, k, h1, h2, hw⟩; exact ⟨a, ha, z, hz, k, h1, h2, gwalk_rev_iff.mp hw⟩
-  · rintro ⟨a, ha, z, hz, k, h1, h2, hw⟩; exact ⟨z, hz, a, ha, k, h1, h2, gwalk_rev_iff.mpr hw⟩
+  · rintro ⟨z, hz, a, ha, k, h1, h2, hw⟩; exact ⟨a, ha, z, hz, k, h1, h2, GEdge.Walk.rev_iff.mp hw⟩
+  · rintro ⟨a, ha, z, hz, k, h1, h2, hw⟩; exact ⟨z, hz, a, ha, k, h1, h2, GEdge.Walk.rev_iff.mpr hw⟩
 
 /-- **The converse is a different question.**  Swapping the endpoints without
 reversing the edges changes the answer (one ungated edge `0 → 1`, bound 1, every world). -/
 theorem linkQ_not_symmetric (W : World) :
-    LinkQ W 2 1 [0] [1] [GEdge.ungated 0 1] ∧ ¬ LinkQ W 2 1 [1] [0] [GEdge.ungated 0 1] := by
+    LinkQ (Gate.Holds W) 2 1 [0] [1] [GEdge.ungated 0 1] ∧ ¬ LinkQ (Gate.Holds W) 2 1 [1] [0] [GEdge.ungated 0 1] := by
   refine ⟨⟨0, by simp, 1, by simp, 1, le_refl _, le_refl _,
-    GWalk.cons (GEdge.ungated 0 1) (by simp) rfl rfl trivial (GWalk.nil _)⟩, ?_⟩
+    GEdge.Walk.cons (GEdge.ungated 0 1) (by simp) rfl rfl trivial (GEdge.Walk.nil _)⟩, ?_⟩
   rintro ⟨a, ha, z, hz, k, hk1, hk2, hw⟩
   simp only [List.mem_singleton] at ha hz
   subst ha hz
@@ -188,9 +166,9 @@ theorem linkSem_rev (edges : List GEdge) (ℓ : Nat) (dm : Descent) (I : Input) 
   rw [edgesOf_rev]
   constructor
   · rintro ⟨c, b, hc, hb, z, a, hz, ha, hzc, hab, k, h1, h2, hw⟩
-    exact ⟨b, c, hb, hc, a, z, ha, hz, hab, hzc, k, h1, h2, gwalk_rev_iff.mp hw⟩
+    exact ⟨b, c, hb, hc, a, z, ha, hz, hab, hzc, k, h1, h2, GEdge.Walk.rev_iff.mp hw⟩
   · rintro ⟨b, c, hb, hc, a, z, ha, hz, hab, hzc, k, h1, h2, hw⟩
-    exact ⟨c, b, hc, hb, z, a, hz, ha, hzc, hab, k, h1, h2, gwalk_rev_iff.mpr hw⟩
+    exact ⟨c, b, hc, hb, z, a, hz, ha, hzc, hab, k, h1, h2, GEdge.Walk.rev_iff.mpr hw⟩
 
 /-- The same organization with one directed organization edge `0 → 2`. -/
 def H4 : Cascade.FinHigraph 3 := ⟨fun x => if x.val = 0 then [1] else [], fun _ _ => 0, [(⟨0, by decide⟩, ⟨2, by decide⟩)]⟩

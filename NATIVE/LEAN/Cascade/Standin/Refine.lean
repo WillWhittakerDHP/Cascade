@@ -139,8 +139,8 @@ stand-in is consistent and `known ∪ {e}` still has no route.  So, for an under
 question, observing `e` present settles it iff `routeB (e :: known)` (or the observation is
 inconsistent with the declarations). -/
 theorem present_supply_settles_iff (p : Standin n) (e : GEdge) (S T : List (Fin n)) (ℓ : Nat) :
-    (∃ c ∈ (p.supplyPresent e).Γ, ¬ ULinkQ n ℓ S T c.2) ↔
-      (p.supplyPresent e).loOK = true ∧ ¬ ULinkQ n ℓ S T (e :: p.known) :=
+    (∃ c ∈ (p.supplyPresent e).Γ, ¬ Ops.LinkQ (fun _ => True) n ℓ S T c.2) ↔
+      (p.supplyPresent e).loOK = true ∧ ¬ Ops.LinkQ (fun _ => True) n ℓ S T (e :: p.known) :=
   possNo_iff (p.supplyPresent e) S T ℓ
 
 theorem mem_hiN_supplyAbsent (p : Standin n) (e f : GEdge) :
@@ -153,10 +153,10 @@ theorem mem_hiN_supplyAbsent (p : Standin n) (e f : GEdge) :
 /-- **Absence supply.** After supplying `e` absent, `yes` remains possible iff the supplied
 stand-in is consistent and the upper graph without `e` still has a route. -/
 theorem absent_supply_settles_iff (p : Standin n) (e : GEdge) (S T : List (Fin n)) (ℓ : Nat) :
-    (∃ c ∈ (p.supplyAbsent e).Γ, ULinkQ n ℓ S T c.2) ↔
-      (p.supplyAbsent e).loOK = true ∧ ULinkQ n ℓ S T (p.hiN.filter (· ≠ e)) := by
+    (∃ c ∈ (p.supplyAbsent e).Γ, Ops.LinkQ (fun _ => True) n ℓ S T c.2) ↔
+      (p.supplyAbsent e).loOK = true ∧ Ops.LinkQ (fun _ => True) n ℓ S T (p.hiN.filter (· ≠ e)) := by
   rw [possYes_iff]
-  refine and_congr_right fun _ => ulinkQ_congr fun f => ?_
+  refine and_congr_right fun _ => Ops.LinkQ.congr fun f => ?_
   rw [mem_hiN_supplyAbsent, List.mem_filter, decide_eq_true_iff]
 
 /-! ## Executable refinement: observations, next supply, and the loop -/
@@ -231,7 +231,7 @@ stand-in, a determined result of `investigate` is `c`'s answer. -/
 theorem investigate_sound (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) :
     ∀ (fuel : Nat) (p : Standin n), c ∈ p.Γ → ∀ b : Bool,
       (investigate p S T ℓ (fun e => c.2.contains e) fuel).2 = .determined b →
-        (ULinkQ n ℓ S T c.2 ↔ b = true) := by
+        (Ops.LinkQ (fun _ => True) n ℓ S T c.2 ↔ b = true) := by
   intro fuel
   induction fuel with
   | zero =>
@@ -267,13 +267,13 @@ theorem relevant_nil_not_under (p : Standin n) {S T : List (Fin n)} {ℓ : Nat}
   intro y z hask
   obtain ⟨⟨P, hP⟩, hy, ⟨P', hP'⟩, hz⟩ := askUngated_under hask
   rcases relevant_nil_determined p h with heq | hbad
-  · have hy' : ULinkQ n ℓ S T p.hiN := by
+  · have hy' : Ops.LinkQ (fun _ => True) n ℓ S T p.hiN := by
       obtain ⟨_, _, hhi⟩ := (edges_family p y).mp ⟨P, by
         simpa [ΓU] using hP⟩
-      exact ulinkQ_mono hhi hy
+      exact Ops.LinkQ.mono hhi hy
     rw [← routeB_iff, heq, routeB_iff] at hy'
     obtain ⟨_, hkn, _⟩ := (edges_family p z).mp ⟨P', by simpa [ΓU] using hP'⟩
-    exact hz (ulinkQ_mono hkn hy')
+    exact hz (Ops.LinkQ.mono hkn hy')
   · rw [hok] at hbad; cases hbad
 
 end Cascade.Standin.Refine

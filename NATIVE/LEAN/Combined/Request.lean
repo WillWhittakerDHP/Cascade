@@ -65,8 +65,8 @@ theorem linkSem_iff_routeG {W : World} (hW : Admissible I W)
     have hRz := (reg_iff (sh := sh) hr1 hr2 c z).mpr ⟨hz, hcc⟩
     have haS : a ∈ regList I sh sh.x := (mem_regList _ a).mpr ⟨b, cb_of_ref hW hb, hRa⟩
     have hzT : z ∈ regList I sh sh.y := (mem_regList _ z).mpr ⟨c, cb_of_ref hW hc, hRz⟩
-    have hw1 : GWalk W I.org.n (es1 I sh) k a z := (gwalk_ctx_iff hK).mpr hw
-    have hw2 : GWalk W I.org.n (es2T I sh) k a z := (gwalk_tcone_iff haS hzT hk2).mpr hw1
+    have hw1 : GEdge.Walk (Gate.Holds W) I.org.n (es1 I sh) k a z := (gwalk_ctx_iff hK).mpr hw
+    have hw2 : GEdge.Walk (Gate.Holds W) I.org.n (es2T I sh) k a z := (gwalk_tcone_iff haS hzT hk2).mpr hw1
     have hcw := gwalk_cwalk_ces (cg := fun e => cg e.gate) (m := m)
       (fun e he hh => (hg e he).mp hh) hw2
     unfold routeG
