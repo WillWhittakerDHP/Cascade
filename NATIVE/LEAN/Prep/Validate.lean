@@ -227,11 +227,11 @@ theorem prepare_blocked_supply {S : Catalogue} {I : Input} {r : Request} {ns : L
   by_cases hn : allNeeds S I r = []
   · rw [if_pos hn] at h
     obtain ⟨hp, hb, -⟩ := allNeeds_parts hn
-    by_cases hq : I.checkQ (elabQ S I r) = true
+    by_cases hq : I.checkQ (elabRequest (cOf S I) r) = true
     · rw [if_pos hq] at h; cases h
     · right
       simp only [Request.skeleton, Input.checkQ, Bool.and_eq_true] at hsk
-      simp only [elabQ, Input.checkQ, Bool.and_eq_true, not_and_or] at hq
+      simp only [elabRequest, Input.checkQ, Bool.and_eq_true, not_and_or] at hq
       rw [fmlOK_elabR, fmlOK_elabR] at hq
       simp only [hsk.1, hsk.2, Bool.true_and, List.all_eq_true, not_forall] at hq
       have pick : ∀ (φ : RFml), rNeeds S I φ = [] → ∀ o ∈ φ.slotsAt 0,

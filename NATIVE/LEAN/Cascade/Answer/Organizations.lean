@@ -42,8 +42,8 @@ theorem orgsCorrect_functional : ∀ a v w, OrgsCorrect a v → OrgsCorrect a w 
 def orgsCls (a : OrgsAsk) : Bool :=
   (Cascade.Alternatives.blobsIn a.I a.q).all (fun x => decide (x < a.ports)) &&
     a.alternatives.all (fun O => decide (a.ports ≤ O.n)) &&
-    a.alternatives.all (fun O => (Cascade.Alternatives.withOrg a.I O).checkWF &&
-      (Cascade.Alternatives.withOrg a.I O).checkQ a.q)
+    a.alternatives.all (fun O => (a.I.withOrg O).checkWF &&
+      (a.I.withOrg O).checkQ a.q)
 
 def orgsExec (n : Nat) (a : OrgsAsk) : RouteOut Verdict :=
   ofOutcome "reference search of one alternative organization"
@@ -66,7 +66,7 @@ theorem listedOrganizations_declines_resource (n : Nat) (a : OrgsAsk) (hp : orgs
     {d : Decline} (h : orgsExec n a = .decline d) : d.isSupplyOrResource = true := by
   simp only [orgsCls, Bool.and_eq_true, List.all_eq_true] at hp
   obtain ⟨⟨h1, h2⟩, h3⟩ := hp
-  have hruns : ∀ o ∈ a.alternatives.map (fun O => Reference.run (Cascade.Alternatives.withOrg a.I O) (.polar a.q) (some n)),
+  have hruns : ∀ o ∈ a.alternatives.map (fun O => Reference.run (a.I.withOrg O) (.polar a.q) (some n)),
       Cascade.Alternatives.isUnsupported o = false := by
     intro o ho
     obtain ⟨O, hO, rfl⟩ := List.mem_map.mp ho

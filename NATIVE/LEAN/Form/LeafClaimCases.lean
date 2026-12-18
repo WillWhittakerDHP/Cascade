@@ -40,14 +40,14 @@ def independent : Claim :=
   .and (.ex 0 1 (.reach (.var 0) (.names [2]) 1)) (.ex 1 1 (.reach (.var 1) (.names [3]) 1))
 
 theorem shared_verdict :
-    (PQ.std shared).verdict P = .underdetermined ⟨true, true, false⟩ :=
+    Cascade.Verdict.ofPossible ((PQ.std shared).Possible P) = .underdetermined ⟨true, true, false⟩ :=
   (Claim.askStd_eq (by decide : Claim.askStd P shared = _)).symm
 
-theorem independent_verdict : (PQ.std independent).verdict P = .determined .yes :=
+theorem independent_verdict : Cascade.Verdict.ofPossible ((PQ.std independent).Possible P) = .determined .yes :=
   (Claim.askStd_eq (by decide : Claim.askStd P independent = _)).symm
 
 /-- **Shared and independent witnesses have different answer fields on one presentation.** -/
-theorem witnesses_separate : (PQ.std shared).verdict P ≠ (PQ.std independent).verdict P := by
+theorem witnesses_separate : Cascade.Verdict.ofPossible ((PQ.std shared).Possible P) ≠ Cascade.Verdict.ofPossible ((PQ.std independent).Possible P) := by
   rw [shared_verdict, independent_verdict]; decide
 
 /-- Both claims are positive existential: the separation is not a matter of polarity. -/
@@ -71,15 +71,15 @@ def reaches (x : Nat) : Claim := .ex 0 x (.reach (.var 0) (.names [4]) 1)
 def reachesWithin : Claim := .ex 0 1 (.and (.reach (.var 0) (.names [4]) 1) (.within 0 2))
 
 /-- **The leaf is forced**: in every completion some leaf of the whole reaches the drain. -/
-theorem leaf_forced : (PQ.std (reaches 1)).verdict P = .determined .yes :=
+theorem leaf_forced : Cascade.Verdict.ofPossible ((PQ.std (reaches 1)).Possible P) = .determined .yes :=
   (Claim.askStd_eq (by decide : Claim.askStd P (reaches 1) = _)).symm
 
 /-- **Its identity is open**: for each declared part, whether a leaf of it reaches the drain is
 undetermined, and so is whether the reaching leaf lies in the part `2`. -/
 theorem identity_open :
-    (PQ.std (reaches 2)).verdict P = .underdetermined ⟨true, true, false⟩ ∧
-      (PQ.std (reaches 3)).verdict P = .underdetermined ⟨true, true, false⟩ ∧
-      (PQ.std reachesWithin).verdict P = .underdetermined ⟨true, true, false⟩ :=
+    Cascade.Verdict.ofPossible ((PQ.std (reaches 2)).Possible P) = .underdetermined ⟨true, true, false⟩ ∧
+      Cascade.Verdict.ofPossible ((PQ.std (reaches 3)).Possible P) = .underdetermined ⟨true, true, false⟩ ∧
+      Cascade.Verdict.ofPossible ((PQ.std reachesWithin).Possible P) = .underdetermined ⟨true, true, false⟩ :=
   ⟨(Claim.askStd_eq (by decide : Claim.askStd P (reaches 2) = _)).symm,
    (Claim.askStd_eq (by decide : Claim.askStd P (reaches 3) = _)).symm,
    (Claim.askStd_eq (by decide : Claim.askStd P reachesWithin = _)).symm⟩
@@ -108,7 +108,7 @@ theorem top_yes : Claim.holds P P.top Env.empty allReach :=
 theorem bot_yes : Claim.holds P P.bot Env.empty allReach :=
   (Claim.eval_iff P P.bot P.bot_edges allReach Env.empty).1 (by decide)
 
-theorem bare_verdict : (PQ.presupposing [] allReach).verdict P = .underdetermined ⟨true, true, false⟩ :=
+theorem bare_verdict : Cascade.Verdict.ofPossible ((PQ.presupposing [] allReach).Possible P) = .underdetermined ⟨true, true, false⟩ :=
   (Claim.ask_eq (by decide : Claim.ask P [] allReach = _)).symm
 
 /-- **Both extremes say yes, and no is possible**: the claim is not decided by the top and the
@@ -117,7 +117,7 @@ theorem not_decided_by_extremes :
     Claim.holds P P.top Env.empty allReach ∧ Claim.holds P P.bot Env.empty allReach ∧
       ∃ G, P.Completes G ∧ ¬ Claim.holds P G Env.empty allReach := by
   refine ⟨top_yes, bot_yes, ?_⟩
-  have h := ((PQ.verdict_underdetermined P bare_verdict).2.1).1 rfl
+  have h := (Cascade.Verdict.ofPossible_underdetermined bare_verdict .no).1 rfl
   obtain ⟨G, hG, -, hn⟩ := (PQ.possible_no_iff P _).1 h
   exact ⟨G, hG, hn⟩
 
@@ -128,7 +128,7 @@ theorem idle_decides : Claim.holds P P.bot Env.empty allReach ∧
     have := (Claim.eval_iff P (P.botWith 1) (botWith_edges 1) _ _).2 h
     revert this; decide⟩
 
-theorem std_verdict : (PQ.std allReach).verdict P = .underdetermined ⟨true, true, true⟩ :=
+theorem std_verdict : Cascade.Verdict.ofPossible ((PQ.std allReach).Possible P) = .underdetermined ⟨true, true, true⟩ :=
   (Claim.askStd_eq (by decide : Claim.askStd P allReach = _)).symm
 
 /-- **A vacuous yes is an inapplicable answer.** In the bottom completion the holder `1` has no
@@ -181,9 +181,9 @@ theorem idle_one_at_a_time :
       (∀ G, P.Completes G → (∃ a, leafOf P G some 2 a) → Claim.holds P G Env.empty claim) ∧
       ¬ Claim.holds P (P.botWith 1) (idleEnv P 0 1) (.or (.reach (.var 0) (.names [3]) 1) (.ex 1 2 .tt)) := by
   refine ⟨?_, ?_, ?_⟩
-  · have hv : (PQ.presupposing [] claim).verdict P = .underdetermined ⟨true, true, false⟩ :=
+  · have hv : Cascade.Verdict.ofPossible ((PQ.presupposing [] claim).Possible P) = .underdetermined ⟨true, true, false⟩ :=
       (Claim.ask_eq (by decide : Claim.ask P [] claim = _)).symm
-    obtain ⟨G, hG, -, hn⟩ := (PQ.possible_no_iff P _).1 (((PQ.verdict_underdetermined P hv).2.1).1 rfl)
+    obtain ⟨G, hG, -, hn⟩ := (PQ.possible_no_iff P _).1 ((Cascade.Verdict.ofPossible_underdetermined hv .no).1 rfl)
     exact ⟨G, hG, hn⟩
   · rintro G - ⟨b, hb⟩ a -
     exact Or.inr ⟨b, hb, trivial⟩
@@ -204,7 +204,7 @@ def P : Pres :=
 /-- "Every leaf of the whole reaches the drain." -/
 def allReach : Claim := .all 0 1 (.reach (.var 0) (.names [4]) 1)
 
-theorem verdict : (PQ.std allReach).verdict P = .underdetermined ⟨true, true, false⟩ :=
+theorem verdict : Cascade.Verdict.ofPossible ((PQ.std allReach).Possible P) = .underdetermined ⟨true, true, false⟩ :=
   (Claim.askStd_eq (by decide : Claim.askStd P allReach = _)).symm
 
 /-- **Both extremes say no, and yes is possible**: in the top the part `3` is present and cannot reach
@@ -218,7 +218,7 @@ theorem not_decided_by_extremes :
     revert this; decide
   · have := (Claim.eval_iff P P.bot P.bot_edges allReach Env.empty).2 h
     revert this; decide
-  · have h := ((PQ.verdict_underdetermined P verdict).1).1 rfl
+  · have h := (Cascade.Verdict.ofPossible_underdetermined verdict .yes).1 rfl
     obtain ⟨G, hG, -, hy⟩ := (PQ.possible_yes_iff P _).1 h
     exact ⟨G, hG, hy⟩
 
@@ -253,9 +253,9 @@ completion — the known connection can only be realized from the part. -/
 theorem bottom_misleads :
     P.resolved = false ∧ ¬ Claim.holds P P.bot Env.empty partReaches ∧
       ∀ G, P.Completes G → Claim.holds P G Env.empty partReaches := by
-  have hv : (PQ.std partReaches).verdict P = .determined .yes :=
+  have hv : Cascade.Verdict.ofPossible ((PQ.std partReaches).Possible P) = .determined .yes :=
     (Claim.askStd_eq (by decide : Claim.askStd P partReaches = _)).symm
-  obtain ⟨-, hall⟩ := (PQ.verdict_determined_iff P _ _).1 hv
+  obtain ⟨-, hall⟩ := Cascade.Verdict.ofPossible_exists_determined_iff.1 hv
   refine ⟨by decide, fun h => ?_, fun G hG => ?_⟩
   · have := (Claim.eval_iff P P.bot P.bot_edges partReaches Env.empty).2 h
     revert this; decide

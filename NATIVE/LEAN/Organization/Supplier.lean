@@ -311,7 +311,7 @@ theorem run_eq_semanticAnswer_generic (q : Question) (hwf : I.checkWF = true)
     rw [checkWF_eq, Bool.and_eq_true] at hwf; exact hwf.2
   have hq' : Supplied.checkQ I.toA I.org.decider.wholes q = true := by rw [← checkQ_eq]; exact hq
   rw [run_eq I q none hwf hq, Organization.Atoms.semanticAnswer_eq]
-  exact Supplied.run_eq_semanticAnswerA I.toA I.org.decider
+  exact Supplied.run_eq_verdictA I.toA I.org.decider
     (Org.decider_decides I.org (checkWF_acyclic hwf)) q hwf' hq'
 
 end Stages
@@ -366,10 +366,10 @@ theorem tabulate_holds (O : Org) (hc : O.H.acyclicCheck = true) {keys : List Key
 relevant keys and at the candidate bearers, an acyclic organization's supplier and its table give
 every question the same verdict. -/
 theorem semanticAnswer_tabulate (I : Input) (q : Question) (hc : I.org.H.acyclicCheck = true) :
-    semanticAnswerA (tabulate I.org (relevantKeys I.toA q) I.toA.candBearers).toAtoms I.toA q =
+    Verdict.ofPossible (PossibleAnsA (tabulate I.org (relevantKeys I.toA q) I.toA.candBearers).toAtoms I.toA q) =
       semanticAnswer I q := by
   rw [Organization.Atoms.semanticAnswer_eq]
-  exact semanticAnswerA_congr fun k hk b hb => tabulate_holds I.org hc hk hb
+  exact verdictA_congr fun k hk b hb => tabulate_holds I.org hc hk hb
 
 /-- **The evaluator over the incidence table of an organization returns the higraph evaluator's
 outcome.** -/
@@ -381,7 +381,7 @@ theorem runTable_tabulate (I : Input) (q : Question) (hwf : I.checkWF = true)
     rw [checkWF_eq, Bool.and_eq_true] at hwf; exact hwf.2
   have hq' : Supplied.checkQ I.toA I.org.n q = true := by
     have := checkQ_eq I q; rw [hq] at this; exact this.symm
-  rw [Supplied.runTable_eq_semanticAnswerA _ _ q (tabulate_inVocabulary _ _ _) hwf' hq',
+  rw [Supplied.runTable_eq_verdictA _ _ q (tabulate_inVocabulary _ _ _) hwf' hq',
     semanticAnswer_tabulate I q (checkWF_acyclic hwf), Reference.run_eq_semanticAnswer I q hwf hq]
 
 /-! ## Listed alternative organizations -/
@@ -389,18 +389,17 @@ theorem runTable_tabulate (I : Input) (q : Question) (hwf : I.checkWF = true)
 /-- **Listed alternative organizations are a listed family of suppliers**: the verdict over the
 alternatives is the verdict over the family of their suppliers. -/
 theorem alternatives_eq_over (I : Input) (Os : List Org) (q : Question) :
-    Alternatives.semanticAnswerF I Os q = semanticAnswerOver {A | ∃ O ∈ Os, A = O.atoms} I.toA q := by
-  unfold Alternatives.semanticAnswerF semanticAnswerOver
-  apply ofPoss_eq_of_has
-  intro a
-  rw [Alternatives.possSemF_has, possSemOver_has]
+    Alternatives.semanticAnswerF I Os q = Verdict.ofPossible (PossibleAnsOver {A | ∃ O ∈ Os, A = O.atoms} I.toA q) := by
+  unfold Alternatives.semanticAnswerF
+  refine (Verdict.ofPossible_eq_ofPoss fun a => ?_).symm
+  rw [Alternatives.possSemF_has]
   simp only [Alternatives.PossibleF, PossibleAnsOver, PossibleAns]
   constructor
   · rintro ⟨O, hO, W, hW, h⟩
     exact ⟨O.atoms, ⟨O, hO, rfl⟩, W, (Organization.Atoms.admissible_iff _ W).1 hW,
       (Organization.Atoms.answerOf_eq _ q W).symm.trans h⟩
   · rintro ⟨_, ⟨O, hO, rfl⟩, W, hW, h⟩
-    exact ⟨O, hO, W, (Organization.Atoms.admissible_iff (Alternatives.withOrg I O) W).2 hW,
+    exact ⟨O, hO, W, (Organization.Atoms.admissible_iff (I.withOrg O) W).2 hW,
       (Organization.Atoms.answerOf_eq _ q W).trans h⟩
 
 end Organization.Supplier

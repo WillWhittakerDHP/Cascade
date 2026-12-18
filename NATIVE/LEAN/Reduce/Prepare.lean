@@ -205,19 +205,17 @@ theorem elabR_size_le (c : Nat → List Tm → Fml) (cb : Nat → List Tm → Na
     simp only [elabR, Fml.size, rBound]
     have := elabR_size_le c cb h κ; have := elabR_size_le c cb h p; omega
 
-/-- The reduced question constructed from a request. -/
-def elabQR (S : Catalogue) (I : Input) (r : Request) : Question :=
-  ⟨elabR (cOfR S I) r.presup, elabR (cOfR S I) r.body⟩
-
-/-- Its certified size (the sum of presupposition and body sizes), from the views only. -/
+/-- The certified size of the reduced question `elabRequest (cOfR S I) r` (the sum of presupposition
+and body sizes), from the views only. -/
 def questionBound (S : Catalogue) (I : Input) (r : Request) : Nat :=
   rBound (cBoundR S I) r.presup + rBound (cBoundR S I) r.body
 
-theorem elabQR_size (S : Catalogue) (I : Input) (r : Request) :
-    (elabQR S I r).presup.size + (elabQR S I r).body.size ≤ questionBound S I r := by
+theorem elabRequest_cOfR_size (S : Catalogue) (I : Input) (r : Request) :
+    (elabRequest (cOfR S I) r).presup.size + (elabRequest (cOfR S I) r).body.size ≤
+      questionBound S I r := by
   have h1 := elabR_size_le (cOfR S I) (cBoundR S I) (cOfR_size S I) r.presup
   have h2 := elabR_size_le (cOfR S I) (cBoundR S I) (cOfR_size S I) r.body
-  simp only [elabQR, questionBound]
+  simp only [elabRequest, questionBound]
   omega
 
 /-- Result of reduced preparation. -/
@@ -236,7 +234,7 @@ def prepareR (S : Catalogue) (I : Input) (r : Request) (B : Nat) : RResult :=
     if allNeeds S I r = [] then
       let C := questionBound S I r
       if C ≤ B then
-        let q := elabQR S I r
+        let q := elabRequest (cOfR S I) r
         if I.checkQ q = true then .ready q C
         else .blocked ((questionNeeds I q).dedup.map PNeed.syn)
       else .notCertified C B
@@ -247,7 +245,8 @@ theorem prepareR_ready_iff (S : Catalogue) (I : Input) (r : Request) (B : Nat) (
     (C : Nat) :
     prepareR S I r B = .ready q C ↔
       I.checkWF = true ∧ allNeeds S I r = [] ∧ questionBound S I r ≤ B ∧
-        I.checkQ (elabQR S I r) = true ∧ q = elabQR S I r ∧ C = questionBound S I r := by
+        I.checkQ (elabRequest (cOfR S I) r) = true ∧ q = elabRequest (cOfR S I) r ∧
+          C = questionBound S I r := by
   unfold prepareR
   by_cases hwf : I.checkWF = true
   · rw [if_pos hwf]
@@ -256,7 +255,7 @@ theorem prepareR_ready_iff (S : Catalogue) (I : Input) (r : Request) (B : Nat) (
       simp only
       by_cases hb : questionBound S I r ≤ B
       · rw [if_pos hb]
-        by_cases hq : I.checkQ (elabQR S I r) = true
+        by_cases hq : I.checkQ (elabRequest (cOfR S I) r) = true
         · rw [if_pos hq]
           constructor
           · intro h; cases h; exact ⟨hwf, hn, hb, hq, rfl, rfl⟩
@@ -283,7 +282,7 @@ which is at most the allowance. -/
 theorem prepareR_size {S : Catalogue} {I : Input} {r : Request} {B : Nat} {q : Question} {C : Nat}
     (h : prepareR S I r B = .ready q C) : q.presup.size + q.body.size ≤ C ∧ C ≤ B := by
   obtain ⟨_, _, hb, _, rfl, rfl⟩ := (prepareR_ready_iff S I r B q C).mp h
-  exact ⟨elabQR_size S I r, hb⟩
+  exact ⟨elabRequest_cOfR_size S I r, hb⟩
 
 /-- With no slot need, every slot occurring in the request has a supply. -/
 theorem slots_supplied (S : Catalogue) (I : Input) :
@@ -369,24 +368,15 @@ theorem prepareR_fidelity_answer {S : Catalogue} {I : Input} {r : Request} {B : 
   have hn' : rNeeds S I r.presup = [] ∧ rNeeds S I r.body = [] := by
     have := (List.append_eq_nil_iff.mp hn).1
     exact List.append_eq_nil_iff.mp this
-  have e1 := elabR_fidelity_adm hW hc I.laws σ hσ r.presup hn'.1 []
-  have e2 := elabR_fidelity_adm hW hc I.laws σ hσ r.body hn'.2 []
-  unfold answerOf rAnswerOf elabQR
-  by_cases a : rsem σ I W I.laws [] r.presup <;> by_cases b : rsem σ I W I.laws [] r.body <;>
-    simp [a, b, e1, e2]
+  exact elabRequest_answer (elabR_fidelity_adm hW hc I.laws σ hσ r.presup hn'.1 [])
+    (elabR_fidelity_adm hW hc I.laws σ hσ r.body hn'.2 [])
 
-open Classical in
 /-- **Fidelity of reduced preparation.**  Same admitted premises, same interpreted request:
 the reduced question's semantic answer is the request's semantic answer under the supply. -/
 theorem prepareR_fidelity {S : Catalogue} {I : Input} {r : Request} {B : Nat} {q : Question}
     {C : Nat} (h : prepareR S I r B = .ready q C) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    semanticAnswer I q = rSemanticAnswer σ I r := by
-  have key : ∀ a, PossibleAns I q a ↔ RPossible σ I r a := fun a =>
-    ⟨fun ⟨W, hW, e⟩ => ⟨W, hW, (prepareR_fidelity_answer h σ hσ hW) ▸ e⟩,
-     fun ⟨W, hW, e⟩ => ⟨W, hW, (prepareR_fidelity_answer h σ hσ hW).symm ▸ e⟩⟩
-  unfold semanticAnswer possSem rSemanticAnswer
-  rw [decide_eq_decide.mpr (key .yes), decide_eq_decide.mpr (key .no),
-    decide_eq_decide.mpr (key .inapplicable)]
+    semanticAnswer I q = Verdict.ofPossible (RPossible σ I r) :=
+  semanticAnswer_eq_ofPossible_rPossible fun _ hW => prepareR_fidelity_answer h σ hσ hW
 
 /-- The reduced question is well formed for the evaluator. -/
 theorem prepareR_ready_checks {S : Catalogue} {I : Input} {r : Request} {B : Nat} {q : Question}
@@ -397,7 +387,7 @@ theorem prepareR_ready_checks {S : Catalogue} {I : Input} {r : Request} {B : Nat
 /-- **Reduce, then assess** with the public evaluator `Cascade.Reference.run`. -/
 theorem prepareR_then_run {S : Catalogue} {I : Input} {r : Request} {B : Nat} {q : Question}
     {C : Nat} (h : prepareR S I r B = .ready q C) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    Reference.run I (.polar q) none = .verdict (rSemanticAnswer σ I r) := by
+    Reference.run I (.polar q) none = .verdict (Verdict.ofPossible (RPossible σ I r)) := by
   obtain ⟨hwf, hq⟩ := prepareR_ready_checks h
   rw [Reference.run_eq_semanticAnswer I q hwf hq, prepareR_fidelity h σ hσ]
 
@@ -439,7 +429,7 @@ verdict under the supply, the representation is within its certified size and al
 frontier program's reported counter is within its certified bound and allowance. -/
 theorem assessR_sound {S : Catalogue} {I : Input} {r : Request} {B₁ B₂ : Nat} {q : Question}
     {o : Outcome} {C bp ops : Nat} (h : assessR S I r B₁ B₂ = .answered q o C bp ops) :
-    (∀ σ, ExtendsAt σ S I → o = .verdict (rSemanticAnswer σ I r)) ∧
+    (∀ σ, ExtendsAt σ S I → o = .verdict (Verdict.ofPossible (RPossible σ I r))) ∧
       q.presup.size + q.body.size ≤ C ∧ C ≤ B₁ ∧ ops ≤ bp ∧ bp ≤ B₂ := by
   unfold assessR at h
   cases hp : prepareR S I r B₁ with

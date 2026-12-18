@@ -30,7 +30,8 @@ context-resolved edge list are exactly the gated walks over the unresolved list.
 
 This is the deterministic analogue of context-specific edge deletion (Boutilier et al. 1996,
 Def. 2.3): a context makes a dependency vacuous.  The analogue is adapted, not imported: the
-theorem here is about `GWalk`, not about probabilistic independence.
+theorem here is about the gated walk (`GEdge.Walk` at `Gate.Holds W`), not about probabilistic
+independence.
 -/
 
 namespace Reduce
@@ -115,28 +116,21 @@ theorem litsOfFml_sound (I : Input) (W : World) (L : List Law) (env : List Nat) 
     exact litOfAtom_sound I W L env false p ⟨fun hp => absurd hp h, fun e => by cases e⟩ l hl
   | _ => intro _ l hl; simp [litsOfFml] at hl
 
-theorem litsOfReport_sound (I : Input) (W : World) (r : Report)
-    (h : reportHolds W r (I.policyOf r.source)) : ∀ l ∈ litsOfReport I r, l.Holds W := by
-  intro l hl
-  unfold litsOfReport at hl
-  cases hp : I.policyOf r.source with
-  | record => rw [hp] at hl; simp at hl
-  | strict =>
-    rw [hp] at hl h
-    simp only [List.mem_singleton] at hl
-    subst hl
-    simp only [Lit.Holds]
-    simpa [reportHolds] using h
-  | ifDenotes =>
-    rw [hp] at hl h
-    simp only [List.mem_singleton] at hl
-    subst hl
-    simp only [reportHolds] at h
-    simp only [Lit.Holds]
-    rintro ⟨b, hb, hv⟩
-    have := h b hb
-    rw [this] at hv
-    cases hc : r.claim <;> simp [hc] at hv
+/-- **A report holds under its source's policy exactly when its literals hold.** -/
+theorem report_exact (I : Input) (W : World) (r : Report) :
+    reportHolds W r (I.policyOf r.source) ↔ ∀ l ∈ litsOfReport I r, l.Holds W := by
+  unfold litsOfReport
+  rcases hp : I.policyOf r.source with _ | _ | _
+  · simp [reportHolds]
+  · simp only [reportHolds, List.mem_singleton, forall_eq, Lit.Holds, Bool.false_eq_true]
+    constructor
+    · rintro h ⟨b, hb, hv⟩
+      have := h b hb; rw [this] at hv
+      cases hc : r.claim <;> simp [hc] at hv
+    · intro h b hb
+      cases hv : W.val r.attr b <;> cases hc : r.claim
+      all_goals first | rfl | exact absurd ⟨b, hb, by simp [hv, hc]⟩ h
+  · simp [reportHolds, Lit.Holds]
 
 /-- **Every admitted literal holds in every admissible interpretation.** -/
 theorem known_sound {I : Input} {W : World} (hW : Admissible I W) : ∀ l ∈ known I, l.Holds W := by
@@ -144,7 +138,7 @@ theorem known_sound {I : Input} {W : World} (hW : Admissible I W) : ∀ l ∈ kn
   simp only [known, List.mem_append, List.mem_flatMap] at hl
   rcases hl with ⟨c, hc, hl⟩ | ⟨r, hr, hl⟩
   · exact litsOfFml_sound I W I.laws [] c (hW.cons c hc) l hl
-  · exact litsOfReport_sound I W r (hW.rep r hr) l hl
+  · exact (report_exact I W r).1 (hW.rep r hr) l hl
 
 /-! ## Three-valued gate evaluation -/
 
@@ -341,22 +335,22 @@ theorem ctxEdge_of_holds {K : List Lit} {W : World} (hK : ∀ l ∈ K, l.Holds W
 settled literals (in particular in every admissible interpretation, by `known_sound`). -/
 theorem gwalk_ctx_iff {K : List Lit} {W : World} (hK : ∀ l ∈ K, l.Holds W) {n : Nat}
     {es : List GEdge} {k : Nat} {a z : Fin n} :
-    GWalk W n (ctxEdges K es) k a z ↔ GWalk W n es k a z := by
+    GEdge.Walk (Gate.Holds W) n (ctxEdges K es) k a z ↔ GEdge.Walk (Gate.Holds W) n es k a z := by
   constructor
   · intro h
     induction h with
-    | nil a => exact GWalk.nil a
+    | nil a => exact GEdge.Walk.nil a
     | cons e' he' hs hd hg _ ih =>
       obtain ⟨e, he, hce⟩ := List.mem_filterMap.mp he'
       obtain ⟨h1, h2, h3⟩ := ctxEdge_some hK hce
-      exact GWalk.cons e he (by rw [← h1]; exact hs) (by rw [← h2]; exact hd) (h3.mp hg) ih
+      exact GEdge.Walk.cons e he (by rw [← h1]; exact hs) (by rw [← h2]; exact hd) (h3.mp hg) ih
   · intro h
     induction h with
-    | nil a => exact GWalk.nil a
+    | nil a => exact GEdge.Walk.nil a
     | cons e he hs hd hg _ ih =>
       obtain ⟨e', hce⟩ := ctxEdge_of_holds hK hg
       obtain ⟨h1, h2, h3⟩ := ctxEdge_some hK hce
-      exact GWalk.cons e' (List.mem_filterMap.mpr ⟨e, he, hce⟩) (by rw [h1]; exact hs)
+      exact GEdge.Walk.cons e' (List.mem_filterMap.mpr ⟨e, he, hce⟩) (by rw [h1]; exact hs)
         (by rw [h2]; exact hd) (h3.mpr hg) ih
 
 end Reduce

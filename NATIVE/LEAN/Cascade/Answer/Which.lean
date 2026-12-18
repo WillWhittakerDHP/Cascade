@@ -72,17 +72,17 @@ def WhichCorrect (a : WhichAsk) (st : WhichStatus) : Prop :=
 theorem whichCorrect_functional : ∀ a s t, WhichCorrect a s → WhichCorrect a t → s = t := by
   intro a s t h1 h2; rw [h1, h2]
 
-theorem ofPoss_noInap (y z : Bool) : (Verdict.ofPoss ⟨y, z, false⟩).poss.has .inapplicable = false := by
+theorem ofPoss_noInap (y z : Bool) : (Verdict.ofPoss ⟨y, z, false⟩).toPoss.has .inapplicable = false := by
   cases y <;> cases z <;> rfl
 
 /-- `statusSem` never allows `inapplicable`. -/
 theorem statusSem_inapplicable (I : Input) (κ p : Fml) (x : Nat) :
-    (statusSem I κ p x).poss.has .inapplicable = false := ofPoss_noInap _ _
+    (statusSem I κ p x).toPoss.has .inapplicable = false := ofPoss_noInap _ _
 
 /-- **No bogus `inapplicable`.**  A status list in which some description is reported with an
 `inapplicable` possibility is not a correct `which` answer. -/
 theorem whichCorrect_rejects_inapplicable {a : WhichAsk} {st : WhichStatus} {x : Nat} {v : Verdict}
-    (hm : (x, v) ∈ st) (hv : v.poss.has .inapplicable = true) : ¬ WhichCorrect a st := by
+    (hm : (x, v) ∈ st) (hv : v.toPoss.has .inapplicable = true) : ¬ WhichCorrect a st := by
   intro h
   rw [h] at hm
   obtain ⟨y, -, hy⟩ := List.mem_map.mp hm
@@ -99,7 +99,7 @@ theorem status_verdict_eq (I : Input) (κ p : Fml) (hwf : I.checkWF = true)
     rw [Inquiry.run_eq_runPolar _ _ _ (Inquiry.checkWF_withWhich I κ p hwf hw)
       (Inquiry.checkQ_whichQ I κ p hx)]
     exact hv
-  rw [Reference.run_sound _ _ b v hrun, semanticAnswer, statusSem, possSem]
+  rw [Reference.run_sound _ _ b v hrun, semanticAnswer, statusSem, possSem, Poss.ofPossible]
   congr 1
   congr 1
   · exact decide_eq_decide.mpr (by rw [Inquiry.possible_whichQ_iff I κ p hwf hx]; simp)
@@ -193,7 +193,7 @@ theorem closureStatus_verdict (I : Input) (κ p : Fml) (hwf : I.checkWF = true)
   have hac : (Inquiry.withWhich I κ p).org.H.acyclicCheck = true := by
     have e : (Inquiry.withWhich I κ p).org = I.org := rfl
     rw [e]; exact checkWF_acyclic hwf
-  rw [Inquiry.closureRun_sound _ _ b hac hv, semanticAnswer, statusSem, possSem]
+  rw [Inquiry.closureRun_sound _ _ b hac hv, semanticAnswer, statusSem, possSem, Poss.ofPossible]
   congr 1
   congr 1
   · exact decide_eq_decide.mpr (by rw [Inquiry.possible_whichQ_iff I κ p hwf hx]; simp)

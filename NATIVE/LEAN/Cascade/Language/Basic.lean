@@ -182,18 +182,18 @@ theorem Question.answer_inapplicable_iff (q : Question σ) (I : Interp σ E) :
 noncomputable def Question.field (q : Question σ) (Γ : Set (Interp σ E)) : Set Cascade.Ans :=
   Cascade.Answer.Field Γ q.answer
 
-open Classical in
 /-- Which answers occur over the family. -/
 noncomputable def Question.poss (q : Question σ) (Γ : Set (Interp σ E)) : Cascade.Poss :=
-  ⟨decide (.yes ∈ q.field Γ), decide (.no ∈ q.field Γ), decide (.inapplicable ∈ q.field Γ)⟩
+  Cascade.Poss.ofPossible (· ∈ q.field Γ)
 
-/-- **The semantic verdict** of a question over a family. -/
+/-- **The semantic verdict** of a question over a family: `Cascade.Verdict.ofPossible` of membership in
+its answer field (by definition; `Question.poss` is the `Poss` it classifies). -/
 noncomputable def Question.verdict (q : Question σ) (Γ : Set (Interp σ E)) : Cascade.Verdict :=
   Cascade.Verdict.ofPoss (q.poss Γ)
 
 theorem Question.poss_has_iff (q : Question σ) (Γ : Set (Interp σ E)) (a : Cascade.Ans) :
-    (q.poss Γ).has a = true ↔ a ∈ q.field Γ := by
-  cases a <;> simp [Question.poss, Cascade.Poss.has]
+    (q.poss Γ).has a = true ↔ a ∈ q.field Γ :=
+  Cascade.Poss.ofPossible_has _ a
 
 theorem Question.verdict_noAdmissible_iff (q : Question σ) (Γ : Set (Interp σ E)) :
     q.verdict Γ = .noAdmissible ↔ Γ = ∅ := by
@@ -204,7 +204,7 @@ theorem Question.verdict_noAdmissible_iff (q : Question σ) (Γ : Set (Interp σ
     exact ⟨fun h => Set.eq_empty_iff_forall_notMem.2 h, fun h a => by
       unfold Question.field; rw [h]; exact Set.notMem_empty a⟩
   rw [← key, Cascade.Ans.forall_iff]
-  simp [Question.poss]
+  simp [Question.poss, Cascade.Poss.ofPossible]
 
 theorem Question.verdict_determined_iff (q : Question σ) (Γ : Set (Interp σ E)) (a : Cascade.Ans) :
     q.verdict Γ = .determined a ↔ q.field Γ = {a} := by
@@ -221,17 +221,8 @@ theorem Question.verdict_eq_of_field_eq {E' : Type} (q : Question σ) {Γ : Set 
 
 /-- The verdict is computed from any `Poss` that records the field exactly. -/
 theorem Question.verdict_eq_ofPoss (q : Question σ) (Γ : Set (Interp σ E)) (p : Cascade.Poss)
-    (h : ∀ a, p.has a = true ↔ a ∈ q.field Γ) : q.verdict Γ = Cascade.Verdict.ofPoss p := by
-  unfold Question.verdict
-  congr 1
-  have h1 := h .yes; have h2 := h .no; have h3 := h .inapplicable
-  rcases p with ⟨y, n, i⟩
-  simp only [Cascade.Poss.has] at h1 h2 h3
-  simp only [Question.poss, Cascade.Poss.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩
-  · cases y <;> simp_all
-  · cases n <;> simp_all
-  · cases i <;> simp_all
+    (h : ∀ a, p.has a = true ↔ a ∈ q.field Γ) : q.verdict Γ = Cascade.Verdict.ofPoss p :=
+  Cascade.Verdict.ofPossible_eq_ofPoss h
 
 /-! ## Static typing -/
 

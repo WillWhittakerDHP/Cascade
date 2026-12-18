@@ -20,8 +20,8 @@ evidence beyond the presentation**, two pairs suffice, and each comes from **one
   equal interface values) that has the route is dominated by the top pair; no naming discipline is
   needed;
 * `bot_pair_min` — every compatible disciplined pair has the route when the bottom pair has it;
-* `qVerdict_route`, `qVerdict_extremal` — **end to end**: the declarative verdict over all
-  completions (`Form.Pres.qVerdict`) of the inside route question is the extremal reading, with
+* `verdict_route`, `verdict_extremal` — **end to end**: the declarative verdict over all
+  completions (`Cascade.Verdict.ofPossible` of `Form.Pres.QPossible`) of the inside route question is the extremal reading, with
   *no admissible situation* exactly when the global guard (`presOK`, `knownOK`) fails;
   `inapplicable` never occurs (the route question has no presupposition).
 
@@ -51,11 +51,11 @@ namespace Form.Pres
 open Classical in
 /-- **The declarative verdict of a route question without presupposition**: yes is possible when
 some completion has the route, no when some completion lacks it; `inapplicable` never occurs. -/
-theorem qVerdict_route (P : Pres) (S T : List Nat) (ℓ : Nat) :
-    P.qVerdict .tt (.atom (.route S T ℓ)) =
+theorem verdict_route (P : Pres) (S T : List Nat) (ℓ : Nat) :
+    Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route S T ℓ))) =
       Cascade.Verdict.ofPoss ⟨decide (∃ G, P.Completes G ∧ P.Ans G S T ℓ),
         decide (∃ G, P.Completes G ∧ ¬ P.Ans G S T ℓ), false⟩ := by
-  unfold qVerdict
+  unfold Cascade.Verdict.ofPossible Cascade.Poss.ofPossible
   have h1 : P.QPossible .tt (.atom (.route S T ℓ)) .yes ↔ ∃ G, P.Completes G ∧ P.Ans G S T ℓ := by
     rw [P.qPossible_yes]
     simp only [Lf.holds, AHolds, true_and]
@@ -194,35 +194,35 @@ theorem bot_pair_min (hs : R.struct = true) (hr : R.resolved = true) {nm : Nat �
     insideRoute R (C.ins G₁) (C.exc (C.out G₂)) S T ℓ := by
   have hc := C.recomb_completes h₁.1 h₂.1 h₁.2 h₂.2 hf
   have hb := (C.ans_inside_iff (R.bot_completes hr) hS hT ℓ).2 h
-  have hG := (C.ans_inside_iff hc hS hT ℓ).1 (R.bot_ans hs hr hc hb)
+  have hG := (C.ans_inside_iff hc hS hT ℓ).1 (R.bot_ans hs hc hb)
   rwa [C.ins_recomb h₁.1 h₂.1 h₁.2 h₂.2 hf, C.out_recomb h₁.1 h₂.1 h₁.2 h₂.2 hf] at hG
 
 open Classical in
 /-- **End to end**: the declarative verdict over all completions of an inside route question is
 read off the global guard, the top pair and (for resolved presentations) the bottom pair. -/
-theorem qVerdict_extremal {S T : List Nat} (hS : ∀ s ∈ S, C.side s = .ins)
+theorem verdict_extremal {S T : List Nat} (hS : ∀ s ∈ S, C.side s = .ins)
     (hT : ∀ t ∈ T, C.side t = .ins) (ℓ : Nat) :
-    R.qVerdict .tt (.atom (.route S T ℓ)) =
+    Cascade.Verdict.ofPossible (R.QPossible .tt (.atom (.route S T ℓ))) =
       Cascade.Verdict.ofPoss
         ⟨decide (R.presOK = true ∧ R.knownOK = true ∧
             insideRoute R (C.ins R.top) (C.exc (C.out R.top)) S T ℓ),
           decide (∃ G, R.Completes G ∧ ¬ R.Ans G S T ℓ), false⟩ := by
-  rw [R.qVerdict_route]
+  rw [R.verdict_route]
   congr 2
   exact Bool.eq_iff_iff.2 (by simp only [decide_eq_true_iff]; exact C.possYes_iff_top hS hT ℓ)
 
 open Classical in
 /-- **End to end, resolved case**: no admissible situation never occurs, and the verdict is read off
 the two extremal pairs alone. -/
-theorem qVerdict_extremal_resolved (hs : R.struct = true) (hr : R.resolved = true) {S T : List Nat}
+theorem verdict_extremal_resolved (hs : R.struct = true) (hr : R.resolved = true) {S T : List Nat}
     (hS : ∀ s ∈ S, C.side s = .ins) (hT : ∀ t ∈ T, C.side t = .ins) (ℓ : Nat) :
-    R.qVerdict .tt (.atom (.route S T ℓ)) =
+    Cascade.Verdict.ofPossible (R.QPossible .tt (.atom (.route S T ℓ))) =
       Cascade.Verdict.ofPoss
         ⟨decide (insideRoute R (C.ins R.top) (C.exc (C.out R.top)) S T ℓ),
           decide (¬ insideRoute R (C.ins R.bot) (C.exc (C.out R.bot)) S T ℓ), false⟩ := by
   have hne : ∃ G, R.Completes G := ⟨_, R.bot_completes hr⟩
   obtain ⟨h1, h2⟩ := (R.nonempty_iff).1 hne
-  rw [C.qVerdict_extremal hS hT ℓ]
+  rw [C.verdict_extremal hS hT ℓ]
   congr 2
   · exact Bool.eq_iff_iff.2 (by simp [h1, h2])
   · exact Bool.eq_iff_iff.2 (by simp only [decide_eq_true_iff]; exact C.possNo_iff_bot hs hr hS hT ℓ)

@@ -15,7 +15,7 @@ Two consequences connect the presentation sandwich to the general language:
 
 * the map of every completion into the top completion (`Form.Pres.toTop`) is a homomorphism of
   interpretations (`toTopHom`), so a route in any completion is a route in the top
-  (`ans_top_of_hom`) by preservation of positive existential sentences
+  (the statement of `Form.Pres.ans_top`) by preservation of positive existential sentences
   (`Cascade.Language.Hom.sentence_of_posEx`); together with the top being a completion this gives
   possibility of `yes` by one evaluation (`possYes_iff_of_hom`) — the upper half of the sandwich as
   an instance of extremal decision;
@@ -192,9 +192,9 @@ def toTopHom (hG : P.Completes G) : Hom (compInterp P G) (compInterp P P.top) wh
     | .edge, [a, b], h => exact P.toTop_edge hG (e := (a, b)) h
     | .den x, [a], ⟨ha, hd⟩ => exact ⟨(P.toTop_spec hG ha).1, P.toTop_den hG ha hd⟩
 
-/-- A route in any completion is a route in the top: preservation of the positive existential route
-sentence along `toTopHom` (the statement of `Form.Pres.ans_top`). -/
-theorem ans_top_of_hom (hG : P.Completes G) (htop : P.Completes P.top) {S T : List ℕ} {ℓ : ℕ}
+/-- `Form.Pres.ans_top` again, as preservation of the positive existential route sentence along
+`toTopHom` when the top is a completion (a second derivation of that statement, not a second theorem). -/
+example (hG : P.Completes G) (htop : P.Completes P.top) {S T : List ℕ} {ℓ : ℕ}
     (h : P.Ans G S T ℓ) : P.Ans P.top S T ℓ := by
   rw [ans_iff_sat htop]
   exact (toTopHom hG).sentence_of_posEx (routeFml_posEx S T ℓ) ((ans_iff_sat hG S T ℓ).1 h)
@@ -209,6 +209,8 @@ theorem possYes_iff_of_hom (P : Pres) (h1 : P.presOK = true) (h2 : P.knownOK = t
     (∃ G, P.Completes G ∧ P.Ans G S T ℓ) ↔ sat (compInterp P P.top) Assign.empty (routeFml S T ℓ) := by
   have htop := P.top_completes h1 h2
   rw [← ans_iff_sat htop]
-  exact ⟨fun ⟨G, hG, h⟩ => ans_top_of_hom hG htop h, fun h => ⟨_, htop, h⟩⟩
+  refine ⟨fun ⟨G, hG, h⟩ => ?_, fun h => ⟨_, htop, h⟩⟩
+  rw [ans_iff_sat htop]
+  exact (toTopHom hG).sentence_of_posEx (routeFml_posEx S T ℓ) ((ans_iff_sat hG S T ℓ).1 h)
 
 end Cascade.Language.Completions

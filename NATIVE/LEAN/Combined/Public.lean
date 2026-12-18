@@ -274,8 +274,8 @@ is the semantic answer of the original request. -/
 theorem evalPossT_correct {S : Catalogue} {I : Input} {r : Request} {sh : Shape} {h : Array Nat}
     (hc : ClassT S I r sh h) (p : DPlan) (hp : DPlan.OKT I sh p) (feas : Bool)
     (hfeas : feas = true ↔ Feasible I (known I)) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    Verdict.ofPoss (evalPossT I sh p feas) = rSemanticAnswer σ I r := by
-  unfold rSemanticAnswer
+    Verdict.ofPoss (evalPossT I sh p feas) = Verdict.ofPossible (RPossible σ I r) := by
+  unfold Verdict.ofPossible Poss.ofPossible
   congr 1
   have key : ∀ a, RPossible σ I r a ↔ feas = true ∧ ∃ c ∈ choices I sh, ∃ m,
       m < 2 ^ (UT I sh).length ∧ ansAtT I sh c.1 c.2 m = a := by
@@ -1222,7 +1222,8 @@ theorem fmlOK_presup (I : Input) (nL dep : Nat) :
 /-- **The evaluator's scope check cannot fail on an admitted request of the supported shape**:
 the direct route need not construct the link formula to decide admission. -/
 theorem checkQ_shape {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
-    (hs : shapeOf S r = some sh) (hn : allNeeds S I r = []) : I.checkQ (elabQ S I r) = true := by
+    (hs : shapeOf S r = some sh) (hn : allNeeds S I r = []) :
+    I.checkQ (elabRequest (cOf S I) r) = true := by
   obtain ⟨hp, ha, hds, hb, hl⟩ := shapeOf_spec hs
   rw [allNeeds_shape hs, List.append_eq_nil_iff] at hn
   obtain ⟨hsp, hxy⟩ := hn
@@ -1239,7 +1240,7 @@ theorem checkQ_shape {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
     by_contra h'
     have := gateDesc_problem I sh.name sh.edges sh.ℓ sh.dm he hd h'
     rw [hsp] at this; cases this
-  unfold Input.checkQ elabQ
+  unfold Input.checkQ elabRequest
   rw [hp, hb]
   simp only [elabR, cOf, hl, Supply.compile, Bool.and_eq_true]
   refine ⟨fmlOK_presup I _ 0 sh.φ sh.ds ha (fun i hi => ?_), fmlOK_linkFml I _ 0 _ _ _ _ _ hx hy hg⟩
@@ -1255,7 +1256,7 @@ theorem prepare_shape {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
     prepare S I r =
       if I.checkWF = true then
         (if Supply.problems I sh.name (.link sh.edges sh.ℓ sh.dm) ++ needsXY I sh = [] then
-          .ready (elabQ S I r)
+          .ready (elabRequest (cOf S I) r)
         else .blocked (Supply.problems I sh.name (.link sh.edges sh.ℓ sh.dm) ++ needsXY I sh))
       else .blocked [.inputMalformed] := by
   unfold prepare
@@ -1956,7 +1957,7 @@ exponentially slower). -/
 theorem prepare_eq_admT {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
     (hs : shapeOf S r = some sh) :
     prepare S I r = match (admT I sh (tabC I.org).val).val with
-      | none => .ready (elabQ S I r)
+      | none => .ready (elabRequest (cOf S I) r)
       | some ns => .blocked ns := by
   rw [prepare_shape hs]
   unfold admT
@@ -2075,16 +2076,9 @@ theorem problems_length (I : Input) (name : Nat) (edges : List GEdge) (ℓ : Nat
     split <;> simp
   omega
 
-theorem gSize_eq : ∀ g : Gate, gSize g = g.gsize
-  | .always => rfl
-  | .attr _ _ _ => rfl
-  | .not g => by simp only [gSize, Gate.gsize, gSize_eq g]
-  | .and g h => by simp only [gSize, Gate.gsize, gSize_eq g, gSize_eq h]
-  | .or g h => by simp only [gSize, Gate.gsize, gSize_eq g, gSize_eq h]
-
 theorem totalGate_eq : ∀ es : List GEdge, totalGate es = (es.map (fun e => e.gate.gsize)).sum
   | [] => rfl
-  | e :: es => by simp only [totalGate, List.map_cons, List.sum_cons, gSize_eq, totalGate_eq es]
+  | e :: es => by simp only [totalGate, List.map_cons, List.sum_cons, totalGate_eq es]
 
 /-- The admission certificate: validity, supply problems (exact), need-list append, tests. -/
 def admE (n s M cl R nC consT nL lawT E hE GT GM : Nat) : NE :=
@@ -2412,7 +2406,7 @@ theorem runCore_answered {S : Catalogue} {I : Input} {r : Request} {sh : Shape} 
     (hs : shapeOf S r = some sh) (hfs : fs = sh.φ.size)
     (h : (runCore I sh j fs dl (pOf I sh) (tabC I.org).val (subPairs I.org) I.cands.toArray ap B).val =
       (.answered v pl C, tr)) :
-    (∀ σ, ExtendsAt σ S I → v = rSemanticAnswer σ I r) ∧
+    (∀ σ, ExtendsAt σ S I → v = Verdict.ofPossible (RPossible σ I r)) ∧
       (∀ W, W ≤ (prefE (pOf I sh) ap j fs dl).eval →
         W + (runCore I sh j fs dl (pOf I sh) (tabC I.org).val (subPairs I.org) I.cands.toArray ap B).work ≤ C) ∧
       C ≤ B := by
@@ -2525,7 +2519,7 @@ the cone; input reading (`tabC`, `compTabC`) and the other stages, those of `Ops
 annotations (`Combined.CostAudit`, §2).  Not a machine-cost theorem. -/
 theorem runT_answered {v : Verdict} {pl : DPlan} {C : Nat} {tr : Option Trace}
     (h : (runT S I r B).val = (.answered v pl C, tr)) :
-    (∀ σ, ExtendsAt σ S I → v = rSemanticAnswer σ I r) ∧ (runT S I r B).work ≤ C ∧ C ≤ B := by
+    (∀ σ, ExtendsAt σ S I → v = Verdict.ofPossible (RPossible σ I r)) ∧ (runT S I r B).work ≤ C ∧ C ≤ B := by
   unfold runT at h ⊢
   dsimp only at h ⊢
   rcases hs : (shapeT S r).val with _ | ⟨sh, j, fs, dl⟩
@@ -2676,7 +2670,8 @@ theorem runT_malformed {sh : Shape} (hs : shapeOf S r = some sh) (hwf : I.checkW
 refusal) is reached only for a request that `Prep.prepare` prepares**: a refusal never
 masks a malformed input or a missing/defective supply. -/
 theorem runT_not_blocked_ready {sh : Shape} (hs : shapeOf S r = some sh)
-    (h : ∀ ns, (runT S I r B).val.1 ≠ .blocked ns) : prepare S I r = .ready (elabQ S I r) := by
+    (h : ∀ ns, (runT S I r B).val.1 ≠ .blocked ns) :
+    prepare S I r = .ready (elabRequest (cOf S I) r) := by
   have hprep := prepare_eq_admT (S := S) (r := r) (I := I) hs
   rcases ha : (admT I sh (tabC I.org).val).val with _ | ns
   · rw [ha] at hprep; exact hprep
@@ -3168,7 +3163,7 @@ theorem pubOf_answered {x : TOut × Option Trace} {v : Verdict} {pl : DPlan} {C 
 /-- **Answers are correct and within their certificate and the allowance.** -/
 theorem publicT_answered {B : Nat} {v : Verdict} {pl : DPlan} {C : Nat}
     (h : (publicT S I r B).val = .answered v pl C) :
-    (∀ σ, ExtendsAt σ S I → v = rSemanticAnswer σ I r) ∧ (publicT S I r B).work ≤ C ∧ C ≤ B := by
+    (∀ σ, ExtendsAt σ S I → v = Verdict.ofPossible (RPossible σ I r)) ∧ (publicT S I r B).work ≤ C ∧ C ≤ B := by
   have h1 := pubOf_answered h
   rcases hx : runT S I r (normB B) with ⟨⟨o, tr⟩, w⟩
   simp only [hx] at h1
@@ -3183,7 +3178,7 @@ theorem publicT_answered {B : Nat} {v : Verdict} {pl : DPlan} {C : Nat}
 completion of the catalogue (only direct answers are verdicts of `publicT`). -/
 theorem publicT_sound {B : Nat} {v : Verdict} {pl : DPlan} {C : Nat}
     (h : (publicT S I r B).val = .answered v pl C) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    v = rSemanticAnswer σ I r := (publicT_answered h).1 σ hσ
+    v = Verdict.ofPossible (RPossible σ I r) := (publicT_answered h).1 σ hσ
 
 /-- **The resource contract**: every call costs at most `max B (prefixBound S I r)`. -/
 theorem publicT_work_le (B : Nat) : (publicT S I r B).work ≤ max B (prefixBound S I r) := by
@@ -3252,7 +3247,7 @@ theorem publicT_outside_shape {B : Nat} {why route : String}
 route applies to the same prepared question. -/
 theorem publicT_outside_cls {B : Nat} {why route : String}
     (h : (publicT S I r B).val = .outsideDirect .cls why route) :
-    (∃ sh, shapeOf S r = some sh) ∧ prepare S I r = .ready (elabQ S I r) := by
+    (∃ sh, shapeOf S r = some sh) ∧ prepare S I r = .ready (elabRequest (cOf S I) r) := by
   simp only [publicT] at h
   rcases hx : (runT S I r (normB B)).val with ⟨o, tr⟩
   rw [hx] at h
@@ -3461,8 +3456,8 @@ theorem publicT_solve_retry {B B' C A : Nat} {cd : Bool}
 def prepareW (S : Catalogue) (I : Input) (r : Request) : Prep.Result :=
   if (wfC I (tabC I.org).val).val = true then
     if allNeeds S I r = [] then
-      if I.checkQ (elabQ S I r) = true then .ready (elabQ S I r)
-      else .blocked ((questionNeeds I (elabQ S I r)).dedup.map PNeed.syn)
+      if I.checkQ (elabRequest (cOf S I) r) = true then .ready (elabRequest (cOf S I) r)
+      else .blocked ((questionNeeds I (elabRequest (cOf S I) r)).dedup.map PNeed.syn)
     else .blocked (allNeeds S I r)
   else .blocked [.inputMalformed]
 
@@ -3496,7 +3491,7 @@ def generalT (S : Catalogue) (I : Input) (r : Request) (budget : Option Nat) : G
   match shapeOf S r with
   | some sh =>
     match (admT I sh (tabC I.org).val).val with
-    | none => .general (runAdmitted I (elabQ S I r) budget)
+    | none => .general (runAdmitted I (elabRequest (cOf S I) r) budget)
     | some ns => .blocked ns
   | none =>
     match prepareW S I r with
@@ -3525,7 +3520,7 @@ theorem generalT_eq (S : Catalogue) (I : Input) (r : Request) (budget : Option N
 /-- **Soundness of the general route.** -/
 theorem generalT_sound {budget : Option Nat} {v : Verdict}
     (h : generalT S I r budget = .general (.verdict v)) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    v = rSemanticAnswer σ I r := by
+    v = Verdict.ofPossible (RPossible σ I r) := by
   rw [generalT_eq] at h
   rcases hp : prepare S I r with q | ns
   · rw [hp] at h
@@ -3539,7 +3534,8 @@ theorem generalT_sound {budget : Option Nat} {v : Verdict}
 `Prep.prepare`. -/
 theorem publicT_cls_general {B : Nat} {why route : String} (budget : Option Nat)
     (h : (publicT S I r B).val = .outsideDirect .cls why route) :
-    generalT S I r budget = .general (Cascade.Reference.run I (.polar (elabQ S I r)) budget) := by
+    generalT S I r budget =
+      .general (Cascade.Reference.run I (.polar (elabRequest (cOf S I) r)) budget) := by
   obtain ⟨_, hp⟩ := publicT_outside_cls h
   rw [generalT_eq, hp]
 

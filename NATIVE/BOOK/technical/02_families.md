@@ -17,6 +17,11 @@ paired operation entries — each operation with its counterpart, its standing a
 * `Poss` — which answers occur over the admissible family (three Booleans).
 * `Verdict` — the *semantic* classification of a `Poss`: `noAdmissible` (empty family, a
   guard, never an answer), `determined a`, or `underdetermined p` (≥ 2 answers occur).
+  `Verdict.ofPoss` classifies; `Verdict.toPoss` reads the possible answers back (`Verdict.toPoss_ofPoss`).
+* `Verdict.ofPossible` — the verdict of a set of answers (a predicate of answers): the one
+  definition of a declarative verdict, taken at the possible answers of the question at hand.
+  `Poss.ofPossible` is the `Poss` of the set, which it classifies; the core's `possSem` and the
+  general language's `Question.poss` are that `Poss` at their possible answers.
 * `Outcome` — what a *procedure* returned: a verdict, or `unsupported` / `exhausted`, which
   carry no semantic claim (distinct constructors from `verdict`).
 <!-- END GENERATED: moduledoc Cascade.Verdict -->
@@ -265,7 +270,7 @@ value as interface value, the parts on either side of the node amalgamate (`Tree
 (`Tree.cut_image`), so the field equation of `Cascade.Assembly.fieldEq_iff_amalg` holds for every
 inside and outside evidence (`Tree.fieldEq_cut`).  An edge cuts the family into two halves that share
 no node and are joined by the edge's compatibility (`Tree.fits_edge_join`); a single interface value
-at an edge would require that compatibility to be difunctional (`Cascade.Assembly.eqRep_iff_difunctional`).
+at an edge would require that compatibility to be difunctional (`Cascade.Assembly.difunctional_iff_readouts`).
 
 **Join trees of relations.**  Relations (lists of tuples `K → V` over named coordinates, with a
 schema) are placed at the nodes of a tree (`RelTree`); neighbours must agree on their shared
@@ -301,7 +306,7 @@ Four distinctions about answering a question through a coarser description:
    (`marginals_not_sufficient`).  A question about one factor of a product family keeps its local
    verdict only when the other factor is nonempty; an empty factor leaves no admissible
    situation, never a certain answer (`local_needs_global_guard`).
-3. **Zooming a graph** along a map of its nodes (the quotient relation `zoomRel`) is sound for
+3. **Zooming a graph** along a map of its nodes (the quotient relation `Cascade.Relational.push`) is sound for
    non-reachability (`zoom_sound_unreachable`), exact for reachability when every fibre is
    internally connected (`zoom_exact`), and can invent passage otherwise (`zoom_spurious_path`).
    A view that is sufficient for the current family need not remain sufficient after an update
@@ -353,9 +358,9 @@ pools, so an answer possible at one member may be forced only at another (`invar
 If at some member of the stratum no reading lies within the contract, there is no relative reading
 at all: invariance then holds vacuously, and so does every `Forced a`.  An adequacy standard built
 on invariance must therefore also ask that some reading — in Cascade, the supplied one — be
-relative (`Form.Joint.JInput.SuppliedRelative`).  A verdict shared by every relative reading is
+relative (`(J.crSpace q).Relative J.slotSem` in `Form.JointPotential`).  A verdict shared by every relative reading is
 invariance (`invariant_of_verdicts`), since a polar verdict determines its field
-(`field_eq_of_verdict_eq`).
+(`Verdict.ofPossible_inj`).
 
 #### Inclusions and separations
 
@@ -375,10 +380,10 @@ invariance (`invariant_of_verdicts`), since a polar verdict determines its field
 * `exEmpty`, `exShift_differ`: an empty family under one faithful reading and a nonempty one under
   another; two nonempty families with different possible answers.
 
-For polar answers, `verdict` classifies a field; under invariance every relative reading has the
-verdict of the possible answers (`verdict_of_invariant`), and the three cases — no admissible
-member, determined, underdetermined — are the same under every reading
-(`verdict_noAdmissible_iff`, `verdict_determined_iff`).
+For polar answers, `Verdict.ofPossible (· ∈ S.field M)` classifies the field of a reading; under
+invariance every relative reading has the verdict of the possible answers
+(`verdict_of_invariant`), and the three cases — no admissible member, determined, underdetermined —
+are the same under every reading (`verdict_noAdmissible_iff`, `Verdict.ofPossible_determined_iff`).
 <!-- END GENERATED: moduledoc Cascade.Answer.Readings -->
 
 <!-- BEGIN GENERATED: moduledoc Cascade.Exact -->
@@ -641,7 +646,7 @@ for the admissible family of an input (`Cascade.Correspondence.Incomplete.rep`) 
 for the semantics of an incomplete object, not his framework: `⟦I⟧` may be empty.  Given the
 family, Cascade's answer field is Libkin's set of answers (`field_eq_image`), the possible answers
 are its members (`possibleAns_iff_mem_field`), and the verdict is a function of the field
-(`semanticAnswer_eq_ofField`).  The comparison is then exact (all in
+(`semanticAnswer_eq_ofPossible_field`).  The comparison is then exact (all in
 `Cascade.Correspondence.Incomplete`):
 
 * for a single-valued question read as `m ↦ {q m}`, the certain answer is `{a}` exactly when the
@@ -791,7 +796,7 @@ Sufficiency is relative, and four boundaries make that precise.
   the other, the same view gives the wrong verdict, because the question does not factor through
   the view on all situations (`Cascade.Abstraction.one_shot_not_update_stable`).
 * **Zoom.**  Zooming a graph along a map of its nodes gives the quotient relation
-  (`Cascade.Abstraction.zoomRel`).  It is sound for non-reachability: if the zoomed graph says
+  (`Cascade.Relational.push`).  It is sound for non-reachability: if the zoomed graph says
   "unreachable", so does the original (`zoom_sound_unreachable`).  It is exact for reachability when
   every fibre is internally connected (`zoom_exact`, instance `roomAir_exact_reach`), and it can
   invent passage otherwise: merging the sink and the ceiling of a room into one summary connects an
@@ -825,7 +830,7 @@ can mean.
 | the **input record** (descriptions, candidates, reports, constraints, laws, supplies) | `Inquiry.cond`, `Inquiry.addReport`, `Inquiry.retractSource`, `Inquiry.addCandidate`, catalogue `introduce`/`withdraw`/`replace` | the effect on the admissible family; whether a record-level inverse exists |
 | the **family of situations** | `Cascade.Family.restrict`, `Cascade.Family.split_merge`, `Cascade.Family.expand`, `Cascade.Listed.expand`, `Form.Pres.closeB`/`openBnd` | restriction, widening or expansion; which answers survive |
 | the **representation** of a fixed question | `Reduce.ctxEdges` (settlement), `Combined.tcone`, `Reduce.reduceView`, `Reduce.simpR` | the same answer in every admissible situation; what cannot be reconstructed |
-| a **view** of the family | `Cascade.Abstraction.Sufficient`, `Cascade.Abstraction.zoomRel`, `Cascade.Standin.Summary.summarize`, the presence-forgetting projection | for which questions the view is sufficient; what it loses |
+| a **view** of the family | `Cascade.Abstraction.Sufficient`, `Cascade.Relational.push`, `Cascade.Standin.Summary.summarize`, the presence-forgetting projection | for which questions the view is sufficient; what it loses |
 
 Six families organize the repertoire:
 

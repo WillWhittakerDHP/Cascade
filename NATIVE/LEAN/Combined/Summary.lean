@@ -275,7 +275,7 @@ theorem summary_port_cycle :
 
 /-- A direct visible edge is weight 1; a loop at a port is `(p, p, 1)`. -/
 theorem summary_direct_and_loop :
-    summary 2 [ge 0 1, ge 1 1] (fun _ => false) 3 = [(0, 1, 1), (1, 1, 1)] := by decide
+    summary 2 [GEdge.ungated 0 1, GEdge.ungated 1 1] (fun _ => false) 3 = [(0, 1, 1), (1, 1, 1)] := by decide
 
 /-- **Summarised passage is not adjacency**: the connection `0 ⇒ 3` is not an edge `0 → 3`. -/
 theorem summary_not_adjacency :

@@ -69,18 +69,6 @@ def exists_ (φ : JF) : Option Bool :=
     | .underdetermined p => p.yes)
   | _ => none
 
-theorem jVerdict_yes_iff (q : JQ) :
-    (∃ p, J.jVerdict q = .underdetermined p ∧ p.yes = true) ∨ J.jVerdict q = .determined .yes ↔
-      J.JPossible q .yes := by
-  classical
-  unfold jVerdict
-  generalize hy : decide (J.JPossible q .yes) = y
-  generalize hn : decide (J.JPossible q .no) = n
-  generalize hi : decide (J.JPossible q .inapplicable) = i
-  have : J.JPossible q .yes ↔ y = true := by rw [← hy]; simp
-  rw [this]
-  cases y <;> cases n <;> cases i <;> simp [Cascade.Verdict.ofPoss]
-
 /-- **`exists_` is exact**: `some true` means some admissible situation satisfies `φ`. -/
 theorem exists_true_sound {φ : JF} (h : J.exists_ φ = some true) : ∃ s, J.JAdm s ∧ J.jholds s φ := by
   unfold exists_ at h
@@ -89,15 +77,15 @@ theorem exists_true_sound {φ : JF} (h : J.exists_ φ = some true) : ∃ s, J.JA
     have hv' := J.jointAsk_eq hv; subst hv'
     simp only [Option.some.injEq] at h
     have hp : J.JPossible ⟨φ, .tt⟩ .yes := by
-      rw [← J.jVerdict_yes_iff]
+      refine (Cascade.Verdict.toPoss_ofPossible_has (J.JPossible ⟨φ, .tt⟩) .yes).1 ?_
       revert h
-      cases J.jVerdict ⟨φ, .tt⟩ with
+      cases Cascade.Verdict.ofPossible (J.JPossible ⟨φ, .tt⟩) with
       | noAdmissible => simp
-      | determined a => cases a <;> simp
-      | underdetermined p => intro h; exact Or.inl ⟨p, rfl, h⟩
+      | determined a => cases a <;> simp [Cascade.Verdict.toPoss, Cascade.Poss.has]
+      | underdetermined p => exact id
     obtain ⟨s, hs, ha⟩ := hp
     refine ⟨s, hs, ?_⟩
-    unfold jAns at ha
+    rw [J.jAns_eq] at ha
     split at ha
     · assumption
     · cases ha
@@ -112,9 +100,17 @@ theorem exists_false_sound {φ : JF} (h : J.exists_ φ = some false) : ¬ ∃ s,
     simp only [Option.some.injEq] at h
     rintro ⟨s, hs, hφ⟩
     have hp : J.JPossible ⟨φ, .tt⟩ .yes := ⟨s, hs, by
-      simp only [jAns]; rw [ite_eq_left hφ, ite_eq_left (by simp [jholds, jholdsS])]⟩
-    rw [← J.jVerdict_yes_iff] at hp
-    rcases hp with ⟨p, hp, hy⟩ | hp <;> rw [hp] at h <;> simp_all
+      rw [J.jAns_eq]; rw [ite_eq_left hφ, ite_eq_left (by simp [jholds, jholdsS])]⟩
+    have hp' := (Cascade.Verdict.toPoss_ofPossible_has (J.JPossible ⟨φ, .tt⟩) .yes).2 hp
+    revert h hp'
+    cases Cascade.Verdict.ofPossible (J.JPossible ⟨φ, .tt⟩) with
+    | noAdmissible => simp [Cascade.Verdict.toPoss, Cascade.Poss.has]
+    | determined a => cases a <;> simp [Cascade.Verdict.toPoss, Cascade.Poss.has]
+    | underdetermined p =>
+      intro h hp'
+      have h1 : p.yes = false := h
+      have h2 : p.yes = true := hp'
+      rw [h1] at h2; cases h2
   · cases h
 
 /-! ## Membership status -/

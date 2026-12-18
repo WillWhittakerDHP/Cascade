@@ -39,17 +39,17 @@ and `Reply` have one constructor per setting and a reply is always in its questi
 |---|---|---|---|
 | `polar` | `Verdict` | `semanticAnswer I q` | `ask_sound_polar` |
 | `which` | the status of every description | `Answer.WhichCorrect` (exact, canonical) | `ask_sound_which` |
-| `request` | `Verdict` | `Prep.rSemanticAnswer σ I r` for every extending `σ` | `ask_sound_request` |
+| `request` | `Verdict` | the verdict of `Prep.RPossible σ I r` for every extending `σ` | `ask_sound_request` |
 | `standins` | `noAdmissible`, `determined a` (`yes`, `no` or `inapplicable`), or a witness completion per possible answer; every named endpoint a definite referent | `Answer.StandinCorrect` | `ask_sound_standins` |
 | `standinCandidates` | the same, with the endpoint lists read as candidate sets | `Answer.StandinCandidatesCorrect` | `ask_sound_standinCandidates` |
 | `orgs` | `Verdict` | `Cascade.Alternatives.semanticAnswerF` | `ask_sound_orgs` |
-| `presentation` | `Verdict` | `Form.Pres.qVerdict` over all completions | `ask_sound_presentation` |
+| `presentation` | `Verdict` | the verdict of `Form.Pres.QPossible` over all completions | `ask_sound_presentation` |
 | `leafClaim` | `Verdict` | the verdict of the presupposing leaf question over all completions (`Answer.LeafClaimCorrect`) | `ask_sound_leafClaim` |
-| `split` | `Verdict` | `Form.Pres.qVerdict` of the route atom over all completions; the split changes where the work lies, not the answer (`Answer.SplitCorrect`) | `ask_sound_split` |
+| `split` | `Verdict` | the verdict of `Form.Pres.QPossible` of the route atom over all completions; the split changes where the work lies, not the answer (`Answer.SplitCorrect`) | `ask_sound_split` |
 | `relational` | `Verdict` | `a.q.verdict a.family.denote`: the semantic verdict over the declared family of finite relational structures (`Answer.RelationalCorrect`) | `ask_sound_relational` |
 | `supplied` | `Verdict` | the semantic verdict over the declared family of suppliers of the structural relations (`Answer.SuppliedCorrect`) | `ask_sound_supplied` |
 | `tree` | a guarded verdict with answers numbered | agreement with the verdict over the explicit joint family of the tree (`TreeFamily.NodeQuestion.Correct`) | `ask_sound_tree` |
-| `joint` | `Verdict` | `Form.Joint.JInput.jVerdict`, with the supplied meanings within their contracts wherever they matter on the potential-admission stratum, and the verdict of every completion-relative reading of the domain slots (`Answer.JointAdequate`; the same for constraint lists that hold together under every reading, `Answer.jointAdequate_repackage`) | `ask_sound_joint` |
+| `joint` | `Verdict` | the verdict of `Form.Joint.JInput.JPossible`, with the supplied meanings within their contracts wherever they matter on the potential-admission stratum, and the verdict of every completion-relative reading of the domain slots (`Answer.JointAdequate`; the same for constraint lists that hold together under every reading, `Answer.jointAdequate_repackage`) | `ask_sound_joint` |
 
 `noAdmissible` and `underdetermined` are answers.  A refusal (`Answer.Out.refused`) is a different
 constructor (`Answer.Out.refused_ne_answered`): validation failed, or every registered route declined,
@@ -257,7 +257,7 @@ Nothing here mentions a particular setting.  The settings of Book I are `Setting
 | `joint/completion-relative` | every validated joint question the slot-free route does not answer: answered exactly when the needed supplies are in place (Form.Joint.JInput.NeededSupplied: well-formedness, the needs from no slot, and a meaning, a contract and type content at every slot instance essential on the potential-admission stratum), the supplied meanings lie within their contracts at those instances, and every completion-relative reading gives one verdict (jointCompletionRelative_exact) | every joint question (tried after joint/progress) | Form.Joint.JInput.slotAdequacy: the needed supplies (instances essential on the potential-admission stratum, decided by the expansion), faithfulness there, then the exact criterion by expansion of the slot instances read under each reference assignment (exponential; no allowance) | `Cascade.Answer.jointCompletionRelative_agree` | malformed input; a missing or unusable needed supply, named; the culprits of an unfaithful meaning; an unresolved meaning with its contested answers and the instances left open (jointCompletionRelative_declines_supply) |
 | `relational/listed` | polar question over a listed family of finite relational structures with constraint sentences | the family is listed | Cascade.Language.Listed.verdict: evaluation of the question on every listed table that satisfies the constraints (no allowance) | `Cascade.Answer.relationalListed_agree` | never in its class (relationalListed_answers) |
 | `relational/extremal` | polar question over interval supply (known and open tuples) without constraints, every answer condition polarity-consistent | interval supply, no constraints, each answer condition polarity-consistent (Cascade.Language.IntervalSpec.extremalApplies) | Cascade.Language.IntervalSpec.extremalVerdict: three evaluations at extreme tables, independent of the number of open tuples | `Cascade.Answer.relationalExtremal_agree` | never in its class (relationalExtremal_answers) |
-| `relational/implication` | polar question over interval supply whose constraints are implications between ground atoms naming elements | interval supply, every constraint an implication between ground atoms whose constants denote, each answer condition with an orientation no implication chain crosses (Cascade.Language.IntervalSpec.implicationApplies) | Cascade.Language.IntervalSpec.implicationVerdict: forced and excluded tuples by counted reachability, the guard, three evaluations at constructed upper tables; counted work at most 5k(k+1)+2k for k implications, independent of the number of open tuples | `Cascade.Answer.relationalImplication_agree` | never in its class (relationalImplication_answers); no admissible situation is an answer (relationalImplication_noAdmissible) |
+| `relational/implication` | polar question over interval supply whose constraints are implications between ground atoms naming elements | interval supply, every constraint an implication between ground atoms whose constants denote, each answer condition with an orientation no implication chain crosses (Cascade.Language.IntervalSpec.implicationApplies) | Cascade.Language.IntervalSpec.implicationVerdict: forced and excluded tuples by counted reachability, the guard, three evaluations at constructed upper tables; counted work at most 5k(k+1)+2k for k implications, independent of the number of open tuples | `Cascade.Answer.relationalImplication_agree` | never in its class (relationalImplication_answers); no admissible situation is an answer (relationalImplication_noAdmissible_iff) |
 | `relational/enumerated` | polar question over interval supply with constraint sentences | interval supply | Cascade.Language.IntervalSpec.enumVerdict: one evaluation per subset of the open tuples (2^n), under the open-tuple allowance | `Cascade.Answer.relationalEnumerated_agree` | the open-tuple allowance only (relationalEnumerated_declines_resource) |
 | `supplied/evaluator` | polar reference question over a declared family of suppliers of the structural relations (one atom table, a listed family, or an interval of known and possible entries) | every validated question | Cascade.Supplied.runFamily: one reference search per member table (state allowance each); for an interval, the member tables over its relevant open entries (open-entry allowance) | `Cascade.Answer.supplied_agree` | the state allowance of a search or the open-entry allowance only (supplied_declines_resource); never under a large enough state allowance and an open-entry allowance at least the relevant open entries (supplied_answers_above) |
 | `tree/local-field` | question about the value at one node of a tree-structured family, over the joint family | the path names a node of the tree | Cascade.TreeFamily.Tree.fieldAt: upward messages of the tree rerooted at the node, the node's exact feasible values; its counted form (Tree.feasibleAtCount) performs at most Σ |D_u|·|D_v| compatibility evaluations over the edges (no allowance) | `Cascade.Answer.treeLocalField_agree` | exactly on paths that name no node (treeLocalField_declines_iff); never on validated questions |
@@ -402,7 +402,7 @@ the split saves no work there.  The rows are the accounts of the settings, in th
 | `Cascade.Decomposition.proj` | not a setting | feasible values at one position of a coupled chain; a decomposition tool |
 | `Cascade.Abstraction.hubPossible` | not a setting | possible hub values of a star coupling; a decomposition tool |
 | `Form.Pres.askPublic` | not a setting | the public execution of a route question over a presentation; not wired |
-| `Cascade.Reference.run_ext_eq` | not a setting | questions in an extended vocabulary: elaborate (Cascade.XQuestion.toQ), then ask the polar question |
+| `Cascade.Reference.run_ext_eq` | not a setting | questions in an extended vocabulary: elaborate (Prep.elabRequest at Cascade.Vocab.compile), then ask the polar question |
 <!-- END GENERATED: table procedures -->
 
 <!-- BEGIN GENERATED: table reserved -->
@@ -580,8 +580,8 @@ covered by `which/status`, which declines only at its state allowance.
 ### Cascade.Answer.Request — requests whose relation slots have supplied meanings
 
 A request `r` over an input `I`, with a catalogue `S` of supplied link meanings, has the verdict
-`Prep.rSemanticAnswer σ I r` for **every** slot interpretation `σ` that extends the catalogue
-(`RequestCorrect`).  Every catalogue has such an interpretation (`canonicalσ_extends`), so the
+of its possible answers, `Verdict.ofPossible` of `Prep.RPossible`, for **every** slot
+interpretation `σ` that extends the catalogue (`RequestCorrect`).  Every catalogue has such an interpretation (`canonicalσ_extends`), so the
 relation is not vacuous and admits one answer per request (`requestCorrect_functional`).
 
 **Validation** (`validateRequest`) refuses a malformed input and a request whose own vocabulary —
@@ -658,7 +658,7 @@ The question `Cascade.Ask.standinCandidates` carries the same data as `Cascade.A
 union of stand-ins, endpoint lists `S` and `T`, a bound `ℓ`, an optional world input — over the
 same family (`Cascade.Answer.StandinAsk.fam`: completions of the declared alternatives with the
 admissible worlds of each), and reads the endpoint lists as **candidate sets**
-(`Cascade.Standin.answerAtCandidates`).  Its answer is `noAdmissible`, `determined a`, or
+(`Cascade.Standin.answerAt` at `Cascade.Standin.CandidatesPresent`).  Its answer is `noAdmissible`, `determined a`, or
 `underdetermined` with a realized witness completion for each possible answer
 (`StandinCandidatesCorrect`); its image in `Verdict` is the semantic verdict
 (`standinCandidatesCorrect_verdict`).  Gated edges without a world input are a missing meaning.
@@ -696,8 +696,9 @@ its state allowance.
 <!-- BEGIN GENERATED: moduledoc Cascade.Answer.Presentation -->
 ### Cascade.Answer.Presentation — a Boolean question over an open presentation
 
-A Boolean question `⟨pre, body⟩` over an open partial presentation `P` has the verdict
-`P.qVerdict pre body` over **every completion** of the presentation (`PresentationCorrect`).  The
+A Boolean question `⟨pre, body⟩` over an open partial presentation `P` has the verdict of its
+possible answers over **every completion** of the presentation, `Verdict.ofPossible` of
+`Form.Pres.QPossible` (`PresentationCorrect`).  The
 route `presentationBooleanRoute` wraps `Form.Pres.askQ`, proved by `Form.Pres.askQ_eq`.  Validation
 refuses a presentation that is not well declared and a question naming an undeclared name, so on
 validated questions the route always answers (`presentationBoolean_answers`).  The procedure
@@ -717,7 +718,7 @@ A question of this setting (`LeafClaimAsk`) gives a presentation `P`, the holder
 question presupposes (`presup`) and a leaf claim (`Form.LeafClaim.Claim`: route atoms between named
 referents or bound leaves, membership and identity of bound leaves, quantifiers over the leaves of a
 declared holder).  The answer is correct when it is the semantic verdict of the presupposing question
-over every completion of `P` (`LeafClaimCorrect`, `Form.LeafClaim.PQ.verdict`, functional): *yes* or
+over every completion of `P` (`LeafClaimCorrect`, `Verdict.ofPossible` of `Form.LeafClaim.PQ.Possible`, functional): *yes* or
 *no* where the presupposed holders have leaves, *inapplicable* where one of them has none.  The
 standard question of a claim presupposes the holders its quantifiers range over
 (`Form.LeafClaim.PF.holderNames`).
@@ -749,7 +750,8 @@ translation into the completion signature, and no procedure.
 
 A question `⟨R, split, S, T, ℓ⟩` (`SplitAsk`) asks whether some leaf of a referent of `S` reaches some
 leaf of a referent of `T` by `1 … ℓ` connections, over **every completion** of the presentation `R`;
-its correct answer is the declarative verdict `R.qVerdict .tt (.atom (.route S T ℓ))` (`SplitCorrect`,
+its correct answer is the declarative verdict of the route atom, `Verdict.ofPossible` of
+`Form.Pres.QPossible` at `.tt` and `.atom (.route S T ℓ)` (`SplitCorrect`,
 functional: no presupposition, so *inapplicable* never occurs).  The split names the holders to be
 read locally; it does not change the answer, only where the work lies.
 
@@ -785,11 +787,11 @@ questions, `splitWhole_answersAt`).  So every validated question is answered (`s
 ### Cascade.Answer.Joint — a joint question over structure, reference and attributed claims
 
 A joint input `J` (an open presentation with descriptions, typed accounts, attributed reports and
-supplied meanings) and a joint question `q` have the verdict `J.jVerdict q` under the supplied
-meanings (`JointCorrect`).  An **answer** is that verdict when the supplied meaning lies within its
+supplied meanings) and a joint question `q` have the verdict of the possible answers under the
+supplied meanings, `Verdict.ofPossible` of `Form.Joint.JInput.JPossible` (`JointCorrect`).  An **answer** is that verdict when the supplied meaning lies within its
 contracts wherever it matters on the potential-admission stratum
-(`Form.Joint.JInput.SuppliedRelative`) and the verdict is also that of every completion-relative
-reading of the domain slots (`Form.Joint.JInput.CRAdequate`): the joint setting's correctness is
+(`(J.crSpace q).Relative J.slotSem`) and the verdict is also that of every completion-relative
+reading of the domain slots (`(J.crSpace q).Adequate v`): the joint setting's correctness is
 `JointAdequate`, the conjunction of the three.  The second conjunct is not idle: without it the third
 holds for every verdict when no reading is relative.  The stratum and the instances a reading must
 respect are read off the meaning of the constraints, not their wording, so two constraint lists that
@@ -935,7 +937,7 @@ constant sorts.  Four routes, tried in order:
   chain crosses: the forced and excluded tuples, the guard, three evaluations at constructed upper
   tables; its counted work is bounded in the number of implications alone; never declines in its
   class (`relationalImplication_answers`), and answers *no admissible situation* exactly when the
-  guard fails (`relationalImplication_noAdmissible`);
+  guard fails (`relationalImplication_noAdmissible_iff`);
 * `relational/enumerated` — every interval supply: one evaluation per subset of the open tuples
   (`2 ^ n` for `n` open tuples), declining at the open-tuple allowance of the policy
   (`relationalEnumerated_declines_resource`) and answering within it (`relationalEnumerated_answers`).
@@ -964,7 +966,7 @@ a declared family of suppliers of the four structural relations
 (`Cascade.Reference.SupplierFamily`: one atom table, a listed family of tables, or an interval of
 known and possible entries) and a polar question.  The answer is correct when it is the semantic
 verdict over the pairs (supplier of the family, admissible interpretation)
-(`SuppliedCorrect`, `Cascade.Reference.semanticAnswerOver`).  The suppliers are declared: nothing
+(`SuppliedCorrect`: `Verdict.ofPossible` of `Cascade.Reference.PossibleAnsOver`).  The suppliers are declared: nothing
 here computes the structural relations from another structure.
 
 **Validation** (`validateSupplied`), in this order:

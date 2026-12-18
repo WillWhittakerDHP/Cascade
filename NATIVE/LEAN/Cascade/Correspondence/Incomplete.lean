@@ -14,7 +14,7 @@ interpretations are not inputs, and `⟦I⟧` may be empty, which Cascade report
 situation*.  Given the family, Cascade's exact answer field `Cascade.Answer.Field Γ q = q '' Γ` *is* the set
 of answers `Q(⟦x⟧)` (`field_eq_image`); the core's possible answers are the members of the field
 (`possibleAns_iff_mem_field`), and its verdict is a function of the field
-(`semanticAnswer_eq_ofField`).
+(`semanticAnswer_eq_ofPossible_field`).
 
 **Certain answers against determined verdicts.**  For a single-valued question read as
 `m ↦ {q m}` (`certVal`), over any answer type with two distinct values: `cert∩ = {a}` iff the
@@ -64,16 +64,12 @@ theorem possibleAns_iff_mem_field (I : Input) (q : Question) (a : Ans) :
     PossibleAns I q a ↔ a ∈ Cascade.Answer.Field (rep I) (answerOf I q) := by
   rw [Cascade.Answer.Field.mem_iff]; rfl
 
-open Classical in
-/-- The verdict read off an answer field. -/
-noncomputable def ofField (F : Set Ans) : Verdict :=
-  Verdict.ofPoss ⟨decide (Ans.yes ∈ F), decide (Ans.no ∈ F), decide (Ans.inapplicable ∈ F)⟩
-
-/-- The core's semantic answer is a function of its answer field. -/
-theorem semanticAnswer_eq_ofField (I : Input) (q : Question) :
-    semanticAnswer I q = ofField (Cascade.Answer.Field (rep I) (answerOf I q)) := by
+/-- The core's semantic answer is a function of its answer field: the verdict of the field
+(`Verdict.ofPossible`). -/
+theorem semanticAnswer_eq_ofPossible_field (I : Input) (q : Question) :
+    semanticAnswer I q = Verdict.ofPossible (· ∈ Cascade.Answer.Field (rep I) (answerOf I q)) := by
   -- the two Poss records agree definitionally: `PossibleAns I q a` unfolds to membership in the field
-  unfold semanticAnswer ofField
+  unfold semanticAnswer possSem Verdict.ofPossible Poss.ofPossible
   congr 1
 
 /-! ## Classical certain answers against determined verdicts -/

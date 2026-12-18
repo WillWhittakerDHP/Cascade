@@ -349,7 +349,7 @@ theorem reg_iff (hr1 : ∀ p ∈ subPairs I.org, h.getD p.2 0 < h.getD p.1 0)
 
 theorem gwalk_cwalk_ces {W : World} {n : Nat} {es : List GEdge} {cg : GEdge → CGate} {m : Nat}
     (hg : ∀ e ∈ es, e.gate.Holds W → cgEval m (cg e) = true) {k : Nat} {a z : Fin n}
-    (hw : GWalk W n es k a z) :
+    (hw : GEdge.Walk (Gate.Holds W) n es k a z) :
     CWalk (StepRel n (fun p : GEdge × CGate => p.1.src) (fun p => p.1.dst) (fun p => cgEvalC m p.2)
       (es.map (fun e => (e, cg e)))) k a.val z.val := by
   induction hw with
@@ -362,15 +362,15 @@ theorem cwalk_gwalk_ces {W : World} {n : Nat} {es : List GEdge} {cg : GEdge → 
     (hg : ∀ e ∈ es, cgEval m (cg e) = true → e.gate.Holds W) {k a b : Nat}
     (hw : CWalk (StepRel n (fun p : GEdge × CGate => p.1.src) (fun p => p.1.dst)
       (fun p => cgEvalC m p.2) (es.map (fun e => (e, cg e)))) k a b) :
-    ∀ ha : a < n, ∃ hb : b < n, GWalk W n es k ⟨a, ha⟩ ⟨b, hb⟩ := by
+    ∀ ha : a < n, ∃ hb : b < n, GEdge.Walk (Gate.Holds W) n es k ⟨a, ha⟩ ⟨b, hb⟩ := by
   induction hw with
-  | nil a => intro ha; exact ⟨ha, GWalk.nil _⟩
+  | nil a => intro ha; exact ⟨ha, GEdge.Walk.nil _⟩
   | @cons k a m' b hst _ ih =>
     intro ha
     obtain ⟨hm, p, hp, hon, hs, hd⟩ := hst
     obtain ⟨e, he, rfl⟩ := List.mem_map.mp hp
     obtain ⟨hb, hw'⟩ := ih hm
-    exact ⟨hb, GWalk.cons e he hs hd (hg e he (by simpa using hon)) hw'⟩
+    exact ⟨hb, GEdge.Walk.cons e he hs hd (hg e he (by simpa using hon)) hw'⟩
 
 /-- **The supplied link relation equals the reduced route** in an admissible world, for any mask
 under which the compiled gates of the reduced edges agree with the world. -/
@@ -388,8 +388,8 @@ theorem linkSem_iff_route {W : World} (hW : Admissible I W)
     have hRz := (reg_iff hr1 hr2 c z).mpr ⟨hz, hcc⟩
     have haS : a ∈ regList I sh sh.x := (mem_regList _ a).mpr ⟨b, cb_of_ref hW hb, hRa⟩
     have hzT : z ∈ regList I sh sh.y := (mem_regList _ z).mpr ⟨c, cb_of_ref hW hc, hRz⟩
-    have hw1 : GWalk W I.org.n (es1 I sh) k a z := (gwalk_ctx_iff hK).mpr hw
-    have hw2 : GWalk W I.org.n (es2 I sh) k a z := (gwalk_cone_iff haS hzT hk2).mpr hw1
+    have hw1 : GEdge.Walk (Gate.Holds W) I.org.n (es1 I sh) k a z := (gwalk_ctx_iff hK).mpr hw
+    have hw2 : GEdge.Walk (Gate.Holds W) I.org.n (es2 I sh) k a z := (gwalk_cone_iff haS hzT hk2).mpr hw1
     have hcw := gwalk_cwalk_ces (cg := fun e => cgOf I sh e.gate) (m := m)
       (fun e he hh => (hg e he).mp hh) hw2
     unfold route
@@ -701,8 +701,8 @@ the semantic answer of the request under the same admitted premises. -/
 theorem evalPoss_correct {S : Catalogue} {I : Input} {r : Request} {sh : Shape} {h : Array Nat}
     (hc : ClassOK S I r sh h) (p : DPlan) (hp : p.OK I sh) (feas : Bool)
     (hfeas : feas = true ↔ Feasible I (known I)) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
-    Verdict.ofPoss (evalPoss I sh p feas) = rSemanticAnswer σ I r := by
-  unfold rSemanticAnswer
+    Verdict.ofPoss (evalPoss I sh p feas) = Verdict.ofPossible (RPossible σ I r) := by
+  unfold Verdict.ofPossible Poss.ofPossible
   congr 1
   have key : ∀ a, RPossible σ I r a ↔ feas = true ∧ ∃ c ∈ choices I sh, ∃ m,
       m < 2 ^ (Uof I sh).length ∧ ansAt I sh c.1 c.2 m = a := by

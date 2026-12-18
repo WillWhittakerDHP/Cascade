@@ -217,7 +217,7 @@ theorem listing_invariant {S S' : Spec} (h : ListingExtension S S') (I : Input) 
     (hk : ∀ k ∈ relevantKeys I.toA q, k.whole < S.classBlobBound) :
     semanticAnswer { I with org := S.org } q = semanticAnswer { I with org := S'.org } q := by
   rw [Organization.Atoms.semanticAnswer_eq, Organization.Atoms.semanticAnswer_eq]
-  exact semanticAnswerA_congr (fun k hk' b hb' => h.holds_agree (hk k hk') (hb b hb'))
+  exact verdictA_congr (fun k hk' b hb' => h.holds_agree (hk k hk') (hb b hb'))
 
 /-- **An unlisted bearer is placed nowhere.** -/
 theorem unlisted_nowhere {b : Nat} (hb : b ∉ S.bs) (X : Fin S.n) :

@@ -116,14 +116,12 @@ theorem answerOf_eq (I : Input) (q : Question) (W : World) :
 
 /-- **The semantic verdict of an input with an organization is the verdict under its higraph signature.** -/
 theorem semanticAnswer_eq (I : Input) (q : Question) :
-    semanticAnswer I q = semanticAnswerA I.org.atoms I.toA q := by
+    semanticAnswer I q = Verdict.ofPossible (PossibleAnsA I.org.atoms I.toA q) := by
   have hp : ∀ a, PossibleAns I q a ↔ PossibleAnsA I.org.atoms I.toA q a := by
     intro a
     unfold PossibleAns PossibleAnsA
     exact exists_congr (fun W => and_congr (admissible_iff I W) (by rw [answerOf_eq]))
-  unfold semanticAnswer semanticAnswerA
-  congr 1
-  unfold possSem possSemA
-  congr 1 <;> exact decide_eq_decide.2 (hp _)
+  unfold semanticAnswer
+  exact (Verdict.ofPossible_eq_ofPoss fun a => (possSem_has I q a).trans (hp a)).symm
 
 end Organization.Atoms

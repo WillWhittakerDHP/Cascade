@@ -132,7 +132,7 @@ theorem fan_cons {W : World} (h : Admissible Ifan W) : ¬ (W.val 0 0 = true ∧ 
 theorem possSem_eq (I : Input) (q : Question) (y n i : Bool)
     (hy : PossibleAns I q .yes ↔ y = true) (hn : PossibleAns I q .no ↔ n = true)
     (hi : PossibleAns I q .inapplicable ↔ i = true) : possSem I q = ⟨y, n, i⟩ := by
-  unfold possSem
+  unfold possSem Poss.ofPossible
   cases y <;> cases n <;> cases i <;> simp_all
 
 theorem never_inap {cs : List Fml} : ¬ PossibleAns (fx1 cs) qE .inapplicable := by
@@ -635,14 +635,13 @@ theorem slice_drops_supply_path :
 
 /-- "There is a leak here": predicate slot 0 (a supplied "leak at location" law) applied to
 the stain description.  No law is supplied. -/
-abbrev Ileak : Input := fx1 []
 abbrev qLeak : Question := ⟨.denotes d0, .law 0 [d0]⟩
 
-theorem leak_needs : questionNeeds Ileak qLeak = [.law 0 1] := by decide
+theorem leak_needs : questionNeeds Ifree qLeak = [.law 0 1] := by decide
 
 /-- Supplying a law of the right arity (any body) removes the need. -/
 theorem leak_supplied (body : Fml) :
-    questionNeeds (appendLaws Ileak [⟨1, body⟩]) qLeak = [] := by
-  simp [questionNeeds, needs, needsT, lawNeed, appendLaws, Ileak, fx1, qLeak, d0]
+    questionNeeds (appendLaws Ifree [⟨1, body⟩]) qLeak = [] := by
+  simp [questionNeeds, needs, needsT, lawNeed, appendLaws, Ifree, fx1, qLeak, d0]
 
 end Inquiry.Examples

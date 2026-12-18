@@ -450,15 +450,14 @@ theorem std_ne_inapplicable_of_settled {P : Pres} {G : Comp} (hG : P.Completes G
 
 /-! ## The family of completions of a presentation -/
 
-/-- `a` is a possible answer of a leaf question over the completions of `P`. -/
+/-- `a` is a possible answer of a leaf question over the completions of `P`.  **The semantic
+verdict** of the question over the completions of the presentation is the verdict of its possible
+answers, `Cascade.Verdict.ofPossible (q.Possible P)`; so it is `determined a` exactly when `P` has
+a completion and every completion answers `a` (`Cascade.Verdict.ofPossible_exists_determined_iff`),
+and an underdetermined verdict records exactly the possible answers
+(`Cascade.Verdict.ofPossible_underdetermined`). -/
 def PQ.Possible (P : Pres) (q : PQ Empty) (a : Cascade.Ans) : Prop :=
   ∃ G, P.Completes G ∧ q.answer P G some noBase = a
-
-open Classical in
-/-- **The semantic verdict** of a leaf question over the completions of a presentation. -/
-noncomputable def PQ.verdict (P : Pres) (q : PQ Empty) : Cascade.Verdict :=
-  Cascade.Verdict.ofPoss ⟨decide (q.Possible P .yes), decide (q.Possible P .no),
-    decide (q.Possible P .inapplicable)⟩
 
 section Family
 variable (P : Pres)
@@ -474,56 +473,6 @@ theorem PQ.possible_no_iff (q : PQ Empty) : q.Possible P .no ↔
 theorem PQ.possible_inapplicable_iff (q : PQ Empty) : q.Possible P .inapplicable ↔
     ∃ G, P.Completes G ∧ ¬ Claim.holds P G Env.empty q.pre := by
   simp only [PQ.Possible, PQ.answer_inapplicable_iff, Claim.holds]
-
-/-- The verdict is computed from any `Poss` that records the possible answers exactly. -/
-theorem PQ.verdict_eq_ofPoss (q : PQ Empty) (p : Cascade.Poss)
-    (hy : p.yes = true ↔ q.Possible P .yes) (hn : p.no = true ↔ q.Possible P .no)
-    (hi : p.inap = true ↔ q.Possible P .inapplicable) :
-    q.verdict P = Cascade.Verdict.ofPoss p := by
-  unfold PQ.verdict
-  congr 1
-  rcases p with ⟨y, n, i⟩
-  simp only at hy hn hi
-  simp only [Cascade.Poss.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩
-  · cases y <;> simp_all
-  · cases n <;> simp_all
-  · cases i <;> simp_all
-
-open Classical in
-/-- A determined verdict means: some completion, and every completion gives the answer. -/
-theorem PQ.verdict_determined_iff (q : PQ Empty) (a : Cascade.Ans) :
-    q.verdict P = .determined a ↔
-      (∃ G, P.Completes G) ∧ ∀ G, P.Completes G → q.answer P G some noBase = a := by
-  unfold PQ.verdict
-  rw [Cascade.Verdict.ofPoss_determined_iff]
-  have hhas : ∀ b, (Cascade.Poss.mk (decide (q.Possible P .yes)) (decide (q.Possible P .no))
-      (decide (q.Possible P .inapplicable))).has b = true ↔ q.Possible P b := by
-    intro b; cases b <;> simp [Cascade.Poss.has]
-  simp only [hhas]
-  constructor
-  · intro h
-    obtain ⟨G, hG, _⟩ := (h a).2 rfl
-    exact ⟨⟨G, hG⟩, fun G' hG' => (h _).1 ⟨G', hG', rfl⟩⟩
-  · rintro ⟨⟨G0, hG0⟩, hall⟩ b
-    constructor
-    · rintro ⟨G, hG, rfl⟩; exact hall G hG
-    · rintro rfl; exact ⟨G0, hG0, hall G0 hG0⟩
-
-theorem ofPoss_underdetermined_eq {p0 p : Cascade.Poss}
-    (h : Cascade.Verdict.ofPoss p0 = .underdetermined p) : p = p0 := by
-  rcases p0 with ⟨_ | _, _ | _, _ | _⟩ <;> simp [Cascade.Verdict.ofPoss] at h <;> exact h.symm
-
-open Classical in
-/-- An underdetermined verdict records exactly the possible answers. -/
-theorem PQ.verdict_underdetermined {q : PQ Empty} {p : Cascade.Poss}
-    (h : q.verdict P = .underdetermined p) :
-    (p.yes = true ↔ q.Possible P .yes) ∧ (p.no = true ↔ q.Possible P .no) ∧
-      (p.inap = true ↔ q.Possible P .inapplicable) := by
-  unfold PQ.verdict at h
-  have := ofPoss_underdetermined_eq h
-  subst this
-  simp
 
 end Family
 

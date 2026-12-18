@@ -30,6 +30,18 @@ prove that the two agree on listed families.
 
 namespace Cascade.Listed
 
+/-- A list bound used by the size estimates of the listed procedures: the members of a `flatMap`, each
+image being at most `n` long. -/
+theorem length_flatMap_le {α β : Type} (l : List α) (f : α → List β) (n : Nat)
+    (h : ∀ x ∈ l, (f x).length ≤ n) : (l.flatMap f).length ≤ l.length * n := by
+  induction l with
+  | nil => simp
+  | cons x l ih =>
+    simp only [List.flatMap_cons, List.length_append, List.length_cons]
+    have h1 := h x (List.mem_cons_self ..)
+    have h2 := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
+    rw [Nat.succ_mul]; omega
+
 /-- Semantic guarded verdict for a question with answer type `A`. -/
 inductive Verdict (A : Type) where
   | noAdmissible

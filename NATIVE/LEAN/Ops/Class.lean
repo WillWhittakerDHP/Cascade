@@ -83,21 +83,6 @@ theorem litConj_exact (I : Input) (W : World) (L : List Law) (env : List Nat) :
   | allQ κ p _ _ => intro h; simp [litConj] at h
   | someQ κ p _ _ => intro h; simp [litConj] at h
 
-theorem report_exact (I : Input) (W : World) (r : Report) :
-    reportHolds W r (I.policyOf r.source) ↔ ∀ l ∈ litsOfReport I r, l.Holds W := by
-  unfold litsOfReport
-  rcases hp : I.policyOf r.source with _ | _ | _
-  · simp [reportHolds]
-  · simp only [reportHolds, List.mem_singleton, forall_eq, Lit.Holds, Bool.false_eq_true]
-    constructor
-    · rintro h ⟨b, hb, hv⟩
-      have := h b hb; rw [this] at hv
-      cases hc : r.claim <;> simp [hc] at hv
-    · intro h b hb
-      cases hv : W.val r.attr b <;> cases hc : r.claim
-      all_goals first | rfl | exact absurd ⟨b, hb, by simp [hv, hc]⟩ h
-  · simp [reportHolds, Lit.Holds]
-
 /-- **Under literal constraints, the admitted premises are exactly the admitted literals.** -/
 theorem lits_iff (I : Input) (W : World) (hc : ∀ c ∈ I.constraints, litConj c = true) :
     ((∀ c ∈ I.constraints, fsem I W I.laws [] c) ∧

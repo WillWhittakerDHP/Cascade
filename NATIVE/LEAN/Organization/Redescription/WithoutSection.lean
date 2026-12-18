@@ -16,26 +16,25 @@ existence of a section.  No characterization of route-conservative splits is giv
 namespace Organization.Redescription.WithoutSection
 open Form Form.Pres Organization.Redescription.Gen
 
-/-- Coarse: one open holder `2`. -/
-def Pc : Pres := ⟨[2], [], [2], [], [], [], [], []⟩
-/-- Fine: `2` open, with a declared settled point part `9`. -/
+/-- Fine: `2` open, with a declared settled point part `9`.  The coarse presentation is
+`Form.Pres.OneHolder.P` (one open holder `2`). -/
 def Pf : Pres := ⟨[2, 9], [(9, 2)], [2], [], [], [], [], []⟩
 
 def cm (o : Nat) : Nat := if o = 9 then 2 else o
 
-theorem wd : Pc.wellDeclared = true ∧ Pf.wellDeclared = true := by decide
+theorem wd : OneHolder.P.wellDeclared = true ∧ Pf.wellDeclared = true := by decide
 
 /-- A certified coarsening. -/
-def K : Coarsening Pf Pc := Coarsening.ofCheck cm (by decide)
+def K : Coarsening Pf OneHolder.P := Coarsening.ofCheck cm (by decide)
 
 theorem Pf_holder {o : Nat} (h : Pf.isHolder o = true) : o = 2 ∨ o = 9 := by
   have hm := Pf.mem_refs_of_isHolder h
   simp only [Pf, List.mem_cons, List.not_mem_nil, or_false] at hm
   exact hm
 
-theorem Pc_holder {o : Nat} (h : Pc.isHolder o = true) : o = 2 := by
-  have hm := Pc.mem_refs_of_isHolder h
-  simpa [Pc] using hm
+theorem coarse_holder {o : Nat} (h : OneHolder.P.isHolder o = true) : o = 2 := by
+  have hm := OneHolder.P.mem_refs_of_isHolder h
+  simpa [OneHolder.P] using hm
 
 /-- **No section exists.** -/
 theorem no_section : Section K → False := by
@@ -50,7 +49,7 @@ theorem no_section : Section K → False := by
     rcases Pf_holder hhol with rfl | rfl
     · exact absurd h9 (by decide)
     · exact absurd hnp (by decide)
-  · have hy2 : y = 2 := by simpa [Pc] using hy
+  · have hy2 : y = 2 := by simpa [OneHolder.P] using hy
     subst hy2
     have := hall 2 (by decide) (by decide)
     rw [hs] at this
@@ -68,15 +67,15 @@ def up (G : Comp) : Comp :=
   let G' := Form.Pres.rename ρ ι G
   ⟨9 :: G'.leaves, fun a => if a = 9 then some 9 else G'.owner a, G'.E⟩
 
-theorem renameOK {G : Comp} (hG : Pc.Completes G) : Form.Pres.RenameOK Pc G ρ ι :=
+theorem renameOK {G : Comp} (hG : OneHolder.P.Completes G) : Form.Pres.RenameOK OneHolder.P G ρ ι :=
   ⟨fun a _ => by simp [ρ, ι], fun a ha o ho hp => by
-    have := Pc_holder (hG.own a ha o ho).1; subst this; exact absurd hp (by decide)⟩
+    have := coarse_holder (hG.own a ha o ho).1; subst this; exact absurd hp (by decide)⟩
 
 theorem ge10 {G : Comp} {a : Nat} (ha : a ∈ (Form.Pres.rename ρ ι G).leaves) : 10 ≤ a := by
   simp only [Form.Pres.rename, List.mem_map] at ha
   obtain ⟨x, -, rfl⟩ := ha; simp [ρ]
 
-theorem up_completes {G : Comp} (hG : Pc.Completes G) : Pf.Completes (up G) := by
+theorem up_completes {G : Comp} (hG : OneHolder.P.Completes G) : Pf.Completes (up G) := by
   have hG' := Form.Pres.rename_completes hG (renameOK hG)
   refine ⟨fun e he => ?_, fun a ha o ho => ?_, fun x hx _ => ?_, fun e _ => Pf_lic _ _, fun e he => ?_⟩
   · have := hG'.edges e he
@@ -86,7 +85,7 @@ theorem up_completes {G : Comp} (hG : Pc.Completes G) : Pf.Completes (up G) := b
     · simp at ho; subst ho; exact ⟨by decide, fun _ => rfl⟩
     · have hne : a ≠ 9 := fun h => by have := ge10 ha'; omega
       rw [if_neg hne] at ho
-      have := Pc_holder (hG'.own a ha' o ho).1; subst this
+      have := coarse_holder (hG'.own a ha' o ho).1; subst this
       exact ⟨by decide, fun h => absurd h (by decide)⟩
   · refine ⟨9, List.mem_cons_self, 9, by simp [up], ?_⟩
     simp only [Pf, List.mem_cons, List.not_mem_nil, or_false] at hx
@@ -94,17 +93,17 @@ theorem up_completes {G : Comp} (hG : Pc.Completes G) : Pf.Completes (up G) := b
   · simp [Pf] at he
 
 /-- **Route-conservativity holds** for every old-grain route question (both directions). -/
-theorem route_fields_equal {S T : List Nat} (hS : ∀ x ∈ S, x ∈ Pc.refs) (hT : ∀ y ∈ T, y ∈ Pc.refs)
+theorem route_fields_equal {S T : List Nat} (hS : ∀ x ∈ S, x ∈ OneHolder.P.refs) (hT : ∀ y ∈ T, y ∈ OneHolder.P.refs)
     (ℓ : Nat) (b : Prop) :
-    (∃ G, Pc.Completes G ∧ (Pc.Ans G S T ℓ ↔ b)) ↔ (∃ H, Pf.Completes H ∧ (Pf.Ans H S T ℓ ↔ b)) := by
+    (∃ G, OneHolder.P.Completes G ∧ (OneHolder.P.Ans G S T ℓ ↔ b)) ↔ (∃ H, Pf.Completes H ∧ (Pf.Ans H S T ℓ ↔ b)) := by
   constructor
   · rintro ⟨G, hG, hb⟩
     have hok := renameOK hG
     have hG' := Form.Pres.rename_completes hG hok
     refine ⟨up G, up_completes hG, ?_⟩
     rw [← K.ans_coarsen (up_completes hG) hS hT]
-    have : Pc.Ans (K.coarsen (up G)) S T ℓ ↔ Pc.Ans (Form.Pres.rename ρ ι G) S T ℓ := by
-      refine Form.Pres.ans_congr Pc (G := K.coarsen (up G))
+    have : OneHolder.P.Ans (K.coarsen (up G)) S T ℓ ↔ OneHolder.P.Ans (Form.Pres.rename ρ ι G) S T ℓ := by
+      refine Form.Pres.ans_congr OneHolder.P (G := K.coarsen (up G))
         (H := Form.Pres.rename ρ ι G) rfl (fun e he => ?_) S T ℓ
       have hl := hG'.edges e he
       have own_eq : ∀ a ∈ (Form.Pres.rename ρ ι G).leaves,
@@ -116,7 +115,7 @@ theorem route_fields_equal {S T : List Nat} (hS : ∀ x ∈ S, x ∈ Pc.refs) (h
         cases ho : (Form.Pres.rename ρ ι G).owner a with
         | none => rfl
         | some o =>
-          have := Pc_holder (hG'.own a ha o ho).1; subst this; rfl
+          have := coarse_holder (hG'.own a ha o ho).1; subst this; rfl
       exact ⟨own_eq _ hl.1, own_eq _ hl.2⟩
     rw [this, Form.Pres.ans_rename hG hok]; exact hb
   · rintro ⟨H, hH, hb⟩
@@ -124,8 +123,8 @@ theorem route_fields_equal {S T : List Nat} (hS : ∀ x ∈ S, x ∈ Pc.refs) (h
 
 /-- **The converse of "section ⇒ route-conservative" fails.** -/
 theorem conservative_without_section :
-    (∀ (S T : List Nat), (∀ x ∈ S, x ∈ Pc.refs) → (∀ y ∈ T, y ∈ Pc.refs) → ∀ ℓ (b : Prop),
-      (∃ G, Pc.Completes G ∧ (Pc.Ans G S T ℓ ↔ b)) ↔ (∃ H, Pf.Completes H ∧ (Pf.Ans H S T ℓ ↔ b))) ∧
+    (∀ (S T : List Nat), (∀ x ∈ S, x ∈ OneHolder.P.refs) → (∀ y ∈ T, y ∈ OneHolder.P.refs) → ∀ ℓ (b : Prop),
+      (∃ G, OneHolder.P.Completes G ∧ (OneHolder.P.Ans G S T ℓ ↔ b)) ↔ (∃ H, Pf.Completes H ∧ (Pf.Ans H S T ℓ ↔ b))) ∧
       (Section K → False) :=
   ⟨fun _ _ hS hT ℓ b => route_fields_equal hS hT ℓ b, no_section⟩
 

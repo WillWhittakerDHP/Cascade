@@ -63,14 +63,14 @@ Four *different* relations, on four different carriers:
 | relation                    | carrier                          | here                              |
 |-----------------------------|----------------------------------|-----------------------------------|
 | π(x) (orthogonal components)| immediate subblobs `σ(x)` of one blob | `FinHigraph.piRel`           |
-| co-reference in `W`         | descriptions, one world          | `corefIn` (a partial equivalence) |
+| co-reference in `W`         | descriptions, one world          | `Reference.corefA` (a partial equivalence) |
 | qualification κ in `W`      | descriptions, one world (subset) | the restrictor of `allQ`/`someQ`  |
 | answer equivalence of `q`   | admissible worlds                | `answerSetoid`                    |
 
 Proved connections (no identity between them is claimed):
 
 * co-reference is a partial equivalence on descriptions, reflexive exactly on the denoting ones
-  (`corefIn_symm`, `corefIn_trans`, `corefIn_refl_iff`), and it does not depend on the
+  (`Reference.corefA_symm`, `Reference.corefA_trans`, `Reference.corefA_refl_iff`), and it does not depend on the
   organization (`coref_org_independent`);
 * constituency is π-blind (`constituent_pi_blind`) while meaning membership is π-sensitive
   (`member_pi_sensitive`, a countermodel);
@@ -78,18 +78,18 @@ Proved connections (no identity between them is claimed):
   component-placement question the answer is a function of the description's referent alone
   (`inComponent_answer_via_ref`), so its answer partition is coarser than the kernel of reference
   (`inComponent_ker_le`); relabelling the components through a map `g` transports the question
-  (`inComponent_coarsen`).  The general kernel algebra is `ker_comp`, `ker_comp_injective` and
-  `ker_le_of_factor`;
+  (`inComponent_coarsen`).  The general kernel algebra is `ker_comp` and `ker_comp_injective`
+  (that factoring a question coarsens its partition is `Cascade.PriorArt.Partition.ker_le_ker_comp`);
 * a qualification is a question parameter: admissibility never mentions the question
   (`possible_indep_question`), whereas adding the qualifying formula as a constraint is a
   different input that changes the answer (`filter_changes_answer`);
 * reports constrain worlds only through their policy (`record_reports_inert`, proved here for the
   organization semantics); `strict` implies `ifDenotes` and is strictly stronger
-  (`strict_imp_ifDenotes`, `ifDenotes_not_strict`); `strict` forces denotation
-  (`strict_forces_denotation`) and turns conflicting testimony into distinct bearers
-  (`strict_conflict_forbids_coref`).  These, and the co-reference lemmas above, restate results of the
-  reference language for every atom supplier (`Cascade.Reference.Consequences`) and are derived from
-  them; the two `strict_*` lemmas are their instances for admissible inputs carrying an organization.
+  (`Reference.reportHolds_strict_imp_ifDenotes`, `Reference.reportHolds_ifDenotes_not_strict`); `strict` forces
+  denotation (`strict_forces_denotation`) and turns conflicting testimony into distinct bearers
+  (`strict_conflict_forbids_coref`).  Co-reference and the two policy comparisons are those of the reference
+  language (`Cascade.Reference.Consequences`), stated once there; the two `strict_*` lemmas are instances of its
+  results for admissible inputs carrying an organization.
 <!-- END GENERATED: moduledoc Cascade.Relations -->
 
 <!-- BEGIN GENERATED: moduledoc Cascade.Invariance -->
@@ -560,8 +560,8 @@ A report "this pipe leaks" can exist whether or not the pipe is the leaking one.
 * `strict` — the description denotes *and* the claim holds.
 
 The policies have exactly their stated logical effect.  Recorded reports are inert
-(`Cascade.record_reports_inert`).  `strict` implies `ifDenotes` (`Cascade.strict_imp_ifDenotes`)
-and is strictly stronger (`Cascade.ifDenotes_not_strict`).  Strict reports force denotation
+(`Cascade.record_reports_inert`).  `strict` implies `ifDenotes` (`Cascade.Reference.reportHolds_strict_imp_ifDenotes`)
+and is strictly stronger (`Cascade.Reference.reportHolds_ifDenotes_not_strict`).  Strict reports force denotation
 (`Cascade.strict_forces_denotation`), and two strict reports with conflicting values about one
 attribute forbid co-reference of their descriptions (`Cascade.strict_conflict_forbids_coref`).
 The last is a consequence *of the strict policy*, not evidence that two observers saw different

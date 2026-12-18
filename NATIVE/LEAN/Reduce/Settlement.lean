@@ -67,8 +67,8 @@ revised literal the view specialised to `kFalse` is reusable. -/
 theorem refine_not_necessary :
     ¬ Combined.Refines Combined.kFalse Combined.kTrue ∧
     Combined.tcone 3 (ctxEdges Combined.kTrue (Combined.tcone 3 (ctxEdges Combined.kFalse
-        [Combined.ge 0 1, Combined.ge 1 2]) [0] [2] 2)) [0] [2] 2 =
-      Combined.tcone 3 (ctxEdges Combined.kTrue [Combined.ge 0 1, Combined.ge 1 2]) [0] [2] 2 :=
+        [GEdge.ungated 0 1, GEdge.ungated 1 2]) [0] [2] 2)) [0] [2] 2 =
+      Combined.tcone 3 (ctxEdges Combined.kTrue [GEdge.ungated 0 1, GEdge.ungated 1 2]) [0] [2] 2 :=
   ⟨Combined.refines_fail_revision, by decide⟩
 
 /-- The compiled form of the tautological gate (one unsettled variable, both polarities). -/

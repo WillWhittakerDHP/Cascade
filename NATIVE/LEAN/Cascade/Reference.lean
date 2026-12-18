@@ -13,7 +13,7 @@ The formula language mentions the structure of situations only through four stru
 families.  Their meaning is a parameter: an **atom supplier** `Atoms` gives four relations between
 names of wholes and bearers, with no law relating them.  Everything below — the meaning of
 formulas `fsemA`, admissibility `AdmissibleA`, the answer in one interpretation `answerOfA` and the
-semantic verdict `semanticAnswerA` — is defined for an arbitrary supplier, classically, from the
+semantic verdict, `Verdict.ofPossible` of the possible answers `PossibleAnsA` — is defined for an arbitrary supplier, classically, from the
 declarations alone and not from any procedure.  Admissibility does not mention the question: a
 question cannot change the family it is asked over.
 -/
@@ -25,6 +25,10 @@ structure World where
   ref : Nat → Option Nat
   ex : Nat → Bool
   val : Nat → Nat → Bool
+
+/-- **The empty world**: no description refers, nothing exists and every attribute is false.  The
+interpretation to use where any one serves. -/
+def World.empty : World := ⟨fun _ => none, fun _ => false, fun _ _ => false⟩
 
 /-- What a report, under a policy, requires of an interpretation. -/
 def reportHolds (W : World) (r : Report) : Policy → Prop
@@ -44,6 +48,9 @@ structure Atoms where
   member : Nat → Nat → Prop
   inComponent : Nat → Nat → Nat → Prop
   reaches : Nat → Nat → Nat → Prop
+
+/-- **The empty supplier**: no structural atom holds. -/
+def Atoms.empty : Atoms := ⟨fun _ _ => False, fun _ _ => False, fun _ _ _ => False, fun _ _ _ => False⟩
 
 /-- **Declarative meaning of formulas under an atom supplier**: the four structural atom families
 are read from `A`; `nDesc` bounds quantification over descriptions. -/
@@ -110,18 +117,10 @@ noncomputable def answerOfA (A : Atoms) (I : InputA) (q : Question) (W : World) 
     (if fsemA A I.nDesc W I.laws [] q.body then .yes else .no)
   else .inapplicable
 
-/-- `a` is a possible answer under the supplier. -/
+/-- `a` is a possible answer under the supplier.  **The declarative semantic verdict under an atom
+supplier** is `Verdict.ofPossible (PossibleAnsA A I q)`. -/
 def PossibleAnsA (A : Atoms) (I : InputA) (q : Question) (a : Ans) : Prop :=
   ∃ W, AdmissibleA A I W ∧ answerOfA A I q W = a
-
-open Classical in
-noncomputable def possSemA (A : Atoms) (I : InputA) (q : Question) : Poss :=
-  ⟨decide (PossibleAnsA A I q .yes), decide (PossibleAnsA A I q .no),
-   decide (PossibleAnsA A I q .inapplicable)⟩
-
-/-- **The declarative semantic verdict under an atom supplier.** -/
-noncomputable def semanticAnswerA (A : Atoms) (I : InputA) (q : Question) : Verdict :=
-  Verdict.ofPoss (possSemA A I q)
 
 end Reference
 end Cascade

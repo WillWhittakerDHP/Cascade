@@ -25,7 +25,7 @@ theorem linkSem_atomic_all (edges : List GEdge) (ℓ : Nat) (I : Input) (W : Wor
     (h : LinkSem edges ℓ .atomic I W x y) : LinkSem edges ℓ .all I W x y := by
   obtain ⟨b, c, hb, hc, a, z, _, _, hab, hzc, k, hk1, hk2, hw⟩ := h
   refine ⟨b, c, hb, hc, a, z, trivial, trivial, hab, hzc, k, hk1, hk2, ?_⟩
-  refine Reduce.gwalk_mono (fun e he => ?_) hw
+  refine GEdge.Walk.mono (fun e he => ?_) hw
   rw [mem_edgesOf] at he ⊢
   exact ⟨he.1, Or.inl rfl⟩
 
@@ -47,7 +47,7 @@ theorem descent_converse_fails :
   · exact ⟨⟨1, by decide⟩, Relation.ReflTransGen.single (show (⟨1, by decide⟩ : Fin 3) ∈ H3.sub ⟨0, by decide⟩
       by decide), by decide, by decide⟩
   · exact ⟨⟨2, by decide⟩, Relation.ReflTransGen.refl, by decide, by decide⟩
-  · exact GWalk.cons ⟨0, 2, .always⟩ (by decide) rfl rfl trivial (GWalk.nil _)
+  · exact GEdge.Walk.cons ⟨0, 2, .always⟩ (by decide) rfl rfl trivial (GEdge.Walk.nil _)
 
 end DescentOrder
 

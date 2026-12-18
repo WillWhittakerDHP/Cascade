@@ -553,6 +553,7 @@ def pre (nm : Nat → Side) : Cascade.Assembly.PreSurgery (C.fam nm) Part Part (
 
 /-- **Amalgamation, derived from the constructors.** -/
 theorem amalg (nm : Nat → Side) : Cascade.Assembly.Amalg (C.pre nm) := by
+  rw [Cascade.Assembly.amalg_iff]
   rintro G₁ ⟨hG₁, h₁⟩ G₂ ⟨hG₂, h₂⟩ he
   have hf : C.faceOf G₁ = C.faceOf G₂ := by
     have := he; simp only [pre, face_ins, face_out] at this; exact this
@@ -575,7 +576,7 @@ theorem fibre_product (nm : Nat → Side) :
   constructor
   · rintro ⟨G, hG, rfl, rfl⟩; exact ⟨⟨G, hG, rfl⟩, ⟨G, hG, rfl⟩, C.face_compat G⟩
   · rintro ⟨⟨G₁, hG₁, rfl⟩, ⟨G₂, hG₂, rfl⟩, he⟩
-    obtain ⟨G, hG, e1, e2⟩ := C.amalg nm G₁ hG₁ G₂ hG₂ he
+    obtain ⟨G, hG, e1, e2⟩ := (Cascade.Assembly.amalg_iff _).1 (C.amalg nm) G₁ hG₁ G₂ hG₂ he
     exact ⟨G, hG, e1, e2⟩
 
 /-- Every leaf is in one of the two parts, and its owner is read there. -/

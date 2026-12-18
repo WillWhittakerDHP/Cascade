@@ -3,6 +3,9 @@ import Form.Ops
 import Cascade.Verdict
 import Mathlib.Data.List.Sections
 import Mathlib.Data.List.Sublists
+import Mathlib.Data.List.GetD
+import Mathlib.Data.List.MinMax
+import Mathlib.Order.Nat
 
 /-!
 # Form.Witness — exact answers to Boolean questions over open completion families
@@ -595,26 +598,13 @@ def cOwner (σ : List Piece) (a : Nat) : Option Nat :=
 def canon (σ : List Piece) : Comp :=
   ⟨P.botLeaves ++ P.pieceLeaves σ, P.cOwner σ, P.botE ++ P.pieceEdges σ⟩
 
-theorem getD_out {α : Type} {l : List α} {i : Nat} {d : α} (h : l.length ≤ i) : l.getD i d = d := by
-  simp [List.getD_eq_getElem?_getD, List.getElem?_eq_none h]
-
-theorem getD_in {α : Type} {l : List α} {i : Nat} {d : α} (h : i < l.length) : l.getD i d = l[i] := by
-  simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h]
-
-theorem len_le_foldr_max : ∀ (L : List Nat) (n : Nat), n ∈ L → n ≤ L.foldr max 0
-  | [], _, h => absurd h List.not_mem_nil
-  | m :: L, n, h => by
-    rcases List.mem_cons.1 h with rfl | h
-    · exact le_max_left _ _
-    · exact le_trans (len_le_foldr_max L n h) (le_max_right _ _)
-
 theorem lt_stride {σ : List Piece} {i j : Nat} (hj : j < (σ.getD i []).length) : j < stride σ := by
   unfold stride
   have hi : i < σ.length := by
-    by_contra h; rw [getD_out (by omega)] at hj; simp at hj
+    by_contra h; rw [List.getD_eq_default _ _ (by omega)] at hj; simp at hj
   have hm : (σ.getD i []).length ∈ σ.map List.length := by
-    rw [getD_in hi]; exact List.mem_map_of_mem (List.getElem_mem hi)
-  have := len_le_foldr_max _ _ hm
+    rw [List.getD_eq_getElem _ _ hi]; exact List.mem_map_of_mem (List.getElem_mem hi)
+  have : (σ.getD i []).length ≤ (σ.map List.length).foldr max 0 := List.le_max_of_le hm le_rfl
   omega
 
 theorem hub_pos : 0 < P.hub := by unfold hub; omega
@@ -680,7 +670,7 @@ theorem mem_pieceLeaves {σ : List Piece} {a : Nat} :
   · rintro ⟨i, -, j, hj, rfl⟩; exact ⟨i, j, hj, rfl⟩
   · rintro ⟨i, j, hj, rfl⟩
     have hi : i < σ.length := by
-      by_contra h; rw [getD_out (by omega)] at hj; simp at hj
+      by_contra h; rw [List.getD_eq_default _ _ (by omega)] at hj; simp at hj
     exact ⟨i, hi, j, hj, rfl⟩
 
 theorem mem_pieceEdges {σ : List Piece} {e : Edge} :
@@ -691,7 +681,7 @@ theorem mem_pieceEdges {σ : List Piece} {e : Edge} :
   · rintro ⟨i, -, j, hj, rfl⟩; exact ⟨i, j, by omega, rfl⟩
   · rintro ⟨i, j, hj, rfl⟩
     have hi : i < σ.length := by
-      by_contra h; rw [getD_out (by omega)] at hj; simp at hj
+      by_contra h; rw [List.getD_eq_default _ _ (by omega)] at hj; simp at hj
     exact ⟨i, hi, j, by omega, rfl⟩
 
 theorem den_canon_low {σ : List Piece} {x a : Nat} (ha : a < P.freshBase) :
@@ -803,15 +793,14 @@ theorem canon_hom (hs : P.struct = true) (hr : P.resolved = true) {G : Comp} (hG
 
 /-! ## 4. The witness search on a resolved presentation -/
 
-/-- Structural atoms, read in one complete structure. -/
-def SHolds (G : Comp) : Atom → Prop
-  | .route S T ℓ => P.Ans G S T ℓ
-  | .ex x => P.Exists G x
-  | _ => False
+/-- The default valuation: every valuation atom false.  It reads a situation's answer where no valuation
+is given, and structural atoms read in one complete structure are `AHolds` at it. -/
+def val0 : Val := ⟨fun _ _ => false, fun _ _ => false, fun _ => false, fun _ _ _ => false⟩
 
+/-- **Structural atoms do not read the valuation.** -/
 theorem AHolds_structural {G : Comp} {v : Val} {a : Atom} (h : a.structural = true) :
-    P.AHolds G v a ↔ P.SHolds G a := by
-  cases a <;> simp_all [Atom.structural, AHolds, SHolds]
+    P.AHolds G v a ↔ P.AHolds G val0 a := by
+  cases a <;> simp_all [Atom.structural, AHolds]
 
 /-- Executable existence test in one given structure. -/
 def existsB (G : Comp) (x : Nat) : Bool := G.leaves.any (fun a => P.denB G x a)
@@ -825,8 +814,8 @@ def sAtomB (G : Comp) : Atom → Bool
   | .ex x => P.existsB G x
   | _ => false
 
-theorem sAtomB_iff {G : Comp} (hG : P.Completes G) (a : Atom) : P.sAtomB G a = true ↔ P.SHolds G a := by
-  cases a <;> simp [sAtomB, SHolds, P.ansB_iff hG, P.existsB_iff]
+theorem sAtomB_iff {G : Comp} (hG : P.Completes G) (a : Atom) : P.sAtomB G a = true ↔ P.AHolds G val0 a := by
+  cases a <;> simp [sAtomB, AHolds, val0, P.ansB_iff hG, P.existsB_iff]
 
 /-- The owners a piece may use: holders and the exterior. -/
 def alpha : List (Option Nat) := P.holders.map some ++ [none]
@@ -909,11 +898,11 @@ theorem walk_leaves {G : Comp} (hG : P.Completes G) {k : Nat} (hk : 1 ≤ k) {w 
 
 theorem getD_map_lt {α β : Type} {f : α → β} {l : List α} {j : Nat} {d : α} {d' : β}
     (h : j < l.length) : (l.map f).getD j d' = f (l.getD j d) := by
-  rw [getD_in (by simpa using h), getD_in h]; simp
+  rw [List.getD_eq_getElem _ _ (by simpa using h), List.getD_eq_getElem _ _ h]; simp
 
 /-- **Extraction**: a positive atom true in a completion yields an enumerated shape and a walk
 of leaves of that completion with exactly the shape's owners. -/
-theorem extract {G : Comp} (hG : P.Completes G) {a : Atom} (ha : a.structural = true) (h : P.SHolds G a) :
+theorem extract {G : Comp} (hG : P.Completes G) {a : Atom} (ha : a.structural = true) (h : P.AHolds G val0 a) :
     ∃ (pc : Piece) (w : List Nat), pc ∈ P.shapesOf a ∧ w.length = pc.length ∧
       (∀ j, j < pc.length → w.getD j 0 ∈ G.leaves ∧ G.owner (w.getD j 0) = pc.getD j none) ∧
       (∀ j, j + 1 < pc.length → (w.getD j 0, w.getD (j + 1) 0) ∈ G.E) := by
@@ -943,7 +932,7 @@ theorem extract {G : Comp} (hG : P.Completes G) {a : Atom} (ha : a.structural = 
           simp only [List.length_map, hl, Nat.add_sub_cancel, List.getElem?_map]
           rw [List.getElem?_eq_getElem (by omega)]
           simp only [Option.map_some, Option.some.injEq]
-          rw [← getD_in (d := 0) (by omega), hk, ho']
+          rw [← List.getD_eq_getElem _ 0 (by omega), hk, ho']
         rw [this]; simpa using ⟨y, hy, hyo⟩
     · simp only [List.length_map] at hj
       refine ⟨hlv j (by omega), ?_⟩
@@ -974,7 +963,7 @@ theorem piece_walk {σ : List Piece} {i : Nat} :
 /-- **An enumerated shape holds in its canonical witness.** -/
 theorem canon_realizes (hr : P.resolved = true) {σ : List Piece} (hv : P.ValidPieces σ) {i : Nat}
     {a : Atom} (hs : σ.getD i [] ∈ P.shapesOf a) (ha : a.structural = true) :
-    P.SHolds (P.canon σ) a := by
+    P.AHolds (P.canon σ) val0 a := by
   have hc := P.canon_completes hr hv
   cases a with
   | route S T ℓ =>
@@ -987,7 +976,7 @@ theorem canon_realizes (hr : P.resolved = true) {σ : List Piece} (hv : P.ValidP
     have hlast' : (σ.getD i []).getLast? = some (posOf σ i (k + 1)) := by
       rw [List.getLast?_eq_getElem?, hlen, Nat.add_sub_cancel, List.getElem?_eq_getElem (by omega)]
       unfold posOf
-      exact congrArg some (getD_in (by omega)).symm
+      exact congrArg some (List.getD_eq_getElem _ _ (by omega)).symm
     rw [hlast'] at hlast
     split at hlast
     · rename_i h' hpos
@@ -1017,10 +1006,10 @@ theorem canon_realizes (hr : P.resolved = true) {σ : List Piece} (hv : P.ValidP
   | slot _ _ _ => simp [Atom.structural] at ha
 
 /-- Structural atoms true in a structure that maps into `G` are true in `G`. -/
-theorem SHolds_hom {G H : Comp} (hH : P.Completes H) {h : Nat → Nat}
+theorem AHolds_val0_hom {G H : Comp} (hH : P.Completes H) {h : Nat → Nat}
     (hE : ∀ e ∈ H.E, (h e.1, h e.2) ∈ G.E)
     (hL : ∀ a ∈ H.leaves, h a ∈ G.leaves ∧ ∀ z, P.den H z a → P.den G z (h a))
-    {a : Atom} (ha : P.SHolds H a) : P.SHolds G a := by
+    {a : Atom} (ha : P.AHolds H val0 a) : P.AHolds G val0 a := by
   cases a with
   | route S T ℓ =>
     change P.Ans H S T ℓ at ha
@@ -1032,17 +1021,17 @@ theorem SHolds_hom {G H : Comp} (hH : P.Completes H) {h : Nat → Nat}
   | ex x =>
     obtain ⟨b, hb, hd⟩ := ha
     exact ⟨h b, (hL b hb).1, (hL b hb).2 x hd⟩
-  | attr _ _ => exact ha.elim
-  | mem _ _ => exact ha.elim
-  | prop _ => exact ha.elim
-  | slot _ _ _ => exact ha.elim
+  | attr _ _ => cases ha
+  | mem _ _ => cases ha
+  | prop _ => cases ha
+  | slot _ _ _ => cases ha
 
 /-- **The witness search is exact** on resolved presentations: literals over structural atoms are
 jointly satisfiable in some completion iff the search finds a canonical witness. -/
 theorem satLitsR_iff (hs : P.struct = true) (hr : P.resolved = true) {pos neg : List Atom}
     (hpos : ∀ a ∈ pos, a.structural = true) :
     P.satLitsR pos neg = true ↔
-      ∃ G, P.Completes G ∧ (∀ a ∈ pos, P.SHolds G a) ∧ (∀ a ∈ neg, ¬ P.SHolds G a) := by
+      ∃ G, P.Completes G ∧ (∀ a ∈ pos, P.AHolds G val0 a) ∧ (∀ a ∈ neg, ¬ P.AHolds G val0 a) := by
   constructor
   · intro h
     simp only [satLitsR, List.any_eq_true, Bool.and_eq_true, List.all_eq_true, Bool.not_eq_true'] at h
@@ -1063,9 +1052,9 @@ theorem satLitsR_iff (hs : P.struct = true) (hr : P.resolved = true) {pos neg : 
         ws.getD i [] = wOf (pos.getD i (.ex 0)) ∧ pos.getD i (.ex 0) ∈ pos := by
       intro i hi
       refine ⟨getD_map_lt hi, getD_map_lt hi, ?_⟩
-      rw [getD_in hi]; exact List.getElem_mem hi
+      rw [List.getD_eq_getElem _ _ hi]; exact List.getElem_mem hi
     have hσout : ∀ i, pos.length ≤ i → σ.getD i [] = [] := by
-      intro i hi; exact getD_out (by simp [σ]; omega)
+      intro i hi; exact List.getD_eq_default _ _ (by simp [σ]; omega)
     have hv : P.ValidPieces σ := by
       refine ⟨fun i j h ho hj => ?_, fun i j hj => ?_⟩
       · by_cases hi : i < pos.length
@@ -1106,13 +1095,13 @@ theorem satLitsR_iff (hs : P.struct = true) (hr : P.resolved = true) {pos neg : 
     · rw [List.mem_sections]
       exact List.forall₂_map_right_iff.2 (forall₂_map_self pcOf pos (fun a ha => (hpw a ha).1))
     · obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem ha
-      have hgi : pos.getD i (.ex 0) = pos[i] := getD_in hi
+      have hgi : pos.getD i (.ex 0) = pos[i] := List.getD_eq_getElem _ _ hi
       obtain ⟨e1, -, -⟩ := hσ i hi
       refine (P.sAtomB_iff hC _).2 (P.canon_realizes hr hv (i := i) ?_ (hpos _ ha))
       rw [e1, hgi]; exact (hpw _ ha).1
     · cases hb : P.sAtomB (P.canon σ) a
       · rfl
-      · exact absurd (P.SHolds_hom hC hE hL ((P.sAtomB_iff hC a).1 hb)) (hn a ha)
+      · exact absurd (P.AHolds_val0_hom hC hE hL ((P.sAtomB_iff hC a).1 hb)) (hn a ha)
 
 
 /-! ## 5. Fixed and free atoms; the exact procedure on resolved presentations -/
@@ -1141,7 +1130,7 @@ theorem fixedB_sound (hs : P.struct = true) (hr : P.resolved = true) {G : Comp} 
     rw [Pres.truth_iff, P.AHolds_structural hst]
     have hb' := (P.sAtomB_iff hbot a).1 hb
     obtain ⟨f, -, fE, fL⟩ := P.bot_hom hs hG
-    exact P.SHolds_hom hbot fE (fun x hx => fL x hx) hb'
+    exact P.AHolds_val0_hom hbot fE (fun x hx => fL x hx) hb'
   · split at h
     · rename_i _ ht
       simp only [Option.some.injEq] at h; subst h
@@ -1149,16 +1138,16 @@ theorem fixedB_sound (hs : P.struct = true) (hr : P.resolved = true) {G : Comp} 
       rw [Bool.eq_false_iff]
       intro htr
       rw [Pres.truth_iff, P.AHolds_structural hst] at htr
-      have : P.SHolds P.top a := by
+      have : P.AHolds P.top val0 a := by
         cases a with
         | route S T ℓ => exact P.ans_top hG htr
         | ex x =>
           obtain ⟨b, hb, hd⟩ := htr
           exact ⟨P.toTop G b, (P.toTop_spec hG hb).1, P.toTop_den hG hb hd⟩
-        | attr _ _ => exact htr.elim
-        | mem _ _ => exact htr.elim
-        | prop _ => exact htr.elim
-        | slot _ _ _ => exact htr.elim
+        | attr _ _ => cases htr
+        | mem _ _ => cases htr
+        | prop _ => cases htr
+        | slot _ _ _ => cases htr
       rw [(P.sAtomB_iff htop a).2 this] at ht; cases ht
     · cases h
 
@@ -1267,15 +1256,13 @@ open Classical in
 noncomputable def qAns (G : Comp) (v : Val) (pre body : Lf) : Cascade.Ans :=
   if pre.holds P G v then (if body.holds P G v then .yes else .no) else .inapplicable
 
-/-- `a` is a possible answer: some situation of the family gives it. -/
+/-- `a` is a possible answer: some situation of the family gives it.  **The declarative verdict**
+of the question is the verdict of its possible answers,
+`Cascade.Verdict.ofPossible (P.QPossible pre body)`: defined from the family, never from a
+procedure. -/
 def QPossible (pre body : Lf) (a : Cascade.Ans) : Prop :=
   ∃ G v, P.Completes G ∧ P.qAns G v pre body = a
 
-open Classical in
-/-- **The declarative verdict** (defined from the family, never from a procedure). -/
-noncomputable def qVerdict (pre body : Lf) : Cascade.Verdict :=
-  Cascade.Verdict.ofPoss ⟨decide (P.QPossible pre body .yes), decide (P.QPossible pre body .no),
-    decide (P.QPossible pre body .inapplicable)⟩
 
 /-- The referents an atom names. -/
 def _root_.Form.Atom.names : Atom → List Nat
@@ -1335,18 +1322,12 @@ theorem qPossible_inap (pre body : Lf) :
   · rintro ⟨G, v, hG, h⟩; exact ⟨G, v, hG, by simp only [Lf.holds] at h; simp [h]⟩
 
 open Classical in
-theorem qPoss_has (pre body : Lf) (b : Cascade.Ans) :
-    (Cascade.Poss.mk (decide (P.QPossible pre body .yes)) (decide (P.QPossible pre body .no))
-      (decide (P.QPossible pre body .inapplicable))).has b = true ↔ P.QPossible pre body b := by
-  cases b <;> simp [Cascade.Poss.has]
-
-open Classical in
 /-- **`askQ` is exact**: on well-declared presentations it returns the declarative verdict. -/
 theorem askQ_eq (hw : P.wellDeclared = true) {pre body : Lf} (hp : P.namesDeclared pre = true)
     (hb : P.namesDeclared body = true) :
-    P.askQ pre body = some (P.qVerdict pre body) := by
+    P.askQ pre body = some (Cascade.Verdict.ofPossible (P.QPossible pre body)) := by
   have hs := P.wellDeclared_struct hw
-  simp only [askQ, hw, hp, hb, Bool.and_self, ite_true, qVerdict, Option.some.injEq]
+  simp only [askQ, hw, hp, hb, Bool.and_self, ite_true, Cascade.Verdict.ofPossible, Cascade.Poss.ofPossible, Option.some.injEq]
   congr 2
   · rw [Bool.eq_iff_iff, decide_eq_true_iff, P.sat_iff hs, P.qPossible_yes]
   · rw [Bool.eq_iff_iff, decide_eq_true_iff, P.sat_iff hs, P.qPossible_no]
@@ -1358,36 +1339,27 @@ theorem askQ_isSome (hw : P.wellDeclared = true) {pre body : Lf} (hp : P.namesDe
     (hb : P.namesDeclared body = true) : (P.askQ pre body).isSome = true := by
   rw [P.askQ_eq hw hp hb]; rfl
 
-/-- The default valuation (used only to read a situation's answer). -/
-def val0 : Val := ⟨fun _ _ => false, fun _ _ => false, fun _ => false, fun _ _ _ => false⟩
-
 /-- The empty-family verdict means exactly: no completion. -/
-theorem qVerdict_noAdmissible_iff (pre body : Lf) :
-    P.qVerdict pre body = .noAdmissible ↔ ¬ ∃ G, P.Completes G := by
-  rw [qVerdict, Cascade.Verdict.ofPoss_noAdmissible_iff]
-  simp only [decide_eq_false_iff_not]
+theorem verdict_noAdmissible_iff (pre body : Lf) :
+    Cascade.Verdict.ofPossible (P.QPossible pre body) = .noAdmissible ↔ ¬ ∃ G, P.Completes G := by
+  rw [Cascade.Verdict.ofPossible_noAdmissible_iff]
   constructor
-  · rintro ⟨h1, h2, h3⟩ ⟨G, hG⟩
-    cases e : P.qAns G val0 pre body
-    · exact h1 ⟨G, val0, hG, e⟩
-    · exact h2 ⟨G, val0, hG, e⟩
-    · exact h3 ⟨G, val0, hG, e⟩
-  · intro hn
-    exact ⟨fun ⟨G, _, hG, _⟩ => hn ⟨G, hG⟩, fun ⟨G, _, hG, _⟩ => hn ⟨G, hG⟩,
-      fun ⟨G, _, hG, _⟩ => hn ⟨G, hG⟩⟩
+  · rintro h ⟨G, hG⟩
+    exact h _ ⟨G, val0, hG, rfl⟩
+  · rintro hn a ⟨G, _, hG, _⟩
+    exact hn ⟨G, hG⟩
 
 /-- A determined verdict means exactly: the family is nonempty and every situation gives the
 answer. -/
-theorem qVerdict_determined_iff (pre body : Lf) (a : Cascade.Ans) :
-    P.qVerdict pre body = .determined a ↔
+theorem verdict_determined_iff (pre body : Lf) (a : Cascade.Ans) :
+    Cascade.Verdict.ofPossible (P.QPossible pre body) = .determined a ↔
       (∃ G, P.Completes G) ∧ ∀ G v, P.Completes G → P.qAns G v pre body = a := by
-  rw [qVerdict, Cascade.Verdict.ofPoss_determined_iff]
+  rw [Cascade.Verdict.ofPossible_determined_iff]
   constructor
   · intro h
-    obtain ⟨G, v, hG, _⟩ := (P.qPoss_has pre body a).1 ((h a).2 rfl)
-    exact ⟨⟨G, hG⟩, fun G' v' hG' => (h _).1 ((P.qPoss_has pre body _).2 ⟨G', v', hG', rfl⟩)⟩
+    obtain ⟨G, v, hG, _⟩ := (h a).2 rfl
+    exact ⟨⟨G, hG⟩, fun G' v' hG' => (h _).1 ⟨G', v', hG', rfl⟩⟩
   · rintro ⟨⟨G0, hG0⟩, hall⟩ b
-    rw [P.qPoss_has pre body b]
     constructor
     · rintro ⟨G, v, hG, rfl⟩; exact hall G v hG
     · rintro rfl; exact ⟨G0, val0, hG0, hall G0 val0 hG0⟩

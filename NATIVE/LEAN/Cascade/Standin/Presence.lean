@@ -11,8 +11,8 @@ changing what the question asks.
 **The question.**  The route question from `S` to `T` presupposes that **its endpoints exist** (the
 presupposition named by `Standin.endpointsPresent`): in a completion where some named endpoint is
 absent its answer is `inapplicable`; where they are all present it is `yes` or `no` according to
-the gated walk (`Ops.LinkQ`) in the world at hand (`answerAt`).  "No route" and "no such endpoint"
-are therefore never conflated.
+the gated walk (`Ops.LinkQ` at `Gate.Holds W`) in the world `W` at hand (`answerAt`).  "No route" and
+"no such endpoint" are therefore never conflated.
 
 **The family.**  A question ranges over the alternatives of a union; each alternative is a stand-in
 together with a condition on the worlds that go with it (`Alt`).  With a world input `I`, the family
@@ -63,21 +63,27 @@ theorem allPresent_mono {P Q E : List (Fin n)} (h : ∀ u ∈ P, u ∈ Q) (hp : 
     AllPresent Q E := fun x hx => h x (hp x hx)
 
 open Classical in
-/-- **The route question with its presupposition**, in one completion `c` and one world `W`. -/
-noncomputable def answerAt (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World) :
-    Ans :=
-  if AllPresent c.1 (S ++ T) then (if Ops.LinkQ W n ℓ S T c.2 then .yes else .no) else .inapplicable
+/-- **The route question with its presupposition**, in one completion `c` and one world `W`.
+The presupposition `pre` is read on the slots present.  By default it asks that every named
+endpoint be present; `Cascade.Standin.CandidatesPresent · S T` (some source candidate and some
+target candidate present) gives the candidate-set question of `Cascade.Standin.Candidates`. -/
+noncomputable def answerAt (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World)
+    (pre : List (Fin n) → Prop := fun P => AllPresent P (S ++ T)) : Ans :=
+  if pre c.1 then (if Ops.LinkQ (Gate.Holds W) n ℓ S T c.2 then .yes else .no) else .inapplicable
 
-theorem answerAt_yes {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World} :
-    answerAt S T ℓ c W = .yes ↔ AllPresent c.1 (S ++ T) ∧ Ops.LinkQ W n ℓ S T c.2 := by
+theorem answerAt_yes {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World}
+    {pre : List (Fin n) → Prop} :
+    answerAt S T ℓ c W pre = .yes ↔ pre c.1 ∧ Ops.LinkQ (Gate.Holds W) n ℓ S T c.2 := by
   unfold answerAt; split <;> (try split) <;> simp_all
 
-theorem answerAt_no {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World} :
-    answerAt S T ℓ c W = .no ↔ AllPresent c.1 (S ++ T) ∧ ¬ Ops.LinkQ W n ℓ S T c.2 := by
+theorem answerAt_no {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World}
+    {pre : List (Fin n) → Prop} :
+    answerAt S T ℓ c W pre = .no ↔ pre c.1 ∧ ¬ Ops.LinkQ (Gate.Holds W) n ℓ S T c.2 := by
   unfold answerAt; split <;> (try split) <;> simp_all
 
-theorem answerAt_inap {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World} :
-    answerAt S T ℓ c W = .inapplicable ↔ ¬ AllPresent c.1 (S ++ T) := by
+theorem answerAt_inap {S T : List (Fin n)} {ℓ : Nat} {c : List (Fin n) × List GEdge} {W : World}
+    {pre : List (Fin n) → Prop} :
+    answerAt S T ℓ c W pre = .inapplicable ↔ ¬ pre c.1 := by
   unfold answerAt; split <;> (try split) <;> simp_all
 
 /-! ## The three named completions -/
@@ -153,23 +159,23 @@ def familyWith (p : Standin n) (Wok : World → Prop) : Set ((List (Fin n) × Li
 
 theorem presenceYes_iff (p : Standin n) (Wok : World → Prop) (S T : List (Fin n)) (ℓ : Nat) :
     (∃ x ∈ familyWith p Wok, answerAt S T ℓ x.1 x.2 = .yes) ↔
-      p.loOK = true ∧ AllPresent p.upSlots (S ++ T) ∧ ∃ W, Wok W ∧ Ops.LinkQ W n ℓ S T p.hiN := by
+      p.loOK = true ∧ AllPresent p.upSlots (S ++ T) ∧ ∃ W, Wok W ∧ Ops.LinkQ (Gate.Holds W) n ℓ S T p.hiN := by
   constructor
   · rintro ⟨⟨c, W⟩, ⟨hc, hW⟩, h⟩
     obtain ⟨hp, hq⟩ := answerAt_yes.mp h
     obtain ⟨hok, -, hhi⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-    exact ⟨hok, allPresent_mono hc.2.1 hp, W, hW, linkQ_mono hhi hq⟩
+    exact ⟨hok, allPresent_mono hc.2.1 hp, W, hW, Ops.LinkQ.mono hhi hq⟩
   · rintro ⟨hok, hp, W, hW, hq⟩
     exact ⟨((p.upSlots, p.hiN), W), ⟨top_mem p hok, hW⟩, answerAt_yes.mpr ⟨hp, hq⟩⟩
 
 theorem presenceNo_iff (p : Standin n) (Wok : World → Prop) (S T : List (Fin n)) (ℓ : Nat) :
     (∃ x ∈ familyWith p Wok, answerAt S T ℓ x.1 x.2 = .no) ↔
-      p.loOK = true ∧ AllPresent p.upSlots (S ++ T) ∧ ∃ W, Wok W ∧ ¬ Ops.LinkQ W n ℓ S T p.known := by
+      p.loOK = true ∧ AllPresent p.upSlots (S ++ T) ∧ ∃ W, Wok W ∧ ¬ Ops.LinkQ (Gate.Holds W) n ℓ S T p.known := by
   constructor
   · rintro ⟨⟨c, W⟩, ⟨hc, hW⟩, h⟩
     obtain ⟨hp, hq⟩ := answerAt_no.mp h
     obtain ⟨hok, hkn, -⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-    exact ⟨hok, allPresent_mono hc.2.1 hp, W, hW, fun h' => hq (linkQ_mono hkn h')⟩
+    exact ⟨hok, allPresent_mono hc.2.1 hp, W, hW, fun h' => hq (Ops.LinkQ.mono hkn h')⟩
   · rintro ⟨hok, hp, W, hW, hq⟩
     exact ⟨((p.upSlots, p.known), W), ⟨mid_mem p hok, hW⟩, answerAt_no.mpr ⟨hp, hq⟩⟩
 
@@ -184,9 +190,11 @@ theorem presenceInap_iff (p : Standin n) (Wok : World → Prop) (S T : List (Fin
     exact ⟨((p.minSlots, p.known), W), ⟨bot_mem p hok, hW⟩, answerAt_inap.mpr hp⟩
 
 /-- A member's answer is one of three. -/
-theorem answerAt_cases (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World) :
-    answerAt S T ℓ c W = .yes ∨ answerAt S T ℓ c W = .no ∨ answerAt S T ℓ c W = .inapplicable := by
-  cases answerAt S T ℓ c W <;> simp
+theorem answerAt_cases (S T : List (Fin n)) (ℓ : Nat) (c : List (Fin n) × List GEdge) (W : World)
+    (pre : List (Fin n) → Prop := fun P => AllPresent P (S ++ T)) :
+    answerAt S T ℓ c W pre = .yes ∨ answerAt S T ℓ c W pre = .no ∨
+      answerAt S T ℓ c W pre = .inapplicable := by
+  cases answerAt S T ℓ c W pre <;> simp
 
 /-! ## Conservativity on the supported class -/
 
@@ -202,9 +210,11 @@ theorem answerAt_restrict {p : Standin n} {S T : List (Fin n)} {ℓ : Nat}
     exact hc.1 x (of_decide_eq_true this)
   unfold answerAt
   rw [if_pos hall]
-  by_cases hq : ULinkQ n ℓ S T c.2
-  · rw [if_pos ((ulinkQ_iff_linkQ hu).mp hq), routeB_iff.mpr hq]; rfl
-  · rw [if_neg (fun h => hq ((ulinkQ_iff_linkQ hu).mpr h)), routeB_false_iff.mpr hq]; rfl
+  have hU : Ops.LinkQ (Gate.Holds W) n ℓ S T c.2 ↔ Ops.LinkQ (fun _ => True) n ℓ S T c.2 :=
+    Ops.LinkQ.congr_pass fun _ he => iff_true_intro (hu.holds W he)
+  by_cases hq : Ops.LinkQ (fun _ => True) n ℓ S T c.2
+  · rw [if_pos (hU.mpr hq), routeB_iff.mpr hq]; rfl
+  · rw [if_neg (fun h => hq (hU.mp h)), routeB_false_iff.mpr hq]; rfl
 
 /-! ## The world searches as polar questions -/
 
@@ -215,7 +225,7 @@ def routeFml (n ℓ : Nat) (S T : List (Fin n)) (es : List GEdge) : Fml :=
 
 theorem fsem_routeFml (I : Input) (W : World) (L : List Law) (env : List Nat) (n ℓ : Nat)
     (S T : List (Fin n)) (es : List GEdge) :
-    fsem I W L env (routeFml n ℓ S T es) ↔ Ops.LinkQ W n ℓ S T es := by
+    fsem I W L env (routeFml n ℓ S T es) ↔ Ops.LinkQ (Gate.Holds W) n ℓ S T es := by
   unfold routeFml Ops.LinkQ
   rw [fsem_orFold]
   constructor
@@ -238,7 +248,7 @@ def worldQ (n ℓ : Nat) (S T : List (Fin n)) (cond : Fml) (es : List GEdge) : Q
 def WorldsOf (I : Input) (cond : Fml) (W : World) : Prop := Admissible I W ∧ fsem I W I.laws [] cond
 
 theorem worldYes_iff (I : Input) (n ℓ : Nat) (S T : List (Fin n)) (cond : Fml) (es : List GEdge) :
-    PossibleAns I (worldQ n ℓ S T cond es) .yes ↔ ∃ W, WorldsOf I cond W ∧ Ops.LinkQ W n ℓ S T es := by
+    PossibleAns I (worldQ n ℓ S T cond es) .yes ↔ ∃ W, WorldsOf I cond W ∧ Ops.LinkQ (Gate.Holds W) n ℓ S T es := by
   unfold PossibleAns
   constructor
   · rintro ⟨W, hW, h⟩
@@ -255,7 +265,7 @@ theorem worldYes_iff (I : Input) (n ℓ : Nat) (S T : List (Fin n)) (cond : Fml)
     rw [if_pos hc, if_pos ((fsem_routeFml I W I.laws [] n ℓ S T es).mpr hq)]
 
 theorem worldNo_iff (I : Input) (n ℓ : Nat) (S T : List (Fin n)) (cond : Fml) (es : List GEdge) :
-    PossibleAns I (worldQ n ℓ S T cond es) .no ↔ ∃ W, WorldsOf I cond W ∧ ¬ Ops.LinkQ W n ℓ S T es := by
+    PossibleAns I (worldQ n ℓ S T cond es) .no ↔ ∃ W, WorldsOf I cond W ∧ ¬ Ops.LinkQ (Gate.Holds W) n ℓ S T es := by
   unfold PossibleAns
   constructor
   · rintro ⟨W, hW, h⟩
@@ -278,7 +288,7 @@ theorem worldsNonempty_iff (I : Input) (n ℓ : Nat) (S T : List (Fin n)) (cond 
   rw [worldYes_iff, worldNo_iff]
   constructor
   · rintro ⟨W, hW⟩
-    by_cases hq : Ops.LinkQ W n ℓ S T es
+    by_cases hq : Ops.LinkQ (Gate.Holds W) n ℓ S T es
     · exact Or.inl ⟨W, hW, hq⟩
     · exact Or.inr ⟨W, hW, hq⟩
   · rintro (⟨W, hW, -⟩ | ⟨W, hW, -⟩) <;> exact ⟨W, hW⟩
@@ -290,8 +300,8 @@ an edge is present exactly in the worlds whose gate closes it: the top graph has
 world of the family, yet no member of the family has one. -/
 theorem interval_needs_independence :
     ∃ (F : Set (List GEdge × World)) (hi : List GEdge) (S T : List (Fin 2)),
-      (∀ x ∈ F, ∀ e ∈ x.1, e ∈ hi) ∧ (∃ x ∈ F, Ops.LinkQ x.2 2 1 S T hi) ∧
-        ¬ ∃ x ∈ F, Ops.LinkQ x.2 2 1 S T x.1 := by
+      (∀ x ∈ F, ∀ e ∈ x.1, e ∈ hi) ∧ (∃ x ∈ F, Ops.LinkQ (Gate.Holds x.2) 2 1 S T hi) ∧
+        ¬ ∃ x ∈ F, Ops.LinkQ (Gate.Holds x.2) 2 1 S T x.1 := by
   let g : Gate := .attr 0 0 true
   let e : GEdge := ⟨0, 1, g⟩
   let Wopen : World := ⟨fun _ => some 0, fun _ => true, fun _ _ => true⟩
@@ -303,7 +313,7 @@ theorem interval_needs_independence :
     · rw [Set.mem_singleton_iff] at hx; subst hx; cases hf
   · refine ⟨([], Wopen), Or.inr rfl, ⟨0, by decide⟩, by simp, ⟨1, by decide⟩, by simp, 1, le_refl _,
       le_refl _, ?_⟩
-    exact GWalk.cons e (by simp [e]) rfl rfl ⟨0, rfl, rfl⟩ (GWalk.nil _)
+    exact GEdge.Walk.cons e (by simp [e]) rfl rfl ⟨0, rfl, rfl⟩ (GEdge.Walk.nil _)
   · rintro ⟨x, hx, a, ha, z, hz, k, h1, h2, w⟩
     rcases hx with rfl | hx
     · cases w with
@@ -419,8 +429,8 @@ def witnessesOf (p : Standin n) (S T : List (Fin n)) (yesW noW nonempty : Bool) 
 each search. -/
 theorem witnessesOf_spec (p : Standin n) (Wok : World → Prop) (S T : List (Fin n)) (ℓ : Nat)
     (yesW noW nonempty : Bool)
-    (hy : yesW = true ↔ ∃ W, Wok W ∧ Ops.LinkQ W n ℓ S T p.hiN)
-    (hn : noW = true ↔ ∃ W, Wok W ∧ ¬ Ops.LinkQ W n ℓ S T p.known)
+    (hy : yesW = true ↔ ∃ W, Wok W ∧ Ops.LinkQ (Gate.Holds W) n ℓ S T p.hiN)
+    (hn : noW = true ↔ ∃ W, Wok W ∧ ¬ Ops.LinkQ (Gate.Holds W) n ℓ S T p.known)
     (he : nonempty = true ↔ ∃ W, Wok W) :
     WitnessSpec (familyWith p Wok) S T ℓ (witnessesOf p S T yesW noW nonempty) := by
   intro a
@@ -495,19 +505,14 @@ def worldPart (w : Option Worlds) (k : Nat) (p : Standin n) (S T : List (Fin n))
     if p.ungated then
       match Inquiry.closureRun wd.I ⟨wd.cond k, .tt⟩ (some b) with
       | .verdict v =>
-        let ne := v.poss.yes
+        let ne := v.toPoss.yes
         .ok (ne && routeB n p.hiN S T ℓ, ne && !routeB n p.known S T ℓ, ne)
       | _ => .error "world search (does a world of the alternative exist?)"
     else
       match Inquiry.closureRun wd.I (worldQ n ℓ S T (wd.cond k) p.hiN) (some b),
           Inquiry.closureRun wd.I (worldQ n ℓ S T (wd.cond k) p.known) (some b) with
-      | .verdict vh, .verdict vk => .ok (vh.poss.yes, vk.poss.no, vh.poss.yes || vh.poss.no)
+      | .verdict vh, .verdict vk => .ok (vh.toPoss.yes, vk.toPoss.no, vh.toPoss.yes || vh.toPoss.no)
       | _, _ => .error "world search (gated route on the top or the known edges)"
-
-theorem linkQ_iff_ulinkQ_of_ungated {W : World} {p : Standin n} (hu : p.ungated = true)
-    {S T : List (Fin n)} {ℓ : Nat} {es : List GEdge} (hes : ∀ e ∈ es, e ∈ p.hiN) :
-    Ops.LinkQ W n ℓ S T es ↔ ULinkQ n ℓ S T es :=
-  (ulinkQ_iff_linkQ (fun e he => ungated_hiN p hu e (hes e he))).symm
 
 theorem possYes_tt_iff (I : Input) (c : Fml) :
     PossibleAns I ⟨c, .tt⟩ .yes ↔ ∃ W, WorldsOf I c W := by
@@ -528,12 +533,18 @@ theorem worldPart_spec {w : Option Worlds} {k : Nat} {p : Standin n} {S T : List
     {ℓ b : Nat} {yW nW ne : Bool} (hp : p.loOK = true)
     (hwf : ∀ wd, w = some wd → wd.I.org.H.acyclicCheck = true)
     (h : worldPart w k p S T ℓ b = .ok (yW, nW, ne)) :
-    (yW = true ↔ ∃ W, worldOK w k W ∧ Ops.LinkQ W n ℓ S T p.hiN) ∧
-      (nW = true ↔ ∃ W, worldOK w k W ∧ ¬ Ops.LinkQ W n ℓ S T p.known) ∧
+    (yW = true ↔ ∃ W, worldOK w k W ∧ Ops.LinkQ (Gate.Holds W) n ℓ S T p.hiN) ∧
+      (nW = true ↔ ∃ W, worldOK w k W ∧ ¬ Ops.LinkQ (Gate.Holds W) n ℓ S T p.known) ∧
       (ne = true ↔ ∃ W, worldOK w k W) := by
   have hhi : ∀ e ∈ p.hiN, e ∈ p.hiN := fun e he => he
   have hkn : ∀ e ∈ p.known, e ∈ p.hiN := known_sub_hiN p hp
-  let W0 : World := ⟨fun _ => none, fun _ => false, fun _ _ => false⟩
+  -- on an ungated stand-in every gate below the top holds in every world: the gated question of any
+  -- world is the gate-free one
+  have hU : ∀ (W : World) (es : List GEdge), p.ungated = true → (∀ e ∈ es, e ∈ p.hiN) →
+      (Ops.LinkQ (Gate.Holds W) n ℓ S T es ↔ Ops.LinkQ (fun _ => True) n ℓ S T es) :=
+    fun W _ hu hes => Ops.LinkQ.congr_pass fun _ he =>
+      iff_true_intro (Ungated.holds (fun e he => ungated_hiN p hu e (hes e he)) W he)
+  let W0 : World := World.empty
   cases w with
   | none =>
     simp only [worldPart] at h
@@ -544,11 +555,11 @@ theorem worldPart_spec {w : Option Worlds} {k : Nat} {p : Standin n} {S T : List
       simp only [worldOK, true_and]
       refine ⟨?_, ?_, iff_of_true trivial ⟨W0, trivial⟩⟩
       · rw [routeB_iff]
-        exact ⟨fun hq => ⟨W0, (linkQ_iff_ulinkQ_of_ungated hu hhi).mpr hq⟩,
-          fun ⟨W, hq⟩ => (linkQ_iff_ulinkQ_of_ungated hu hhi).mp hq⟩
+        exact ⟨fun hq => ⟨W0, (hU _ _ hu hhi).mpr hq⟩,
+          fun ⟨W, hq⟩ => (hU _ _ hu hhi).mp hq⟩
       · rw [Bool.not_eq_true', routeB_false_iff]
-        exact ⟨fun hq => ⟨W0, fun h' => hq ((linkQ_iff_ulinkQ_of_ungated hu hkn).mp h')⟩,
-          fun ⟨W, hq⟩ h' => hq ((linkQ_iff_ulinkQ_of_ungated hu hkn).mpr h')⟩
+        exact ⟨fun hq => ⟨W0, fun h' => hq ((hU _ _ hu hkn).mp h')⟩,
+          fun ⟨W, hq⟩ h' => hq ((hU _ _ hu hkn).mpr h')⟩
     · cases h
   | some wd =>
     have hac := hwf wd rfl
@@ -558,7 +569,7 @@ theorem worldPart_spec {w : Option Worlds} {k : Nat} {p : Standin n} {S T : List
       split at h
       · rename_i v hv
         have hsem := Inquiry.closureRun_sound wd.I _ _ hac hv
-        have hne : v.poss.yes = true ↔ ∃ W, WorldsOf wd.I (wd.cond k) W := by
+        have hne : v.toPoss.yes = true ↔ ∃ W, WorldsOf wd.I (wd.cond k) W := by
           have := Inquiry.semanticAnswer_poss_has wd.I ⟨wd.cond k, .tt⟩ .yes
           rw [← hsem] at this
           exact this.trans (possYes_tt_iff wd.I _)
@@ -568,14 +579,14 @@ theorem worldPart_spec {w : Option Worlds} {k : Nat} {p : Standin n} {S T : List
         refine ⟨?_, ?_, hne⟩
         · rw [Bool.and_eq_true, hne, routeB_iff]
           constructor
-          · rintro ⟨⟨W, hW⟩, hq⟩; exact ⟨W, hW, (linkQ_iff_ulinkQ_of_ungated hu hhi).mpr hq⟩
-          · rintro ⟨W, hW, hq⟩; exact ⟨⟨W, hW⟩, (linkQ_iff_ulinkQ_of_ungated hu hhi).mp hq⟩
+          · rintro ⟨⟨W, hW⟩, hq⟩; exact ⟨W, hW, (hU _ _ hu hhi).mpr hq⟩
+          · rintro ⟨W, hW, hq⟩; exact ⟨⟨W, hW⟩, (hU _ _ hu hhi).mp hq⟩
         · rw [Bool.and_eq_true, hne, Bool.not_eq_true', routeB_false_iff]
           constructor
           · rintro ⟨⟨W, hW⟩, hq⟩
-            exact ⟨W, hW, fun h' => hq ((linkQ_iff_ulinkQ_of_ungated hu hkn).mp h')⟩
+            exact ⟨W, hW, fun h' => hq ((hU _ _ hu hkn).mp h')⟩
           · rintro ⟨W, hW, hq⟩
-            exact ⟨⟨W, hW⟩, fun h' => hq ((linkQ_iff_ulinkQ_of_ungated hu hkn).mpr h')⟩
+            exact ⟨⟨W, hW⟩, fun h' => hq ((hU _ _ hu hkn).mpr h')⟩
       · cases h
     · split at h
       · rename_i vh vk hvh hvk

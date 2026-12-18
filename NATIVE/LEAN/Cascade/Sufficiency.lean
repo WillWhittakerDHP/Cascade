@@ -72,8 +72,9 @@ theorem recognizes_iff_factor {D : Set M} {α : M → V} {e : M → Prop} :
   · rintro ⟨ē, hē⟩ m hm m' hm' hα
     rw [hē m hm, hē m' hm', hα]
 
-/-- The survivors' image computed from the retained image when `e` is recognized. -/
-def imgAdmit (D : Set M) (α : M → V) (e : M → Prop) (S : Set V) : Set V :=
+/-- Views some of whose `D`-preimages satisfy `e`: the survivors' image computed from the retained
+image when `e` is recognized, and the upper bound on it in general (`bracket`). -/
+def upperS (D : Set M) (α : M → V) (e : M → Prop) (S : Set V) : Set V :=
   {v | v ∈ S ∧ ∃ m ∈ D, α m = v ∧ e m}
 
 /-- **Exact image update iff fibre-uniform.** -/
@@ -93,7 +94,7 @@ theorem image_update_iff (D : Set M) (α : M → V) (e : M → Prop) :
       rw [Set.mem_singleton_iff] at hx; subst hx; exact hex
     exact fun m hm m' hm' hα => ⟨key m hm m' hm' hα, key m' hm' m hm hα.symm⟩
   · intro h
-    refine ⟨imgAdmit D α e, fun Γ hΓ => ?_⟩
+    refine ⟨upperS D α e, fun Γ hΓ => ?_⟩
     ext v; constructor
     · rintro ⟨⟨m0, hm0, rfl⟩, m, hm, hα, he⟩
       exact ⟨m0, ⟨hm0, (h m hm m0 (hΓ hm0) hα).1 he⟩, rfl⟩
@@ -115,9 +116,6 @@ theorem same_image_different_survivors {α : M → V} {e : M → Prop} {m m' : M
 /-- Views all of whose `D`-preimages satisfy `e`. -/
 def lowerS (D : Set M) (α : M → V) (e : M → Prop) (S : Set V) : Set V :=
   {v | v ∈ S ∧ ∀ m ∈ D, α m = v → e m}
-
-/-- Views some of whose `D`-preimages satisfy `e`. -/
-def upperS (D : Set M) (α : M → V) (e : M → Prop) (S : Set V) : Set V := imgAdmit D α e S
 
 theorem lower_sub_upper {D : Set M} {α : M → V} {e : M → Prop} {S : Set V} (hS : S ⊆ α '' D) :
     lowerS D α e S ⊆ upperS D α e S := by

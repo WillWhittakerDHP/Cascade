@@ -7,7 +7,7 @@ import Combined.Public
 
 `atomSortC_disjointMemberOrg_bound` (kernel-checked): the table-based check `atomSortC` of
 `Combined.OrgCheck` (the member pairs sorted by bearer), on 20 atomic blobs with pairwise disjoint
-member lists of length 3 (`disjointMemberOrg`), computes the atomic-disjointness conjunct `atomB`
+member lists of length 3 (`disjointMemberOrg`), computes the atomic-disjointness conjunct `Org.atomicPairs`
 of `Org.wellFormed` and stays within its derived bound; `atomSortC_work_le` holds for every
 table.
 
@@ -46,10 +46,10 @@ open Cascade Prep Reduce Ops Costed Combined Combined.CostP Combined.Public Casc
 def disjointMemberOrg (n M : Nat) : Org :=
   ⟨n, ⟨fun _ => [], fun _ _ => 0, []⟩, fun x => (List.range M).map (fun i => x.val * M + i)⟩
 
-/-- The table-based check `atomSortC` on the 20-blob instance: same Boolean as `atomB`, and
+/-- The table-based check `atomSortC` on the 20-blob instance: same Boolean as `Org.atomicPairs`, and
 within its derived bound (`T` the total member count). -/
 theorem atomSortC_disjointMemberOrg_bound :
-    (atomSortC 20 (tabC (disjointMemberOrg 20 3)).val).val = atomB (disjointMemberOrg 20 3) ∧
+    (atomSortC 20 (tabC (disjointMemberOrg 20 3)).val).val = (disjointMemberOrg 20 3).atomicPairs ∧
       (atomSortC 20 (tabC (disjointMemberOrg 20 3)).val).work ≤
         5 * 20 + 3 + (3 * Nat.log2 (muTOf 20 (tabC (disjointMemberOrg 20 3)).val) + 12) *
           muTOf 20 (tabC (disjointMemberOrg 20 3)).val :=

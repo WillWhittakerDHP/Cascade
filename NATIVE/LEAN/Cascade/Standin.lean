@@ -19,7 +19,8 @@ known.  `n` is a *declared ambient slot universe* (a scope restriction, stated a
 
 A **completion** `(P, es)` chooses the present slots and the present edges, every edge lying on
 present slots.  `Γ p` is the family of completions.  The question is the bounded route
-question (positive length `1 … ℓ`, `Ops.LinkQ`, or its gate-free form `ULinkQ`).
+question (positive length `1 … ℓ`, `Ops.LinkQ`: at `Gate.Holds W` with gates, at `fun _ => True`
+gate-free).
 
 Proved here:
 
@@ -28,7 +29,8 @@ Proved here:
 * `interval_possYes` / `interval_possNo` — **with gates and worlds**: over an edge interval the
   possible answers of the gated route question are those of the fixed-graph semantics
   on the top and the bottom graph (structure and world independent);
-* `routeB_iff` — the executable route test via the combined cone `tcone` decides `ULinkQ`;
+* `routeB_iff` — the executable route test via the combined cone `tcone` decides the gate-free question
+  `Ops.LinkQ (fun _ => True)`;
 * `possYes_iff` / `possNo_iff` — the two-search characterization of one stand-in;
 * `askUngated_*` — the stand-in procedure is sound for its supported class (determined answers hold in
   every completion; `underdetermined` carries two **realized** completions; `noAdmissible` implies an
@@ -60,26 +62,14 @@ listed family (`Cascade.Alternatives`).  Distinct slots are distinct possible me
 namespace Cascade.Standin
 open Cascade Prep Reduce Combined Ops
 
-/-! ## The gate-free route question and its executable decision -/
-
-/-- Positive-length bounded route between `S` and `T` ignoring gates. -/
-def ULinkQ (n ℓ : Nat) (S T : List (Fin n)) (es : List GEdge) : Prop :=
-  ∃ a ∈ S, ∃ z ∈ T, ∃ k, 1 ≤ k ∧ k ≤ ℓ ∧ UWalk n es k a z
-
-theorem ulinkQ_mono {n ℓ : Nat} {S T : List (Fin n)} {es es' : List GEdge}
-    (h : ∀ e ∈ es, e ∈ es') : ULinkQ n ℓ S T es → ULinkQ n ℓ S T es' := by
-  rintro ⟨a, ha, z, hz, k, h1, h2, w⟩; exact ⟨a, ha, z, hz, k, h1, h2, UWalk.mono h w⟩
-
-theorem ulinkQ_congr {n ℓ : Nat} {S T : List (Fin n)} {es es' : List GEdge}
-    (h : ∀ e, e ∈ es ↔ e ∈ es') : ULinkQ n ℓ S T es ↔ ULinkQ n ℓ S T es' :=
-  ⟨ulinkQ_mono fun e he => (h e).1 he, ulinkQ_mono fun e he => (h e).2 he⟩
+/-! ## The executable decision of the gate-free route question -/
 
 /-- **Executable route test** through the combined cone. -/
 def routeB (n : Nat) (es : List GEdge) (S T : List (Fin n)) (ℓ : Nat) : Bool :=
   !(tcone n es S T ℓ).isEmpty
 
 theorem routeB_iff {n : Nat} {es : List GEdge} {S T : List (Fin n)} {ℓ : Nat} :
-    routeB n es S T ℓ = true ↔ ULinkQ n ℓ S T es := by
+    routeB n es S T ℓ = true ↔ LinkQ (fun _ => True) n ℓ S T es := by
   unfold routeB
   rw [Bool.not_eq_true', List.isEmpty_eq_false_iff_exists_mem]
   constructor
@@ -91,31 +81,23 @@ theorem routeB_iff {n : Nat} {es : List GEdge} {S T : List (Fin n)} {ℓ : Nat} 
   · rintro ⟨a, ha, z, hz, k, h1, h2, w⟩
     obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
     cases w with
-    | cons e he hs hd rest =>
+    | @cons _ _ m _ e he hs hd _ rest =>
       refine ⟨e, mem_tcone.mpr ⟨he, ?_⟩⟩
-      rename_i m
-      exact ⟨a, m, hs, hd, 0, k', by omega, ⟨a, ha, UWalk.nil a⟩, ⟨z, hz, rest⟩⟩
+      exact ⟨a, m, hs, hd, 0, k', by omega, ⟨a, ha, GEdge.Walk.nil a⟩, ⟨z, hz, rest⟩⟩
 
 theorem routeB_false_iff {n : Nat} {es : List GEdge} {S T : List (Fin n)} {ℓ : Nat} :
-    routeB n es S T ℓ = false ↔ ¬ ULinkQ n ℓ S T es := by
+    routeB n es S T ℓ = false ↔ ¬ LinkQ (fun _ => True) n ℓ S T es := by
   rw [← routeB_iff]; simp
 
-/-- Gate-free edge lists: on these the conservative walk is the gated walk in every world. -/
+/-- Gate-free edge lists. -/
 def Ungated (es : List GEdge) : Prop := ∀ e ∈ es, e.gate = .always
 
-theorem uwalk_gwalk {W : World} {n : Nat} {es : List GEdge} (hu : Ungated es) :
-    ∀ {k : Nat} {a z : Fin n}, UWalk n es k a z → GWalk W n es k a z := by
-  intro k a z w
-  induction w with
-  | nil a => exact GWalk.nil a
-  | cons e he hs hd _ ih =>
-    exact GWalk.cons e he hs hd (by rw [hu e he]; simp [Gate.Holds]) ih
-
-theorem ulinkQ_iff_linkQ {W : World} {n ℓ : Nat} {S T : List (Fin n)} {es : List GEdge}
-    (hu : Ungated es) : ULinkQ n ℓ S T es ↔ LinkQ W n ℓ S T es := by
-  constructor
-  · rintro ⟨a, ha, z, hz, k, h1, h2, w⟩; exact ⟨a, ha, z, hz, k, h1, h2, uwalk_gwalk hu w⟩
-  · rintro ⟨a, ha, z, hz, k, h1, h2, w⟩; exact ⟨a, ha, z, hz, k, h1, h2, gwalk_toU w⟩
+/-- Every gate of a gate-free edge list holds in every world.  On such a list `Gate.Holds W` and
+`fun _ => True` are therefore the same gate condition, so the gated walk and the gated route question
+of every world are the gate-free ones (`Prep.GEdge.Walk.congr_pass`, `Ops.LinkQ.congr_pass`). -/
+theorem Ungated.holds {es : List GEdge} (hu : Ungated es) (W : World) {e : GEdge} (he : e ∈ es) :
+    e.gate.Holds W := by
+  rw [hu e he]; simp [Gate.Holds]
 
 /-! ## Edge intervals, with gates and admissible worlds -/
 
@@ -123,27 +105,24 @@ theorem ulinkQ_iff_linkQ {W : World} {n ℓ : Nat} {S T : List (Fin n)} {es : Li
 def IFam (lo hi : List GEdge) : Set (List GEdge) :=
   {es | (∀ e ∈ lo, e ∈ es) ∧ ∀ e ∈ es, e ∈ hi}
 
-theorem linkQ_mono {W : World} {n ℓ : Nat} {S T : List (Fin n)} {es es' : List GEdge}
-    (h : ∀ e ∈ es, e ∈ es') : LinkQ W n ℓ S T es → LinkQ W n ℓ S T es' := by
-  rintro ⟨a, ha, z, hz, k, h1, h2, w⟩; exact ⟨a, ha, z, hz, k, h1, h2, gwalk_mono h w⟩
-
 /-- **Interval reduction, gated (possible yes).** With structural and world uncertainty
 independent, `yes` is possible over the interval iff it is possible on the top graph under the
 fixed-graph gated semantics. -/
 theorem interval_possYes (Adm : World → Prop) {n ℓ : Nat} {S T : List (Fin n)}
     {lo hi : List GEdge} (hlh : ∀ e ∈ lo, e ∈ hi) :
-    (∃ es ∈ IFam lo hi, ∃ W, Adm W ∧ LinkQ W n ℓ S T es) ↔ ∃ W, Adm W ∧ LinkQ W n ℓ S T hi := by
+    (∃ es ∈ IFam lo hi, ∃ W, Adm W ∧ LinkQ (Gate.Holds W) n ℓ S T es) ↔
+      ∃ W, Adm W ∧ LinkQ (Gate.Holds W) n ℓ S T hi := by
   constructor
-  · rintro ⟨es, ⟨_, hes⟩, W, hW, hq⟩; exact ⟨W, hW, linkQ_mono hes hq⟩
+  · rintro ⟨es, ⟨_, hes⟩, W, hW, hq⟩; exact ⟨W, hW, LinkQ.mono hes hq⟩
   · rintro ⟨W, hW, hq⟩; exact ⟨hi, ⟨hlh, fun e he => he⟩, W, hW, hq⟩
 
 /-- **Interval reduction, gated (possible no)**: decided on the bottom graph. -/
 theorem interval_possNo (Adm : World → Prop) {n ℓ : Nat} {S T : List (Fin n)}
     {lo hi : List GEdge} (hlh : ∀ e ∈ lo, e ∈ hi) :
-    (∃ es ∈ IFam lo hi, ∃ W, Adm W ∧ ¬ LinkQ W n ℓ S T es) ↔
-      ∃ W, Adm W ∧ ¬ LinkQ W n ℓ S T lo := by
+    (∃ es ∈ IFam lo hi, ∃ W, Adm W ∧ ¬ LinkQ (Gate.Holds W) n ℓ S T es) ↔
+      ∃ W, Adm W ∧ ¬ LinkQ (Gate.Holds W) n ℓ S T lo := by
   constructor
-  · rintro ⟨es, ⟨hles, _⟩, W, hW, hq⟩; exact ⟨W, hW, fun h => hq (linkQ_mono hles h)⟩
+  · rintro ⟨es, ⟨hles, _⟩, W, hW, hq⟩; exact ⟨W, hW, fun h => hq (LinkQ.mono hles h)⟩
   · rintro ⟨W, hW, hq⟩; exact ⟨lo, ⟨fun e he => he, hlh⟩, W, hW, hq⟩
 
 /-! ## Route stand-ins -/
@@ -283,7 +262,7 @@ def noW (p : Standin n) (S T : List (Fin n)) (ℓ : Nat) : Option (List GEdge) :
   if p.loOK && !routeB n p.known S T ℓ then some p.known else none
 
 theorem yesW_some {p : Standin n} {S T : List (Fin n)} {ℓ : Nat} {y : List GEdge}
-    (h : p.yesW S T ℓ = some y) : (∃ P, (P, y) ∈ p.Γ) ∧ ULinkQ n ℓ S T y := by
+    (h : p.yesW S T ℓ = some y) : (∃ P, (P, y) ∈ p.Γ) ∧ LinkQ (fun _ => True) n ℓ S T y := by
   unfold Standin.yesW at h
   split at h
   · rename_i hc
@@ -294,15 +273,15 @@ theorem yesW_some {p : Standin n} {S T : List (Fin n)} {ℓ : Nat} {y : List GEd
   · cases h
 
 theorem yesW_none {p : Standin n} {S T : List (Fin n)} {ℓ : Nat}
-    (h : p.yesW S T ℓ = none) : ∀ c ∈ p.Γ, ¬ ULinkQ n ℓ S T c.2 := by
+    (h : p.yesW S T ℓ = none) : ∀ c ∈ p.Γ, ¬ LinkQ (fun _ => True) n ℓ S T c.2 := by
   intro c hc hq
   obtain ⟨hok, _, hhi⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
   unfold Standin.yesW at h
-  rw [hok, Bool.true_and, routeB_iff.mpr (ulinkQ_mono hhi hq)] at h
+  rw [hok, Bool.true_and, routeB_iff.mpr (LinkQ.mono hhi hq)] at h
   cases h
 
 theorem noW_some {p : Standin n} {S T : List (Fin n)} {ℓ : Nat} {z : List GEdge}
-    (h : p.noW S T ℓ = some z) : (∃ P, (P, z) ∈ p.Γ) ∧ ¬ ULinkQ n ℓ S T z := by
+    (h : p.noW S T ℓ = some z) : (∃ P, (P, z) ∈ p.Γ) ∧ ¬ LinkQ (fun _ => True) n ℓ S T z := by
   unfold Standin.noW at h
   split at h
   · rename_i hc
@@ -313,33 +292,33 @@ theorem noW_some {p : Standin n} {S T : List (Fin n)} {ℓ : Nat} {z : List GEdg
   · cases h
 
 theorem noW_none {p : Standin n} {S T : List (Fin n)} {ℓ : Nat}
-    (h : p.noW S T ℓ = none) : ∀ c ∈ p.Γ, ULinkQ n ℓ S T c.2 := by
+    (h : p.noW S T ℓ = none) : ∀ c ∈ p.Γ, LinkQ (fun _ => True) n ℓ S T c.2 := by
   intro c hc
   obtain ⟨hok, hkn, _⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
   by_contra hq
-  have : routeB n p.known S T ℓ = false := routeB_false_iff.mpr fun h => hq (ulinkQ_mono hkn h)
+  have : routeB n p.known S T ℓ = false := routeB_false_iff.mpr fun h => hq (LinkQ.mono hkn h)
   unfold Standin.noW at h
   rw [hok, this] at h
   cases h
 
 /-- **Two-search characterization of one stand-in (possible yes).** -/
 theorem possYes_iff (p : Standin n) (S T : List (Fin n)) (ℓ : Nat) :
-    (∃ c ∈ p.Γ, ULinkQ n ℓ S T c.2) ↔ p.loOK = true ∧ ULinkQ n ℓ S T p.hiN := by
+    (∃ c ∈ p.Γ, LinkQ (fun _ => True) n ℓ S T c.2) ↔ p.loOK = true ∧ LinkQ (fun _ => True) n ℓ S T p.hiN := by
   constructor
   · rintro ⟨c, hc, hq⟩
     obtain ⟨hok, _, hhi⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-    exact ⟨hok, ulinkQ_mono hhi hq⟩
+    exact ⟨hok, LinkQ.mono hhi hq⟩
   · rintro ⟨hok, hq⟩
     obtain ⟨P, hP⟩ := (edges_family p p.hiN).mpr ⟨hok, known_sub_hiN p hok, fun e he => he⟩
     exact ⟨_, hP, hq⟩
 
 /-- **Two-search characterization of one stand-in (possible no).** -/
 theorem possNo_iff (p : Standin n) (S T : List (Fin n)) (ℓ : Nat) :
-    (∃ c ∈ p.Γ, ¬ ULinkQ n ℓ S T c.2) ↔ p.loOK = true ∧ ¬ ULinkQ n ℓ S T p.known := by
+    (∃ c ∈ p.Γ, ¬ LinkQ (fun _ => True) n ℓ S T c.2) ↔ p.loOK = true ∧ ¬ LinkQ (fun _ => True) n ℓ S T p.known := by
   constructor
   · rintro ⟨c, hc, hq⟩
     obtain ⟨hok, hkn, _⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-    exact ⟨hok, fun h => hq (ulinkQ_mono hkn h)⟩
+    exact ⟨hok, fun h => hq (LinkQ.mono hkn h)⟩
   · rintro ⟨hok, hq⟩
     obtain ⟨P, hP⟩ := (edges_family p p.known).mpr ⟨hok, fun e he => he, known_sub_hiN p hok⟩
     exact ⟨_, hP, hq⟩
@@ -410,7 +389,7 @@ theorem askUngated_cases (ps : List (Standin n)) (budget : Nat) (S T : List (Fin
 
 theorem askUngated_determined {ps : List (Standin n)} {budget : Nat} {S T : List (Fin n)} {ℓ : Nat}
     {b : Bool} (h : askUngated ps budget S T ℓ = .determined b) :
-    (ΓU ps).Nonempty ∧ ∀ c ∈ ΓU ps, (ULinkQ n ℓ S T c.2 ↔ b = true) := by
+    (ΓU ps).Nonempty ∧ ∀ c ∈ ΓU ps, (LinkQ (fun _ => True) n ℓ S T c.2 ↔ b = true) := by
   unfold askUngated at h
   split at h; · cases h
   split at h; · cases h
@@ -438,7 +417,7 @@ theorem askUngated_determined {ps : List (Standin n)} {budget : Nat} {S T : List
 
 theorem askUngated_under {ps : List (Standin n)} {budget : Nat} {S T : List (Fin n)} {ℓ : Nat}
     {y z : List GEdge} (h : askUngated ps budget S T ℓ = .underdetermined y z) :
-    (∃ P, (P, y) ∈ ΓU ps) ∧ ULinkQ n ℓ S T y ∧ (∃ P, (P, z) ∈ ΓU ps) ∧ ¬ ULinkQ n ℓ S T z := by
+    (∃ P, (P, y) ∈ ΓU ps) ∧ LinkQ (fun _ => True) n ℓ S T y ∧ (∃ P, (P, z) ∈ ΓU ps) ∧ ¬ LinkQ (fun _ => True) n ℓ S T z := by
   unfold askUngated at h
   split at h; · cases h
   split at h; · cases h
@@ -474,13 +453,13 @@ theorem askUngated_noAdmissible {ps : List (Standin n)} {budget : Nat} {S T : Li
 /-- The semantic field of the route question over the union, at the generic level. -/
 theorem askUngated_field_determined {ps : List (Standin n)} {budget : Nat} {S T : List (Fin n)}
     {ℓ : Nat} {b : Bool} (h : askUngated ps budget S T ℓ = .determined b) :
-    Cascade.Answer.Field.Determined (ΓU ps) (fun c => ULinkQ n ℓ S T c.2) (b = true) := by
+    Cascade.Answer.Field.Determined (ΓU ps) (fun c => LinkQ (fun _ => True) n ℓ S T c.2) (b = true) := by
   obtain ⟨hne, hall⟩ := askUngated_determined h
   exact ⟨hne, fun c hc => propext (hall c hc)⟩
 
 theorem askUngated_field_under {ps : List (Standin n)} {budget : Nat} {S T : List (Fin n)}
     {ℓ : Nat} {y z : List GEdge} (h : askUngated ps budget S T ℓ = .underdetermined y z) :
-    Cascade.Answer.Field.Underdetermined (ΓU ps) (fun c => ULinkQ n ℓ S T c.2) := by
+    Cascade.Answer.Field.Underdetermined (ΓU ps) (fun c => LinkQ (fun _ => True) n ℓ S T c.2) := by
   obtain ⟨⟨P, hP⟩, hy, ⟨P', hP'⟩, hz⟩ := askUngated_under h
   refine ⟨_, hP, _, hP', fun e => ?_⟩
   simp only at e
@@ -507,7 +486,7 @@ def askHull (ps : List (Standin n)) (S T : List (Fin n)) (ℓ : Nat) : Outcome :
   else .inconclusive
 
 theorem askHull_sound {ps : List (Standin n)} {S T : List (Fin n)} {ℓ : Nat} {b : Bool}
-    (h : askHull ps S T ℓ = .determined b) : ∀ c ∈ ΓU ps, (ULinkQ n ℓ S T c.2 ↔ b = true) := by
+    (h : askHull ps S T ℓ = .determined b) : ∀ c ∈ ΓU ps, (LinkQ (fun _ => True) n ℓ S T c.2 ↔ b = true) := by
   rintro c ⟨p, hp, hc⟩
   obtain ⟨hok, hkn, hhi⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
   have hpf : p ∈ ps.filter (·.loOK) := List.mem_filter.mpr ⟨hp, hok⟩
@@ -519,14 +498,14 @@ theorem askHull_sound {ps : List (Standin n)} {S T : List (Fin n)} {ℓ : Nat} {
     simp only [Outcome.determined.injEq] at h; subst h
     simp only [Bool.false_eq_true, iff_false]
     intro hq
-    have : routeB n (hullHi ps) S T ℓ = true := routeB_iff.mpr <| ulinkQ_mono
+    have : routeB n (hullHi ps) S T ℓ = true := routeB_iff.mpr <| LinkQ.mono
       (fun e he => List.mem_flatMap.mpr ⟨p, hpf, hhi e he⟩) hq
     simp [this] at hn
   split at h
   · rename_i _ _ _ hy
     simp only [Outcome.determined.injEq] at h; subst h
     simp only [iff_true]
-    refine ulinkQ_mono (fun e he => ?_) (routeB_iff.mp hy)
+    refine LinkQ.mono (fun e he => ?_) (routeB_iff.mp hy)
     simp only [hullLo, List.mem_filter, List.all_eq_true, List.contains_iff_mem] at he
     exact hkn e (by simpa using he.2 p ⟨hp, hok⟩)
   · cases h
@@ -541,17 +520,17 @@ def relevant (p : Standin n) (S T : List (Fin n)) (ℓ : Nat) : List GEdge :=
 /-- Every bounded walk of a completion avoids each unknown edge outside the cone of `hiN`. -/
 theorem irrelevant_avoid {p : Standin n} {S T : List (Fin n)} {ℓ : Nat} {e : GEdge}
     (he : e ∉ tcone n p.hiN S T ℓ) {es : List GEdge} (hhi : ∀ f ∈ es, f ∈ p.hiN) :
-    ULinkQ n ℓ S T es ↔ ULinkQ n ℓ S T (es.filter (· ≠ e)) := by
+    LinkQ (fun _ => True) n ℓ S T es ↔ LinkQ (fun _ => True) n ℓ S T (es.filter (· ≠ e)) := by
   constructor
   · rintro ⟨a, ha, z, hz, k, h1, h2, w⟩
-    have wt := uwalk_retain (S := S) (T := T) (ℓ := ℓ) w 0 0 ⟨a, ha, UWalk.nil a⟩
-      ⟨z, hz, UWalk.nil z⟩ (by omega)
-    refine ⟨a, ha, z, hz, k, h1, h2, UWalk.mono (fun f hf => ?_) wt⟩
+    have wt := walk_retain (S := S) (T := T) (ℓ := ℓ) w 0 0 ⟨a, ha, GEdge.Walk.nil a⟩
+      ⟨z, hz, GEdge.Walk.nil z⟩ (by omega)
+    refine ⟨a, ha, z, hz, k, h1, h2, GEdge.Walk.mono (fun f hf => ?_) wt⟩
     have hfes : f ∈ es := tcone_sub S T ℓ es f hf
     have hfhi : f ∈ tcone n p.hiN S T ℓ := tcone_mono S T ℓ hhi f hf
     simp only [List.mem_filter, decide_eq_true_eq]
     exact ⟨hfes, fun hfe => he (hfe ▸ hfhi)⟩
-  · exact ulinkQ_mono fun f hf => (List.mem_filter.mp hf).1
+  · exact LinkQ.mono fun f hf => (List.mem_filter.mp hf).1
 
 /-- Supply: an unknown edge is present. -/
 def supplyPresent (p : Standin n) (e : GEdge) : Standin n :=
@@ -599,8 +578,8 @@ theorem supplyPresent_family (p : Standin n) {e : GEdge} (he : e ∈ p.known ∨
 leaves the answer field of the route question unchanged. -/
 theorem irrelevant_supplyAbsent_field (p : Standin n) {S T : List (Fin n)} {ℓ : Nat}
     {e : GEdge} (he : e ∉ tcone n p.hiN S T ℓ) (hk : e ∉ p.known) :
-    Cascade.Answer.Field (p.supplyAbsent e).Γ (fun c => ULinkQ n ℓ S T c.2) =
-      Cascade.Answer.Field p.Γ (fun c => ULinkQ n ℓ S T c.2) := by
+    Cascade.Answer.Field (p.supplyAbsent e).Γ (fun c => LinkQ (fun _ => True) n ℓ S T c.2) =
+      Cascade.Answer.Field p.Γ (fun c => LinkQ (fun _ => True) n ℓ S T c.2) := by
   rw [supplyAbsent_family]
   apply Set.Subset.antisymm (Cascade.Family.restrict_field_sub _ _ _)
   rintro _ ⟨c, hc, rfl⟩
@@ -622,21 +601,21 @@ its nonemptiness is `(p.supplyPresent e).loOK`.  The exact per-direction criteri
 converse, is `Cascade.Standin.Refine.present_supply_settles_iff`.) -/
 theorem decisive_present (p : Standin n) {S T : List (Fin n)} {ℓ : Nat} {e : GEdge}
     (h : routeB n (e :: p.known) S T ℓ = true) :
-    ∀ c ∈ (p.supplyPresent e).Γ, ULinkQ n ℓ S T c.2 := by
+    ∀ c ∈ (p.supplyPresent e).Γ, LinkQ (fun _ => True) n ℓ S T c.2 := by
   rintro c ⟨_, _, h3, _⟩
-  exact ulinkQ_mono h3 (routeB_iff.mp h)
+  exact LinkQ.mono h3 (routeB_iff.mp h)
 
 /-- If removing `e` from the upper graph destroys every route, supplying `e` absent gives `no`
 in every completion (vacuous if the supplied stand-in is inconsistent; converse in
 `Cascade.Standin.Refine.absent_supply_settles_iff`). -/
 theorem decisive_absent (p : Standin n) {S T : List (Fin n)} {ℓ : Nat} {e : GEdge}
     (h : routeB n (p.hiN.filter (· ≠ e)) S T ℓ = false) :
-    ∀ c ∈ (p.supplyAbsent e).Γ, ¬ ULinkQ n ℓ S T c.2 := by
+    ∀ c ∈ (p.supplyAbsent e).Γ, ¬ LinkQ (fun _ => True) n ℓ S T c.2 := by
   intro c hc hq
   rw [supplyAbsent_family] at hc
   obtain ⟨hc, hne⟩ := hc
   obtain ⟨_, _, hhi⟩ := (edges_family p c.2).mp ⟨c.1, hc⟩
-  refine (routeB_false_iff.mp h) (ulinkQ_mono (fun f hf => ?_) hq)
+  refine (routeB_false_iff.mp h) (LinkQ.mono (fun f hf => ?_) hq)
   refine List.mem_filter.mpr ⟨hhi f hf, ?_⟩
   simp only [decide_eq_true_eq]
   rintro rfl; exact hne hf
@@ -657,27 +636,28 @@ theorem relevant_nil_determined (p : Standin n) {S T : List (Fin n)} {ℓ : Nat}
     cases hhi : routeB n p.hiN S T ℓ with
     | false =>
       symm; rw [routeB_false_iff]
-      exact fun hq => (routeB_false_iff.mp hhi) (ulinkQ_mono (known_sub_hiN p hok) hq)
+      exact fun hq => (routeB_false_iff.mp hhi) (LinkQ.mono (known_sub_hiN p hok) hq)
     | true =>
       symm; rw [routeB_iff]
       obtain ⟨a, ha, z, hz, k, h1, h2, w⟩ := routeB_iff.mp hhi
-      exact ⟨a, ha, z, hz, k, h1, h2, UWalk.mono hcone
-        (uwalk_retain w 0 0 ⟨a, ha, UWalk.nil a⟩ ⟨z, hz, UWalk.nil z⟩ (by omega))⟩
+      exact ⟨a, ha, z, hz, k, h1, h2, GEdge.Walk.mono hcone
+        (walk_retain w 0 0 ⟨a, ha, GEdge.Walk.nil a⟩ ⟨z, hz, GEdge.Walk.nil z⟩ (by omega))⟩
   · right; simpa using hok
 
 /-! ## Unknown edge number and member number: small witnesses -/
 
 /-- A walk uses at most its length many edges: the walk's own edge list carries it. -/
 theorem uwalk_edges {es : List GEdge} :
-    ∀ {k : Nat} {a z : Fin n}, UWalk n es k a z →
-      ∃ ws : List GEdge, ws.length = k ∧ (∀ e ∈ ws, e ∈ es) ∧ UWalk n ws k a z := by
+    ∀ {k : Nat} {a z : Fin n}, GEdge.Walk (fun _ => True) n es k a z →
+      ∃ ws : List GEdge, ws.length = k ∧ (∀ e ∈ ws, e ∈ es) ∧
+        GEdge.Walk (fun _ => True) n ws k a z := by
   intro k a z w
   induction w with
-  | nil a => exact ⟨[], rfl, by simp, UWalk.nil a⟩
-  | cons e he hs hd _ ih =>
+  | nil a => exact ⟨[], rfl, by simp, GEdge.Walk.nil a⟩
+  | cons e he hs hd _ _ ih =>
     obtain ⟨ws, hl, hsub, w'⟩ := ih
-    refine ⟨e :: ws, by simp [hl], ?_, UWalk.cons e (by simp) hs hd
-      (UWalk.mono (fun f hf => by simp [hf]) w')⟩
+    refine ⟨e :: ws, by simp [hl], ?_, GEdge.Walk.cons e (by simp) hs hd trivial
+      (GEdge.Walk.mono (fun f hf => by simp [hf]) w')⟩
     intro f hf
     rcases List.mem_cons.mp hf with rfl | hf
     · exact he
@@ -691,14 +671,14 @@ always realized by `known` itself, with no unknown edge).  For a cap on the numb
 the threshold also depends on the hidden members that are already known or forced present; no
 member-cap threshold is formalized here. -/
 theorem witness_small (p : Standin n) {S T : List (Fin n)} {ℓ : Nat} (hok : p.loOK = true)
-    (h : ULinkQ n ℓ S T p.hiN) :
+    (h : LinkQ (fun _ => True) n ℓ S T p.hiN) :
     ∃ ws : List GEdge, ws.length ≤ ℓ ∧ (∀ e ∈ ws, e ∈ p.hiN) ∧
-      (∃ P, (P, p.known ++ ws) ∈ p.Γ) ∧ ULinkQ n ℓ S T (p.known ++ ws) ∧
+      (∃ P, (P, p.known ++ ws) ∈ p.Γ) ∧ LinkQ (fun _ => True) n ℓ S T (p.known ++ ws) ∧
       (ws.map (·.dst)).length ≤ ℓ := by
   obtain ⟨a, ha, z, hz, k, h1, h2, w⟩ := h
   obtain ⟨ws, hl, hsub, w'⟩ := uwalk_edges w
   refine ⟨ws, by omega, hsub, (edges_family p _).mpr ⟨hok, fun e he => by simp [he], ?_⟩,
-    ⟨a, ha, z, hz, k, h1, h2, UWalk.mono (fun e he => by simp [he]) w'⟩, by simp; omega⟩
+    ⟨a, ha, z, hz, k, h1, h2, GEdge.Walk.mono (fun e he => by simp [he]) w'⟩, by simp; omega⟩
   intro e he
   rcases List.mem_append.mp he with he | he
   · exact known_sub_hiN p hok e he

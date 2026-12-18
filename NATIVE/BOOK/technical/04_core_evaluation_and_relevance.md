@@ -150,13 +150,22 @@ It does so by supplying a `Vocab` item:
   in terms of the input.  (No free-standing cost number: `size_le` is a theorem about the
   actual `translate` function.)
 
-Formulas mixing reference syntax and extension atoms (`XFml`) are elaborated to reference formulas
-(`elabX`) and then answered by the **same** reference evaluator `Cascade.Reference.run`.  `elab_correct` and
-`Reference.run_ext_eq` give the end-to-end statement for extended questions; `defs_conservative` says that
-adding vocabulary changes no old answer (it does not touch the input); `constraint_monotone`
-says what a *world-restricting* supplied law can do (only remove possible answers), and
-`Cascade.filter_changes_answer` shows it can change answers, so it must be represented as
-a separate operation on the input.
+Formulas mixing reference syntax and extension atoms are **request formulas** (`Prep.RFml`): an
+extension atom is an open relation slot `slot i args` whose name `i` is the position of its item in
+the vocabulary table `V : List Vocab`.  The table is one way of giving a request's slots a meaning:
+it is a slot interpretation (`Vocab.interp V`, each item's own `Sem`; false at a name with no item)
+together with a compile function (`Vocab.compile V I`, each item's `translate`; `ff` at a name with
+no item) that is exact at every slot (`Vocab.compile_exact`, from the items' `correct`).  So the
+meaning of an extended formula is `Prep.rsem (Vocab.interp V)`, its elaboration into reference
+syntax is `Prep.elabR (Vocab.compile V I)`, and the elaborated question
+(`Prep.elabRequest (Vocab.compile V I)`) is answered by the **same** reference evaluator
+`Cascade.Reference.run`.  `elab_correct` (the case of
+`Prep.elabR_correct` whose hypothesis the table discharges) and `Reference.run_ext_eq` give the
+end-to-end statement for extended questions, whose answer is `Verdict.ofPossible` of `Prep.RPossible (Vocab.interp V)`;
+`defs_conservative` says that adding vocabulary changes no old answer (it does not touch the input);
+`constraint_monotone` says what a *world-restricting* supplied law can do (only remove possible
+answers), and `Cascade.filter_changes_answer` shows it can change answers, so it must be represented
+as a separate operation on the input.
 <!-- END GENERATED: moduledoc Cascade.Extension -->
 
 <!-- BEGIN GENERATED: moduledoc Cascade.Json -->
@@ -241,7 +250,9 @@ The module also gives one-pass forms of the existence constraints (`existFrom`,
 `existList_eq_existFrom`, `constraintsFast_eq`) and of the ground domains (`fastDom_eq`): the
 definitions in `Cascade.Pipeline` look a candidate list up by its index, which over all
 descriptions is quadratic; the forms here read the table once and are proved equal, so replacing
-one by the other is a pure cost change.
+one by the other is a pure cost change.  The compiler makes the first replacement itself
+(`constraintsG2_eq_fast`, `@[csimp]`); `fastDom` names the domain function `Inquiry.closureRun` builds
+inline, so that the table is read once for the whole run.
 <!-- END GENERATED: moduledoc Inquiry.Apparent -->
 
 <!-- BEGIN GENERATED: moduledoc Inquiry.Closure -->
@@ -362,7 +373,12 @@ alternatives that make the solver expensive: correctness does not imply scalabil
 **Extension by definitions.**  New vocabulary is added without changing the core.  A
 `Cascade.Vocab` item carries an arity, an independent semantic predicate, a translation into core
 formulas, **a proof** that the translation agrees with the predicate, and **a proof** bounding the
-translation's size.  From these, `Cascade.elab_correct` and `Cascade.Reference.run_ext_eq` show that
+translation's size.  A question in the extended language is a request (`Prep.Request`): a new atom is
+an open relation slot whose name is the position of its item in the vocabulary table, and the table
+is one slot interpretation (`Cascade.Vocab.interp`) with a compile function that is exact at every
+slot (`Cascade.Vocab.compile`, `Cascade.Vocab.compile_exact`); there is no second formula syntax and
+no second meaning function for extensions.  From these, `Cascade.elab_correct` (the case of
+`Prep.elabR_correct` at the table) and `Cascade.Reference.run_ext_eq` show that
 questions in the extended language are answered by the same procedure with the extended meaning; a
 question that uses no new vocabulary translates to itself (`Cascade.defs_conservative`).  Zones
 (`Cascade.zoneVocab`) and a supplied behavioral law (`Cascade.lawVocab`) are examples.  The two proofs

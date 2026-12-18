@@ -233,13 +233,13 @@ tuples what holds in some member.  No condition on the orientation of the implic
 this identity; it is needed for the meet to be a member (`lower_mem`, `Clause.meet_mem`). -/
 theorem lower_eq_meet {base : Interp σ E} {lo up : σ.rel → List E → Prop} {K : Set (Implication σ E)}
     (hg : Guard K lo up) (pol : σ.rel → Bool) :
-    lower base lo up K pol = Clause.meet base pol (family base lo up K) := by
+    extreme base (closure K lo) (interior K up) (fun r => !pol r) = Clause.meet base pol (family base lo up K) := by
   have hclo : { base with holds := closure K lo } ∈ family base lo up K :=
     ⟨⟨rfl, rfl, fun _ _ h => le_closure h, hg⟩, closure_closed⟩
   have hint : { base with holds := interior K up } ∈ family base lo up K :=
     ⟨⟨rfl, rfl, fun r es h => guard_iff_le_interior.1 hg r es h, fun _ _ h => interior_le h⟩,
       interior_closed⟩
-  simp only [lower, upper, Clause.meet]
+  simp only [extreme, Clause.meet]
   congr 1
   funext r es
   apply propext
@@ -258,9 +258,9 @@ theorem lower_eq_meet {base : Interp σ E} {lo up : σ.rel → List E → Prop} 
 orientation**, the pointwise join along `pol`. -/
 theorem upper_eq_meet {base : Interp σ E} {lo up : σ.rel → List E → Prop} {K : Set (Implication σ E)}
     (hg : Guard K lo up) (pol : σ.rel → Bool) :
-    upper base lo up K pol = Clause.meet base (fun r => !pol r) (family base lo up K) := by
+    extreme base (closure K lo) (interior K up) pol = Clause.meet base (fun r => !pol r) (family base lo up K) := by
   rw [← lower_eq_meet hg]
-  simp only [lower, Bool.not_not]
+  simp only [Bool.not_not]
 
 end Implication
 
@@ -388,9 +388,6 @@ def base : Interp sig ℕ := ⟨fun _ => Set.univ, fun c => some c, fun _ _ => F
 /-- Nothing is known. -/
 def none₀ : sig.rel → List ℕ → Prop := fun _ _ => False
 
-def R (c : ℕ) : Formula sig := .rel true [.const c]
-def S (c : ℕ) : Formula sig := .rel false [.const c]
-
 /-- `R` positive, `S` negative. -/
 def pol : sig.rel → Bool := fun b => b
 
@@ -430,7 +427,7 @@ theorem crossing_guard : Implication.Guard crossing none₀ upRS := fun _ _ h =>
 lower member. -/
 theorem crossing_forall {φ : Formula sig} (ho : φ.Oriented pol) (ρ : Assign ℕ) :
     (∀ J ∈ Implication.family base none₀ upRS crossing, sat J ρ φ) ↔
-      sat (Implication.lower base none₀ upRS crossing pol) ρ φ :=
+      sat (extreme base (Implication.closure crossing none₀) (Implication.interior crossing upRS) (fun r => !pol r)) ρ φ :=
   Implication.forall_iff (fun i hi hp => by
     simp only [crossing, Set.mem_singleton_iff] at hi; subst hi; simp [pol] at hp) crossing_guard ho ρ
 
@@ -649,7 +646,7 @@ without the guard would answer *determined yes* where the verdict is *no admissi
 theorem guard_needed (p : sig.rel → Bool) :
     ¬ Implication.Guard forcedOut known0 known0 ∧
       Implication.family base known0 known0 forcedOut = ∅ ∧
-      sat (Implication.upper base known0 known0 forcedOut p) Assign.empty
+      sat (extreme base (Implication.closure forcedOut known0) (Implication.interior forcedOut known0) p) Assign.empty
         (Question.yesCond ⟨.tt, .tt⟩) ∧
       (Question.mk (σ := sig) .tt .tt).verdict (Implication.family base known0 known0 forcedOut) =
         .noAdmissible := by

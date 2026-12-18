@@ -29,7 +29,7 @@ theorem refusals :
     runTable_malformed _ _ _ _ (fun h => absurd ((Tbad.problems_eq_nil_iff).2 h) (by decide)),
     validateSupplied_malformed _ (refusedF _ (by decide)),
     validateSupplied_malformed _ (refusedF _ (by decide)),
-    validateSupplied_missingMeaning _ (admittedF _ rfl) (by decide) (by decide),
-    validateSupplied_outOfScope _ (admittedF _ rfl) (by decide) (by decide) (by decide)⟩
+    validateSupplied_missingMeaning _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide),
+    validateSupplied_outOfScope _ ((SupplierFamily.problems_eq_nil_iff _).1 rfl) (by decide) (by decide) (by decide)⟩
 
 end Cascade.Examples.SuppliedRoute

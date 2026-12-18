@@ -9,7 +9,7 @@ exist.  "Is the receptacle fed from the breaker or from junction 3?" is asked tw
 * with **named endpoints** (`Cascade.Standin.answerAt`): the breaker and junction 3 are both meant
   as definite referents.  Where junction 3 does not exist the question has a failed reference, so
   the answer is *yes* or *inapplicable* (`readings_differ`);
-* with **candidate endpoints** (`Cascade.Standin.answerAtCandidates`): "from any of these that
+* with **candidate endpoints** (`Cascade.Standin.answerAt` at `Cascade.Standin.CandidatesPresent`): "from any of these that
   exist".  The breaker exists in every completion and feeds the receptacle, so the answer is
   determined *yes*.
 
@@ -113,7 +113,7 @@ theorem gated_unsupplied :
 target it answers `inapplicable` in every member (`candidates_absent_inap`), never `no`.  (The
 no-presupposition reading is excluded and is not defined in the library.) -/
 theorem not_conflating (c : List (Fin 4) × List GEdge) (W : World) (h : f4 2 ∉ c.1) :
-    answerAtCandidates [f4 0] [f4 2] 1 c W = .inapplicable :=
+    answerAt [f4 0] [f4 2] 1 c W (CandidatesPresent · [f4 0] [f4 2]) = .inapplicable :=
   candidates_absent_inap 1 W (by simpa using h)
 
 end Cascade.Examples.StandinCandidates

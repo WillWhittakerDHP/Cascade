@@ -96,20 +96,8 @@ theorem relationalImplication_declines_iff (a : RelationalAsk) :
         have := (V.implicationVerdict_ok_iff a.q).1 ⟨w, hv⟩
         rw [hc] at this; cases this
 
-/-- **Guard failure is answered**, as *no admissible situation*. -/
-theorem relationalImplication_noAdmissible {a : RelationalAsk} {V : IntervalSpec (codedSig a.arity)}
-    {K : List (Implication (codedSig a.arity) ℕ)} (hV : a.family = .interval V)
-    (hK : V.implications = some K) (hc : V.implicationApplies a.q = true) (hg : V.guardB K = false) :
-    relationalImplicationExec a = .answer .noAdmissible := by
-  unfold relationalImplicationExec
-  split
-  · rename_i hf; rw [hf] at hV; cases hV
-  · rename_i V' hV'
-    rw [hV'] at hV; cases hV
-    rw [V.implicationVerdict_noAdmissible hK hc hg]
-
 /-- **No admissible situation exactly when the guard fails**: in its class, the route answers *no
-admissible situation* iff the guard fails. -/
+admissible situation* iff the guard fails; a guard failure is answered, not declined. -/
 theorem relationalImplication_noAdmissible_iff {a : RelationalAsk} {V : IntervalSpec (codedSig a.arity)}
     {K : List (Implication (codedSig a.arity) ℕ)} (hV : a.family = .interval V)
     (hK : V.implications = some K) (hc : V.implicationApplies a.q = true) :
@@ -128,7 +116,13 @@ theorem relationalImplication_noAdmissible_iff {a : RelationalAsk} {V : Interval
     · have hne := (Implication.guard_iff_nonempty (base := V.known.toInterp)).1 ((V.guardB_iff K).1 hg)
       rw [hempty] at hne
       exact absurd hne Set.not_nonempty_empty
-  · exact relationalImplication_noAdmissible hV hK hc
+  · intro hg
+    unfold relationalImplicationExec
+    split
+    · rename_i hf; rw [hf] at hV; cases hV
+    · rename_i V' hV'
+      rw [hV'] at hV; cases hV
+      rw [V.implicationVerdict_noAdmissible hK hc hg]
 
 /-- **The implication route.** -/
 def relationalImplicationRoute : Route RelationalRoute RelationalAsk Verdict RelationalCorrect where

@@ -56,9 +56,9 @@ def rho0 (xs : List Nat) (d : Nat) : Option Nat := if d < xs.length then some (x
 theorem candOf_ofPres_in {P : Pres} {xs : List Nat} {d : Nat} (hd : d < xs.length) :
     (ofPres P xs).candOf d = [some (xsOf xs d)] := by
   simp only [JInput.candOf, ofPres, hd, ite_true]
-  rw [Pres.getD_in (by simpa using hd)]
+  rw [List.getD_eq_getElem _ _ (by simpa using hd)]
   simp only [List.getElem_map, List.cons.injEq, Option.some.injEq, and_true]
-  unfold xsOf; rw [Pres.getD_in hd]
+  unfold xsOf; rw [List.getD_eq_getElem _ _ hd]
 
 theorem candOf_ofPres_out {P : Pres} {xs : List Nat} {d : Nat} (hd : ¬ d < xs.length) :
     (ofPres P xs).candOf d = [none] := by
@@ -93,7 +93,7 @@ theorem ans_ofPres (P : Pres) (xs : List Nat) (ds es : List Nat) (hd : ∀ d ∈
     show P.Ans G (ds.filterMap (rho0 xs)) (es.filterMap (rho0 xs)) ℓ ↔
       P.Ans G (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ
     rw [filterMap_rho0 hd, filterMap_rho0 he]
-  unfold JInput.jAns Pres.qAns
+  rw [JInput.jAns_eq]; unfold Pres.qAns
   rw [ite_eq_left h1, ite_eq_left h2]
   by_cases hx : Lf.holds P G v (.atom (.route (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ))
   · rw [ite_eq_left (h3.2 hx), ite_eq_left hx]
@@ -102,8 +102,8 @@ theorem ans_ofPres (P : Pres) (xs : List Nat) (ds es : List Nat) (hd : ∀ d ∈
 /-- **Open presentations are recovered**: the joint verdict equals the presentation's exact verdict. -/
 theorem form_overlap (P : Pres) (xs : List Nat) (hx : ∀ x ∈ xs, x ∈ P.refs ∧ x ∉ P.unsettled)
     (ds es : List Nat) (hd : ∀ d ∈ ds, d < xs.length) (he : ∀ d ∈ es, d < xs.length) (ℓ : Nat) :
-    (ofPres P xs).jVerdict ⟨.tt, .route ds es ℓ⟩ =
-      P.qVerdict .tt (.atom (.route (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ)) := by
+    Cascade.Verdict.ofPossible ((ofPres P xs).JPossible ⟨.tt, .route ds es ℓ⟩) =
+      Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ))) := by
   classical
   have key : ∀ a, (ofPres P xs).JPossible ⟨.tt, .route ds es ℓ⟩ a ↔
       P.QPossible .tt (.atom (.route (ds.map (xsOf xs)) (es.map (xsOf xs)) ℓ)) a := by
@@ -126,20 +126,19 @@ theorem form_overlap (P : Pres) (xs : List Nat) (hx : ∀ x ∈ xs, x ∈ P.refs
         split at hdx
         · rename_i h
           simp only [Option.some.injEq] at hdx; subst hdx
-          have hm : xsOf xs d ∈ xs := by unfold xsOf; rw [Pres.getD_in h]; exact List.getElem_mem h
+          have hm : xsOf xs d ∈ xs := by unfold xsOf; rw [List.getD_eq_getElem _ _ h]; exact List.getElem_mem h
           obtain ⟨hr, hu⟩ := hx _ hm
           exact hG.pres _ hr hu
         · cases hdx
-  unfold JInput.jVerdict Pres.qVerdict
-  congr 2 <;> rw [decide_eq_decide] <;> exact key _
+  exact Cascade.Verdict.ofPossible_inj.2 key
 
 /-! ## Agreement with `ask` where it decides -/
 
 theorem ask_agrees_determined {P : Pres} {S T : List Nat} {ℓ : Nat} {b : Bool}
     (h : P.ask S T ℓ = .determined b) :
-    P.qVerdict .tt (.atom (.route S T ℓ)) = .determined (if b then .yes else .no) := by
+    Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route S T ℓ))) = .determined (if b then .yes else .no) := by
   obtain ⟨hne, hall⟩ := P.ask_determined h
-  rw [P.qVerdict_determined_iff]
+  rw [P.verdict_determined_iff]
   refine ⟨hne, fun G v hG => ?_⟩
   simp only [Pres.qAns, Lf.holds, Pres.AHolds]
   have := hall G hG
@@ -147,7 +146,7 @@ theorem ask_agrees_determined {P : Pres} {S T : List Nat} {ℓ : Nat} {b : Bool}
 
 theorem ask_agrees_underdetermined {P : Pres} {S T : List Nat} {ℓ : Nat}
     (h : P.ask S T ℓ = .underdetermined) :
-    P.qVerdict .tt (.atom (.route S T ℓ)) = .underdetermined ⟨true, true, false⟩ := by
+    Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route S T ℓ))) = .underdetermined ⟨true, true, false⟩ := by
   classical
   obtain ⟨h1, h2, h3, h4⟩ := P.ask_underdetermined h
   have hy : P.QPossible .tt (.atom (.route S T ℓ)) .yes :=
@@ -159,13 +158,13 @@ theorem ask_agrees_underdetermined {P : Pres} {S T : List Nat} {ℓ : Nat}
     unfold Pres.qAns at ha
     rw [ite_eq_left (show Lf.holds P G v .tt from trivial)] at ha
     split at ha <;> cases ha
-  unfold Pres.qVerdict
+  unfold Cascade.Verdict.ofPossible Cascade.Poss.ofPossible
   simp [hy, hn, hi, Cascade.Verdict.ofPoss]
 
 theorem ask_agrees_noAdmissible {P : Pres} {S T : List Nat} {ℓ : Nat}
     (h : P.ask S T ℓ = .noAdmissible) :
-    P.qVerdict .tt (.atom (.route S T ℓ)) = .noAdmissible :=
-  (P.qVerdict_noAdmissible_iff _ _).2 (P.ask_noAdmissible h)
+    Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route S T ℓ))) = .noAdmissible :=
+  (P.verdict_noAdmissible_iff _ _).2 (P.ask_noAdmissible h)
 
 /-! ## The core -/
 
@@ -285,7 +284,7 @@ theorem report_frag (I : Cascade.Input) (P : Pres) (W : Cascade.World) (G : Comp
 theorem core_bridge (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I.constraints = [])
     (q : Cascade.Question) (q' : JQ) (hpre : ofCoreFml q.presup = some q'.pre)
     (hbody : ofCoreFml q.body = some q'.body) :
-    (ofCore I P).jVerdict q' = Cascade.semanticAnswer I q := by
+    Cascade.Verdict.ofPossible ((ofCore I P).JPossible q') = Cascade.semanticAnswer I q := by
   classical
   obtain ⟨h1, h2, hreal⟩ := hP
   have htop : P.Completes P.top := P.top_completes h1 h2
@@ -298,7 +297,7 @@ theorem core_bridge (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I
       · have := hA.rep ⟨r.source, .attr r.desc r.attr r.claim⟩ (List.mem_map.2 ⟨r, hr, rfl⟩)
         exact (report_frag I P W G v rfl r).2 this
       · rw [← ha]
-        unfold Cascade.answerOf JInput.jAns
+        rw [JInput.jAns_eq]; unfold Cascade.answerOf
         have e1 : Cascade.fsem I W I.laws [] q.presup ↔ (ofCore I P).jholds ⟨ρ, G, v⟩ q'.pre :=
           fsem_frag I P W G v rfl _ _ hpre
         have e2 : Cascade.fsem I W I.laws [] q.body ↔ (ofCore I P).jholds ⟨ρ, G, v⟩ q'.body :=
@@ -319,20 +318,20 @@ theorem core_bridge (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I
       · obtain ⟨r, hr, rfl⟩ := List.mem_map.1 hr'
         exact (report_frag I P W P.top v rfl r).1 (hW.rep r hr)
       · rw [← ha]
-        unfold Cascade.answerOf JInput.jAns
+        rw [JInput.jAns_eq]; unfold Cascade.answerOf
         have e1 : Cascade.fsem I W I.laws [] q.presup ↔ (ofCore I P).jholds ⟨W.ref, P.top, v⟩ q'.pre :=
           fsem_frag I P W P.top v rfl _ _ hpre
         have e2 : Cascade.fsem I W I.laws [] q.body ↔ (ofCore I P).jholds ⟨W.ref, P.top, v⟩ q'.body :=
           fsem_frag I P W P.top v rfl _ _ hbody
         simp only [e1, e2]
-  unfold JInput.jVerdict Cascade.semanticAnswer Cascade.possSem
+  unfold Cascade.Verdict.ofPossible Cascade.Poss.ofPossible Cascade.semanticAnswer Cascade.possSem Cascade.Poss.ofPossible
   congr 2 <;> rw [decide_eq_decide] <;> exact key _
 
 /-- **Through `Cascade.Reference.run`**: on admitted core inputs the core evaluator returns the joint verdict. -/
 theorem core_bridge_run (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I.constraints = [])
     (q : Cascade.Question) (q' : JQ) (hpre : ofCoreFml q.presup = some q'.pre)
     (hbody : ofCoreFml q.body = some q'.body) (hwf : I.checkWF = true) (hq : I.checkQ q = true) :
-    Cascade.Reference.run I (.polar q) none = .verdict ((ofCore I P).jVerdict q') := by
+    Cascade.Reference.run I (.polar q) none = .verdict (Cascade.Verdict.ofPossible ((ofCore I P).JPossible q')) := by
   rw [Cascade.Reference.run_eq_semanticAnswer I q hwf hq, core_bridge I P hP hc q q' hpre hbody]
 
 end Joint

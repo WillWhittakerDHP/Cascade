@@ -8,7 +8,7 @@ The question `Cascade.Ask.standinCandidates` carries the same data as `Cascade.A
 union of stand-ins, endpoint lists `S` and `T`, a bound `ℓ`, an optional world input — over the
 same family (`Cascade.Answer.StandinAsk.fam`: completions of the declared alternatives with the
 admissible worlds of each), and reads the endpoint lists as **candidate sets**
-(`Cascade.Standin.answerAtCandidates`).  Its answer is `noAdmissible`, `determined a`, or
+(`Cascade.Standin.answerAt` at `Cascade.Standin.CandidatesPresent`).  Its answer is `noAdmissible`, `determined a`, or
 `underdetermined` with a realized witness completion for each possible answer
 (`StandinCandidatesCorrect`); its image in `Verdict` is the semantic verdict
 (`standinCandidatesCorrect_verdict`).  Gated edges without a world input are a missing meaning.
@@ -40,26 +40,20 @@ variable {n : Nat}
 
 /-- `x` is a possible answer of the candidate-set question. -/
 def StandinAsk.PossibleCandidates (a : StandinAsk n) (x : Ans) : Prop :=
-  ∃ y ∈ a.fam, answerAtCandidates a.S a.T a.ℓ y.1 y.2 = x
+  ∃ y ∈ a.fam, answerAt a.S a.T a.ℓ y.1 y.2 (CandidatesPresent · a.S a.T) = x
 
 /-- **Correctness for the candidate-set question**: as `StandinCorrect`, with the candidate reading
 of every member. -/
 def StandinCandidatesCorrect (a : StandinAsk n) : StandinAns n → Prop
   | .noAdmissible => gatesSupplied a.ps a.worlds = true ∧ a.fam = ∅
   | .determined x => gatesSupplied a.ps a.worlds = true ∧ a.fam.Nonempty ∧
-      ∀ y ∈ a.fam, answerAtCandidates a.S a.T a.ℓ y.1 y.2 = x
+      ∀ y ∈ a.fam, answerAt a.S a.T a.ℓ y.1 y.2 (CandidatesPresent · a.S a.T) = x
   | .underdetermined y z i => gatesSupplied a.ps a.worlds = true ∧
-      WitnessSpecBy (answerAtCandidates a.S a.T a.ℓ) a.fam ⟨y, z, i⟩ ∧
+      WitnessSpecBy (answerAt a.S a.T a.ℓ (pre := (CandidatesPresent · a.S a.T))) a.fam ⟨y, z, i⟩ ∧
       2 ≤ y.isSome.toNat + z.isSome.toNat + i.isSome.toNat
 
-open Classical in
-/-- The semantic verdict of the candidate-set question. -/
-noncomputable def standinCandidatesVerdict (a : StandinAsk n) : Verdict :=
-  Verdict.ofPoss ⟨decide (a.PossibleCandidates .yes), decide (a.PossibleCandidates .no),
-    decide (a.PossibleCandidates .inapplicable)⟩
-
 theorem witnessSpecBy_possible {a : StandinAsk n} {t : Witnesses n}
-    (h : WitnessSpecBy (answerAtCandidates a.S a.T a.ℓ) a.fam t) (x : Ans) :
+    (h : WitnessSpecBy (answerAt a.S a.T a.ℓ (pre := (CandidatesPresent · a.S a.T))) a.fam t) (x : Ans) :
     a.PossibleCandidates x ↔ (t.get x).isSome = true := by
   constructor
   · intro hp
@@ -72,13 +66,13 @@ theorem witnessSpecBy_possible {a : StandinAsk n} {t : Witnesses n}
     exact ⟨(c, W), hW, hx⟩
 
 theorem ofWitnesses_candidates {a : StandinAsk n} {t : Witnesses n}
-    (hs : gatesSupplied a.ps a.worlds = true) (h : WitnessSpecBy (answerAtCandidates a.S a.T a.ℓ) a.fam t) :
+    (hs : gatesSupplied a.ps a.worlds = true) (h : WitnessSpecBy (answerAt a.S a.T a.ℓ (pre := (CandidatesPresent · a.S a.T))) a.fam t) :
     StandinCandidatesCorrect a (ofWitnesses t) := by
   have hp := witnessSpecBy_possible h
-  have hall : ∀ x, (t.get x).isSome = false → ∀ y ∈ a.fam, answerAtCandidates a.S a.T a.ℓ y.1 y.2 ≠ x :=
+  have hall : ∀ x, (t.get x).isSome = false → ∀ y ∈ a.fam, answerAt a.S a.T a.ℓ y.1 y.2 (CandidatesPresent · a.S a.T) ≠ x :=
     fun x hx y hy he => by rw [(hp x).mp ⟨y, hy, he⟩] at hx; cases hx
   have only : ∀ x, (∀ z, z ≠ x → (t.get z).isSome = false) → (t.get x).isSome = true →
-      a.fam.Nonempty ∧ ∀ y ∈ a.fam, answerAtCandidates a.S a.T a.ℓ y.1 y.2 = x := by
+      a.fam.Nonempty ∧ ∀ y ∈ a.fam, answerAt a.S a.T a.ℓ y.1 y.2 (CandidatesPresent · a.S a.T) = x := by
     intro x hz hx
     obtain ⟨y, hy, -⟩ := (hp x).mpr hx
     refine ⟨⟨y, hy⟩, fun y' hy' => ?_⟩
@@ -88,7 +82,7 @@ theorem ofWitnesses_candidates {a : StandinAsk n} {t : Witnesses n}
   simp only [Witnesses.get] at hp hall only
   cases y <;> cases z <;> cases i <;> simp only [ofWitnesses, StandinCandidatesCorrect]
   · refine ⟨hs, Set.eq_empty_iff_forall_notMem.mpr fun y hy => ?_⟩
-    rcases answerAtCandidates_cases a.S a.T a.ℓ y.1 y.2 with h' | h' | h'
+    rcases answerAt_cases a.S a.T a.ℓ y.1 y.2 (CandidatesPresent · a.S a.T) with h' | h' | h'
     · exact hall .yes rfl y hy h'
     · exact hall .no rfl y hy h'
     · exact hall .inapplicable rfl y hy h'
@@ -100,11 +94,12 @@ theorem ofWitnesses_candidates {a : StandinAsk n} {t : Witnesses n}
   · exact ⟨hs, h, by simp⟩
   · exact ⟨hs, h, by simp⟩
 
-/-- **A correct answer's possible-answer set is the semantic verdict.** -/
+/-- **A correct answer's possible-answer set is the semantic verdict** of the candidate-set
+question, the verdict of its possible answers. -/
 theorem standinCandidatesCorrect_verdict {a : StandinAsk n} {v : StandinAns n}
-    (h : StandinCandidatesCorrect a v) : v.verdict = standinCandidatesVerdict a := by
+    (h : StandinCandidatesCorrect a v) : v.verdict = Verdict.ofPossible a.PossibleCandidates := by
   classical
-  unfold standinCandidatesVerdict
+  unfold Verdict.ofPossible Poss.ofPossible
   cases v with
   | noAdmissible =>
     obtain ⟨-, he⟩ := h

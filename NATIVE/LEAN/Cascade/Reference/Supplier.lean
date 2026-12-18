@@ -21,16 +21,12 @@ This module makes suppliers finite and executable.
 * **Locality.**  A formula reads a supplier only at the keys it mentions, its laws included, and
   only at bearers that descriptions refer to (`fsemA_congr`); so two suppliers that agree there,
   at the candidate bearers of the declared descriptions, give every question the same verdict
-  (`semanticAnswerA_congr`).  This is what makes a question's *relevant* tuples finite.
+  (`verdictA_congr`).  This is what makes a question's *relevant* tuples finite.
 -/
 
 namespace Cascade
 
 namespace Reference
-
-theorem possSemA_has (A : Atoms) (I : InputA) (q : Question) (a : Ans) :
-    (possSemA A I q).has a = true ↔ PossibleAnsA A I q a := by
-  cases a <;> simp [possSemA, Poss.has]
 
 /-! ## Keys -/
 
@@ -312,13 +308,10 @@ theorem possibleAnsA_congr {A A' : Atoms} {I : InputA} {q : Question}
 
 /-- **Locality of the verdict**: suppliers that agree at the relevant keys, at the candidate
 bearers of the declared descriptions, give the same verdict. -/
-theorem semanticAnswerA_congr {A A' : Atoms} {I : InputA} {q : Question}
+theorem verdictA_congr {A A' : Atoms} {I : InputA} {q : Question}
     (h : ∀ k ∈ relevantKeys I q, ∀ b ∈ I.candBearers, (A.holds k b ↔ A'.holds k b)) :
-    semanticAnswerA A I q = semanticAnswerA A' I q := by
-  have hp := possibleAnsA_congr h
-  unfold semanticAnswerA possSemA
-  rw [decide_eq_decide.2 (hp .yes), decide_eq_decide.2 (hp .no),
-    decide_eq_decide.2 (hp .inapplicable)]
+    Verdict.ofPossible (PossibleAnsA A I q) = Verdict.ofPossible (PossibleAnsA A' I q) :=
+  Verdict.ofPossible_inj.2 (possibleAnsA_congr h)
 
 end Reference
 end Cascade

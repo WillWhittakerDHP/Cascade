@@ -60,7 +60,7 @@ namespace Organization.Incidence
 
 section General
 
-variable {M : Type} {W : Type} (I : M → W → Prop)
+variable {M : Type*} {W : Type*} (I : M → W → Prop)
 
 /-- The fibre of a whole: its participants. -/
 def fib (w : W) : Set M := {m | I m w}
@@ -74,7 +74,7 @@ def ShareM (w w' : W) : Prop := ∃ m, I m w ∧ I m w'
 /-- Shared whole (co-membership), on participants: `I ; Iᵒᵖ`. -/
 def ShareW (m m' : M) : Prop := ∃ w, I m w ∧ I m' w
 
-/-- The dual incidence swaps the carriers. -/
+/-- The dual incidence swaps the carriers: the converse of `I` as a relation. -/
 def dual : W → M → Prop := fun w m => I m w
 
 theorem shareW_dual (w w' : W) : ShareW (dual I) w w' ↔ ShareM I w w' := Iff.rfl
@@ -110,7 +110,7 @@ theorem shareM_tc_symm {w w' : W} (h : Relation.TransGen (ShareM I) w w') :
   | tail _ h ih => exact Relation.TransGen.head (shareM_symm I h) ih
 
 /-- The inhabited wholes. -/
-def Inhabited' : Type := {w : W // (fib I w).Nonempty}
+def Inhabited' : Type _ := {w : W // (fib I w).Nonempty}
 
 /-- **The transitive closure of shared membership is an equivalence on inhabited wholes.** -/
 theorem shareM_tc_equivalence :

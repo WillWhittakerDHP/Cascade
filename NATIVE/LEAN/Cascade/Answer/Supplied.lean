@@ -9,7 +9,7 @@ a declared family of suppliers of the four structural relations
 (`Cascade.Reference.SupplierFamily`: one atom table, a listed family of tables, or an interval of
 known and possible entries) and a polar question.  The answer is correct when it is the semantic
 verdict over the pairs (supplier of the family, admissible interpretation)
-(`SuppliedCorrect`, `Cascade.Reference.semanticAnswerOver`).  The suppliers are declared: nothing
+(`SuppliedCorrect`: `Verdict.ofPossible` of `Cascade.Reference.PossibleAnsOver`).  The suppliers are declared: nothing
 here computes the structural relations from another structure.
 
 **Validation** (`validateSupplied`), in this order:
@@ -363,7 +363,7 @@ structure SuppliedAsk where
 
 /-- Correct: the semantic verdict over the family's suppliers. -/
 def SuppliedCorrect (a : SuppliedAsk) (v : Verdict) : Prop :=
-  v = semanticAnswerOver a.family.denote a.input a.q
+  v = Verdict.ofPossible (PossibleAnsOver a.family.denote a.input a.q)
 
 theorem suppliedCorrect_functional :
     ∀ a v w, SuppliedCorrect a v → SuppliedCorrect a w → v = w := by
@@ -501,10 +501,10 @@ theorem supplied_declines_resource (budget : Option Nat) (allowance : Nat) (a : 
 /-- After validation, without a state budget and within the allowance, the route answers. -/
 theorem supplied_answers (allowance : Nat) (a : SuppliedAsk) (hv : validateSupplied a = none)
     (hal : ∀ V, a.family = .interval V → (V.relevantOpen a.input a.q).length ≤ allowance) :
-    suppliedExec none allowance a = .answer (semanticAnswerOver a.family.denote a.input a.q) := by
+    suppliedExec none allowance a = .answer (Verdict.ofPossible (PossibleAnsOver a.family.denote a.input a.q)) := by
   obtain ⟨h1, h2, h4⟩ := (validateSupplied_eq_none_iff a).1 hv
   unfold suppliedExec
-  rw [runFamily_eq_semanticAnswerOver a.input a.family a.q allowance h1 h2 h4 hal]
+  rw [runFamily_eq_verdictOver a.input a.family a.q allowance h1 h2 h4 hal]
 
 /-- The relevant open entries of the question's interval of suppliers (none for one table or a listed
 family). -/
@@ -532,7 +532,7 @@ that, under every state allowance at least that budget and every allowance on op
 relevant open entries of the question's interval, the route returns the semantic verdict. -/
 theorem supplied_answers_above (a : SuppliedAsk) (hv : validateSupplied a = none) :
     ∃ B, ∀ b allowance, B ≤ b → a.openCount ≤ allowance →
-      suppliedExec (some b) allowance a = .answer (semanticAnswerOver a.family.denote a.input a.q) := by
+      suppliedExec (some b) allowance a = .answer (Verdict.ofPossible (PossibleAnsOver a.family.denote a.input a.q)) := by
   obtain ⟨B, hB⟩ := suppliedExec_budget_enough a
   exact ⟨B, fun b k hb hk => by
     rw [hB b k hb]; exact supplied_answers k a hv (SuppliedAsk.openCount_le hk)⟩
@@ -555,7 +555,7 @@ theorem supplied_mono {a : SuppliedAsk} {b b' k k' : Nat} (hbb : b ≤ b') (hkk 
 /-- **The dispatcher over this setting is sound**, for every registry of supplied routes. -/
 theorem dispatch_supplied_sound {ι : Type} (rs : List (Route ι SuppliedAsk Verdict SuppliedCorrect))
     (a : SuppliedAsk) {v : Verdict} {n : ι} (h : dispatch validateSupplied rs a = .answered v n) :
-    v = semanticAnswerOver a.family.denote a.input a.q :=
+    v = Verdict.ofPossible (PossibleAnsOver a.family.denote a.input a.q) :=
   dispatch_sound (C := SuppliedCorrect) h
 
 /-! ## The setting -/
@@ -613,7 +613,7 @@ a policy such that every policy allowing at least as much answers it with the se
 route `supplied/evaluator`. -/
 theorem supplied_askWith_above (a : SuppliedAsk) (hv : validateSupplied a = none) :
     ∃ p₀ : SuppliedPolicy, ∀ p, p₀.le p →
-      Setting.supplied.askWith p a = .answered (semanticAnswerOver a.family.denote a.input a.q) .evaluator := by
+      Setting.supplied.askWith p a = .answered (Verdict.ofPossible (PossibleAnsOver a.family.denote a.input a.q)) .evaluator := by
   obtain ⟨B, hB⟩ := supplied_answers_above a hv
   refine ⟨⟨B, a.openCount⟩, fun p hp => ?_⟩
   have he : suppliedExec (some p.states) p.openEntries a = _ := hB p.states p.openEntries hp.1 hp.2

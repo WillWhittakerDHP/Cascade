@@ -51,13 +51,10 @@ def tmLit : Tm → Bool
   | .d _ => true
   | .v _ => false
 
-/-- The description named by a term (meaningful on literal terms). -/
-def tmDesc : Tm → Nat
-  | .d i => i
-  | .v _ => 0
-
-theorem tmLit_eval {t : Tm} (h : tmLit t = true) (env : List Nat) : t.eval env = tmDesc t := by
-  cases t <;> simp_all [tmLit, tmDesc, Tm.eval]
+/-- A literal term does not read the environment: its value is its value in the empty one, the
+description it names. -/
+theorem tmLit_eval {t : Tm} (h : tmLit t = true) (env : List Nat) : t.eval env = t.eval [] := by
+  cases t <;> simp_all [tmLit, Tm.eval]
 
 /-- The mention fragment (executable). -/
 def qf : Fml → Bool
@@ -86,14 +83,14 @@ def men : Fml → List Nat
   | .not p => men p
   | .and p q => men p ++ men q
   | .or p q => men p ++ men q
-  | .denotes t => [tmDesc t]
-  | .refIs t _ => [tmDesc t]
-  | .coref t u => [tmDesc t, tmDesc u]
-  | .attrIs _ t _ => [tmDesc t]
-  | .constituent _ t => [tmDesc t]
-  | .member _ t => [tmDesc t]
-  | .inComponent _ _ t => [tmDesc t]
-  | .reaches t _ _ => [tmDesc t]
+  | .denotes t => [t.eval []]
+  | .refIs t _ => [t.eval []]
+  | .coref t u => [t.eval [], u.eval []]
+  | .attrIs _ t _ => [t.eval []]
+  | .constituent _ t => [t.eval []]
+  | .member _ t => [t.eval []]
+  | .inComponent _ _ t => [t.eval []]
+  | .reaches t _ _ => [t.eval []]
   | .exists_ _ => []
   | .law _ _ => []
   | .allQ _ _ => []
@@ -106,17 +103,17 @@ def qsem (O : Org) (ρ : Nat → Option Nat) (val : Nat → Nat → Bool) : Fml 
   | .not p => ¬ qsem O ρ val p
   | .and p q => qsem O ρ val p ∧ qsem O ρ val q
   | .or p q => qsem O ρ val p ∨ qsem O ρ val q
-  | .denotes t => ρ (tmDesc t) ≠ none
-  | .refIs t b => ρ (tmDesc t) = some b
-  | .coref t u => ∃ b, ρ (tmDesc t) = some b ∧ ρ (tmDesc u) = some b
-  | .attrIs a t v => ∃ b, ρ (tmDesc t) = some b ∧ val a b = v
-  | .constituent X t => ∃ b, ρ (tmDesc t) = some b ∧ ∃ h : X < O.n, ConstituentOf O.H O.μ ⟨X, h⟩ b
-  | .member X t => ∃ b, ρ (tmDesc t) = some b ∧ ∃ h : X < O.n, OrdMeans O.H O.μ ⟨X, h⟩ (.atom b)
+  | .denotes t => ρ (t.eval []) ≠ none
+  | .refIs t b => ρ (t.eval []) = some b
+  | .coref t u => ∃ b, ρ (t.eval []) = some b ∧ ρ (u.eval []) = some b
+  | .attrIs a t v => ∃ b, ρ (t.eval []) = some b ∧ val a b = v
+  | .constituent X t => ∃ b, ρ (t.eval []) = some b ∧ ∃ h : X < O.n, ConstituentOf O.H O.μ ⟨X, h⟩ b
+  | .member X t => ∃ b, ρ (t.eval []) = some b ∧ ∃ h : X < O.n, OrdMeans O.H O.μ ⟨X, h⟩ (.atom b)
   | .inComponent X c t =>
-      ∃ b, ρ (tmDesc t) = some b ∧ ∃ h : X < O.n, O.H.partitioned ⟨X, h⟩ = true ∧
+      ∃ b, ρ (t.eval []) = some b ∧ ∃ h : X < O.n, O.H.partitioned ⟨X, h⟩ = true ∧
         ∃ y ∈ O.H.component ⟨X, h⟩ c, ConstituentOf O.H O.μ y b
   | .reaches t Y ℓ =>
-      ∃ b, ρ (tmDesc t) = some b ∧ ∃ hY : Y < O.n, ∃ y a : Fin O.n, O.H.sub y = [] ∧ b ∈ O.μ y ∧
+      ∃ b, ρ (t.eval []) = some b ∧ ∃ hY : Y < O.n, ∃ y a : Fin O.n, O.H.sub y = [] ∧ b ∈ O.μ y ∧
         SubStar O.H a y ∧ ∃ k ≤ ℓ, O.H.Walk k a ⟨Y, hY⟩
   | .exists_ _ => False
   | .law _ _ => False
@@ -170,15 +167,15 @@ theorem qsem_local (O : Org) (ρ ρ' : Nat → Option Nat) (val : Nat → Nat �
     simp only [qsem]
     rw [qsem_local O ρ ρ' val p (fun d hd => h d (Or.inl hd)),
       qsem_local O ρ ρ' val q (fun d hd => h d (Or.inr hd))]
-  | .denotes t, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .refIs t b, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
+  | .denotes t, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .refIs t b, h => by simp only [qsem, h (t.eval []) (by simp [men])]
   | .coref t u, h => by
-    simp only [qsem, h (tmDesc t) (by simp [men]), h (tmDesc u) (by simp [men])]
-  | .attrIs a t v, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .constituent X t, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .member X t, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .inComponent X c t, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
-  | .reaches t Y l, h => by simp only [qsem, h (tmDesc t) (by simp [men])]
+    simp only [qsem, h (t.eval []) (by simp [men]), h (u.eval []) (by simp [men])]
+  | .attrIs a t v, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .constituent X t, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .member X t, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .inComponent X c t, h => by simp only [qsem, h (t.eval []) (by simp [men])]
+  | .reaches t Y l, h => by simp only [qsem, h (t.eval []) (by simp [men])]
   | .exists_ _, _ => Iff.rfl
   | .law _ _, _ => Iff.rfl
   | .allQ _ _, _ => Iff.rfl
@@ -230,8 +227,9 @@ theorem globalGuard_false {I : Input} (h : globalGuard I = false) : ∃ d < I.nD
 
 /-- **Linear form of the guard.**  `globalGuard` indexes the candidate list once per description
 (`List.getD`, linear each), so it is quadratic in `nDesc`; when the table has exactly `nDesc`
-entries (which `Input.checkWF` checks) one pass over the table suffices; `globalGuardFast_eq`
-makes the change a pure cost change. -/
+entries (which `Input.checkWF` checks) one pass over the table suffices.  Compiled code runs this form
+wherever `globalGuard` is written (`globalGuard_eq_fast`, a `@[csimp]` replacement listed by the build
+audit), so the change is a pure cost change and no caller names it. -/
 def globalGuardFast (I : Input) : Bool :=
   if I.cands.length = I.nDesc then I.cands.all (fun c => !c.isEmpty) else globalGuard I
 
@@ -252,6 +250,9 @@ theorem globalGuardFast_eq (I : Input) : globalGuardFast I = globalGuard I := by
       have := h i (hlen ▸ hi)
       rwa [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some] at this
   · rfl
+
+@[csimp] theorem globalGuard_eq_fast : @globalGuard = @globalGuardFast := by
+  funext I; exact (globalGuardFast_eq I).symm
 
 /-- The candidates of the view. -/
 theorem mentionView_candOf (I : Input) (q : Question) (d : Nat) :
@@ -369,7 +370,7 @@ theorem semanticAnswer_mentionView {I : Input} {q : Question} (hf : freeFamily I
       · exact answerOf_transfer (I := I) (J := mentionView I q) rfl q hq W W'
           (fun d hd => by simp [W', hd]) rfl
   have e : possSem (mentionView I q) q = possSem I q := by
-    unfold possSem; congr 1 <;> exact decide_eq_decide.mpr (key _)
+    unfold possSem Poss.ofPossible; congr 1 <;> exact decide_eq_decide.mpr (key _)
   rw [semanticAnswer, semanticAnswer, e]
 
 /-- On a free family whose guard fails, every question has the verdict `noAdmissible`. -/
@@ -412,7 +413,7 @@ theorem semanticAnswer_reuse {I J : Input} {q : Question} (hfI : freeFamily I = 
         · simp only [W', hd, ↓reduceIte]; exact pick_mem hgJ d
       · exact answerOf_transfer ho q hq W W' (fun d hd => by simp [W', hd]) rfl
   have e : possSem J q = possSem I q := by
-    unfold possSem; congr 1 <;> exact decide_eq_decide.mpr (key _)
+    unfold possSem Poss.ofPossible; congr 1 <;> exact decide_eq_decide.mpr (key _)
   rw [semanticAnswer, semanticAnswer, e]
 
 /-! ## The view is well formed and keeps the question in scope -/

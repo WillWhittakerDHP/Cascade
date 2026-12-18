@@ -588,8 +588,8 @@ bank** (group of `tests/CaseBank.lean`).  The case modules are imported by `Casc
 ### H1. A non-difunctional compatibility; shared witnesses
 * **Setup.**  Two inside parts, two outside parts, compatibility `{(x₀,y₀),(x₀,y₁),(x₁,y₁)}`.
 * **Result.**  Not difunctional, so no single interface value represents it; shared witnesses do.
-* **General theorem.**  `Cascade.Assembly.eqRep_iff_difunctional`, `Cascade.Assembly.setRep_always`.
-* **Lean.**  `Cascade.Assembly.NonDifunctional.not_difunctional`, `Cascade.Assembly.NonDifunctional.not_eqRep`,
+* **General theorem.**  `Cascade.Assembly.difunctional_iff_readouts`, `Cascade.Assembly.setRep_always`.
+* **Lean.**  `Cascade.Assembly.NonDifunctional.not_difunctional`,
   `Cascade.Assembly.NonDifunctional.setRep`; reused across point evidences it needs shared witnesses
   (`Cascade.Assembly.NonDifunctional.no_single_valued_for_points`).
 * **Organizational reading.**  Two outside records naming overlapping zones `{p₁, p₂}` and `{p₂, u}`: the
@@ -658,7 +658,7 @@ bank** (group of `tests/CaseBank.lean`).  The case modules are imported by `Casc
   beyond the presentation versus the presentation as the only evidence.
 * **Refutes.**  "The top of an enclosing scope, or the union of the alternatives' tops, decides a disjunction of
   scopes."
-* **General theorem.**  `Form.Pres.Open.Cut.qVerdict_extremal`, `Form.Pres.Open.Cut.top_pair_max`,
+* **General theorem.**  `Form.Pres.Open.Cut.verdict_extremal`, `Form.Pres.Open.Cut.top_pair_max`,
   `Form.Pres.Open.Cut.bot_pair_min`; generic `Cascade.Excursion.Correlated.union_not_exact`.
 * **Limits.**  That the family of (a) has no dominating member is not proved as a theorem.
 * **Lean.**  `Form.Pres.Open.Alternatives.top_destroyed`, `Form.Pres.Open.Alternatives.union_answers_yes`,
@@ -683,7 +683,7 @@ bank** (group of `tests/CaseBank.lean`).  The case modules are imported by `Casc
 * **Refutes.**  "Equal local summaries make every stored answer reusable"; "the local procedure answers wherever the
   global one does".
 * **General theorem.**  `Form.Pres.Open.Split.askLocal_sound`, `Form.Pres.Open.Split.askLocal_eq_ask`,
-  `Form.Pres.Open.Split.askWith_stored`, `Form.Pres.Open.Split.topSumm_agree`.
+  `Form.Pres.Open.Split.askLocal_stored`, `Form.Pres.Open.Split.topSumm_agree`.
 * **Limits.**  Recombination for containment-coherent splits, local alternatives for unresolved outsides and reuse of
   a stored inside piece are not treated.  Counted licence evaluations: `technical/06_incomplete_structure.md`.
 * **Lean.**  `Form.Pres.Open.Straddle.no_recombination`, `Form.Pres.Open.Straddle.nested_no_recombination`,
@@ -908,7 +908,7 @@ bank** (group of `tests/CaseBank.lean`).  The case modules are imported by `Casc
   `Cascade.Language.NameFamily.not_bottoms`,
   `Cascade.Language.NameFamily.no_least`, `Cascade.Language.NameFamily.upset_not_definable`,
   `Cascade.Language.OddCycle.infinite_family_counterexample`, `Cascade.Language.OddCycle.no_least`,
-  `Cascade.Language.OddCycle.upset_not_definable`, `Cascade.Language.OddCycle.sentence_of_forall`,
+  `Cascade.Language.OddCycle.upset_not_definable`, `Cascade.Language.OddCycle.forall_iff`,
   `Cascade.Language.OddCycle.no_hom`; the infinite family where the half holds:
   `Cascade.Language.Ray.bottoms_iff_posEx`, `Cascade.Language.Ray.path_injective`, `Cascade.Language.Ray.point_le`.
 
@@ -1093,7 +1093,7 @@ refusal with every registered route and its reason — in Part F of `tests/CaseB
 * **Distinction.**  Sound containment (what the transfer of the bottom uses) versus resolution of the known
   connections (what makes the bottom a completion).
 * **Refutes.**  "Resolution alone makes the bottom decide *no*."
-* **General theorem.**  `Cascade.Language.Completions.ans_of_ans_bot_struct`, `Form.Pres.struct_of_mentionsOK`,
+* **General theorem.**  `Form.Pres.bot_ans`, `Form.Pres.struct_of_mentionsOK`,
   `Cascade.Language.Completions.sandwich`.
 * **Limits.**  Not a limit of the sandwich on well-declared presentations.
 * **Lean.**  `Cascade.Language.Completions.NonTransitive.undeclared_whole`,

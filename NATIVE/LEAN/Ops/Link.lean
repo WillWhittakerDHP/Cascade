@@ -22,39 +22,41 @@ def onTrue {α : Type} : α → Costed Bool := fun _ => ⟨true, 1⟩
 
 /-! ## Conservative walks as walks of the induced step relation -/
 
-theorem uwalk_cwalk {n : Nat} {es : List GEdge} {k : Nat} {a z : Fin n} (h : UWalk n es k a z) :
+theorem uwalk_cwalk {n : Nat} {es : List GEdge} {k : Nat} {a z : Fin n}
+    (h : GEdge.Walk (fun _ => True) n es k a z) :
     CWalk (StepRel n GEdge.src GEdge.dst onTrue es) k a.val z.val := by
   induction h with
   | nil a => exact CWalk.nil _
-  | @cons k a m z e he hs hd _ ih => exact CWalk.cons ⟨m.isLt, e, he, rfl, hs, hd⟩ ih
+  | @cons k a m z e he hs hd _ _ ih => exact CWalk.cons ⟨m.isLt, e, he, rfl, hs, hd⟩ ih
 
 theorem cwalk_uwalk {n : Nat} {es : List GEdge} {k a b : Nat}
     (h : CWalk (StepRel n GEdge.src GEdge.dst onTrue es) k a b) :
-    ∀ ha : a < n, ∃ hb : b < n, UWalk n es k ⟨a, ha⟩ ⟨b, hb⟩ := by
+    ∀ ha : a < n, ∃ hb : b < n, GEdge.Walk (fun _ => True) n es k ⟨a, ha⟩ ⟨b, hb⟩ := by
   induction h with
-  | nil a => intro ha; exact ⟨ha, UWalk.nil _⟩
+  | nil a => intro ha; exact ⟨ha, GEdge.Walk.nil _⟩
   | @cons k a m b hr _ ih =>
     intro ha
     obtain ⟨hm, e, he, _, hs, hd⟩ := hr
     obtain ⟨hb, hw⟩ := ih hm
-    exact ⟨hb, UWalk.cons e he hs hd hw⟩
+    exact ⟨hb, GEdge.Walk.cons e he hs hd trivial hw⟩
 
 theorem uwalk_cwalk_rev {n : Nat} {es : List GEdge} {k : Nat} {a z : Fin n}
-    (h : UWalk n es k a z) : CWalk (StepRel n GEdge.dst GEdge.src onTrue es) k z.val a.val := by
+    (h : GEdge.Walk (fun _ => True) n es k a z) :
+    CWalk (StepRel n GEdge.dst GEdge.src onTrue es) k z.val a.val := by
   induction h with
   | nil a => exact CWalk.nil _
-  | @cons k a m z e he hs hd _ ih => exact CWalk.snoc ⟨a.isLt, e, he, rfl, hd, hs⟩ ih
+  | @cons k a m z e he hs hd _ _ ih => exact CWalk.snoc ⟨a.isLt, e, he, rfl, hd, hs⟩ ih
 
 theorem cwalk_rev_uwalk {n : Nat} {es : List GEdge} {k t a : Nat}
     (h : CWalk (StepRel n GEdge.dst GEdge.src onTrue es) k t a) :
-    ∀ ht : t < n, ∃ ha : a < n, UWalk n es k ⟨a, ha⟩ ⟨t, ht⟩ := by
+    ∀ ht : t < n, ∃ ha : a < n, GEdge.Walk (fun _ => True) n es k ⟨a, ha⟩ ⟨t, ht⟩ := by
   induction h with
-  | nil a => intro ha; exact ⟨ha, UWalk.nil _⟩
+  | nil a => intro ha; exact ⟨ha, GEdge.Walk.nil _⟩
   | @cons k t m a hr _ ih =>
     intro ht
     obtain ⟨hm, e, he, _, hd, hs⟩ := hr
     obtain ⟨ha, hw⟩ := ih hm
-    exact ⟨ha, UWalk.snoc he hd hw hs⟩
+    exact ⟨ha, GEdge.Walk.snoc he hd trivial hw hs⟩
 
 /-! ## The cone with bitmaps -/
 

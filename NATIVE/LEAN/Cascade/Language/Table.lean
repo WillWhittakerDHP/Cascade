@@ -1,4 +1,5 @@
 import Cascade.Language.Polarity
+import Mathlib.Data.List.Sublists
 
 /-!
 # Cascade.Language.Table — finite tables, certified evaluation, and three exact procedures
@@ -159,30 +160,6 @@ theorem Listed.verdict_eq (L : Listed σ) (q : Question σ) : L.verdict q = q.ve
 
 /-! ## Interval supply -/
 
-/-- All sublists of a list (each subset of positions once). -/
-def subsets {α : Type} : List α → List (List α)
-  | [] => [[]]
-  | a :: l => subsets l ++ (subsets l).map (a :: ·)
-
-theorem mem_subsets {α : Type} : ∀ {l S : List α}, S.Sublist l → S ∈ subsets l
-  | [], S, h => by rw [List.sublist_nil.1 h]; simp [subsets]
-  | a :: l, S, h => by
-    cases h with
-    | cons _ h => exact List.mem_append_left _ (mem_subsets h)
-    | cons_cons _ h => exact List.mem_append_right _ (List.mem_map.2 ⟨_, mem_subsets h, rfl⟩)
-
-theorem sublist_of_mem_subsets {α : Type} : ∀ {l S : List α}, S ∈ subsets l → S.Sublist l
-  | [], S, h => by simp [subsets] at h; subst h; exact List.Sublist.slnil
-  | a :: l, S, h => by
-    rcases List.mem_append.1 h with h | h
-    · exact (sublist_of_mem_subsets h).cons a
-    · obtain ⟨S', hS', rfl⟩ := List.mem_map.1 h
-      exact (sublist_of_mem_subsets hS').cons_cons a
-
-theorem length_subsets {α : Type} : ∀ l : List α, (subsets l).length = 2 ^ l.length
-  | [] => rfl
-  | a :: l => by simp [subsets, length_subsets l, Nat.pow_succ]; omega
-
 variable [DecidableEq σ.rel]
 
 /-- **Interval supply**: a table of known tuples (with the domains and denotations), a list of open
@@ -223,9 +200,9 @@ theorem mem_withOpen_holds (S : List (σ.rel × List ℕ)) (r : σ.rel) (es : Li
 /-- Every member of the interval is the interpretation of `withOpen S` for the open tuples `S`
 that hold in it. -/
 theorem interval_eq_withOpen {J : Interp σ ℕ} (hJ : J ∈ interval V.known.toInterp V.lo V.up) :
-    ∃ S ∈ subsets V.openTuples, J = (V.withOpen S).toInterp := by
+    ∃ S ∈ V.openTuples.sublists', J = (V.withOpen S).toInterp := by
   classical
-  refine ⟨V.openTuples.filter (fun p => decide (J.holds p.1 p.2)), mem_subsets (List.filter_sublist), ?_⟩
+  refine ⟨V.openTuples.filter (fun p => decide (J.holds p.1 p.2)), List.mem_sublists'.2 List.filter_sublist, ?_⟩
   obtain ⟨hd, hc, hlo, hup⟩ := hJ
   rcases J with ⟨d, c, h⟩
   simp only at hd hc
@@ -245,7 +222,7 @@ theorem interval_eq_withOpen {J : Interp σ ℕ} (hJ : J ∈ interval V.known.to
     · exact hlo r es h1
     · exact h1
 
-theorem withOpen_mem_interval {S : List (σ.rel × List ℕ)} (hS : S ∈ subsets V.openTuples) :
+theorem withOpen_mem_interval {S : List (σ.rel × List ℕ)} (hS : S ∈ V.openTuples.sublists') :
     (V.withOpen S).toInterp ∈ interval V.known.toInterp V.lo V.up := by
   refine ⟨rfl, rfl, fun r es h => ?_, fun r es h => ?_⟩
   · show es ∈ (V.withOpen S).holds r
@@ -254,11 +231,11 @@ theorem withOpen_mem_interval {S : List (σ.rel × List ℕ)} (hS : S ∈ subset
     rw [mem_withOpen_holds] at this
     rcases this with h1 | h1
     · exact Or.inl h1
-    · exact Or.inr ((sublist_of_mem_subsets hS).subset h1)
+    · exact Or.inr ((List.mem_sublists'.1 hS).subset h1)
 
-/-- The interval family is the family of the tables `withOpen S`, `S` ranging over the subsets of
-the open tuples. -/
-theorem family_eq : V.family = familyOf ((subsets V.openTuples).map V.withOpen) V.constraints := by
+/-- The interval family is the family of the tables `withOpen S`, `S` ranging over the sublists of
+the open tuples (`List.sublists'`: each choice of positions once). -/
+theorem family_eq : V.family = familyOf (V.openTuples.sublists'.map V.withOpen) V.constraints := by
   ext J
   simp only [family, familyOf, List.mem_map, Set.mem_ofPred_eq]
   constructor
@@ -271,7 +248,7 @@ theorem family_eq : V.family = familyOf ((subsets V.openTuples).map V.withOpen) 
 /-- **The enumeration procedure**: over the allowance it declines (`none`). -/
 def enumVerdict (allowance : ℕ) (q : Question σ) : Option Cascade.Verdict :=
   if V.openTuples.length ≤ allowance then
-    some (Cascade.Verdict.ofPoss (possOf ((subsets V.openTuples).map V.withOpen) V.constraints q))
+    some (Cascade.Verdict.ofPoss (possOf (V.openTuples.sublists'.map V.withOpen) V.constraints q))
   else none
 
 /-- **Enumeration returns the semantic verdict of the interval family.** -/

@@ -27,8 +27,9 @@ form uses `Cascade.Agreement.image_eq_iff_fields`, and transport along traces th
 3. **The bounds are exact information.**  For `L ⊆ U`, a set of answers is the field of some family
    between them iff it lies between their fields (`field_attained`).  So nothing finer than the pair of
    fields follows from the bounds, and the target's field is settled iff the two fields coincide
-   (`settled_iff`); over *every* question, iff `L = U` (`settled_all_iff`); over the questions of a
-   question language, iff `L` and `U` have the same image under its joint view (`settled_language_iff`).
+   (`settled_iff`); over *every* question, iff `L = U` (`Cascade.Answer.Field.eq_iff_forall`, at the two
+   bounds); over the questions of a question language, iff `L` and `U` have the same image under its joint
+   view (`Cascade.Agreement.image_eq_iff_fields`, at the two bounds).
 4. **Approximation is inquiry about the family.**  The families compatible with the bounds form the
    interval `between L U`.  "Is `a` possible?" is monotone along inclusion, so the two-search theorem
    decides it over that interval at its two ends (`possible_iff`); and the exact answer field of the
@@ -149,23 +150,6 @@ theorem settled_iff {L U : Set M} (hLU : L ⊆ U) (q : M → A) :
   · intro h; exact h L ⟨le_rfl, hLU⟩
   · intro h Γ hΓ
     exact le_antisymm (field_bounds hΓ q).2 (h ▸ (field_bounds hΓ q).1)
-
-/-- **Over every question, the bounds settle every field only when they coincide** (the identity
-question sees the difference). -/
-theorem settled_all_iff {L U : Set M} :
-    (∀ (B : Type) (q : M → B), Field L q = Field U q) ↔ L = U := by
-  constructor
-  · intro h; simpa [Field] using h M id
-  · rintro rfl B q; rfl
-
-/-- **Over a question language** (observations `obs`), the bounds settle the field of every question
-read through the language iff the inner and the outer family have the same image under its joint view
-(`Cascade.Agreement.image_eq_iff_fields`). -/
-theorem settled_language_iff {ι α : Type} (obs : ι → M → α) (L U : Set M) :
-    (∀ g : (ι → α) → Prop, Field L (g ∘ Cascade.Agreement.view obs) =
-        Field U (g ∘ Cascade.Agreement.view obs)) ↔
-      Cascade.Agreement.view obs '' L = Cascade.Agreement.view obs '' U :=
-  (Cascade.Agreement.image_eq_iff_fields obs L U).symm
 
 /-! ## 4. Approximation is inquiry about the family -/
 

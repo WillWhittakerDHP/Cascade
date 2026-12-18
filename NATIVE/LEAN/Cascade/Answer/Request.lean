@@ -6,8 +6,8 @@ import Prep.Validate
 # Cascade.Answer.Request — requests whose relation slots have supplied meanings
 
 A request `r` over an input `I`, with a catalogue `S` of supplied link meanings, has the verdict
-`Prep.rSemanticAnswer σ I r` for **every** slot interpretation `σ` that extends the catalogue
-(`RequestCorrect`).  Every catalogue has such an interpretation (`canonicalσ_extends`), so the
+of its possible answers, `Verdict.ofPossible` of `Prep.RPossible`, for **every** slot
+interpretation `σ` that extends the catalogue (`RequestCorrect`).  Every catalogue has such an interpretation (`canonicalσ_extends`), so the
 relation is not vacuous and admits one answer per request (`requestCorrect_functional`).
 
 **Validation** (`validateRequest`) refuses a malformed input and a request whose own vocabulary —
@@ -58,7 +58,7 @@ structure RequestAsk where
   r : Prep.Request
 
 def RequestCorrect (a : RequestAsk) (v : Verdict) : Prop :=
-  ∀ σ, Prep.ExtendsAt σ a.S a.I → v = Prep.rSemanticAnswer σ a.I a.r
+  ∀ σ, Prep.ExtendsAt σ a.S a.I → v = Verdict.ofPossible (Prep.RPossible σ a.I a.r)
 
 /-- An extending slot interpretation of every catalogue. -/
 def canonicalσ (S : Prep.Catalogue) : Prep.SlotInterp := fun n =>
@@ -150,7 +150,7 @@ theorem preparedClosureRun_eq (S : Prep.Catalogue) (I : Input) (r : Prep.Request
 extends the catalogue. -/
 theorem preparedClosureRun_sound {S : Prep.Catalogue} {I : Input} {r : Prep.Request}
     {b : Option Nat} {v : Verdict} (h : preparedClosureRun S I r b = .general (.verdict v))
-    (σ : Prep.SlotInterp) (hσ : Prep.ExtendsAt σ S I) : v = Prep.rSemanticAnswer σ I r := by
+    (σ : Prep.SlotInterp) (hσ : Prep.ExtendsAt σ S I) : v = Verdict.ofPossible (Prep.RPossible σ I r) := by
   rw [preparedClosureRun_eq] at h
   split at h
   · rename_i q hq
@@ -163,7 +163,7 @@ theorem preparedClosureRun_sound {S : Prep.Catalogue} {I : Input} {r : Prep.Requ
 theorem preparedClosureRun_complete {S : Prep.Catalogue} {I : Input} {r : Prep.Request}
     {q : Question} (hq : Prep.prepare S I r = .ready q) (σ : Prep.SlotInterp)
     (hσ : Prep.ExtendsAt σ S I) :
-    preparedClosureRun S I r none = .general (.verdict (Prep.rSemanticAnswer σ I r)) := by
+    preparedClosureRun S I r none = .general (.verdict (Verdict.ofPossible (Prep.RPossible σ I r))) := by
   obtain ⟨hwf, -⟩ := Prep.prepare_ready_checks hq
   rw [preparedClosureRun_eq, hq]
   simp only [Combined.Public.GenOut.general.injEq]
@@ -173,7 +173,7 @@ theorem preparedClosureRun_complete {S : Prep.Catalogue} {I : Input} {r : Prep.R
 theorem preparedClosureRun_cases {S : Prep.Catalogue} {I : Input} {r : Prep.Request}
     {q : Question} (hq : Prep.prepare S I r = .ready q) (σ : Prep.SlotInterp)
     (hσ : Prep.ExtendsAt σ S I) (b : Option Nat) :
-    preparedClosureRun S I r b = .general (.verdict (Prep.rSemanticAnswer σ I r)) ∨
+    preparedClosureRun S I r b = .general (.verdict (Verdict.ofPossible (Prep.RPossible σ I r))) ∨
       ∃ k i, preparedClosureRun S I r b = .general (.exhausted k i) := by
   obtain ⟨hwf, -⟩ := Prep.prepare_ready_checks hq
   rw [preparedClosureRun_eq, hq]

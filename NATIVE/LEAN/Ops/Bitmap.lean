@@ -3,7 +3,7 @@ import Ops.Costed
 /-!
 # Ops.Bitmap — blob sets as bitmaps, and counted bounded reachability
 
-The list-based cone of `Reduce.Walk` (`Reduce.fwdSet`, `Reduce.backSet`) represents blob sets as
+The list-based cone of `Reduce.Walk` (`Reduce.fwdSet`, `Prep.backSet`) represents blob sets as
 lists and tests membership by scanning (`O(ℓ·n²·|E|)` list operations). Here a blob set is an `Array
 Bool` of size `n` and one relaxation step costs `O(n + |E|)` counted steps. The membership theorems
 are stated for an arbitrary step relation given by an edge list, a source/target projection and a

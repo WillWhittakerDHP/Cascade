@@ -87,18 +87,18 @@ noncomputable def answerOf (I : Input) (q : Question) (W : World) : Ans :=
 def PossibleAns (I : Input) (q : Question) (a : Ans) : Prop :=
   ∃ W, Admissible I W ∧ answerOf I q W = a
 
-open Classical in
+/-- Which answers are possible, as a `Poss`. -/
 noncomputable def possSem (I : Input) (q : Question) : Poss :=
-  ⟨decide (PossibleAns I q .yes), decide (PossibleAns I q .no),
-   decide (PossibleAns I q .inapplicable)⟩
+  Poss.ofPossible (PossibleAns I q)
 
-/-- **The declarative semantic answer.** -/
+/-- **The declarative semantic answer**: `Verdict.ofPossible` of the possible answers `PossibleAns I q`
+(by definition; `possSem I q` is the `Poss` it classifies). -/
 noncomputable def semanticAnswer (I : Input) (q : Question) : Verdict :=
   Verdict.ofPoss (possSem I q)
 
 theorem possSem_has (I : Input) (q : Question) (a : Ans) :
-    (possSem I q).has a = true ↔ PossibleAns I q a := by
-  cases a <;> simp [possSem, Poss.has]
+    (possSem I q).has a = true ↔ PossibleAns I q a :=
+  Poss.ofPossible_has _ a
 
 /-- `noAdmissible` means exactly: no admissible interpretation at all. -/
 theorem semanticAnswer_noAdmissible_iff (I : Input) (q : Question) :
@@ -137,6 +137,21 @@ theorem semanticAnswer_determined_iff (I : Input) (q : Question) (a : Ans) :
     constructor
     · rintro ⟨W, hW, rfl⟩; exact hall W hW
     · rintro rfl; exact ⟨W0, hW0, hall W0 hW0⟩
+
+/-! `fsem` at a connective or a quantifier, as one rewriting step each. -/
+
+theorem fsem_not (I W L env p) : fsem I W L env (.not p) ↔ ¬ fsem I W L env p := by
+  rw [fsem]
+theorem fsem_and (I W L env p q) : fsem I W L env (.and p q) ↔ fsem I W L env p ∧ fsem I W L env q := by
+  rw [fsem]
+theorem fsem_or (I W L env p q) : fsem I W L env (.or p q) ↔ fsem I W L env p ∨ fsem I W L env q := by
+  rw [fsem]
+theorem fsem_allQ (I W L env κ p) : fsem I W L env (.allQ κ p) ↔
+    ∀ x < I.nDesc, fsem I W L (x :: env) κ → fsem I W L (x :: env) p := by
+  rw [fsem]
+theorem fsem_someQ (I W L env κ p) : fsem I W L env (.someQ κ p) ↔
+    ∃ x < I.nDesc, fsem I W L (x :: env) κ ∧ fsem I W L (x :: env) p := by
+  rw [fsem]
 
 /-- The meaning of formulas depends on the input only through `nDesc` and the organisation
 (not on candidates, reports, policies, constraints or the input's law list). -/

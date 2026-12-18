@@ -336,7 +336,7 @@ lists are finite, so infinitely many bearers are reached by no description, and 
 **Map.**  What a formula can see: `Cascade.Reference.fsemA_local`, `Cascade.Reference.unreferred_invisibleA`.
 Interpretations and admissibility: `Cascade.World`, `Cascade.Reference.InputA`,
 `Cascade.Reference.AdmissibleA`, `Cascade.Reference.fsemA`, `Cascade.Reference.answerOfA`,
-`Cascade.Reference.semanticAnswerA`; closed lists and laws: `Cascade.Reference.AdmissibleA.dom`,
+`Cascade.Reference.PossibleAnsA`, `Cascade.Verdict.ofPossible`; closed lists and laws: `Cascade.Reference.AdmissibleA.dom`,
 `Cascade.Reference.admissibleA_addCandidate`, `Cascade.Reference.admissibleA_appendLaws_iff`,
 `Cascade.Reference.answerOfA_appendLaws`.  Policies: `Cascade.Policy`, `Cascade.reportHolds`, and their consequences
 (`Cascade.Reference.admissibleA_record_inert`,
@@ -345,7 +345,7 @@ Interpretations and admissibility: `Cascade.World`, `Cascade.Reference.InputA`,
 `Cascade.Reference.corefA`, `Cascade.Reference.corefA_symm`, `Cascade.Reference.corefA_trans`,
 `Cascade.Reference.corefA_refl_iff`, `Cascade.Reference.CorefOpen.coref_certain_bearer_open`.  Structure:
 `Cascade.Fml`, `Cascade.Reference.Atoms`, `Cascade.Reference.Key`, `Cascade.Reference.Atoms.holds`; locality
-`Cascade.Reference.fsemA_congr`, `Cascade.Reference.semanticAnswerA_congr`.
+`Cascade.Reference.fsemA_congr`, `Cascade.Reference.verdictA_congr`.
 Further declarations of this chapter, not cited above: `Cascade.Reference.fsemA_coref_iff`.
 ## 4. The algebra of families
 
@@ -469,7 +469,7 @@ conservative — its trace image is `{true}` — though the constant question ca
 **Map.**  Restriction: `Cascade.Family.restrict`, `Cascade.Family.restrict_field_sub`,
 `Cascade.Family.restrict_determined`, `Cascade.Family.restrict_comm`, `Cascade.Family.restrict_restrict`,
 `Cascade.Family.restrict_idem`, `Cascade.Family.restrict_not_injective`.  Widening and revision:
-`Cascade.Reference.admissibleA_addCandidate`, `Cascade.Supply.introduce_field`, `Cascade.Supply.introduce_reopens`, `Cascade.Supply.introduce_from_empty`,
+`Cascade.Reference.admissibleA_addCandidate`, `Cascade.Answer.Field.union`, `Cascade.Supply.introduce_reopens`, `Cascade.Supply.introduce_from_empty`,
 `Cascade.Family.revise_not_monotone`.  Splitting: `Cascade.Family.split_merge`, `Cascade.Family.split_field`,
 `Cascade.Family.materialize_mem`, `Cascade.Family.materialize_not_exact`.  Expansion: `Cascade.Family.expand`,
 `Cascade.Family.fst_image_expand`, `Cascade.Family.expand_field`, `Cascade.Family.expand_cover_iff`,
@@ -764,8 +764,8 @@ theorem: `Cascade.Bracket.Mono`, `Cascade.Bracket.Tops`, `Cascade.Bracket.Bottom
 `Cascade.Bracket.twoSearch_iff`, `Cascade.Bracket.mono_iff_closure`, `Cascade.Bracket.twoSearch_iff_of_preorder`,
 `Cascade.Bracket.Tops.nonempty`, `Cascade.Bracket.converse_needs_refl`, `Cascade.Bracket.converse_needs_trans`.  Bounds:
 `Cascade.Approximation.Bounds`, `Cascade.Approximation.field_bounds`, `Cascade.Approximation.field_attained`,
-`Cascade.Approximation.settled_iff`, `Cascade.Approximation.settled_all_iff`,
-`Cascade.Approximation.settled_language_iff`, `Cascade.Approximation.between`, `Cascade.Approximation.possible_iff`,
+`Cascade.Approximation.settled_iff`, `Cascade.Answer.Field.eq_iff_forall`,
+`Cascade.Agreement.image_eq_iff_fields`, `Cascade.Approximation.between`, `Cascade.Approximation.possible_iff`,
 `Cascade.Approximation.field_of_fields`, `Cascade.Approximation.oneSided_of_outer`,
 `Cascade.Approximation.determined_of_bounds`, `Cascade.Approximation.outer_agreement_empty_target`,
 `Cascade.Approximation.Bounds.restrict`, `Cascade.Approximation.Bounds.expand`, `Cascade.Approximation.Bounds.combine`,
@@ -1045,8 +1045,11 @@ inside part, an **outside evidence** one on the outside part.
 > and outside evidence `o` is the union, over the interface values the outside evidence leaves possible, of the inside
 > field at that value — **for all such evidences at once** — **iff** the family amalgamates.
 
-The equivalence is for that universal statement with the identity readout.  For one arbitrary question about the
-inside, amalgamation suffices but is not necessary; without amalgamation the equation can fail; on a family that is not
+The identity readout is not what the equivalence needs: for any one question about the inside, the same equation for
+all inside and outside evidences holds iff the family amalgamates, and the **point evidences** (each fixing the inside or
+the outside part of one situation) already force amalgamation.  Amalgamation always suffices; it is not necessary when
+the evidences are restricted, for instance to one fixed pair, or when they omit the point evidences; without
+amalgamation the equation can fail; on a family that is not
 closed under recombination the naive guard "the local field whenever the outside evidence is satisfiable" is wrong;
 two locally satisfiable parts may glue to nothing; and pairwise consistent pieces can have no global assignment
 [Vorob'ev 1962].  With the situation as the middle and its interface value as the middle's value, amalgamation *is*
@@ -1096,7 +1099,7 @@ database schemes [Beeri, Fagin, Maier, Yannakakis 1983] and semijoin reduction [
 `Cascade.Assembly.field_of_amalg`, `Cascade.Assembly.diag_not_fieldEq`, `Cascade.Assembly.ProductGuard.guard_wrong`,
 `Cascade.Assembly.EmptyJoin.no_admissible`, `Cascade.Assembly.CyclicMarginals.cyclic`,
 `Cascade.Assembly.amalg_iff_exchange`, `Cascade.Assembly.Unsaturated.amalg_without_saturation`,
-`Cascade.Assembly.eqRep_iff_difunctional`, `Cascade.Assembly.setRep_always`, `Cascade.Assembly.irect_iff`,
+`Cascade.Assembly.difunctional_iff_readouts`, `Cascade.Assembly.setRep_always`, `Cascade.Assembly.irect_iff`,
 `Cascade.Assembly.rect_iff_product`, `Cascade.Assembly.assembleThen_le`, `Cascade.Assembly.order_exact_iff`, `Cascade.TreeFamily.Tree.amalg_cut`,
 `Cascade.TreeFamily.Tree.fieldEq_cut`.  Routes: `Cascade.Assembly.route_agree`, `Cascade.Assembly.shareRoute_agree`,
 `Cascade.Assembly.route_eq_shareRoute`, `Cascade.Assembly.shareMsg_loses_correlation`,
@@ -1109,7 +1112,7 @@ Further declarations of this chapter, not cited above: `Cascade.Assembly.join_as
 `Cascade.Excursion.Disjunctive.no_bot`, `Cascade.Excursion.Unsealed.enlarged_route`,
 `Cascade.Excursion.route_iff_summary_enlarge`, `Cascade.Excursion.union_exact_of_top`,
 `Cascade.JoinTree.RelTree.runningIntersection_two`, `Cascade.Relational.absorb_right`, `Cascade.Relational.back_tc`,
-`Cascade.Relational.middleExchange_iff_via`, `Cascade.Relational.push_eq_zoomRel`, `Cascade.Relational.push_pull_gc`,
+`Cascade.Relational.middleExchange_iff_via`, `Cascade.Relational.push_pull_gc`,
 `Cascade.Relational.push_tc_eq_of_back`, `Cascade.Relational.push_tc_le`.
 ## 11. A general language of questions
 
@@ -1173,7 +1176,7 @@ are vocabulary of one signature, not part of the definition of inquiry.
 `Cascade.Language.Referential.refSig`, `Cascade.Language.Referential.refInterp`, `Cascade.Language.Referential.tr`,
 `Cascade.Language.Referential.tr_correct`, `Cascade.Language.Referential.fsemA_iff_sat`,
 `Cascade.Language.Referential.refFamily`, `Cascade.Language.Referential.answerOfA_eq`,
-`Cascade.Language.Referential.semanticAnswerA_eq`.
+`Cascade.Language.Referential.verdictA_eq`.
 Further declarations of this chapter, not cited above: `Cascade.Language.Iso.homEquiv`, `Cascade.Language.bottoms_homLE_iff`,
 `Cascade.Language.tops_homLE_iff`.
 ## 12. Two searches along homomorphisms and polarities
@@ -1307,7 +1310,7 @@ structures] is not proved.
 `Cascade.Language.MixedPolarity.mixed_polarity_counterexample`.  Implications: `Cascade.Language.Implication.family`,
 `Cascade.Language.Implication.closure`, `Cascade.Language.Implication.interior`, `Cascade.Language.Implication.Guard`,
 `Cascade.Language.Implication.guard_iff_nonempty`, `Cascade.Language.Implication.verdict_of_not_guard`,
-`Cascade.Language.Implication.upper`, `Cascade.Language.Implication.lower`, `Cascade.Language.Implication.verdict_eq`,
+`Cascade.Language.extreme`, `Cascade.Language.Implication.upper_mem`, `Cascade.Language.Implication.lower_mem`, `Cascade.Language.Implication.verdict_eq`,
 `Cascade.Language.Implication.verdict_eq_interval`.  Horn: `Cascade.Language.Clause.Horn`,
 `Cascade.Language.Clause.horn_forall_iff`, `Cascade.Language.Clause.dualHorn_exists_iff`,
 `Cascade.Language.no_possibility_decider`, `Cascade.Language.no_necessity_decider`,
@@ -1453,7 +1456,7 @@ identity without a naming discipline are outside that class.
 **Map.**  Presentations: `Form.Pres`, `Form.Comp`, `Form.Pres.lic_iff`, `Form.Pres.completesB_iff`,
 `Form.Pres.nonempty_iff`, `Form.Pres.resolved`.  Sandwich: `Cascade.Language.Completions.routeFml_posEx`,
 `Form.Pres.top_completes`, `Form.Pres.bot_completes`, `Cascade.Language.Completions.botHom`, `Form.Pres.possYes_iff`,
-`Form.Pres.possNo_iff`, `Form.Pres.bot_ans` and a second proof of it by extremal decision, `Cascade.Language.Completions.ans_of_ans_bot`, `Cascade.Language.Completions.sandwich`, `Cascade.Language.Completions.route_verdict`,
+`Form.Pres.possNo_iff`, `Form.Pres.bot_ans` and its map as a homomorphism of interpretations, `Cascade.Language.Completions.botHom`, `Cascade.Language.Completions.sandwich`, `Cascade.Language.Completions.route_verdict`,
 `Form.Pres.struct_of_mentionsOK`, `Cascade.Language.Completions.NonTransitive.possNo_fails`, `Form.Pres.ask_determined`,
 `Form.Pres.ask_underdetermined`, `Form.Pres.ask_noAdmissible`.  Identity: `Form.Pres.ans_rename`,
 `Form.Pres.ans_of_isoLeafEquiv`, `Form.Pres.OneHolder.rename_not_isoLeaf`, `Form.Pres.agree_route_iff_dist`,
@@ -1468,7 +1471,7 @@ identity without a naming discipline are outside that class.
 `Form.glue_exact`, `Form.reuse_of_summary`, `Form.Pres.ask_glue`, `Form.Pres.ask_glue_reuse`,
 `Form.Pres.Open.Cut.recomb_completes`, `Form.Pres.Open.Cut.amalg`, `Form.Pres.Open.Cut.field_local`,
 `Form.Pres.Open.Cut.fibre_product`, `Form.Pres.Open.Reentry.inside_route_not_inside_question`,
-`Form.Pres.Open.Cut.field_inside_route`, `Form.Pres.Open.Cut.qVerdict_extremal`, `Form.Pres.Open.Cut.qVerdict_extremal_resolved`, `Form.Pres.Open.Split.askLocal_sound`,
+`Form.Pres.Open.Cut.field_inside_route`, `Form.Pres.Open.Cut.verdict_extremal`, `Form.Pres.Open.Cut.verdict_extremal_resolved`, `Form.Pres.Open.Split.askLocal_sound`,
 `Form.Pres.Open.Split.askLocal_eq_ask`, `Form.Pres.Open.Straddle.no_recombination`.
 Further declarations of this chapter, not cited above: `Cascade.Language.Completions.possNo_iff_of_hom`,
 `Cascade.Language.Completions.possYes_iff_of_hom`, `Form.LeafClaim.Claim.possNo_bot`,
@@ -1594,8 +1597,8 @@ the family.
 `Form.Joint.JInput.suppliedRelative_of_globallyFaithful`, `Form.JointPotentialDemo.idle_rival_refuses`.  Stratum and adequacy:
 `Form.Joint.JInput.Potential`, `Form.Joint.JInput.potential_supply`, `Form.Joint.JInput.jAdm_potential`,
 `Form.Joint.JInput.Essential`, `Form.Joint.JInput.sameOut_of_agree_essential`, `Form.Joint.JInput.essential_mem`,
-`Form.Joint.JInput.WithinEss`, `Form.Joint.JInput.SuppliedRelative`, `Form.Joint.JInput.crSpace`,
-`Form.Joint.JInput.CRAdequate`, `Form.Joint.JInput.exists_adequate_iff`, `Form.Joint.JInput.jVerdict_of_adequate`,
+`Form.Joint.JInput.Within`, `Cascade.Answer.Readings.Space.Relative`, `Form.Joint.JInput.crSpace`,
+`Cascade.Answer.Readings.Space.Adequate`, `Form.Joint.JInput.exists_adequate_iff`, `Form.Joint.JInput.verdict_of_adequate`,
 `Form.Joint.JInput.stratum_insensitive`; the two-slot and idle-slot examples are declared
 in a cases module that imports material outside this book, and are checked in the case atlas (`CASES.md`).  Equivalence: `Form.Joint.JInput.ConsEquiv`,
 `Form.Joint.JInput.crSpace_agreeOn`, `Form.Joint.JInput.slotAdequacy_repackage`,
@@ -1607,7 +1610,7 @@ in a cases module that imports material outside this book, and are checked in th
 `Form.JointPotentialDemo.needed_not_contract_relative`,
 `Form.JointPotentialDemo.conservative_unfaithful`.  The procedure: `Form.Joint.JInput.slotAdequacy`,
 `Form.Joint.JInput.slotAdequacy_decides`, `Form.Joint.JInput.slotAdequacy_sound`, `Form.Joint.JInput.slotAdequacy_unfaithful`,
-`Form.Joint.JInput.slotAdequacy_unresolved`; leaf claims `Form.LeafClaim.JLeafClaim.jpVerdict_ofJF`.
+`Form.Joint.JInput.slotAdequacy_unresolved`; leaf claims `Form.LeafClaim.JLeafClaim.verdict_ofJF`.
 Further declarations of this chapter, not cited above: `Form.LeafClaim.JLeafClaim.std_inapplicable_iff_not_denotes`.
 ## 15. Exact answers and executable reasoning
 
@@ -1766,12 +1769,12 @@ enumerates the library's own settings; a new setting is asked through `Cascade.a
 **Map.**  Joint routes: `Cascade.Answer.jointRoutes_answers_iff`, `Cascade.Answer.jointRoutes_repackage`.  Route order: `Cascade.Answer.tryRoutes_answered_iff`, `Cascade.Answer.dispatch_answered_perm`.  Evaluation over
 suppliers: `Cascade.Reference.Decider`, `Cascade.Reference.Decider.Decides`,
 `Cascade.Reference.Decider.Decides.eq_toAtoms`, `Cascade.Reference.AtomTable`, `Cascade.Reference.AtomTable.decides`,
-`Cascade.Reference.AtomTable.problems_eq_nil_iff`, `Cascade.Supplied.run`, `Cascade.Supplied.run_eq_semanticAnswerA`,
+`Cascade.Reference.AtomTable.problems_eq_nil_iff`, `Cascade.Supplied.run`, `Cascade.Supplied.run_eq_verdictA`,
 `Cascade.Supplied.run_sound`, `Cascade.Supplied.run_budget_cases`, `Cascade.Supplied.run_malformed_reason`,
-`Cascade.Supplied.runTable_eq_semanticAnswerA`.  Varying suppliers: `Cascade.Reference.PossibleAnsOver`,
-`Cascade.Reference.semanticAnswerOver`, `Cascade.Reference.semanticAnswerOver_eq`, `Cascade.Reference.SupplierFamily`,
+`Cascade.Supplied.runTable_eq_verdictA`.  Varying suppliers: `Cascade.Reference.PossibleAnsOver`,
+`Cascade.Reference.verdictOver_eq`, `Cascade.Reference.SupplierFamily`,
 `Cascade.Reference.AtomInterval.family_nonempty_iff`, `Cascade.Reference.AtomInterval.possibleAnsOver_iff_members`,
-`Cascade.Supplied.runFamily`, `Cascade.Supplied.runFamily_eq_semanticAnswerOver`, `Cascade.Supplied.runFamily_cases`,
+`Cascade.Supplied.runFamily`, `Cascade.Supplied.runFamily_eq_verdictOver`, `Cascade.Supplied.runFamily_cases`,
 `Cascade.Examples.Supplied.varying_family`, `Cascade.Examples.Supplied.interval_mixed`.  Routes:
 `Cascade.Answer.Route`, `Cascade.Answer.Route.sound`, `Cascade.Answer.Decline`, `Cascade.Answer.Out.refused_ne_answered`,
 `Cascade.Answer.dispatch`, `Cascade.Answer.dispatch_sound`, `Cascade.Answer.dispatch_append`,

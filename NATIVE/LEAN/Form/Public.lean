@@ -54,18 +54,18 @@ theorem inRange_relE (E : List Edge) (S T : List Nat) :
 theorem Walk.eq_of_zero {E : List Edge} {a b : Nat} (w : Walk E 0 a b) : a = b := by
   cases w; rfl
 
-theorem uwalk_eq_of_zero {n : Nat} {es : List GEdge} {a b : Fin n} (w : UWalk n es 0 a b) :
-    a = b := by
+theorem uwalk_eq_of_zero {n : Nat} {es : List GEdge} {a b : Fin n}
+    (w : GEdge.Walk (fun _ => True) n es 0 a b) : a = b := by
   cases w; rfl
 
 theorem walk_iff_uwalk {E : List Edge} {n : Nat} (hr : ∀ e ∈ E, e.1 < n ∧ e.2 < n) :
-    ∀ {k : Nat} {a b : Fin n}, Walk E k a.val b.val ↔ UWalk n (toG E) k a b := by
+    ∀ {k : Nat} {a b : Fin n}, Walk E k a.val b.val ↔ GEdge.Walk (fun _ => True) n (toG E) k a b := by
   intro k
   induction k with
   | zero =>
     intro a b
     constructor
-    · intro w; rw [Fin.ext (Walk.eq_of_zero w)]; exact UWalk.nil b
+    · intro w; rw [Fin.ext (Walk.eq_of_zero w)]; exact GEdge.Walk.nil b
     · intro w; rw [uwalk_eq_of_zero w]; exact .nil _
   | succ k ih =>
     intro a b
@@ -74,11 +74,11 @@ theorem walk_iff_uwalk {E : List Edge} {n : Nat} (hr : ∀ e ∈ E, e.1 < n ∧ 
       cases w with
       | @cons _ _ m _ he rest =>
         have hm : m < n := (hr _ he).2
-        exact UWalk.cons ⟨a.val, m, .always⟩ (List.mem_map.2 ⟨_, he, rfl⟩) rfl rfl
+        exact GEdge.Walk.cons ⟨a.val, m, .always⟩ (List.mem_map.2 ⟨_, he, rfl⟩) rfl rfl trivial
           ((ih (a := ⟨m, hm⟩)).1 rest)
     · intro w
       cases w with
-      | @cons _ _ m _ e he hs hd rest =>
+      | @cons _ _ m _ e he hs hd _ rest =>
         simp only [toG, List.mem_map] at he
         obtain ⟨e0, he0, rfl⟩ := he
         simp only at hs hd

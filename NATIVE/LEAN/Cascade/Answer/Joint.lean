@@ -5,11 +5,11 @@ import Form.JointPotential
 # Cascade.Answer.Joint — a joint question over structure, reference and attributed claims
 
 A joint input `J` (an open presentation with descriptions, typed accounts, attributed reports and
-supplied meanings) and a joint question `q` have the verdict `J.jVerdict q` under the supplied
-meanings (`JointCorrect`).  An **answer** is that verdict when the supplied meaning lies within its
+supplied meanings) and a joint question `q` have the verdict of the possible answers under the
+supplied meanings, `Verdict.ofPossible` of `Form.Joint.JInput.JPossible` (`JointCorrect`).  An **answer** is that verdict when the supplied meaning lies within its
 contracts wherever it matters on the potential-admission stratum
-(`Form.Joint.JInput.SuppliedRelative`) and the verdict is also that of every completion-relative
-reading of the domain slots (`Form.Joint.JInput.CRAdequate`): the joint setting's correctness is
+(`(J.crSpace q).Relative J.slotSem`) and the verdict is also that of every completion-relative
+reading of the domain slots (`(J.crSpace q).Adequate v`): the joint setting's correctness is
 `JointAdequate`, the conjunction of the three.  The second conjunct is not idle: without it the third
 holds for every verdict when no reading is relative.  The stratum and the instances a reading must
 respect are read off the meaning of the constraints, not their wording, so two constraint lists that
@@ -59,7 +59,7 @@ structure JointAsk where
   J : Form.Joint.JInput
   q : Form.Joint.JQ
 
-def JointCorrect (a : JointAsk) (v : Verdict) : Prop := v = a.J.jVerdict a.q
+def JointCorrect (a : JointAsk) (v : Verdict) : Prop := v = Verdict.ofPossible (a.J.JPossible a.q)
 
 theorem jointCorrect_functional : ∀ a v w, JointCorrect a v → JointCorrect a w → v = w := by
   intro a v w h1 h2; rw [h1, h2]
@@ -68,7 +68,7 @@ theorem jointCorrect_functional : ∀ a v w, JointCorrect a v → JointCorrect a
 meanings lie within their contracts wherever they matter on the potential-admission stratum; and the
 verdict is that of every completion-relative reading of the domain slots. -/
 def JointAdequate (a : JointAsk) (v : Verdict) : Prop :=
-  JointCorrect a v ∧ a.J.SuppliedRelative a.q ∧ a.J.CRAdequate a.q v
+  JointCorrect a v ∧ (a.J.crSpace a.q).Relative a.J.slotSem ∧ (a.J.crSpace a.q).Adequate v
 
 theorem jointAdequate_functional : ∀ a v w, JointAdequate a v → JointAdequate a w → v = w :=
   fun a v w h1 h2 => jointCorrect_functional a v w h1.1 h2.1
@@ -81,7 +81,7 @@ theorem jointAdequate_repackage (J : Form.Joint.JInput) (q : Form.Joint.JQ) {cs 
     JointAdequate ⟨{ J with constraints := cs }, q⟩ v ↔ JointAdequate ⟨J, q⟩ v := by
   unfold JointAdequate JointCorrect
   simp only
-  rw [J.jVerdict_repackage h q, J.suppliedRelative_repackage h q, J.crAdequate_repackage h q v]
+  rw [J.verdict_repackage h q, J.suppliedRelative_repackage h q, J.crAdequate_repackage h q v]
 
 /-- Constraints use no domain slots. -/
 def jointSlotFree (a : JointAsk) : Bool := (a.J.constraints.flatMap Form.Joint.JInput.JF.slots).isEmpty
@@ -218,7 +218,7 @@ theorem jointCompletionRelative_exact (a : JointAsk) :
   simp only [jointSlotsExec_answer_iff]
   rw [a.J.slotAdequacy_decides]
   constructor
-  · rintro ⟨hs, v, hr, ha⟩; exact ⟨hs, v, (a.J.jVerdict_of_adequate hr ha).symm, hr, ha⟩
+  · rintro ⟨hs, v, hr, ha⟩; exact ⟨hs, v, (a.J.verdict_of_adequate hr ha).symm, hr, ha⟩
   · rintro ⟨hs, v, -, hr, ha⟩; exact ⟨hs, v, hr, ha⟩
 
 /-- On validated questions the route declines only for missing, unusable, unfaithful or unresolved

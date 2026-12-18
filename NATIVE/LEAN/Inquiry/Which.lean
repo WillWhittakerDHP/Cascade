@@ -31,37 +31,27 @@ question "`law ℓ [x]`?".  Law appending is conservative (`fsem_laws_append`).
 namespace Inquiry
 open Cascade
 
-/-- A formula calls only laws `< n`. -/
-def lawsBelow (n : Nat) : Fml → Bool
-  | .not p => lawsBelow n p
-  | .and p q => lawsBelow n p && lawsBelow n q
-  | .or p q => lawsBelow n p && lawsBelow n q
-  | .allQ p q => lawsBelow n p && lawsBelow n q
-  | .someQ p q => lawsBelow n p && lawsBelow n q
-  | .law i _ => decide (i < n)
-  | _ => true
-
-theorem lawsBelow_of_fmlOK (I : Input) {nL n : Nat} (h : nL ≤ n) :
-    ∀ (dep : Nat) (φ : Fml), I.fmlOK nL dep φ = true → lawsBelow n φ = true
+theorem callsBelow_of_fmlOK (I : Input) {nL n : Nat} (h : nL ≤ n) :
+    ∀ (dep : Nat) (φ : Fml), I.fmlOK nL dep φ = true → Reference.callsBelow n φ = true
   | _, .tt, _ => rfl
   | _, .ff, _ => rfl
   | dep, .not p, hp => by
-    simp only [Input.fmlOK] at hp; simp only [lawsBelow]; exact lawsBelow_of_fmlOK I h dep p hp
+    simp only [Input.fmlOK] at hp; simp only [Reference.callsBelow]; exact callsBelow_of_fmlOK I h dep p hp
   | dep, .and p q, hp => by
-    simp only [Input.fmlOK, Bool.and_eq_true] at hp; simp only [lawsBelow, Bool.and_eq_true]
-    exact ⟨lawsBelow_of_fmlOK I h dep p hp.1, lawsBelow_of_fmlOK I h dep q hp.2⟩
+    simp only [Input.fmlOK, Bool.and_eq_true] at hp; simp only [Reference.callsBelow, Bool.and_eq_true]
+    exact ⟨callsBelow_of_fmlOK I h dep p hp.1, callsBelow_of_fmlOK I h dep q hp.2⟩
   | dep, .or p q, hp => by
-    simp only [Input.fmlOK, Bool.and_eq_true] at hp; simp only [lawsBelow, Bool.and_eq_true]
-    exact ⟨lawsBelow_of_fmlOK I h dep p hp.1, lawsBelow_of_fmlOK I h dep q hp.2⟩
+    simp only [Input.fmlOK, Bool.and_eq_true] at hp; simp only [Reference.callsBelow, Bool.and_eq_true]
+    exact ⟨callsBelow_of_fmlOK I h dep p hp.1, callsBelow_of_fmlOK I h dep q hp.2⟩
   | dep, .allQ p q, hp => by
-    simp only [Input.fmlOK, Bool.and_eq_true] at hp; simp only [lawsBelow, Bool.and_eq_true]
-    exact ⟨lawsBelow_of_fmlOK I h _ p hp.1, lawsBelow_of_fmlOK I h _ q hp.2⟩
+    simp only [Input.fmlOK, Bool.and_eq_true] at hp; simp only [Reference.callsBelow, Bool.and_eq_true]
+    exact ⟨callsBelow_of_fmlOK I h _ p hp.1, callsBelow_of_fmlOK I h _ q hp.2⟩
   | dep, .someQ p q, hp => by
-    simp only [Input.fmlOK, Bool.and_eq_true] at hp; simp only [lawsBelow, Bool.and_eq_true]
-    exact ⟨lawsBelow_of_fmlOK I h _ p hp.1, lawsBelow_of_fmlOK I h _ q hp.2⟩
+    simp only [Input.fmlOK, Bool.and_eq_true] at hp; simp only [Reference.callsBelow, Bool.and_eq_true]
+    exact ⟨callsBelow_of_fmlOK I h _ p hp.1, callsBelow_of_fmlOK I h _ q hp.2⟩
   | dep, .law i args, hp => by
     simp only [Input.fmlOK, Bool.and_eq_true, decide_eq_true_eq] at hp
-    simp only [lawsBelow, decide_eq_true_eq]; omega
+    simp only [Reference.callsBelow, decide_eq_true_eq]; omega
   | _, .denotes _, _ => rfl
   | _, .exists_ _, _ => rfl
   | _, .refIs _ _, _ => rfl
@@ -74,30 +64,30 @@ theorem lawsBelow_of_fmlOK (I : Input) {nL n : Nat} (h : nL ≤ n) :
 
 /-- **Appending laws is conservative** for formulas that call only existing laws. -/
 theorem fsem_laws_append (I : Input) (W : World) (L M : List Law) :
-    ∀ (env : List Nat) (φ : Fml), lawsBelow L.length φ = true →
+    ∀ (env : List Nat) (φ : Fml), Reference.callsBelow L.length φ = true →
       (fsem I W (L ++ M) env φ ↔ fsem I W L env φ)
   | _, .tt, _ => by rw [fsem, fsem]
   | _, .ff, _ => by rw [fsem, fsem]
   | env, .not p, h => by
     rw [fsem, fsem, fsem_laws_append I W L M env p h]
   | env, .and p q, h => by
-    simp only [lawsBelow, Bool.and_eq_true] at h
+    simp only [Reference.callsBelow, Bool.and_eq_true] at h
     rw [fsem, fsem, fsem_laws_append I W L M env p h.1, fsem_laws_append I W L M env q h.2]
   | env, .or p q, h => by
-    simp only [lawsBelow, Bool.and_eq_true] at h
+    simp only [Reference.callsBelow, Bool.and_eq_true] at h
     rw [fsem, fsem, fsem_laws_append I W L M env p h.1, fsem_laws_append I W L M env q h.2]
   | env, .allQ κ p, h => by
-    simp only [lawsBelow, Bool.and_eq_true] at h
+    simp only [Reference.callsBelow, Bool.and_eq_true] at h
     rw [fsem, fsem]
     exact forall_congr' fun x => imp_congr_right fun _ => imp_congr
       (fsem_laws_append I W L M _ κ h.1) (fsem_laws_append I W L M _ p h.2)
   | env, .someQ κ p, h => by
-    simp only [lawsBelow, Bool.and_eq_true] at h
+    simp only [Reference.callsBelow, Bool.and_eq_true] at h
     rw [fsem, fsem]
     exact exists_congr fun x => and_congr_right fun _ => and_congr
       (fsem_laws_append I W L M _ κ h.1) (fsem_laws_append I W L M _ p h.2)
   | env, .law i args, h => by
-    simp only [lawsBelow, decide_eq_true_eq] at h
+    simp only [Reference.callsBelow, decide_eq_true_eq] at h
     have e1 : (L ++ M)[i]? = L[i]? := List.getElem?_append_left h
     have e2 : (L ++ M).take i = L.take i := List.take_append_of_le_length (by omega)
     rw [fsem, fsem]
@@ -250,11 +240,11 @@ theorem fsem_withWhich (I : Input) (κ p : Fml) (W : World) (L : List Law) (env 
 /-- Laws never restrict interpretations: the admissible family is unchanged. -/
 theorem admissible_withWhich_iff (I : Input) (κ p : Fml) (hwf : I.checkWF = true) (W : World) :
     Admissible (withWhich I κ p) W ↔ Admissible I W := by
-  have hcons : ∀ c ∈ I.constraints, lawsBelow I.laws.length c = true := by
+  have hcons : ∀ c ∈ I.constraints, Reference.callsBelow I.laws.length c = true := by
     intro c hc
     unfold Input.checkWF at hwf
     simp only [Bool.and_eq_true, List.all_eq_true] at hwf
-    exact lawsBelow_of_fmlOK I le_rfl 0 c (hwf.1.2 c hc)
+    exact callsBelow_of_fmlOK I le_rfl 0 c (hwf.1.2 c hc)
   have key : ∀ c ∈ I.constraints,
       fsem (withWhich I κ p) W (withWhich I κ p).laws [] c ↔ fsem I W I.laws [] c := by
     intro c hc
@@ -314,9 +304,9 @@ def whichStatus (I : Input) (κ p : Fml) (b : Option Nat) : List (Nat × Outcome
 theorem whichStatus_sound (I : Input) (κ p : Fml) (hwf : I.checkWF = true)
     (hw : whichOK I κ p = true) {b : Option Nat} {x : Nat} (hx : x < I.nDesc) {v : Verdict}
     (hv : (Reference.runPolar (withWhich I κ p) (whichQ I x) b).1 = .verdict v) :
-    (v.poss.has .yes = true ↔ ∃ W, Admissible I W ∧ WhichHolds I κ p W x) ∧
-    (v.poss.has .no = true ↔ ∃ W, Admissible I W ∧ ¬ WhichHolds I κ p W x) ∧
-    v.poss.has .inapplicable = false := by
+    (v.toPoss.has .yes = true ↔ ∃ W, Admissible I W ∧ WhichHolds I κ p W x) ∧
+    (v.toPoss.has .no = true ↔ ∃ W, Admissible I W ∧ ¬ WhichHolds I κ p W x) ∧
+    v.toPoss.has .inapplicable = false := by
   have hrun : Reference.run (withWhich I κ p) (.polar (whichQ I x)) b = .verdict v := by
     rw [run_eq_runPolar _ _ _ (checkWF_withWhich I κ p hwf hw) (checkQ_whichQ I κ p hx)]
     exact hv

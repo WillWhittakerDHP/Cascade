@@ -1675,7 +1675,7 @@ verdict is the request's semantic answer under every completion of the catalogue
 whole run's counted work is at most the certificate `C`, and `C ≤ B`. -/
 theorem runC_answered {S : Catalogue} {I : Input} {r : Request} {B : Nat} {v : Verdict} {pl : DPlan}
     {C : Nat} {tr : Option Trace} (h : (runC S I r B).val = (.answered v pl C, tr)) :
-    (∀ σ, ExtendsAt σ S I → v = rSemanticAnswer σ I r) ∧ (runC S I r B).work ≤ C ∧ C ≤ B := by
+    (∀ σ, ExtendsAt σ S I → v = Verdict.ofPossible (RPossible σ I r)) ∧ (runC S I r B).work ≤ C ∧ C ≤ B := by
   cases hs : (shapeC S r).val with
   | none => simp [runC, hs] at h
   | some sh =>

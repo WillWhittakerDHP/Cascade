@@ -43,7 +43,7 @@ then answers from
   declared, of settled existence and have no outside holder below them (`innerB`);
 * `askLocal_eq_ask_of_verdict` — it answers only where `ask` answers, with the same outcome: it
   answers no question that `ask` declines;
-* `askLocal_sound` — every verdict it returns is the declarative verdict `Form.Pres.qVerdict` of
+* `askLocal_sound` — every verdict it returns is the declarative verdict (`Cascade.Verdict.ofPossible` of `Form.Pres.QPossible`) of
   the route question;
 * `askLocal_answers` — on its class, for resolved presentations, it never declines.
 
@@ -56,8 +56,8 @@ decided by the global guard, never by the local pieces.
 
 ## Reuse of stored outside summaries
 
-`askWith` runs the same procedure with stored outside summaries.  Stored summaries equal as sets
-to the current ones give the current answer, with the guard re-run (`askWith_stored`).  The top's
+`askLocal` also runs with stored outside summaries given as arguments.  Stored summaries equal as sets
+to the current ones give the current answer, with the guard re-run (`askLocal_stored`).  The top's
 outside summary depends only on the outside scope: two presentations with the same sealed outside
 holders and the same licensing among them and the exterior have the same top summary
 (`topSumm_agree`, checked by `outsideAgreeB`), whatever their inside declarations and whatever the
@@ -208,16 +208,6 @@ theorem route_iff_half_summary {E₁ E₂ : List Edge} {J S T : List Nat} {ℓ :
       exact List.mem_append_right _ (mem_summ.2 ⟨hJI p hp, hJI q hq, h1, h2,
         hw.ports (fun v h2v hv hvI => hv (hocc v h2v hvI))⟩)
 
-theorem length_flatMap_le {α β : Type} (l : List α) (f : α → List β) (n : Nat)
-    (h : ∀ x ∈ l, (f x).length ≤ n) : (l.flatMap f).length ≤ l.length * n := by
-  induction l with
-  | nil => simp
-  | cons x l ih =>
-    simp only [List.flatMap_cons, List.length_append, List.length_cons]
-    have h1 := h x (List.mem_cons_self ..)
-    have h2 := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
-    rw [Nat.succ_mul]; omega
-
 /-- `l.map`, for a function returning a value with a count, adding up the counts. -/
 def mapCount {α β : Type} (f : α → β × Nat) : List α → List β × Nat
   | [] => ([], 0)
@@ -246,8 +236,8 @@ theorem mapCount_snd_le {α β : Type} (f : α → β × Nat) (p : α → Bool) 
 theorem summ_length_le (E : List Edge) (I : List Nat) (ℓ : Nat) :
     (summ E I ℓ).length ≤ I.length * (ℓ * I.length) := by
   unfold summ
-  refine length_flatMap_le _ _ _ (fun p _ => ?_)
-  refine (length_flatMap_le _ _ I.length (fun k hk => ?_)).trans (by simp)
+  refine Cascade.Listed.length_flatMap_le _ _ _ (fun p _ => ?_)
+  refine (Cascade.Listed.length_flatMap_le _ _ I.length (fun k hk => ?_)).trans (by simp)
   rw [List.length_map]
   have hnd : ((hlTab E I p ℓ).getD k []).Nodup := by
     rw [hlTab_getD E I p ℓ k (by simp at hk; omega)]
@@ -785,7 +775,7 @@ theorem topInC_snd_le :
     simp only [topInOf]
     refine (filterCount_snd_le _ 1 _ (fun e _ => by split <;> simp)).trans ?_
     rw [Nat.mul_one, ← σ.innerOf_length R]
-    exact length_flatMap_le _ _ _ (fun _ _ => by simp)
+    exact Cascade.Listed.length_flatMap_le _ _ _ (fun _ _ => by simp)
   show (σ.sealTC R).2 + (topInOf R (σ.sealT R)).2 ≤ _
   omega
 
@@ -797,7 +787,7 @@ theorem topOutC_snd_le :
   have h1 := σ.sealTC_snd_le R
   have h2 : ((σ.outerL R).flatMap (fun a => (σ.outerL R).map (fun c => (a, c)))).length ≤
       (σ.outerL R).length * (σ.outerL R).length :=
-    length_flatMap_le _ _ _ (fun _ _ => by simp)
+    Cascade.Listed.length_flatMap_le _ _ _ (fun _ _ => by simp)
   show (σ.sealTC R).2 + ((σ.outerL R).flatMap (fun a => (σ.outerL R).map (fun c => (a, c)))).length ≤ _
   omega
 
@@ -944,9 +934,12 @@ def msgOuter : String := "an endpoint has a holder below it declared outside the
 /-- Every endpoint is of settled existence. -/
 def settledB (S T : List Nat) : Bool := (S ++ T).all (fun x => !decide (x ∈ R.unsettled))
 
-/-- **The procedure with given outside summaries**: the class checks, the global guard, then the
-local searches. -/
-def askWith (tOut bOut : List (Nat × Nat × Nat)) (S T : List Nat) (ℓ : Nat) : Out :=
+/-- **The local procedure**: the guard, then the inside piece with the outside summaries, at the top
+and, for resolved presentations, at the bottom.  The outside summaries `tOut`, `bOut` are computed from
+the outside pieces (`topSumm`, `botSumm`) unless stored ones are supplied; stored summaries equal as
+sets to the current ones give the same outcome (`askLocal_stored`). -/
+def askLocal (S T : List Nat) (ℓ : Nat) (tOut : List (Nat × Nat × Nat) := σ.topSumm R ℓ)
+    (bOut : List (Nat × Nat × Nat) := σ.botSumm R ℓ) : Out :=
   if !R.wellDeclared then .unsupported msgMalformed
   else if !(S ++ T).all (fun x => decide (x ∈ R.refs)) then .unsupported msgUndeclared
   else if !settledB R S T then .unsupported msgUnsettled
@@ -956,9 +949,6 @@ def askWith (tOut bOut : List (Nat × Nat × Nat)) (S T : List Nat) (ℓ : Nat) 
   else if !R.resolved then .unsupported msgUnresolved
   else if σ.botWith R bOut S T ℓ then .determined true
   else .underdetermined
-
-/-- **The local procedure**: the outside summaries are computed from the outside pieces. -/
-def askLocal (S T : List Nat) (ℓ : Nat) : Out := σ.askWith R (σ.topSumm R ℓ) (σ.botSumm R ℓ) S T ℓ
 
 /-- **The class test**: well declared, endpoints declared and of settled existence, no endpoint
 above an outside holder. -/
@@ -981,7 +971,7 @@ theorem askLocal_eq_ask (hw : R.wellDeclared = true) {S T : List Nat}
     (ℓ : Nat) : σ.askLocal R S T ℓ = R.ask S T ℓ := by
   obtain ⟨hd, hu⟩ := (endpointsOK_iff R).1 he
   have hs := R.wellDeclared_struct hw
-  unfold askLocal askWith Pres.ask
+  unfold askLocal Pres.ask
   simp only [hw, hd, hu, he, hS, hT, hs, Bool.not_true, Bool.and_self, Bool.false_eq_true, ↓reduceIte,
     Bool.true_and]
   by_cases hpk : (R.presOK && R.knownOK) = true
@@ -1003,7 +993,7 @@ theorem askLocal_unsettled (hw : R.wellDeclared = true) {S T : List Nat}
     obtain ⟨x, hx, hxu⟩ := hu
     simp only [settledB, List.all_eq_false]
     exact ⟨x, hx, by simp [hxu]⟩
-  unfold askLocal askWith
+  unfold askLocal
   simp [hw, hd, hu']
 
 /-- The verdict an outcome reports, if it reports one. -/
@@ -1020,7 +1010,7 @@ procedure answers no question that `Form.Pres.ask` declines. -/
 theorem askLocal_eq_ask_of_verdict {S T : List Nat} {ℓ : Nat} {v : Cascade.Verdict}
     (h : (σ.askLocal R S T ℓ).verdict? = some v) : σ.askLocal R S T ℓ = R.ask S T ℓ := by
   have h' := h
-  unfold askLocal askWith at h'
+  unfold askLocal at h'
   by_cases hw : R.wellDeclared = true
   swap; · simp [hw, Out.verdict?] at h'
   by_cases hd : (S ++ T).all (fun x => decide (x ∈ R.refs)) = true
@@ -1038,9 +1028,9 @@ verdict over all completions of the route question.  (Its endpoints are of settl
 they exist in every completion and the route question's presupposition holds throughout.) -/
 theorem askLocal_sound {S T : List Nat} {ℓ : Nat} {v : Cascade.Verdict}
     (h : (σ.askLocal R S T ℓ).verdict? = some v) :
-    v = R.qVerdict .tt (.atom (.route S T ℓ)) := by
-  rw [R.qVerdict_route]
-  unfold askLocal askWith at h
+    v = Cascade.Verdict.ofPossible (R.QPossible .tt (.atom (.route S T ℓ))) := by
+  rw [R.verdict_route]
+  unfold askLocal at h
   by_cases hw : R.wellDeclared = true
   swap; · simp [hw, Out.verdict?] at h
   by_cases hd : (S ++ T).all (fun x => decide (x ∈ R.refs)) = true
@@ -1102,7 +1092,7 @@ theorem askLocal_answers {S T : List Nat} (hc : σ.classB R S T = true) (hr : R.
     (ℓ : Nat) : ∃ v, (σ.askLocal R S T ℓ).verdict? = some v := by
   simp only [classB, Bool.and_eq_true] at hc
   obtain ⟨⟨⟨⟨hw, hd⟩, hu⟩, hS⟩, hT⟩ := hc
-  unfold askLocal askWith
+  unfold askLocal
   simp only [hw, hd, hu, hS, hT, hr, Bool.not_true, Bool.and_self, Bool.false_eq_true, ↓reduceIte]
   split
   · exact ⟨_, rfl⟩
@@ -1113,25 +1103,25 @@ theorem askLocal_answers {S T : List Nat} (hc : σ.classB R S T = true) (hr : R.
   · exact ⟨_, rfl⟩
 
 /-- The local procedure never reports a resource refusal. -/
-theorem askWith_ne_refused (tOut bOut : List (Nat × Nat × Nat)) (S T : List Nat) (ℓ b : Nat) :
-    σ.askWith R tOut bOut S T ℓ ≠ .refused b := by
-  unfold askWith
+theorem askLocal_ne_refused (tOut bOut : List (Nat × Nat × Nat)) (S T : List Nat) (ℓ b : Nat) :
+    σ.askLocal R S T ℓ tOut bOut ≠ .refused b := by
+  unfold askLocal
   repeat (first | split | simp)
 
 /-! ## Reuse of stored outside summaries -/
 
 /-- **Stored outside summaries equal (as sets) to the current ones give the current answer**; the
 class checks and the global guard are run on the current presentation. -/
-theorem askWith_stored {tOut bOut : List (Nat × Nat × Nat)} {S T : List Nat} {ℓ : Nat}
+theorem askLocal_stored {tOut bOut : List (Nat × Nat × Nat)} {S T : List Nat} {ℓ : Nat}
     (ht : ∀ x, x ∈ tOut ↔ x ∈ σ.topSumm R ℓ) (hb : ∀ x, x ∈ bOut ↔ x ∈ σ.botSumm R ℓ) :
-    σ.askWith R tOut bOut S T ℓ = σ.askLocal R S T ℓ := by
+    σ.askLocal R S T ℓ tOut bOut = σ.askLocal R S T ℓ := by
   have e1 : σ.yesWith R tOut S T ℓ = σ.yesWith R (σ.topSumm R ℓ) S T ℓ := by
     unfold yesWith
     exact sRouteB_congr (mem_append_congr (fun _ => Iff.rfl) ht) _ _ _
   have e2 : σ.botWith R bOut S T ℓ = σ.botWith R (σ.botSumm R ℓ) S T ℓ := by
     unfold botWith
     exact sRouteB_congr (mem_append_congr (fun _ => Iff.rfl) hb) _ _ _
-  unfold askLocal askWith
+  unfold askLocal
   rw [e1, e2]
 
 /-- The outer owners of a presentation for a split: the exterior and the sealed-outer holders. -/
@@ -1243,9 +1233,9 @@ theorem topSumm_agree {R' : Pres} (h : σ.outsideAgreeB R R' = true) (ℓ : Nat)
 
 /-- **Reuse of a stored top summary for a new inside**: a top summary stored for `R` serves every
 `R'` whose outside agrees with `R`'s, with the bottom summary and the guard computed for `R'`. -/
-theorem askWith_reuse_top {R' : Pres} (h : σ.outsideAgreeB R R' = true) {S T : List Nat} {ℓ : Nat} :
-    σ.askWith R' (σ.topSumm R ℓ) (σ.botSumm R' ℓ) S T ℓ = σ.askLocal R' S T ℓ :=
-  σ.askWith_stored R' (fun x => (σ.topSumm_agree R h ℓ x).symm) (fun _ => Iff.rfl)
+theorem askLocal_reuse_top {R' : Pres} (h : σ.outsideAgreeB R R' = true) {S T : List Nat} {ℓ : Nat} :
+    σ.askLocal R' S T ℓ (σ.topSumm R ℓ) (σ.botSumm R' ℓ) = σ.askLocal R' S T ℓ :=
+  σ.askLocal_stored R' (fun x => (σ.topSumm_agree R h ℓ x).symm) (fun _ => Iff.rfl)
 
 end Split
 

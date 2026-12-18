@@ -19,8 +19,8 @@ For a completion `(P, es)` of a stand-in `p : Standin n` the adapter builds
 two descriptions naming the endpoint slots' bearers, and as organization edges **exactly** `es`
 (`complOrg_hasEdge`).  This is the **hypothetical organization of that completion**: it exists only
 conditionally on the completion, and it is not an edit of any physical organization.  The
-adapter uses only two completions, both members of the family (`top_mem`: `(upSlots, hiN) ∈ Γ`,
-`bottom_mem`: `(upSlots, known) ∈ Γ`).  Slots absent in a completion remain blobs of the
+adapter uses only two completions, both members of the family (`Cascade.Standin.top_mem`: `(upSlots, hiN) ∈ Γ`,
+`Cascade.Standin.mid_mem`: `(upSlots, known) ∈ Γ`; both in `Cascade.Standin.Presence`).  Slots absent in a completion remain blobs of the
 hypothetical organization but carry none of its edges, so no walk of positive length touches them.
 
 * **Conditional** (per completion): on `complInput n es s t` the request-level semantics is
@@ -134,20 +134,17 @@ theorem edgesOf_compl {es : List GEdge} (hr : InRange n es) :
   simp only [Descent.edgeOK, e1, e2]
   rfl
 
-theorem gwalk_iff_uwalk {W : World} {es : List GEdge} (hu : Ungated es) {k : Nat} {a z : Fin n} :
-    GWalk W n es k a z ↔ UWalk n es k a z :=
-  ⟨gwalk_toU, uwalk_gwalk hu⟩
-
 /-- **On the hypothetical organization the request-level link relation is the stand-in's
 edge-only route question.** -/
 theorem linkSem_compl {es : List GEdge} (hr : InRange n es) (hu : Ungated es) {s t : Fin n}
     {W : World} (h0 : W.ref 0 = some s.val) (h1 : W.ref 1 = some t.val) (ℓ : Nat) :
-    LinkSem es ℓ .atomic (complInput n es s t) W 0 1 ↔ ULinkQ n ℓ [s] [t] es := by
+    LinkSem es ℓ .atomic (complInput n es s t) W 0 1 ↔ LinkQ (fun _ => True) n ℓ [s] [t] es := by
   show (∃ b c, W.ref 0 = some b ∧ W.ref 1 = some c ∧
     ∃ a z : Fin n, Descent.Allows (complOrg n es) .atomic a ∧ Descent.Allows (complOrg n es) .atomic z ∧
       ConstituentOf (complOrg n es).H (complOrg n es).μ a b ∧
       ConstituentOf (complOrg n es).H (complOrg n es).μ z c ∧
-      ∃ k, 1 ≤ k ∧ k ≤ ℓ ∧ GWalk W n (Descent.edgesOf (complOrg n es) .atomic es) k a z) ↔ _
+      ∃ k, 1 ≤ k ∧ k ≤ ℓ ∧
+        GEdge.Walk (Gate.Holds W) n (Descent.edgesOf (complOrg n es) .atomic es) k a z) ↔ _
   rw [edgesOf_compl hr]
   constructor
   · rintro ⟨b, c, hb, hc, a, z, _, _, ha, hz, k, hk1, hk2, w⟩
@@ -157,12 +154,12 @@ theorem linkSem_compl {es : List GEdge} (hr : InRange n es) (hu : Ungated es) {s
     have ea : a = s := Fin.ext ((constituent_compl a s.val).mp ha).symm
     have ez : z = t := Fin.ext ((constituent_compl z t.val).mp hz).symm
     subst ea ez
-    exact ⟨a, by simp, z, by simp, k, hk1, hk2, (gwalk_iff_uwalk hu).mp w⟩
+    exact ⟨a, by simp, z, by simp, k, hk1, hk2, w.imp fun _ _ _ => trivial⟩
   · rintro ⟨a, ha, z, hz, k, hk1, hk2, w⟩
     simp only [List.mem_singleton] at ha hz
     subst ha hz
     refine ⟨a.val, z.val, h0, h1, a, z, rfl, rfl, (constituent_compl a a.val).mpr rfl,
-      (constituent_compl z z.val).mpr rfl, k, hk1, hk2, (gwalk_iff_uwalk hu).mpr w⟩
+      (constituent_compl z z.val).mpr rfl, k, hk1, hk2, w.imp fun _ he _ => hu.holds W he⟩
 
 theorem admissible_refs {es : List GEdge} {s t : Fin n} {W : World}
     (hW : Admissible (complInput n es s t) W) : W.ref 0 = some s.val ∧ W.ref 1 = some t.val := by
@@ -188,7 +185,7 @@ theorem admissible_w0 (es : List GEdge) (s t : Fin n) : Admissible (complInput n
 catalogue: determined yes iff the route exists on `es`, determined no otherwise. -/
 theorem rSem_compl {es : List GEdge} (hr : InRange n es) (hu : Ungated es) (s t : Fin n) (ℓ : Nat)
     (σ : SlotInterp) (hσ : ExtendsAt σ (linkCat es ℓ) (complInput n es s t)) :
-    rSemanticAnswer σ (complInput n es s t) linkReq =
+    Verdict.ofPossible (RPossible σ (complInput n es s t) linkReq) =
       .determined (if routeB n es [s] [t] ℓ then .yes else .no) := by
   have hsem : ∀ W, Admissible (complInput n es s t) W →
       rAnswerOf σ (complInput n es s t) linkReq W = if routeB n es [s] [t] ℓ then .yes else .no := by
@@ -200,20 +197,12 @@ theorem rSem_compl {es : List GEdge} (hr : InRange n es) (hu : Ungated es) (s t 
     unfold rAnswerOf
     simp only [linkReq, rsem, fsem, if_true, List.map, Tm.eval]
     cases hb : routeB n es [s] [t] ℓ
-    · have : ¬ ULinkQ n ℓ [s] [t] es := routeB_false_iff.mp hb
+    · have : ¬ LinkQ (fun _ => True) n ℓ [s] [t] es := routeB_false_iff.mp hb
       simp [hl, this]
-    · have : ULinkQ n ℓ [s] [t] es := routeB_iff.mp hb
+    · have : LinkQ (fun _ => True) n ℓ [s] [t] es := routeB_iff.mp hb
       simp [hl, this]
   have hex := admissible_w0 es s t
-  unfold rSemanticAnswer RPossible
-  apply (Verdict.ofPoss_determined_iff _ _).mpr
-  intro b
-  cases b <;> cases hb : routeB n es [s] [t] ℓ <;>
-    simp only [Poss.has, decide_eq_true_eq, reduceCtorEq, iff_false, iff_true, not_exists, not_and,
-      ite_true, ite_false, Bool.false_eq_true] <;>
-    first
-    | (intro W hW; rw [hsem W hW, hb]; simp)
-    | exact ⟨w0 s t, hex, by rw [hsem _ hex, hb]; rfl⟩
+  exact Verdict.ofPossible_exists_determined_iff.2 ⟨⟨_, hex⟩, hsem⟩
 
 /-! ## Admission of the fixed input -/
 
@@ -245,7 +234,7 @@ list with bound `ℓ ≥ 1` on its own hypothetical organization is prepared by 
 theorem compl_admitted {es : List GEdge} (hr : InRange n es) (hu : Ungated es) (hne : es ≠ [])
     {ℓ : Nat} (hℓ : 1 ≤ ℓ) (s t : Fin n) :
     prepare (linkCat es ℓ) (complInput n es s t) linkReq =
-      .ready (elabQ (linkCat es ℓ) (complInput n es s t) linkReq) := by
+      .ready (elabRequest (cOf (linkCat es ℓ) (complInput n es s t)) linkReq) := by
   have hn : allNeeds (linkCat es ℓ) (complInput n es s t) linkReq = [] := by
     simp only [allNeeds, linkReq, rNeeds, argNeeds, slotNeed, lookup, linkCat, List.find?,
       beq_self_eq_true, Option.map_some, List.length_cons, List.length_nil, Supply.arity,
@@ -274,26 +263,6 @@ theorem compl_admitted {es : List GEdge} (hr : InRange n es) (hu : Ungated es) (
   have hq := checkQ_shape (I := complInput n es s t) hs hn
   unfold prepare
   simp [hwf, hn, hq]
-
-/-! ## The two completions the adapter uses are members of the family -/
-
-theorem top_mem (p : Standin n) (hok : p.loOK = true) : (p.upSlots, p.hiN) ∈ p.Γ := by
-  obtain ⟨P, hP⟩ := (edges_family p p.hiN).mpr ⟨hok, known_sub_hiN p hok, fun e he => he⟩
-  -- `edges_family` witnesses the slot list `upSlots`
-  have := (edges_family p p.hiN).mpr ⟨hok, known_sub_hiN p hok, fun e he => he⟩
-  refine ⟨fun u hu => List.mem_append_left _ hu, fun u hu => hu, known_sub_hiN p hok, ?_, ?_, ?_⟩
-  · intro e he
-    simp only [Standin.hiN, List.mem_filter, List.mem_append] at he; exact he.1
-  · intro e he
-    simp only [Standin.hiN, List.mem_filter] at he; exact ((edgeOK_iff p e).mp he.2).2
-  · intro e he
-    simp only [Standin.hiN, List.mem_filter] at he; exact ((edgeOK_iff p e).mp he.2).1
-
-theorem bottom_mem (p : Standin n) (hok : p.loOK = true) : (p.upSlots, p.known) ∈ p.Γ := by
-  refine ⟨fun u hu => List.mem_append_left _ hu, fun u hu => hu, fun e he => he,
-    fun e he => Or.inl he, ?_, ?_⟩
-  · intro e he; exact ((edgeOK_iff p e).mp (List.all_eq_true.mp hok e he)).2
-  · intro e he; exact ((edgeOK_iff p e).mp (List.all_eq_true.mp hok e he)).1
 
 theorem hiN_inRange (p : Standin n) : InRange n p.hiN := by
   intro e he
@@ -402,7 +371,7 @@ theorem handoffAsk_exact (p : Standin n) {s t : Fin n} {ℓ B : Nat} {rd : Readi
       · by_cases h4 : p.loOK = true
         · simp only [h1, h2, h3, h4, Bool.not_true, Bool.false_eq_true, ite_false] at h
           have hkn : routeB n p.known [s] [t] ℓ = true → routeB n p.hiN [s] [t] ℓ = true := fun hk =>
-            routeB_iff.mpr (ulinkQ_mono (known_sub_hiN p h4) (routeB_iff.mp hk))
+            routeB_iff.mpr (LinkQ.mono (known_sub_hiN p h4) (routeB_iff.mp hk))
           unfold ask askUngated
           simp only [List.all_cons, List.all_nil, Bool.and_true, h1, h2, h3, Bool.not_true,
             Bool.false_eq_true, ite_false, List.length_cons, List.length_nil, Nat.lt_irrefl,

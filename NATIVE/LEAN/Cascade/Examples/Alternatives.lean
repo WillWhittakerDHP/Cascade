@@ -48,7 +48,7 @@ def I0 : Input where
   constraints := []
   laws := []
 
-abbrev d0 : Tm := .d 0
+open Inquiry.Examples (d0)
 /-- "Is the splice inside the wall cavity?" (organizational). -/
 def qIn : Question := ⟨.denotes d0, .constituent 0 d0⟩
 /-- "Is the splice energized?" (organization-free). -/
@@ -83,6 +83,6 @@ theorem motor_undecomposed :
   orgFree_family _ _ (by simp) Ifan_orgFree _ ⟨rfl, rfl⟩
 
 /-- But an organizational question is not organization-free (the guard is exact syntax). -/
-example : OrgFree qIn.body = false := rfl
+example : qIn.body.orgFree = false := rfl
 
 end Cascade.Examples.Alternatives

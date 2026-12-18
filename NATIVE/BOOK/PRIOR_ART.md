@@ -163,7 +163,7 @@ L. Libkin.  How to define certain answers.  *Proceedings of IJCAI 2015*, 4282–
 
 Relation to Cascade (`Cascade.Correspondence.Incomplete`): with `⟦I⟧` the admissible family of an
 input, Cascade's answer field is Libkin's set of answers (`field_eq_image`), and the verdict is a
-function of it (`semanticAnswer_eq_ofField`).  For single-valued questions, *determined a* ↔ certain
+function of it (`semanticAnswer_eq_ofPossible_field`).  For single-valued questions, *determined a* ↔ certain
 answer `{a}`, *no admissible situation* ↔ certain answer = everything, *underdetermined* ↔ certain
 answer empty (`semanticAnswer_determined_iff_certVal`, `semanticAnswer_noAdmissible_iff_certVal`,
 `semanticAnswer_under_iff_certVal`); the certain answer forgets which answers occur
@@ -184,7 +184,7 @@ Each row states what is taken, how it corresponds to the formalization, and what
 
 | source | used in | taken | correspondence | this work's own |
 |---|---|---|---|---|
-| J. Riguet, *Relations binaires, fermetures, correspondances de Galois*, Bull. SMF 76 (1948) | Book I §10, `Cascade.Assembly.eqRep_iff_difunctional` | difunctional relations | proved: equality of single readouts represents exactly the difunctional relations | the interface reading; the shared-witness route |
+| J. Riguet, *Relations binaires, fermetures, correspondances de Galois*, Bull. SMF 76 (1948) | Book I §10, `Cascade.Assembly.difunctional_iff_readouts` | difunctional relations | proved: equality of single readouts represents exactly the difunctional relations | the interface reading; the shared-witness route |
 | P. Freyd, A. Scedrov, *Categories, Allegories* (1990) | Book I §10, `Cascade.Relational` | relational composition, converse, maps, kernels | relations as predicates; no allegory is formalized | middle exchange, its shape and its instances; not claimed to be a Beck–Chevalley condition |
 | J. van Benthem, bounded morphisms (back and forth conditions) in modal correspondence theory | Book I §10, `Back`, `RightSat`, `LeftSat` | the back condition | `back_iff_rightSat` | its role as a local sufficient condition of middle exchange |
 | G. Birkhoff, *Lattice Theory* (polarities); B. Ganter, R. Wille, *Formal Concept Analysis* (1999) | Book II §1, `Organization.Incidence.polarity_gc` | the Galois connection of an incidence | proved | the separation of overlap, connection, same contents and identity |

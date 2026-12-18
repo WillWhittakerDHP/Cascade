@@ -23,7 +23,7 @@ an interval of known and possible entries.
 **Theorems.**  Every verdict returned is the semantic verdict over the family's suppliers
 (`Supplied.runFamily_sound`); without a budget and within the allowance an admitted family, a
 well-formed input and an in-scope question always receive it
-(`Supplied.runFamily_eq_semanticAnswerOver`).  Enumerating the subsets of the relevant open
+(`Supplied.runFamily_eq_verdictOver`).  Enumerating the subsets of the relevant open
 entries is exponential in their number (`AtomInterval.length_members`); it is a reference
 procedure, not a tractability claim.
 -/
@@ -58,9 +58,9 @@ theorem possMembers_sound (I : InputA) (q : Question) (budget : Option Nat) :
       | ok p' =>
         rw [hrest] at h
         simp only [Except.map, Except.ok.injEq] at h; subst h
-        have hvT : v = semanticAnswerA T.toAtoms I q := run_sound I T.decider T.decides q budget v hv
+        have hvT : v = Verdict.ofPossible (PossibleAnsA T.toAtoms I q) := run_sound I T.decider T.decides q budget v hv
         have hT : v.toPoss.has a = true ↔ PossibleAnsA T.toAtoms I q a := by
-          rw [hvT, semanticAnswerA, Verdict.toPoss_ofPoss, possSemA_has]
+          rw [hvT, Verdict.toPoss_ofPossible_has]
         rw [Poss.has_join, Bool.or_eq_true, hT, possMembers_sound I q budget Ts p' hrest a]
         simp only [List.mem_cons, exists_eq_or_imp]
     · cases h
@@ -170,20 +170,18 @@ theorem problems_isEmpty_iff (F : SupplierFamily) : F.problems.isEmpty = true �
 theorem runAdmitted_sound {I : InputA} {F : SupplierFamily} (hF : F.Admitted) {q : Question}
     {budget : Option Nat} {allowance : Nat} {v : Verdict}
     (h : runAdmitted I F q budget allowance = some (.verdict v)) :
-    v = semanticAnswerOver F.denote I q := by
+    v = Verdict.ofPossible (PossibleAnsOver F.denote I q) := by
   have join : ∀ Ts, F.members I q allowance = some Ts → joinMembers I q budget Ts = .verdict v →
-      v = semanticAnswerOver F.denote I q := by
+      v = Verdict.ofPossible (PossibleAnsOver F.denote I q) := by
     intro Ts hTs hj
     obtain ⟨p, rfl, hp⟩ := joinMembers_sound hj
-    unfold semanticAnswerOver
-    apply ofPoss_eq_of_has
-    intro a
-    rw [possSemOver_has, hp a, SupplierFamily.members_spec hF hTs a]
+    refine (Verdict.ofPossible_eq_ofPoss fun a => ?_).symm
+    rw [hp a, SupplierFamily.members_spec hF hTs a]
   cases F with
   | fixed T =>
     simp only [runAdmitted, Option.some.injEq] at h
     rw [run_sound I T.decider T.decides q budget v h, SupplierFamily.denote,
-      semanticAnswerOver_singleton]
+      verdictOver_singleton]
   | listed w Ts =>
     simp only [runAdmitted, Option.some.injEq] at h
     exact join Ts rfl h
@@ -200,7 +198,7 @@ over the family's suppliers. -/
 theorem runFamily_sound (I : InputA) (F : SupplierFamily) (q : Question) (budget : Option Nat)
     (allowance : Nat) (v : Verdict)
     (h : runFamily I F (.polar q) budget allowance = some (.verdict v)) :
-    v = semanticAnswerOver F.denote I q := by
+    v = Verdict.ofPossible (PossibleAnsOver F.denote I q) := by
   simp only [runFamily] at h
   split at h
   · rename_i hadm
@@ -250,11 +248,11 @@ theorem runFamily_complete (I : InputA) (F : SupplierFamily) (q : Question) (all
 
 /-- **The evaluator over a declared family of suppliers returns the semantic verdict over the
 family** (no budget, within the allowance). -/
-theorem runFamily_eq_semanticAnswerOver (I : InputA) (F : SupplierFamily) (q : Question)
+theorem runFamily_eq_verdictOver (I : InputA) (F : SupplierFamily) (q : Question)
     (allowance : Nat) (hF : F.Admitted) (hwf : checkWF I F.wholes = true)
     (hq : checkQ I F.wholes q = true)
     (hal : ∀ V, F = .interval V → (V.relevantOpen I q).length ≤ allowance) :
-    runFamily I F (.polar q) none allowance = some (.verdict (semanticAnswerOver F.denote I q)) := by
+    runFamily I F (.polar q) none allowance = some (.verdict (Verdict.ofPossible (PossibleAnsOver F.denote I q))) := by
   obtain ⟨v, hv⟩ := runFamily_complete I F q allowance hF hwf hq hal
   rw [hv, runFamily_sound I F q none allowance v hv]
 
@@ -264,7 +262,7 @@ has more relevant open entries than the allowance — a stop at the allowance. -
 theorem runFamily_cases (I : InputA) (F : SupplierFamily) (q : Question) (budget : Option Nat)
     (allowance : Nat) (hF : F.Admitted) (hwf : checkWF I F.wholes = true)
     (hq : checkQ I F.wholes q = true) :
-    runFamily I F (.polar q) budget allowance = some (.verdict (semanticAnswerOver F.denote I q)) ∨
+    runFamily I F (.polar q) budget allowance = some (.verdict (Verdict.ofPossible (PossibleAnsOver F.denote I q))) ∨
       (∃ k i, runFamily I F (.polar q) budget allowance = some (.exhausted k i)) ∨
       (runFamily I F (.polar q) budget allowance = none ∧
         ∃ V, F = .interval V ∧ allowance < (V.relevantOpen I q).length) := by

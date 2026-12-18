@@ -23,8 +23,8 @@ open Cascade Prep Reduce Combined Cascade.Standin
 
 /-- Forgetting presence is sufficient for route questions. -/
 theorem presence_view_sufficient {n ℓ : Nat} (p : Standin n) (S T : List (Fin n)) :
-    Cascade.Answer.Field p.Γ (fun c => ULinkQ n ℓ S T c.2) =
-      Cascade.Answer.Field (Prod.snd '' p.Γ) (ULinkQ n ℓ S T) :=
+    Cascade.Answer.Field p.Γ (fun c => Ops.LinkQ (fun _ => True) n ℓ S T c.2) =
+      Cascade.Answer.Field (Prod.snd '' p.Γ) (Ops.LinkQ (fun _ => True) n ℓ S T) :=
   Cascade.Family.field_view (fun _ _ => rfl)
 
 /-- A two-slot stand-in: ports `0`, slot `1` of unknown existence, no possible edges. -/

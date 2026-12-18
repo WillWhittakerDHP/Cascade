@@ -103,7 +103,7 @@ unbudgeted run for pattern `v` returns a verdict whose `yes`-bit is exactly `Rea
 theorem jointFamily_correct (I : Input) (alts : List Fml) (hwf : I.checkWF = true)
     (hok : ∀ φ ∈ alts, I.fmlOK I.laws.length 0 φ = true) (v : List Bool) :
     ∃ V, Reference.run I (.polar (patternQ alts v)) none = .verdict V ∧
-      (V.poss.has .yes = true ↔ Realized I alts v) := by
+      (V.toPoss.has .yes = true ↔ Realized I alts v) := by
   have hq : I.checkQ (patternQ alts v) = true := by
     simp [Input.checkQ, patternQ, probeQ, Input.fmlOK, fmlOK_patternFml I alts v hok]
   refine ⟨semanticAnswer I (patternQ alts v), Reference.run_eq_semanticAnswer I _ hwf hq, ?_⟩
@@ -172,7 +172,7 @@ makes request `i` true (under `σ`) precisely when `v i` is. -/
 theorem jointPrepared_correct (S : Catalogue) (I : Input) (rs : List RFml)
     (h : jointNeeds S I rs = []) (σ : SlotInterp) (hσ : ExtendsAt σ S I) (v : List Bool) :
     ∃ V, Reference.run I (.polar (patternQ (rs.map (elabR (cOf S I))) v)) none = .verdict V ∧
-      (V.poss.has .yes = true ↔
+      (V.toPoss.has .yes = true ↔
         ∃ W, Admissible I W ∧ ∀ p ∈ rs.zip v, (rsem σ I W I.laws [] p.1 ↔ p.2 = true)) := by
   obtain ⟨hwf, hall⟩ := jointNeeds_nil h
   have hok : ∀ φ ∈ rs.map (elabR (cOf S I)), I.fmlOK I.laws.length 0 φ = true := by
@@ -180,7 +180,7 @@ theorem jointPrepared_correct (S : Catalogue) (I : Input) (rs : List RFml)
     obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hφ
     obtain ⟨q, hq⟩ := hall r hr
     obtain ⟨_, _, _, _, hc, _⟩ := (prepare_ready_iff S I _ q).mp hq
-    simp only [Input.checkQ, elabQ, elabR, Bool.and_eq_true] at hc
+    simp only [Input.checkQ, elabRequest, elabR, Bool.and_eq_true] at hc
     exact hc.2
   obtain ⟨V, hV, hyes⟩ := jointFamily_correct I (rs.map (elabR (cOf S I))) hwf hok v
   refine ⟨V, hV, hyes.trans ?_⟩
@@ -202,7 +202,7 @@ theorem jointPrepared_ok_correct (S : Catalogue) (I : Input) (rs : List RFml)
     (fam : List (List Bool × Outcome)) (h : jointPrepared S I rs none = .ok fam)
     (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
     ∀ p ∈ fam, p.1.length = rs.length ∧ ∃ V, p.2 = .verdict V ∧
-      (V.poss.has .yes = true ↔
+      (V.toPoss.has .yes = true ↔
         ∃ W, Admissible I W ∧ ∀ q ∈ rs.zip p.1, (rsem σ I W I.laws [] q.1 ↔ q.2 = true)) := by
   unfold jointPrepared at h
   split at h

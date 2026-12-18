@@ -24,10 +24,10 @@ by a question (`runF` returns `unsupported`).
 
 Proved here:
 
-* `fsem_orgIndep`, `semanticAnswer_orgIndep` — **undecomposed bearer**: a question whose
-  formulas (and whose input's constraints and laws) never consult the organization has the same
-  semantic answer under every organization; `orgFree_family` — such a question is answered by the
-  stand-in without shaping it at all.  `OrgFree` is a sufficient syntactic condition, not a
+* **undecomposed bearer**: a question whose formulas (and whose input's constraints and laws) never consult the
+  organization has the same semantic answer under every organization (`fsem_orgFree` and
+  `semanticAnswer_withOrg` of `Cascade.Reorganization`); `orgFree_family` — such a question is answered by the
+  stand-in without shaping it at all.  `Fml.orgFree` is a sufficient syntactic condition, not a
   characterization; and the family varies only the organization (candidate bearers, existence
   options and reports are shared), so a stand-in whose alternatives change which bearers exist
   needs a family of whole inputs (not built here);
@@ -38,7 +38,7 @@ Proved here:
   every constraint (`blobsIn`), and every alternative must contain the declared ports;
 * `semanticAnswerF_determined_iff` / `_noAdmissible_iff` and `field_bridge` — that answer is the
   generic `Cascade.Answer.Field` of the family of (alternative, admissible world) pairs;
-* `toPoss_ofPoss` — the core's verdicts lose no possibility information.
+* `Verdict.toPoss_ofPoss` (in `Cascade.Verdict`) — the core's verdicts lose no possibility information.
 
 The family is **listed** (finite, explicitly enumerated).  This is the declared scope: it does
 not represent an open-world unbounded topology (see `Cascade.Standin` for the compact interval form
@@ -62,7 +62,8 @@ known.  `n` is a *declared ambient slot universe* (a scope restriction, stated a
 
 A **completion** `(P, es)` chooses the present slots and the present edges, every edge lying on
 present slots.  `Γ p` is the family of completions.  The question is the bounded route
-question (positive length `1 … ℓ`, `Ops.LinkQ`, or its gate-free form `ULinkQ`).
+question (positive length `1 … ℓ`, `Ops.LinkQ`: at `Gate.Holds W` with gates, at `fun _ => True`
+gate-free).
 
 Proved here:
 
@@ -71,7 +72,8 @@ Proved here:
 * `interval_possYes` / `interval_possNo` — **with gates and worlds**: over an edge interval the
   possible answers of the gated route question are those of the fixed-graph semantics
   on the top and the bottom graph (structure and world independent);
-* `routeB_iff` — the executable route test via the combined cone `tcone` decides `ULinkQ`;
+* `routeB_iff` — the executable route test via the combined cone `tcone` decides the gate-free question
+  `Ops.LinkQ (fun _ => True)`;
 * `possYes_iff` / `possNo_iff` — the two-search characterization of one stand-in;
 * `askUngated_*` — the stand-in procedure is sound for its supported class (determined answers hold in
   every completion; `underdetermined` carries two **realized** completions; `noAdmissible` implies an
@@ -110,8 +112,8 @@ changing what the question asks.
 **The question.**  The route question from `S` to `T` presupposes that **its endpoints exist** (the
 presupposition named by `Standin.endpointsPresent`): in a completion where some named endpoint is
 absent its answer is `inapplicable`; where they are all present it is `yes` or `no` according to
-the gated walk (`Ops.LinkQ`) in the world at hand (`answerAt`).  "No route" and "no such endpoint"
-are therefore never conflated.
+the gated walk (`Ops.LinkQ` at `Gate.Holds W`) in the world `W` at hand (`answerAt`).  "No route" and
+"no such endpoint" are therefore never conflated.
 
 **The family.**  A question ranges over the alternatives of a union; each alternative is a stand-in
 together with a condition on the worlds that go with it (`Alt`).  With a world input `I`, the family
@@ -157,7 +159,8 @@ candidate are present (`CandidatesPresent`); where that fails the answer is `ina
 target that does not exist, conflating "no route" with "no such endpoint".  The two questions have
 different contracts and both are provided; which one is meant depends on what the speaker names.
 
-* `answerAtCandidates` — the question in one completion and one world.
+* `answerAt … (CandidatesPresent · S T)` — the question in one completion and one world: the route
+  question of `Cascade.Standin.Presence` at the candidate presupposition.
 * `candidatesYes_iff`, `candidatesNo_iff`, `candidatesInap_iff` — per alternative, each answer is
   possible iff it is realized by the same named completions as for named endpoints (the top, the
   middle, the bottom), with the candidate presupposition in place of `AllPresent`.
@@ -283,8 +286,8 @@ For a completion `(P, es)` of a stand-in `p : Standin n` the adapter builds
 two descriptions naming the endpoint slots' bearers, and as organization edges **exactly** `es`
 (`complOrg_hasEdge`).  This is the **hypothetical organization of that completion**: it exists only
 conditionally on the completion, and it is not an edit of any physical organization.  The
-adapter uses only two completions, both members of the family (`top_mem`: `(upSlots, hiN) ∈ Γ`,
-`bottom_mem`: `(upSlots, known) ∈ Γ`).  Slots absent in a completion remain blobs of the
+adapter uses only two completions, both members of the family (`Cascade.Standin.top_mem`: `(upSlots, hiN) ∈ Γ`,
+`Cascade.Standin.mid_mem`: `(upSlots, known) ∈ Γ`; both in `Cascade.Standin.Presence`).  Slots absent in a completion remain blobs of the
 hypothetical organization but carry none of its edges, so no walk of positive length touches them.
 
 * **Conditional** (per completion): on `complInput n es s t` the request-level semantics is
@@ -664,8 +667,8 @@ evidence beyond the presentation**, two pairs suffice, and each comes from **one
   equal interface values) that has the route is dominated by the top pair; no naming discipline is
   needed;
 * `bot_pair_min` — every compatible disciplined pair has the route when the bottom pair has it;
-* `qVerdict_route`, `qVerdict_extremal` — **end to end**: the declarative verdict over all
-  completions (`Form.Pres.qVerdict`) of the inside route question is the extremal reading, with
+* `verdict_route`, `verdict_extremal` — **end to end**: the declarative verdict over all
+  completions (`Cascade.Verdict.ofPossible` of `Form.Pres.QPossible`) of the inside route question is the extremal reading, with
   *no admissible situation* exactly when the global guard (`presOK`, `knownOK`) fails;
   `inapplicable` never occurs (the route question has no presupposition).
 
@@ -733,7 +736,7 @@ then answers from
   declared, of settled existence and have no outside holder below them (`innerB`);
 * `askLocal_eq_ask_of_verdict` — it answers only where `ask` answers, with the same outcome: it
   answers no question that `ask` declines;
-* `askLocal_sound` — every verdict it returns is the declarative verdict `Form.Pres.qVerdict` of
+* `askLocal_sound` — every verdict it returns is the declarative verdict (`Cascade.Verdict.ofPossible` of `Form.Pres.QPossible`) of
   the route question;
 * `askLocal_answers` — on its class, for resolved presentations, it never declines.
 
@@ -746,8 +749,8 @@ decided by the global guard, never by the local pieces.
 
 #### Reuse of stored outside summaries
 
-`askWith` runs the same procedure with stored outside summaries.  Stored summaries equal as sets
-to the current ones give the current answer, with the guard re-run (`askWith_stored`).  The top's
+`askLocal` also runs with stored outside summaries given as arguments.  Stored summaries equal as sets
+to the current ones give the current answer, with the guard re-run (`askLocal_stored`).  The top's
 outside summary depends only on the outside scope: two presentations with the same sealed outside
 holders and the same licensing among them and the exterior have the same top summary
 (`topSumm_agree`, checked by `outsideAgreeB`), whatever their inside declarations and whatever the
@@ -833,7 +836,7 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 * **Preserved:** the whole edge list (reversal is a bijection on edge lists)
 * **Lost:** nothing by the duality; but neither closure is invertible: fwdSet 2 [] [0] 1 = fwdSet 2 [0→… 1→0] [0] 1 with different edge lists
 * **Consequence:** One closure procedure serves both cone tests, as a theorem. A dual is not an inverse (fwdSet_not_injective).
-* **Lean:** `Cascade.Reversal.backSet_eq_fwdSet_rev`, `Cascade.Reversal.fwdSet_eq_backSet_rev`, `Cascade.Reversal.fwdSet_not_injective` (countermodel), `Reduce.mem_fwdSet`, `Reduce.mem_backSet`
+* **Lean:** `Cascade.Reversal.backSet_eq_fwdSet_rev`, `Cascade.Reversal.fwdSet_eq_backSet_rev`, `Cascade.Reversal.fwdSet_not_injective` (countermodel), `Reduce.mem_fwdSet`, `Prep.mem_backSet`
 
 ### fwdBM / backBM (counted bitmap closures)
 
@@ -857,11 +860,11 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 
 ### LinkQ(S,T,es) / LinkQ(T,S,rev es); symmetry; physical bidirectionality
 
-* **Carrier:** LinkQ : World → (n ℓ : Nat) → List (Fin n) → List (Fin n) → List GEdge → Prop
-* **Relationship:** LinkQ W n ℓ T S (es.map rev) ↔ LinkQ W n ℓ S T es in every interpretation (gwalk_rev). Symmetry (swapping S,T without reversing edges) is false: one edge 0→1, bound 1.
+* **Carrier:** LinkQ : (Gate → Prop) → (n ℓ : Nat) → List (Fin n) → List (Fin n) → List GEdge → Prop, the route question over walks whose gates meet a condition; here at Gate.Holds W, the gated question of the interpretation W
+* **Relationship:** LinkQ (Gate.Holds W) n ℓ T S (es.map rev) ↔ LinkQ (Gate.Holds W) n ℓ S T es in every interpretation (GEdge.Walk.rev_iff: walks reverse under every gate condition, since reversal keeps the gates). Symmetry (swapping S,T without reversing edges) is false: one edge 0→1, bound 1.
 * **Standing:** proved (converse); refuted (symmetry)
 * **Consequence:** Reversing a relation is mathematically available; it is not a warrant that the physical relation runs both ways (physical bidirectionality remains a domain-supplied applicability datum).
-* **Lean:** `Cascade.Reversal.gwalk_snoc`, `Cascade.Reversal.gwalk_rev`, `Cascade.Reversal.gwalk_rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkQ_not_symmetric` (countermodel)
+* **Lean:** `Prep.GEdge.Walk.snoc`, `Prep.GEdge.Walk.rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkQ_not_symmetric` (countermodel)
 
 ### link supply / transposed link supply (request level)
 
@@ -887,7 +890,7 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 
 * **Stages:** Cascade.Standin.hiN → Cascade.Standin.loOK → Cascade.Standin.edges_family → Cascade.Standin.yesW → Cascade.Standin.noW → Cascade.Standin.askUngated
 * **Preconditions:** facts consistent (loOK) — rechecked by yesW/noW at every call; failure gives noAdmissible; question names ports or named slots only — checked by askUngated (nameable); endpoints known present — checked by askUngated (endpointsPresent); gate-free edges — checked by askUngated (ungated); number of alternatives ≤ budget — checked by askUngated (refused); ports ⊆ presentLo; edges inside the universe — not checked
-* **Fixed:** Question (S, T, ℓ; gate-free `ULinkQ`) and the declared stand-ins; no intentional change.
+* **Fixed:** Question (S, T, ℓ; the gate-free route question, `Ops.LinkQ` at the gate condition `fun _ => True`) and the declared stand-ins; no intentional change.
 * **Preserved:** answer set: exact possible yes/no over the union's family, with realized witness completions; never inconclusive
 * **Reuse:** hiN and the two route bits serve any later question with the same (S, T, ℓ) and the same declarations.
 * **Invalidated by:** any change to known/possible/excluded/presentLo/maybe or to (S, T, ℓ); adding an alternative
@@ -940,14 +943,14 @@ needs and whether a procedure checks it.  *Preserved / Lost* — what can and ca
 
 ### Listed organizations → `Cascade.Reference.run` (`Cascade.Alternatives.runF`)
 
-* **Stages:** Cascade.Alternatives.blobsIn → Cascade.Alternatives.withOrg → Cascade.Reference.run → Cascade.Alternatives.combine → Cascade.Alternatives.runF
+* **Stages:** Cascade.Alternatives.blobsIn → Cascade.Input.withOrg → Cascade.Reference.run → Cascade.Alternatives.combine → Cascade.Alternatives.runF
 * **Preconditions:** checkWF/checkQ per alternative — premise of runF_eq; checked inside each core run (a failure is that alternative's refusal); question, laws and constraints name only ports — checked by runF (blobsIn); every alternative contains the k declared ports — checked by runF (malformed otherwise); k is declared with the call; unbudgeted — runF_eq holds at budget none
 * **Fixed:** Base input (descriptions, candidates, reports, constraints, laws) and question; the organization ranges over the listed family.
 * **Preserved:** verdict = semanticAnswerF (exact join of per-alternative possibility sets; core verdicts lossless)
 * **Reuse:** Per-alternative verdicts are reusable while that alternative and the base input are unchanged. Organization-free questions need no alternatives (`orgFree_family`).
 * **Invalidated by:** adding or removing an alternative; any base-input change. Refusals combine with a fixed precedence (unsupported, then exhausted), independent of list order.
 * **Cost:** Sum of per-alternative core runs. The budget is per alternative, so total work is bounded only by the sum.
-* **Lean:** `Cascade.Alternatives.runF_eq`, `Cascade.Alternatives.combine_verdicts`, `Cascade.Alternatives.foldr_semantic`, `Cascade.Alternatives.field_bridge`, `Cascade.Alternatives.toPoss_ofPoss`, `Cascade.Alternatives.orgFree_family`, `Cascade.Examples.Alternatives.motor_undecomposed`
+* **Lean:** `Cascade.Alternatives.runF_eq`, `Cascade.Alternatives.combine_verdicts`, `Cascade.Alternatives.foldr_semantic`, `Cascade.Alternatives.field_bridge`, `Cascade.Verdict.toPoss_ofPoss`, `Cascade.Alternatives.orgFree_family`, `Cascade.Examples.Alternatives.motor_undecomposed`
 
 ### Evidence acceptance → retraction (general core)
 
@@ -1015,13 +1018,13 @@ For gate-free route questions of positive length at most ℓ, *yes* is possible 
 
 `Cascade.Standin.Summary.summarize` records per pair of ports, up to a horizon ℓmax, the least bound at which *yes* becomes possible and the least at which it becomes certain; every gate-free port-to-port question with ℓ ≤ ℓmax is read off them (`Cascade.Standin.Summary.summary_exact`). A threshold is a walk length, not adjacency. The unguarded summary can give thresholds for a port that may not exist (`Cascade.Standin.Summary.summarize_unguarded_example`); the guarded one agrees with `ask` on every pair and bound (`Cascade.Standin.Summary.summarizeG_ask`). The horizon is the caller's to store; reading beyond it is outside the theorem.
 
-When the uncertainty is *which* of finitely many organizations holds, `Cascade.Alternatives` keeps one base input and a listed family, with identity across alternatives declared. If the question, laws and constraints mention only the first *k* blobs, every alternative has them, and each passes the core's checks, running `Cascade.Reference.run` on each alternative and joining the results gives the family's semantic answer (`Cascade.Alternatives.runF_eq`). A question that never consults the organization, over organization-free constraints and laws, has the same answer under every organization (`Cascade.Alternatives.semanticAnswer_orgIndep`); an undecomposed motor needs no decomposition for it (`Cascade.Examples.Alternatives.motor_undecomposed`).
+When the uncertainty is *which* of finitely many organizations holds, `Cascade.Alternatives` keeps one base input and a listed family, with identity across alternatives declared. If the question, laws and constraints mention only the first *k* blobs, every alternative has them, and each passes the core's checks, running `Cascade.Reference.run` on each alternative and joining the results gives the family's semantic answer (`Cascade.Alternatives.runF_eq`). A question that never consults the organization, over organization-free constraints and laws, has the same answer under every organization (`Cascade.semanticAnswer_withOrg`); an undecomposed motor needs no decomposition for it (`Cascade.Examples.Alternatives.motor_undecomposed`).
 
 Forgetting slot presence is a sufficient view for route questions of a given family (`Cascade.Standin.Abstraction.presence_view_sufficient`) but loses member counts irrecoverably (`Cascade.Standin.Abstraction.presence_view_loses_count`).
 
 #### Handoff to the admitted public route
 
-Over a stand-in's family, the link relation's possible answers reduce to two fixed edge lists, upper for *yes* and known for *no* (`Cascade.Standin.Handoff.standin_linkSem_possYes`, `Cascade.Standin.Handoff.standin_linkSem_possNo`). Admission would refuse these lists as edits of a physical organization, so each extremal completion is submitted as the **hypothetical organization of that completion** (slots as atomic blobs, edges exactly that list), which preparation admits when the list is nonempty, in range and ungated (`Cascade.Standin.HandoffExec.compl_admitted`); both completions are members of the family (`Cascade.Standin.HandoffExec.top_mem`, `Cascade.Standin.HandoffExec.bottom_mem`). An empty list or ℓ = 0 is a semantic *no*, decided without submission. Every answer of `Cascade.Standin.HandoffExec.handoffAsk` is the class of `ask`'s outcome (`Cascade.Standin.HandoffExec.handoffAsk_exact`), and the refusals coincide (`Cascade.Standin.HandoffExec.handoffAsk_unsupported`, `Cascade.Standin.HandoffExec.handoffAsk_noAdmissible`). Gated stand-ins stay at the semantic reduction.
+Over a stand-in's family, the link relation's possible answers reduce to two fixed edge lists, upper for *yes* and known for *no* (`Cascade.Standin.Handoff.standin_linkSem_possYes`, `Cascade.Standin.Handoff.standin_linkSem_possNo`). Admission would refuse these lists as edits of a physical organization, so each extremal completion is submitted as the **hypothetical organization of that completion** (slots as atomic blobs, edges exactly that list), which preparation admits when the list is nonempty, in range and ungated (`Cascade.Standin.HandoffExec.compl_admitted`); both completions are members of the family (`Cascade.Standin.top_mem`, `Cascade.Standin.mid_mem`). An empty list or ℓ = 0 is a semantic *no*, decided without submission. Every answer of `Cascade.Standin.HandoffExec.handoffAsk` is the class of `ask`'s outcome (`Cascade.Standin.HandoffExec.handoffAsk_exact`), and the refusals coincide (`Cascade.Standin.HandoffExec.handoffAsk_unsupported`, `Cascade.Standin.HandoffExec.handoffAsk_noAdmissible`). Gated stand-ins stay at the semantic reduction.
 
 #### Converses, inverses and restoration
 
@@ -1079,7 +1082,7 @@ Deciders for a *given* complete structure (`Form.Pres.completesB_iff`, `Form.Pre
   reversed edges, for lists, bitmaps with their counted work, and cones
   (`Cascade.Reversal.backSet_eq_fwdSet_rev`, `Cascade.Reversal.backBM_eq_fwdBM_rev`,
   `Cascade.Reversal.cone_rev`, `Combined.tcone_rev`); bounded walks and the route relation reverse
-  (`Cascade.Reversal.gwalk_rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkSem_rev`).  The
+  (`Prep.GEdge.Walk.rev_iff`, `Cascade.Reversal.linkQ_rev`, `Cascade.Reversal.linkSem_rev`).  The
   route relation is **not symmetric** (`Cascade.Reversal.linkQ_not_symmetric`): reversing the
   arguments together with the edges is a theorem; swapping the arguments alone is false, and
   physical bidirectionality is a supplied fact.
@@ -1087,7 +1090,7 @@ Deciders for a *given* complete structure (`Form.Pres.completesB_iff`, `Form.Pre
   (`Cascade.Reversal.fwdSet_not_injective`); a dual is not an inverse.
 * A **restoration** recovers a state from a retained record: the record of a conditioning, the
   displaced supply of a replacement, the base edges and context of a settled view
-  (`Combined.raw_view_any_context`; without them, `Combined.revision_deletes_needed_edge` and
+  (`Combined.tcone_settle_absorb`; without them, `Combined.revision_deletes_needed_edge` and
   `Combined.retraction_needs_erased_gate`).
 * An **adjunction**: two Galois connections have consumers — hull and concretization
   (`Cascade.Family.hull_gc`, used by `Cascade.Standin.askHull`), and catalogue withdrawal
