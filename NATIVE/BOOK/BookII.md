@@ -570,7 +570,9 @@ Further declarations of this chapter, not cited above: `Organization.Corresponde
 `Organization.Redescription.Gen.SplitExposure.split_fields`,
 `Organization.Redescription.Gen.conservative_upto_isolated`,
 `Organization.Redescription.Joint.Atomic.single_by_check`, `Organization.Redescription.Joint.Atomic.single_by_test`,
-`Organization.Redescription.Joint.Section.jointConservative`,
+`Organization.Redescription.Gen.RelSection.jointConservative`,
+`Organization.Redescription.Gen.RelSection.lift_completes`, `Organization.Redescription.Gen.RelSection.route_conservative`,
+`Organization.Redescription.Joint.WithoutSection.relaxed_strict`,
 `Organization.Redescription.Joint.WithoutSection.jointConservative`,
 `Organization.Redescription.Joint.jointConservative_iff_fields`, `Organization.Redescription.Joint.single_of_joint`,
 `Organization.Redescription.route_fields_equal`, `Organization.Redescription.seam_declined`.

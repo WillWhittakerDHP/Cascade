@@ -63,6 +63,13 @@ nothing else.
   coarse completion lifts (`Section.lift_completes`) and the old-grain route fields of the two
   families coincide (`Section.route_conservative`, `Section.route_fields_equal`).  The split and
   exposure above are instances (`SplitExposure.Ss`, `SplitExposure.Se`).
+* **Relaxed section** (`RelSection K`): a section whose extras may be points, with the side
+  premise that a point extra which is also a coarse point is its own chosen holder
+  (`RelSection.extras_point`, automatic under sound fine containment:
+  `RelSection.extras_point_auto`), certified by `relSectionB`.  The lift renames the coarse
+  completion first (`RelSection.lift`, `RelSection.lift_completes`), and the coarsened lift
+  answers every route question as the coarse completion does (`RelSection.route_conservative`).
+  Every section is one (`RelSection.ofSection`).
 * **Non-trivial licensing survives** under these premises: closed boundaries, scope declarations,
   an exclusion and an unsettled referent (`Licensed.K2`, `Licensed.S2`,
   `Licensed.route_fields_equal2`; exposure `Licensed.Se2`).
@@ -441,6 +448,9 @@ def fresh (G : Comp) : Nat := G.leaves.sum + 1
 
 theorem fresh_not_mem (G : Comp) : fresh G ∉ G.leaves := fun h => by
   have := le_sum_of_mem' h; unfold fresh at this; omega
+
+theorem lt_fresh_of_mem {G : Comp} {a : Nat} (ha : a ∈ G.leaves) : a < fresh G := by
+  have := le_sum_of_mem' ha; unfold fresh; omega
 
 def sw (o : Nat) : Nat := if o = 2 then 5 else o
 
@@ -915,12 +925,9 @@ def lift (G : Comp) : Comp :=
     fun a => if fresh G ≤ a ∧ a - fresh G ∈ Sc.extras then some (a - fresh G) else (G.owner a).map Sc.sec,
     G.E⟩
 
-theorem lt_fresh {G : Comp} {a : Nat} (ha : a ∈ G.leaves) : a < fresh G := by
-  have := le_sum_of_mem' ha; unfold fresh; omega
-
 theorem lift_owner_old {G : Comp} {a : Nat} (ha : a ∈ G.leaves) :
     (Sc.lift G).owner a = (G.owner a).map Sc.sec := by
-  have : ¬ (fresh G ≤ a ∧ a - fresh G ∈ Sc.extras) := fun h => by have := Sc.lt_fresh ha; omega
+  have : ¬ (fresh G ≤ a ∧ a - fresh G ∈ Sc.extras) := fun h => by have := lt_fresh_of_mem ha; omega
   simp only [lift]; rw [if_neg this]
 
 theorem lift_owner_extra {G : Comp} {h : Nat} (hh : h ∈ Sc.extras) :
@@ -1009,6 +1016,301 @@ theorem route_fields_equal {S T : List Nat} (hS : ∀ x ∈ S, x ∈ Pc.refs) (h
     exact ⟨K.coarsen H, K.coarsen_completes hH, by rw [K.ans_coarsen hH hS hT]; exact hb⟩
 
 end Section
+
+/-! ## Relaxed sections: extras may be points
+
+A section asks every extra fine holder to be a non-point, because `Section.lift` gives each extra the
+fresh leaf `fresh G + h`, and a point is its own single leaf (`Completes.own`).  A **relaxed section**
+lets extras be points.  A point extra `h` then receives the leaf `h` itself; that name may already be
+a leaf of the coarse completion, so the lift first renames the coarse completion admissibly
+(`Form.Pres.rename`): leaves owned by a coarse point keep their names (they must), every other leaf
+is shifted past every extra.  The one collision left is a coarse point leaf `h` that is also a point
+extra `h`; the premise `extras_point` (such an extra is its own chosen holder) makes the two owners
+agree there, and it holds by itself when the fine containment is sound
+(`RelSection.extras_point_auto`).  Every section is a relaxed section (`RelSection.ofSection`); the
+converse fails (`Organization.Redescription.Joint.WithoutSection.relaxed_strict`). -/
+
+/-- **A relaxed section** of a coarsening: as `Section`, except that the extras may be points
+(`extras_holder` asks only that an extra is a fine holder), with the side premise `extras_point`: a
+point extra that is also a coarse point is its own chosen holder. -/
+structure RelSection {P Pc : Pres} (K : Coarsening P Pc) where
+  sec : Nat → Nat
+  extras : List Nat
+  sec_holder : ∀ o, Pc.isHolder o = true → P.isHolder (sec o) = true ∧ K.cmap (sec o) = o ∧
+    (P.isPoint (sec o) = true → Pc.isPoint o = true)
+  extras_holder : ∀ h ∈ extras, P.isHolder h = true
+  extras_point : ∀ h ∈ extras, P.isPoint h = true → Pc.isPoint h = true → sec h = h
+  pres : ∀ x ∈ P.refs, x ∉ P.unsettled → (∃ h ∈ extras, x ∈ P.ups h) ∨
+    ∃ y ∈ Pc.refs, y ∉ Pc.unsettled ∧ ∀ o, Pc.isHolder o = true → y ∈ Pc.ups o → x ∈ P.ups (sec o)
+  lic : ∀ oa oc, HolderOpt Pc oa → HolderOpt Pc oc → Pc.lic oa oc = true →
+    P.lic (oa.map sec) (oc.map sec) = true
+  kn : ∀ e ∈ P.known, ∃ e' ∈ Pc.known,
+    (∀ o, Pc.isHolder o = true → e'.1 ∈ Pc.ups o → e.1 ∈ P.ups (sec o)) ∧
+    (∀ o, Pc.isHolder o = true → e'.2 ∈ Pc.ups o → e.2 ∈ P.ups (sec o))
+
+/-- **Every section is a relaxed section.** -/
+def RelSection.ofSection {P Pc : Pres} {K : Coarsening P Pc} (Sc : Section K) : RelSection K where
+  sec := Sc.sec
+  extras := Sc.extras
+  sec_holder := Sc.sec_holder
+  extras_holder h hh := (Sc.extras_holder h hh).1
+  extras_point h hh hp := by
+    have := (Sc.extras_holder h hh).2; rw [hp] at this; cases this
+  pres := Sc.pres
+  lic := Sc.lic
+  kn := Sc.kn
+
+/-- **The side premise is automatic for sound fine containment**: a fine holder whose image is a
+point `h` that is also a fine point is `h` itself. -/
+theorem RelSection.extras_point_auto {P Pc : Pres} (K : Coarsening P Pc) (hs : P.struct = true) {h s : Nat}
+    (hp : P.isPoint h = true) (hpc : Pc.isPoint h = true) (hsh : P.isHolder s = true)
+    (hc : K.cmap s = h) : s = h := by
+  have hr : h ∈ Pc.refs := Pc.mem_refs_of_isHolder (Pc.isHolder_of_isPoint hpc)
+  have : h ∈ P.ups s := (K.ups s hsh h hr).1 (by rw [hc]; exact Pc.self_mem_ups h)
+  exact P.point_bottom hs (P.mem_refs_of_isHolder hsh) this hp
+
+/-- The executable certificate of a relaxed section (`sectionB` with the extras clause relaxed). -/
+def relSectionB {P Pc : Pres} (K : Coarsening P Pc) (sec : Nat → Nat) (extras : List Nat) : Bool :=
+  Pc.holders.all (fun o => P.isHolder (sec o) && K.cmap (sec o) == o && (!P.isPoint (sec o) || Pc.isPoint o)) &&
+  extras.all (fun h => P.isHolder h && (!P.isPoint h || !Pc.isPoint h || sec h == h)) &&
+  P.refs.all (fun x => decide (x ∈ P.unsettled) || extras.any (fun h => decide (x ∈ P.ups h)) ||
+    Pc.refs.any (fun y => !decide (y ∈ Pc.unsettled) &&
+      Pc.holders.all (fun o => !decide (y ∈ Pc.ups o) || decide (x ∈ P.ups (sec o))))) &&
+  optsAll Pc (fun oa => optsAll Pc (fun oc => !Pc.lic oa oc || P.lic (oa.map sec) (oc.map sec))) &&
+  P.known.all (fun e => Pc.known.any (fun e' => Pc.holders.all (fun o =>
+    (!decide (e'.1 ∈ Pc.ups o) || decide (e.1 ∈ P.ups (sec o))) &&
+    (!decide (e'.2 ∈ Pc.ups o) || decide (e.2 ∈ P.ups (sec o))))))
+
+/-- **The relaxed certificate is sound.** -/
+def RelSection.ofCheck {P Pc : Pres} (K : Coarsening P Pc) (sec : Nat → Nat) (extras : List Nat)
+    (h : relSectionB K sec extras = true) : RelSection K where
+  sec := sec
+  extras := extras
+  sec_holder o ho := by
+    simp only [relSectionB, Bool.and_eq_true, List.all_eq_true] at h
+    have := h.1.1.1.1 o (Pc.mem_holders.2 ho)
+    simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', beq_iff_eq] at this
+    refine ⟨this.1.1, this.1.2, fun hp => ?_⟩
+    rcases this.2 with h' | h'
+    · rw [hp] at h'; cases h'
+    · exact h'
+  extras_holder hh hm := by
+    simp only [relSectionB, Bool.and_eq_true, List.all_eq_true] at h
+    have := h.1.1.1.2 hh hm
+    revert this; cases P.isHolder hh <;> simp
+  extras_point hh hm hp hpc := by
+    simp only [relSectionB, Bool.and_eq_true, List.all_eq_true] at h
+    have := h.1.1.1.2 hh hm
+    simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', beq_iff_eq] at this
+    rcases this.2 with (h' | h') | h'
+    · rw [hp] at h'; cases h'
+    · rw [hpc] at h'; cases h'
+    · exact h'
+  pres x hx hu := by
+    simp only [relSectionB, Bool.and_eq_true, List.all_eq_true] at h
+    have := h.1.1.2 x hx
+    simp only [Bool.or_eq_true, decide_eq_true_eq, List.any_eq_true, Bool.and_eq_true,
+      Bool.not_eq_true', decide_eq_false_iff_not, List.all_eq_true] at this
+    rcases this with (h' | h') | h'
+    · exact absurd h' hu
+    · exact Or.inl h'
+    · obtain ⟨y, hy, hyu, hall⟩ := h'
+      refine Or.inr ⟨y, hy, hyu, fun o ho hyo => ?_⟩
+      rcases hall o (Pc.mem_holders.2 ho) with h'' | h''
+      · exact absurd hyo h''
+      · exact h''
+  lic oa oc ha hc hl := by
+    simp only [relSectionB, Bool.and_eq_true] at h
+    have := (optsAll_iff.1 ((optsAll_iff.1 h.1.2) oa ha)) oc hc
+    simp only [Bool.or_eq_true, Bool.not_eq_true'] at this
+    rcases this with h' | h'
+    · rw [hl] at h'; cases h'
+    · exact h'
+  kn e he := by
+    simp only [relSectionB, Bool.and_eq_true, List.all_eq_true, List.any_eq_true] at h
+    obtain ⟨e', he', hall⟩ := h.2 e he
+    refine ⟨e', he', fun o ho h1 => ?_, fun o ho h2 => ?_⟩
+    · have := (hall o (Pc.mem_holders.2 ho))
+      simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', decide_eq_false_iff_not,
+        decide_eq_true_eq] at this
+      rcases this.1 with h' | h'
+      · exact absurd h1 h'
+      · exact h'
+    · have := (hall o (Pc.mem_holders.2 ho))
+      simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', decide_eq_false_iff_not,
+        decide_eq_true_eq] at this
+      rcases this.2 with h' | h'
+      · exact absurd h2 h'
+      · exact h'
+
+namespace RelSection
+variable {P Pc : Pres} {K : Coarsening P Pc} (R : RelSection K)
+
+/-- A leaf owned by a coarse point (it must keep its name). -/
+def pinned (Pc : Pres) (G : Comp) (a : Nat) : Bool := (G.owner a).any Pc.isPoint
+
+/-- The shift: past every leaf of `G` and every extra. -/
+def shiftM (G : Comp) : Nat := fresh G + R.extras.sum
+
+/-- The renaming of the leaves: a pinned leaf keeps its name, every other leaf is shifted. -/
+def ρ (G : Comp) (a : Nat) : Nat := if pinned Pc G a then a else a + R.shiftM G
+/-- The inverse renaming on the renamed leaves. -/
+def ι (G : Comp) (b : Nat) : Nat := if b < R.shiftM G then b else b - R.shiftM G
+
+/-- The renamed coarse completion. -/
+def G' (G : Comp) : Comp := rename (R.ρ G) (R.ι G) G
+
+/-- The base of the fresh leaves of non-point extras. -/
+def F (G : Comp) : Nat := fresh (R.G' G) + R.extras.sum
+
+/-- The leaf an extra receives: a point its own name, a non-point a fresh leaf. -/
+def leafOf (G : Comp) (h : Nat) : Nat := if P.isPoint h = true then h else R.F G + h
+
+/-- **The lift of a coarse completion along a relaxed section**: the completion is renamed, every
+leaf is re-owned by the chosen fine holder, and each extra `h` receives the leaf `leafOf G h`. -/
+def lift (G : Comp) : Comp :=
+  ⟨R.extras.map (R.leafOf G) ++ (R.G' G).leaves,
+    fun a => if a ∈ R.extras ∧ P.isPoint a = true then some a
+      else if R.F G ≤ a ∧ a - R.F G ∈ R.extras then some (a - R.F G)
+      else ((R.G' G).owner a).map R.sec,
+    (R.G' G).E⟩
+
+/-- The renaming is admissible for the coarse presentation. -/
+theorem renameOK (G : Comp) : RenameOK Pc G (R.ρ G) (R.ι G) where
+  inv a ha := by
+    have := lt_fresh_of_mem ha
+    unfold ρ ι shiftM
+    by_cases hp : pinned Pc G a = true
+    · rw [if_pos hp, if_pos (by omega)]
+    · rw [if_neg hp, if_neg (by omega)]; omega
+  fix a _ o ho hp := by
+    have : pinned Pc G a = true := by simp [pinned, ho, hp]
+    unfold ρ; rw [if_pos this]
+
+theorem G'_completes {G : Comp} (hG : Pc.Completes G) : Pc.Completes (R.G' G) :=
+  rename_completes hG (R.renameOK G)
+
+/-- A leaf of the renamed completion that is the name of a point extra is a coarse point owned by
+itself. -/
+theorem G'_point_extra {G : Comp} (hG : Pc.Completes G) {b : Nat} (hb : b ∈ (R.G' G).leaves)
+    (hx : b ∈ R.extras) : (R.G' G).owner b = some b ∧ Pc.isPoint b = true := by
+  simp only [G', rename, List.mem_map] at hb
+  obtain ⟨a, ha, rfl⟩ := hb
+  have hle := le_sum_of_mem' hx
+  have hf : 0 < fresh G := by unfold fresh; omega
+  by_cases hp : pinned Pc G a = true
+  · have hρ : R.ρ G a = a := by unfold ρ; rw [if_pos hp]
+    rw [hρ] at hle ⊢
+    have hinv := (R.renameOK G).inv a ha
+    rw [hρ] at hinv
+    simp only [pinned, Option.any_eq_true] at hp
+    obtain ⟨o, ho, hpo⟩ := hp
+    have hao := (hG.own a ha o ho).2 hpo
+    subst hao
+    refine ⟨?_, hpo⟩
+    show G.owner (R.ι G a) = some a
+    rw [hinv]; exact ho
+  · exfalso
+    have : R.ρ G a = a + R.shiftM G := by unfold ρ; rw [if_neg hp]
+    rw [this] at hle
+    unfold shiftM at hle; omega
+
+theorem extras_lt_F {G : Comp} {h : Nat} (hh : h ∈ R.extras) : h < R.F G := by
+  have := le_sum_of_mem' hh
+  unfold F fresh; omega
+
+theorem G'_lt_F {G : Comp} {b : Nat} (hb : b ∈ (R.G' G).leaves) : b < R.F G := by
+  have := lt_fresh_of_mem hb; unfold F; omega
+
+theorem lift_owner_old {G : Comp} (hG : Pc.Completes G) {b : Nat} (hb : b ∈ (R.G' G).leaves) :
+    (R.lift G).owner b = ((R.G' G).owner b).map R.sec := by
+  have hlt := R.G'_lt_F hb
+  simp only [lift]
+  by_cases h1 : b ∈ R.extras ∧ P.isPoint b = true
+  · rw [if_pos h1]
+    obtain ⟨ho, hpc⟩ := R.G'_point_extra hG hb h1.1
+    rw [ho]; simp [R.extras_point b h1.1 h1.2 hpc]
+  · rw [if_neg h1, if_neg (by omega)]
+
+theorem lift_owner_extra {G : Comp} {h : Nat} (hh : h ∈ R.extras) :
+    (R.lift G).owner (R.leafOf G h) = some h := by
+  simp only [lift, leafOf]
+  by_cases hp : P.isPoint h = true
+  · rw [if_pos hp, if_pos ⟨hh, hp⟩]
+  · rw [if_neg hp]
+    have hlt := R.extras_lt_F (G := G) hh
+    have hn : ¬ (R.F G + h ∈ R.extras ∧ P.isPoint (R.F G + h) = true) := by
+      rintro ⟨hm, -⟩
+      have := R.extras_lt_F (G := G) hm; omega
+    rw [if_neg hn, if_pos ⟨by omega, by simpa using hh⟩]; simp
+
+/-- **Every coarse completion lifts to a fine completion** . -/
+theorem lift_completes {G : Comp} (hG : Pc.Completes G) : P.Completes (R.lift G) := by
+  have hG' := R.G'_completes hG
+  refine ⟨fun e he => ?_, fun a ha o ho => ?_, fun x hx hu => ?_, fun e he => ?_, fun e he => ?_⟩
+  · have := hG'.edges e he
+    exact ⟨List.mem_append_right _ this.1, List.mem_append_right _ this.2⟩
+  · rcases List.mem_append.1 ha with hx | hx
+    · obtain ⟨h, hh, rfl⟩ := List.mem_map.1 hx
+      rw [R.lift_owner_extra hh] at ho
+      have hoh : h = o := Option.some.inj ho
+      subst hoh
+      refine ⟨R.extras_holder h hh, fun hp => ?_⟩
+      simp [leafOf, hp]
+    · rw [R.lift_owner_old hG hx] at ho
+      cases hG'' : (R.G' G).owner a with
+      | none => rw [hG''] at ho; cases ho
+      | some o' =>
+        rw [hG''] at ho
+        simp only [Option.map_some, Option.some.injEq] at ho
+        subst ho
+        have hown := hG'.own a hx o' hG''
+        obtain ⟨h1, h2, h3⟩ := R.sec_holder o' hown.1
+        refine ⟨h1, fun hp => ?_⟩
+        have hao : a = o' := hown.2 (h3 hp)
+        have hpt := (K.holder (R.sec o') h1).2 (by rw [h2]; exact h3 hp)
+        rw [hao]; exact h2.symm.trans hpt.2
+  · rcases R.pres x hx hu with ⟨h, hh, hxh⟩ | ⟨y, hy, hyu, hall⟩
+    · exact ⟨R.leafOf G h, List.mem_append_left _ (List.mem_map.2 ⟨h, hh, rfl⟩), h,
+        R.lift_owner_extra hh, hxh⟩
+    · obtain ⟨a, ha, o, ho, hyo⟩ := hG'.pres y hy hyu
+      exact ⟨a, List.mem_append_right _ ha, R.sec o, by rw [R.lift_owner_old hG ha, ho]; rfl,
+        hall o (hG'.own a ha o ho).1 hyo⟩
+  · have hl := hG'.edges e he
+    have h1 : HolderOpt Pc ((R.G' G).owner e.1) := fun o ho => (hG'.own _ hl.1 o ho).1
+    have h2 : HolderOpt Pc ((R.G' G).owner e.2) := fun o ho => (hG'.own _ hl.2 o ho).1
+    show P.lic ((R.lift G).owner e.1) ((R.lift G).owner e.2) = true
+    rw [R.lift_owner_old hG hl.1, R.lift_owner_old hG hl.2]
+    exact R.lic _ _ h1 h2 (hG'.lic e he)
+  · obtain ⟨e', he', k1, k2⟩ := R.kn e he
+    obtain ⟨f, hf, ⟨o1, ho1, hx1⟩, ⟨o2, ho2, hx2⟩⟩ := hG'.kn e' he'
+    have hl := hG'.edges f hf
+    exact ⟨f, hf, ⟨R.sec o1, by rw [R.lift_owner_old hG hl.1, ho1]; rfl,
+        k1 o1 (hG'.own _ hl.1 o1 ho1).1 hx1⟩,
+      ⟨R.sec o2, by rw [R.lift_owner_old hG hl.2, ho2]; rfl, k2 o2 (hG'.own _ hl.2 o2 ho2).1 hx2⟩⟩
+
+/-- Coarsening the lift restores the owners of the renamed leaves. -/
+theorem coarsen_lift_owner {G : Comp} (hG : Pc.Completes G) {b : Nat} (hb : b ∈ (R.G' G).leaves) :
+    (K.coarsen (R.lift G)).owner b = (R.G' G).owner b := by
+  simp only [Coarsening.coarsen]
+  rw [R.lift_owner_old hG hb]
+  cases ho : (R.G' G).owner b with
+  | none => rfl
+  | some o =>
+    simp only [Option.map_some, Option.some.injEq]
+    exact (R.sec_holder o ((R.G'_completes hG).own b hb o ho).1).2.1
+
+/-- **Route-conservativity from a relaxed section**: the coarsened lift answers every route question
+as the coarse completion does. -/
+theorem route_conservative {G : Comp} (hG : Pc.Completes G) (S T : List Nat) (ℓ : Nat) :
+    Pc.Ans (K.coarsen (R.lift G)) S T ℓ ↔ Pc.Ans G S T ℓ := by
+  have hG' := R.G'_completes hG
+  rw [ans_congr Pc (G := K.coarsen (R.lift G)) (H := R.G' G) rfl
+    (fun e he => ⟨R.coarsen_lift_owner hG (hG'.edges e he).1,
+      R.coarsen_lift_owner hG (hG'.edges e he).2⟩) S T ℓ]
+  exact ans_rename hG (R.renameOK G) S T ℓ
+
+end RelSection
 
 /-! ## Identification up to isolated leaves (`Form.Pres.IsoLeafEquiv`) -/
 

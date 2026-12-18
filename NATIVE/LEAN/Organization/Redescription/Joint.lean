@@ -18,9 +18,12 @@ the coarse presentation, the fine family read through the coarsening).
   completion has a fine completion with the same old-grain distance profile**, for a coarse
   presentation with sound containment (`jointConservative_iff_profile`, with old-grain distances read
   through the coarsening, `dist_coarsen`).  This condition is therefore necessary and sufficient for joint conservativity.
-* **The chain.**  A section gives joint conservativity (`Section.jointConservative`); joint
-  conservativity gives question-by-question conservativity (`single_of_joint`).  Joint conservativity
-  does not need a section (`WithoutSection.jointConservative` with `Organization.Redescription.WithoutSection.no_section`).
+* **The chain.**  A relaxed section — in particular a section, `RelSection.ofSection` — gives joint
+  conservativity (`RelSection.jointConservative`); joint conservativity gives question-by-question
+  conservativity (`single_of_joint`).  Joint conservativity does not need a section
+  (`WithoutSection.jointConservative` with `Organization.Redescription.WithoutSection.no_section`);
+  that coarsening has a relaxed section (`WithoutSection.relSection`), so relaxed sections are
+  strictly more general than sections (`WithoutSection.relaxed_strict`).
 * **Question-by-question conservativity is decided at the extremes** (`single_iff_extremes`): when both
   presentations have sound containment and resolved known connections, it holds iff the two tops have the
   same old-grain distance profile and so do the two bottoms — two profile comparisons
@@ -118,11 +121,12 @@ theorem single_of_joint (h : JointConservative K) : SingleConservative K := by
   · rintro ⟨H, hH, hb⟩
     exact ⟨K.coarsen H, K.coarsen_completes hH, by rw [K.ans_coarsen hH hS hT]; exact hb⟩
 
-/-- **A section gives joint conservativity.** -/
-theorem Section.jointConservative (Sc : Section K) : JointConservative K :=
+/-- **A relaxed section gives joint conservativity**: the lift of a coarse completion agrees with
+it on all route questions at once.  A section is the case `RelSection.ofSection`. -/
+theorem _root_.Organization.Redescription.Gen.RelSection.jointConservative (R : RelSection K) :
+    JointConservative K :=
   (jointConservative_iff_lift K).2 fun _ hG =>
-    let ⟨H, hH, hr⟩ := Sc.route_conservative hG
-    ⟨H, hH, agree_route_iff.2 hr⟩
+    ⟨R.lift _, R.lift_completes hG, agree_route_iff.2 (R.route_conservative hG)⟩
 
 end
 
@@ -278,6 +282,15 @@ theorem jointConservative : JointConservative K := by
   rw [Form.Pres.ans_congr Form.Pres.OneHolder.P (G := K.coarsen (up G)) (H := Form.Pres.rename ρ ι G) rfl
     (fun e he => ⟨own_eq _ (hG'.edges e he).1, own_eq _ (hG'.edges e he).2⟩) S T ℓ,
     Form.Pres.ans_rename hG hok]
+
+/-- A relaxed section of the same coarsening: the identity choice, with the point `9` as the one
+extra. -/
+def relSection : RelSection K := RelSection.ofCheck K id [9] (by decide)
+
+/-- **Relaxed sections are strictly more general than sections**: this coarsening has a relaxed
+section and no section. -/
+theorem relaxed_strict : Nonempty (RelSection K) ∧ (Section K → False) :=
+  ⟨⟨relSection⟩, no_section⟩
 
 end WithoutSection
 
