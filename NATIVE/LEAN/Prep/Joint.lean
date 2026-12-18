@@ -180,7 +180,7 @@ theorem jointPrepared_correct (S : Catalogue) (I : Input) (rs : List RFml)
     obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hφ
     obtain ⟨q, hq⟩ := hall r hr
     obtain ⟨_, _, _, _, hc, _⟩ := (prepare_ready_iff S I _ q).mp hq
-    simp only [Input.checkQ, elabQ, elabR, Bool.and_eq_true] at hc
+    simp only [Input.checkQ, elabRequest, elabR, Bool.and_eq_true] at hc
     exact hc.2
   obtain ⟨V, hV, hyes⟩ := jointFamily_correct I (rs.map (elabR (cOf S I))) hwf hok v
   refine ⟨V, hV, hyes.trans ?_⟩

@@ -98,7 +98,7 @@ theorem prepare_congr_lookup {S S' : Catalogue} (h : lookup S = lookup S') (I : 
     intro φ; induction φ <;> simp [rNeeds, *]
   have hc : cOf S I = cOf S' I := by
     funext n args; simp only [cOf, h]
-  unfold prepare allNeeds elabQ
+  unfold prepare allNeeds elabRequest
   rw [hr, hr, hc]
 
 /-- **Withdrawal is anti-monotone**: whatever the withdrawn catalogue prepares, the original

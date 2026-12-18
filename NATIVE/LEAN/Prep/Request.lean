@@ -1,14 +1,4 @@
-import Inquiry.Basic
-import Inquiry.Schema
-import Inquiry.Which
-import Inquiry.Locality
-import Inquiry.Apparent
-import Inquiry.Closure
-import Inquiry.Supply
-import Inquiry.Revision
-import Inquiry.Issue
-import Inquiry.Inspect
-import Inquiry.Resolution
+import Cascade.Semantics
 
 /-!
 # Prep.Request — an inquiry *before* its relations have a supplied meaning
@@ -28,11 +18,21 @@ about, which is a different situation from `underdetermined`.
 `elabR c r` replaces every slot by the formula a compile function `c` returns. `elabR_correct` is
 the generic correctness statement: if `c` is exact for every slot that occurs in `r` (a hypothesis
 discharged in `Prep.Prepare` from the *constructed* compilations of `Prep.Supply`, never assumed
-there), the elaborated formula means what the request means.
+there), the elaborated formula means what the request means.  `elabRequest c r` is the question
+`c` makes of a request (presupposition and body elaborated); `elabRequest_answer` and
+`semanticAnswer_eq_rSemanticAnswer` carry the correctness of the formulas to the answer in one
+interpretation and to the semantic answer.
+
+This is the one syntax of formulas with atoms the reference language does not interpret, and the one
+meaning of such formulas.  The module needs only the reference syntax and semantics, so that every
+way of giving slots a meaning is stated over it: the catalogue of inspectable supplies
+(`Prep.Supply`, `Prep.Prepare`), whose compilations are constructed, and an extension's vocabulary
+table (`Cascade.Vocab`, in `Cascade.Extension`), whose items hand over a translation with its proof;
+there a slot name is the position of an item in the table.
 -/
 
 namespace Prep
-open Cascade Inquiry
+open Cascade
 
 /-- Request formulas: core formulas plus open relation slots. -/
 inductive RFml where
@@ -149,5 +149,33 @@ theorem rsem_base (σ : SlotInterp) (I : Input) (W : World) (L : List Law) (env 
   simp only [rsem]
 
 theorem elabR_base (c : Nat → List Tm → Fml) (φ : Fml) : elabR c (.base φ) = φ := rfl
+
+/-- The question a compile function makes of a request: every slot replaced, in the presupposition
+and in the body.  Every preparation of a request is this at its compile function. -/
+def elabRequest (c : Nat → List Tm → Fml) (r : Request) : Question :=
+  ⟨elabR c r.presup, elabR c r.body⟩
+
+/-- In an interpretation where the elaborated presupposition and body mean what the request's do
+under `σ`, the elaborated question has the request's answer. -/
+theorem elabRequest_answer {σ : SlotInterp} {c : Nat → List Tm → Fml} {I : Input} {r : Request}
+    {W : World} (hp : fsem I W I.laws [] (elabR c r.presup) ↔ rsem σ I W I.laws [] r.presup)
+    (hb : fsem I W I.laws [] (elabR c r.body) ↔ rsem σ I W I.laws [] r.body) :
+    answerOf I (elabRequest c r) W = rAnswerOf σ I r W := by
+  unfold answerOf rAnswerOf elabRequest
+  by_cases a : rsem σ I W I.laws [] r.presup <;> by_cases b : rsem σ I W I.laws [] r.body <;>
+    simp [a, b, hp, hb]
+
+open Classical in
+/-- A question that has the request's answer in every admissible interpretation has the request's
+semantic answer. -/
+theorem semanticAnswer_eq_rSemanticAnswer {σ : SlotInterp} {I : Input} {q : Question} {r : Request}
+    (h : ∀ W, Admissible I W → answerOf I q W = rAnswerOf σ I r W) :
+    semanticAnswer I q = rSemanticAnswer σ I r := by
+  have key : ∀ a, PossibleAns I q a ↔ RPossible σ I r a := fun a =>
+    ⟨fun ⟨W, hW, e⟩ => ⟨W, hW, (h W hW) ▸ e⟩,
+     fun ⟨W, hW, e⟩ => ⟨W, hW, (h W hW).symm ▸ e⟩⟩
+  unfold semanticAnswer possSem rSemanticAnswer
+  rw [decide_eq_decide.mpr (key .yes), decide_eq_decide.mpr (key .no),
+    decide_eq_decide.mpr (key .inapplicable)]
 
 end Prep

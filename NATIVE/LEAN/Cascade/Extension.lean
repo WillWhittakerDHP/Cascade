@@ -1,4 +1,5 @@
 import Cascade.Pipeline
+import Prep.Request
 
 /-!
 # Cascade.Extension — the verified interface for extension vocabulary
@@ -17,16 +18,26 @@ It does so by supplying a `Vocab` item:
   in terms of the input.  (No free-standing cost number: `size_le` is a theorem about the
   actual `translate` function.)
 
-Formulas mixing reference syntax and extension atoms (`XFml`) are elaborated to reference formulas
-(`elabX`) and then answered by the **same** reference evaluator `Cascade.Reference.run`.  `elab_correct` and
-`Reference.run_ext_eq` give the end-to-end statement for extended questions; `defs_conservative` says that
-adding vocabulary changes no old answer (it does not touch the input); `constraint_monotone`
-says what a *world-restricting* supplied law can do (only remove possible answers), and
-`Cascade.filter_changes_answer` shows it can change answers, so it must be represented as
-a separate operation on the input.
+Formulas mixing reference syntax and extension atoms are **request formulas** (`Prep.RFml`): an
+extension atom is an open relation slot `slot i args` whose name `i` is the position of its item in
+the vocabulary table `V : List Vocab`.  The table is one way of giving a request's slots a meaning:
+it is a slot interpretation (`Vocab.interp V`, each item's own `Sem`; false at a name with no item)
+together with a compile function (`Vocab.compile V I`, each item's `translate`; `ff` at a name with
+no item) that is exact at every slot (`Vocab.compile_exact`, from the items' `correct`).  So the
+meaning of an extended formula is `Prep.rsem (Vocab.interp V)`, its elaboration into reference
+syntax is `Prep.elabR (Vocab.compile V I)`, and the elaborated question
+(`Prep.elabRequest (Vocab.compile V I)`) is answered by the **same** reference evaluator
+`Cascade.Reference.run`.  `elab_correct` (the case of
+`Prep.elabR_correct` whose hypothesis the table discharges) and `Reference.run_ext_eq` give the
+end-to-end statement for extended questions, with answer `Prep.rSemanticAnswer (Vocab.interp V)`;
+`defs_conservative` says that adding vocabulary changes no old answer (it does not touch the input);
+`constraint_monotone` says what a *world-restricting* supplied law can do (only remove possible
+answers), and `Cascade.filter_changes_answer` shows it can change answers, so it must be represented
+as a separate operation on the input.
 -/
 
 namespace Cascade
+open Prep
 
 /-- Size of a reference formula. -/
 def Fml.size : Fml → Nat
@@ -53,119 +64,51 @@ structure Vocab where
   sizeBound : Nat → Nat → Nat
   size_le : ∀ (I : Input) (args : List Tm), (translate I args).size ≤ sizeBound I.size args.length
 
-/-- Reference syntax extended with extension atoms. -/
-inductive XFml where
-  | base (φ : Fml)
-  | ext (i : Nat) (args : List Tm)
-  | not (p : XFml)
-  | and (p q : XFml)
-  | or (p q : XFml)
-  | allQ (κ p : XFml)
-  | someQ (κ p : XFml)
-
 variable (V : List Vocab)
 
-/-- The meaning of extended formulas: the reference meaning for reference syntax, the extension's own
-`Sem` for extension atoms. -/
-def xsem (I : Input) (W : World) (L : List Law) : List Nat → XFml → Prop
-  | env, .base φ => fsem I W L env φ
-  | env, .ext i args => match V[i]? with
-    | some v => v.Sem I W (args.map (Tm.eval env))
-    | none => False
-  | env, .not p => ¬ xsem I W L env p
-  | env, .and p q => xsem I W L env p ∧ xsem I W L env q
-  | env, .or p q => xsem I W L env p ∨ xsem I W L env q
-  | env, .allQ κ p => ∀ x < I.nDesc, xsem I W L (x :: env) κ → xsem I W L (x :: env) p
-  | env, .someQ κ p => ∃ x < I.nDesc, xsem I W L (x :: env) κ ∧ xsem I W L (x :: env) p
+/-- The slot interpretation of a vocabulary table: slot `i` means what item `i` says it means (its own
+`Sem`); a slot that names no item is false. -/
+def Vocab.interp : SlotInterp := fun i => match V[i]? with
+  | some v => v.Sem
+  | none => fun _ _ _ => False
 
-/-- Elaboration into reference syntax. -/
-def elabX (I : Input) : XFml → Fml
-  | .base φ => φ
-  | .ext i args => match V[i]? with
-    | some v => v.translate I args
-    | none => .ff
-  | .not p => .not (elabX I p)
-  | .and p q => .and (elabX I p) (elabX I q)
-  | .or p q => .or (elabX I p) (elabX I q)
-  | .allQ κ p => .allQ (elabX I κ) (elabX I p)
-  | .someQ κ p => .someQ (elabX I κ) (elabX I p)
+/-- The compile function of a vocabulary table on an input: slot `i` becomes item `i`'s translation;
+a slot that names no item becomes `ff`. -/
+def Vocab.compile (I : Input) (i : Nat) (args : List Tm) : Fml := match V[i]? with
+  | some v => v.translate I args
+  | none => .ff
 
-theorem fsem_not (I W L env p) : fsem I W L env (.not p) ↔ ¬ fsem I W L env p := by
-  rw [fsem]
-theorem fsem_and (I W L env p q) : fsem I W L env (.and p q) ↔ fsem I W L env p ∧ fsem I W L env q := by
-  rw [fsem]
-theorem fsem_or (I W L env p q) : fsem I W L env (.or p q) ↔ fsem I W L env p ∨ fsem I W L env q := by
-  rw [fsem]
-theorem fsem_allQ (I W L env κ p) : fsem I W L env (.allQ κ p) ↔
-    ∀ x < I.nDesc, fsem I W L (x :: env) κ → fsem I W L (x :: env) p := by
-  rw [fsem]
-theorem fsem_someQ (I W L env κ p) : fsem I W L env (.someQ κ p) ↔
-    ∃ x < I.nDesc, fsem I W L (x :: env) κ ∧ fsem I W L (x :: env) p := by
-  rw [fsem]
+/-- The table's compile function is exact for the table's interpretation at every slot: each item's
+proof obligation `correct`, and `ff` for a slot that names no item. -/
+theorem Vocab.compile_exact (I : Input) (W : World) (L : List Law) (env : List Nat) (i : Nat)
+    (args : List Tm) :
+    fsem I W L env (Vocab.compile V I i args) ↔ Vocab.interp V i I W (args.map (Tm.eval env)) := by
+  unfold Vocab.compile Vocab.interp
+  cases V[i]? with
+  | some v => exact v.correct I W L env args
+  | none => show fsem I W L env .ff ↔ False; rw [fsem]
 
-/-- **Elaboration is exact.** -/
-theorem elab_correct (I : Input) (W : World) (L : List Law) :
-    ∀ (env : List Nat) (x : XFml), fsem I W L env (elabX V I x) ↔ xsem V I W L env x
-  | env, .base φ => by simp [elabX, xsem]
-  | env, .ext i args => by
-    simp only [elabX, xsem]
-    split
-    · rename_i v _; exact v.correct I W L env args
-    · rw [fsem]
-  | env, .not p => by rw [elabX, fsem_not, elab_correct I W L env p, xsem]
-  | env, .and p q => by
-    rw [elabX, fsem_and, elab_correct I W L env p, elab_correct I W L env q, xsem]
-  | env, .or p q => by
-    rw [elabX, fsem_or, elab_correct I W L env p, elab_correct I W L env q, xsem]
-  | env, .allQ κ p => by
-    rw [elabX, fsem_allQ, xsem]
-    exact forall_congr' (fun x => imp_congr_right (fun _ => imp_congr
-      (elab_correct I W L _ κ) (elab_correct I W L _ p)))
-  | env, .someQ κ p => by
-    rw [elabX, fsem_someQ, xsem]
-    exact exists_congr (fun x => and_congr_right (fun _ => and_congr
-      (elab_correct I W L _ κ) (elab_correct I W L _ p)))
+/-- **Elaboration is exact**: `Prep.elabR_correct`, its hypothesis discharged at every slot by
+`Vocab.compile_exact`. -/
+theorem elab_correct (I : Input) (W : World) (L : List Law) (env : List Nat) (x : RFml) :
+    fsem I W L env (elabR (Vocab.compile V I) x) ↔ rsem (Vocab.interp V) I W L env x :=
+  elabR_correct (Vocab.interp V) (Vocab.compile V I) I W L x
+    (fun p _ env => Vocab.compile_exact V I W L env p.1 p.2) env
 
-/-- An extended polar question. -/
-structure XQuestion where
-  presup : XFml
-  body : XFml
-
-def XQuestion.toQ (I : Input) (q : XQuestion) : Question := ⟨elabX V I q.presup, elabX V I q.body⟩
-
-open Classical in
-noncomputable def xAnswerOf (I : Input) (q : XQuestion) (W : World) : Ans :=
-  if xsem V I W I.laws [] q.presup then (if xsem V I W I.laws [] q.body then .yes else .no)
-  else .inapplicable
-
-open Classical in
-/-- The declarative answer of an extended question, from the extension's meanings. -/
-noncomputable def xSemanticAnswer (I : Input) (q : XQuestion) : Verdict :=
-  Verdict.ofPoss ⟨decide (∃ W, Admissible I W ∧ xAnswerOf V I q W = .yes),
-    decide (∃ W, Admissible I W ∧ xAnswerOf V I q W = .no),
-    decide (∃ W, Admissible I W ∧ xAnswerOf V I q W = .inapplicable)⟩
-
-theorem xAnswerOf_eq (I : Input) (q : XQuestion) (W : World) :
-    xAnswerOf V I q W = answerOf I (q.toQ V I) W := by
-  unfold xAnswerOf answerOf XQuestion.toQ
-  have h1 := elab_correct V I W I.laws [] q.presup
-  have h2 := elab_correct V I W I.laws [] q.body
-  by_cases a : xsem V I W I.laws [] q.presup <;> by_cases b : xsem V I W I.laws [] q.body <;>
-    simp [a, b, h1, h2]
-
-/-- **End-to-end for extension questions**: the same reference evaluator, run on the elaborated
-question, returns the answer defined by the extension's own meanings. -/
-theorem Reference.run_ext_eq (I : Input) (q : XQuestion) (hwf : I.checkWF = true)
-    (hq : I.checkQ (q.toQ V I) = true) :
-    Reference.run I (.polar (q.toQ V I)) none = .verdict (xSemanticAnswer V I q) := by
-  rw [Reference.run_eq_semanticAnswer I _ hwf hq, semanticAnswer, xSemanticAnswer, possSem]
-  have e : xAnswerOf V I q = answerOf I (q.toQ V I) := funext (xAnswerOf_eq V I q)
-  rw [e]
-  rfl
+/-- **End-to-end for extension questions**: the same reference evaluator, run on the question the
+table makes of a request (`Prep.elabRequest` at the table's compile function), returns the request's
+semantic answer under the extension's own meanings. -/
+theorem Reference.run_ext_eq (I : Input) (r : Request) (hwf : I.checkWF = true)
+    (hq : I.checkQ (elabRequest (Vocab.compile V I) r) = true) :
+    Reference.run I (.polar (elabRequest (Vocab.compile V I) r)) none =
+      .verdict (rSemanticAnswer (Vocab.interp V) I r) := by
+  rw [Reference.run_eq_semanticAnswer I _ hwf hq]
+  exact congrArg _ (semanticAnswer_eq_rSemanticAnswer fun W _ =>
+    elabRequest_answer (elab_correct V I W I.laws [] r.presup) (elab_correct V I W I.laws [] r.body))
 
 /-- Adding vocabulary is conservative: an old question elaborates to itself. -/
 theorem defs_conservative (I : Input) (q : Question) :
-    (XQuestion.toQ V I ⟨.base q.presup, .base q.body⟩) = q := rfl
+    elabRequest (Vocab.compile V I) ⟨.base q.presup, .base q.body⟩ = q := rfl
 
 theorem fsem_withConstraints (I : Input) (cs : List Fml) (W : World) (L : List Law)
     (env : List Nat) (φ : Fml) : fsem { I with constraints := cs } W L env φ ↔ fsem I W L env φ :=
