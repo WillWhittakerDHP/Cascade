@@ -370,7 +370,7 @@ theorem semanticAnswer_mentionView {I : Input} {q : Question} (hf : freeFamily I
       · exact answerOf_transfer (I := I) (J := mentionView I q) rfl q hq W W'
           (fun d hd => by simp [W', hd]) rfl
   have e : possSem (mentionView I q) q = possSem I q := by
-    unfold possSem; congr 1 <;> exact decide_eq_decide.mpr (key _)
+    unfold possSem Poss.ofPossible; congr 1 <;> exact decide_eq_decide.mpr (key _)
   rw [semanticAnswer, semanticAnswer, e]
 
 /-- On a free family whose guard fails, every question has the verdict `noAdmissible`. -/
@@ -413,7 +413,7 @@ theorem semanticAnswer_reuse {I J : Input} {q : Question} (hfI : freeFamily I = 
         · simp only [W', hd, ↓reduceIte]; exact pick_mem hgJ d
       · exact answerOf_transfer ho q hq W W' (fun d hd => by simp [W', hd]) rfl
   have e : possSem J q = possSem I q := by
-    unfold possSem; congr 1 <;> exact decide_eq_decide.mpr (key _)
+    unfold possSem Poss.ofPossible; congr 1 <;> exact decide_eq_decide.mpr (key _)
   rw [semanticAnswer, semanticAnswer, e]
 
 /-! ## The view is well formed and keeps the question in scope -/

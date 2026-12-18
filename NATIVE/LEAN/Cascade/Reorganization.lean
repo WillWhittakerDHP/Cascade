@@ -179,7 +179,7 @@ theorem semanticAnswer_withOrg {I : Input} (O : Org) (hc : ∀ c ∈ I.constrain
   have hp : ∀ a, PossibleAns (I.withOrg O) q a ↔ PossibleAns I q a := fun a =>
     ⟨fun ⟨W, hW, he⟩ => ⟨W, (admissible_withOrg O hc hL W).mp hW, (hans W).symm.trans he⟩,
      fun ⟨W, hW, he⟩ => ⟨W, (admissible_withOrg O hc hL W).mpr hW, (hans W).trans he⟩⟩
-  unfold semanticAnswer possSem
+  unfold semanticAnswer possSem Poss.ofPossible
   congr 1
   simp only [Poss.mk.injEq, decide_eq_decide]
   exact ⟨hp _, hp _, hp _⟩
@@ -329,7 +329,7 @@ theorem semanticAnswer_constituency {I : Input} {O' : Org} {g : Nat → Nat}
   have hp : ∀ a, PossibleAns I' ⟨q.presup.mapConst g, q.body.mapConst g⟩ a ↔ PossibleAns I q a := fun a =>
     ⟨fun ⟨W, hW, he⟩ => ⟨W, (hadm W).mp hW, (hans W ((hadm W).mp hW)).symm.trans he⟩,
      fun ⟨W, hW, he⟩ => ⟨W, (hadm W).mpr hW, (hans W hW).trans he⟩⟩
-  unfold semanticAnswer possSem
+  unfold semanticAnswer possSem Poss.ofPossible
   congr 1
   simp only [Poss.mk.injEq, decide_eq_decide]
   exact ⟨hp _, hp _, hp _⟩

@@ -69,7 +69,7 @@ theorem possibleAns_iff_mem_field (I : Input) (q : Question) (a : Ans) :
 theorem semanticAnswer_eq_ofPossible_field (I : Input) (q : Question) :
     semanticAnswer I q = Verdict.ofPossible (· ∈ Cascade.Answer.Field (rep I) (answerOf I q)) := by
   -- the two Poss records agree definitionally: `PossibleAns I q a` unfolds to membership in the field
-  unfold semanticAnswer Verdict.ofPossible
+  unfold semanticAnswer possSem Verdict.ofPossible Poss.ofPossible
   congr 1
 
 /-! ## Classical certain answers against determined verdicts -/

@@ -158,7 +158,7 @@ theorem ask_agrees_underdetermined {P : Pres} {S T : List Nat} {ℓ : Nat}
     unfold Pres.qAns at ha
     rw [ite_eq_left (show Lf.holds P G v .tt from trivial)] at ha
     split at ha <;> cases ha
-  unfold Cascade.Verdict.ofPossible
+  unfold Cascade.Verdict.ofPossible Cascade.Poss.ofPossible
   simp [hy, hn, hi, Cascade.Verdict.ofPoss]
 
 theorem ask_agrees_noAdmissible {P : Pres} {S T : List Nat} {ℓ : Nat}
@@ -324,7 +324,7 @@ theorem core_bridge (I : Cascade.Input) (P : Pres) (hP : Realizable I P) (hc : I
         have e2 : Cascade.fsem I W I.laws [] q.body ↔ (ofCore I P).jholds ⟨W.ref, P.top, v⟩ q'.body :=
           fsem_frag I P W P.top v rfl _ _ hbody
         simp only [e1, e2]
-  unfold Cascade.Verdict.ofPossible Cascade.semanticAnswer Cascade.possSem
+  unfold Cascade.Verdict.ofPossible Cascade.Poss.ofPossible Cascade.semanticAnswer Cascade.possSem Cascade.Poss.ofPossible
   congr 2 <;> rw [decide_eq_decide] <;> exact key _
 
 /-- **Through `Cascade.Reference.run`**: on admitted core inputs the core evaluator returns the joint verdict. -/

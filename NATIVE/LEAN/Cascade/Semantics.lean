@@ -87,18 +87,18 @@ noncomputable def answerOf (I : Input) (q : Question) (W : World) : Ans :=
 def PossibleAns (I : Input) (q : Question) (a : Ans) : Prop :=
   ∃ W, Admissible I W ∧ answerOf I q W = a
 
-open Classical in
+/-- Which answers are possible, as a `Poss`. -/
 noncomputable def possSem (I : Input) (q : Question) : Poss :=
-  ⟨decide (PossibleAns I q .yes), decide (PossibleAns I q .no),
-   decide (PossibleAns I q .inapplicable)⟩
+  Poss.ofPossible (PossibleAns I q)
 
-/-- **The declarative semantic answer.** -/
+/-- **The declarative semantic answer**: `Verdict.ofPossible` of the possible answers `PossibleAns I q`
+(by definition; `possSem I q` is the `Poss` it classifies). -/
 noncomputable def semanticAnswer (I : Input) (q : Question) : Verdict :=
   Verdict.ofPoss (possSem I q)
 
 theorem possSem_has (I : Input) (q : Question) (a : Ans) :
-    (possSem I q).has a = true ↔ PossibleAns I q a := by
-  cases a <;> simp [possSem, Poss.has]
+    (possSem I q).has a = true ↔ PossibleAns I q a :=
+  Poss.ofPossible_has _ a
 
 /-- `noAdmissible` means exactly: no admissible interpretation at all. -/
 theorem semanticAnswer_noAdmissible_iff (I : Input) (q : Question) :

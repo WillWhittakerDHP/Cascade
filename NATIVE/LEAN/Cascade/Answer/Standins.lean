@@ -107,7 +107,7 @@ the verdict of its possible answers (the witnesses are a refinement). -/
 theorem standinCorrect_verdict {a : StandinAsk n} {v : StandinAns n} (h : StandinCorrect a v) :
     v.verdict = Verdict.ofPossible a.Possible := by
   classical
-  unfold Verdict.ofPossible
+  unfold Verdict.ofPossible Poss.ofPossible
   cases v with
   | noAdmissible =>
     obtain ⟨-, he⟩ := h

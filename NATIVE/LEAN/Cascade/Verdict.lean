@@ -10,6 +10,8 @@
   `Verdict.ofPoss` classifies; `Verdict.toPoss` reads the possible answers back (`Verdict.toPoss_ofPoss`).
 * `Verdict.ofPossible` — the verdict of a set of answers (a predicate of answers): the one
   definition of a declarative verdict, taken at the possible answers of the question at hand.
+  `Poss.ofPossible` is the `Poss` of the set, which it classifies; the core's `possSem` and the
+  general language's `Question.poss` are that `Poss` at their possible answers.
 * `Outcome` — what a *procedure* returned: a verdict, or `unsupported` / `exhausted`, which
   carry no semantic claim (distinct constructors from `verdict`).
 -/
@@ -91,6 +93,16 @@ theorem Poss.has_join (p q : Poss) (a : Ans) : (Poss.join p q).has a = (p.has a 
 /-! ## The verdict of a set of answers -/
 
 open Classical in
+/-- **Which of the three answers a set of answers holds**, the set given as a predicate: the `Poss`
+that records it.  This is the one place the three memberships are decided; `Verdict.ofPossible`
+classifies it. -/
+noncomputable def Poss.ofPossible (P : Ans → Prop) : Poss :=
+  ⟨decide (P .yes), decide (P .no), decide (P .inapplicable)⟩
+
+/-- The `Poss` of a set of answers records exactly its members. -/
+theorem Poss.ofPossible_has (P : Ans → Prop) (a : Ans) : (Poss.ofPossible P).has a = true ↔ P a := by
+  cases a <;> simp [Poss.ofPossible, Poss.has]
+
 /-- **The verdict of a set of answers**, the set given as a predicate (for a set `F` of Mathlib,
 `Verdict.ofPossible (· ∈ F)`): the classification of which of the three answers it holds of.  A declarative verdict is this definition at the set of possible
 answers of the question, the answers some member of the admissible family gives: `noAdmissible`
@@ -98,12 +110,12 @@ when the set is empty (`Verdict.ofPossible_noAdmissible_iff`), `determined a` wh
 (`Verdict.ofPossible_determined_iff`), and otherwise `underdetermined`, recording exactly the set
 (`Verdict.toPoss_ofPossible_has`, `Verdict.ofPossible_inj`). -/
 noncomputable def Verdict.ofPossible (P : Ans → Prop) : Verdict :=
-  Verdict.ofPoss ⟨decide (P .yes), decide (P .no), decide (P .inapplicable)⟩
+  Verdict.ofPoss (Poss.ofPossible P)
 
 /-- The answers the verdict of a set records are the members of the set. -/
 theorem Verdict.toPoss_ofPossible_has (P : Ans → Prop) (a : Ans) :
     (Verdict.ofPossible P).toPoss.has a = true ↔ P a := by
-  cases a <;> simp [Verdict.ofPossible, Verdict.toPoss_ofPoss, Poss.has]
+  rw [Verdict.ofPossible, Verdict.toPoss_ofPoss, Poss.ofPossible_has]
 
 /-- The verdict of a set of answers is computed from any `Poss` that records the set exactly. -/
 theorem Verdict.ofPossible_eq_ofPoss {P : Ans → Prop} {p : Poss} (h : ∀ a, p.has a = true ↔ P a) :
@@ -111,7 +123,7 @@ theorem Verdict.ofPossible_eq_ofPoss {P : Ans → Prop} {p : Poss} (h : ∀ a, p
   have h1 := h .yes; have h2 := h .no; have h3 := h .inapplicable
   rcases p with ⟨y, n, i⟩
   simp only [Poss.has] at h1 h2 h3
-  unfold Verdict.ofPossible
+  unfold Verdict.ofPossible Poss.ofPossible
   congr 1
   simp only [Poss.mk.injEq]
   refine ⟨?_, ?_, ?_⟩
@@ -122,13 +134,13 @@ theorem Verdict.ofPossible_eq_ofPoss {P : Ans → Prop} {p : Poss} (h : ∀ a, p
 /-- `noAdmissible` means exactly: the set of answers is empty. -/
 theorem Verdict.ofPossible_noAdmissible_iff {P : Ans → Prop} :
     Verdict.ofPossible P = .noAdmissible ↔ ∀ a, ¬ P a := by
-  rw [Verdict.ofPossible, Verdict.ofPoss_noAdmissible_iff, Ans.forall_iff]
+  rw [Verdict.ofPossible, Poss.ofPossible, Verdict.ofPoss_noAdmissible_iff, Ans.forall_iff]
   simp only [decide_eq_false_iff_not]
 
 /-- `determined a` means exactly: the set of answers is `{a}`. -/
 theorem Verdict.ofPossible_determined_iff {P : Ans → Prop} {a : Ans} :
     Verdict.ofPossible P = .determined a ↔ ∀ b, P b ↔ b = a := by
-  rw [Verdict.ofPossible, Verdict.ofPoss_determined_iff]
+  rw [Verdict.ofPossible, Poss.ofPossible, Verdict.ofPoss_determined_iff]
   simp only [Ans.forall_iff, Poss.has, decide_eq_true_eq]
 
 /-- An underdetermined verdict records exactly the set of answers. -/

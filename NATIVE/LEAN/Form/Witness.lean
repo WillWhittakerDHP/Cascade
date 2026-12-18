@@ -1327,7 +1327,7 @@ theorem askQ_eq (hw : P.wellDeclared = true) {pre body : Lf} (hp : P.namesDeclar
     (hb : P.namesDeclared body = true) :
     P.askQ pre body = some (Cascade.Verdict.ofPossible (P.QPossible pre body)) := by
   have hs := P.wellDeclared_struct hw
-  simp only [askQ, hw, hp, hb, Bool.and_self, ite_true, Cascade.Verdict.ofPossible, Option.some.injEq]
+  simp only [askQ, hw, hp, hb, Bool.and_self, ite_true, Cascade.Verdict.ofPossible, Cascade.Poss.ofPossible, Option.some.injEq]
   congr 2
   · rw [Bool.eq_iff_iff, decide_eq_true_iff, P.sat_iff hs, P.qPossible_yes]
   · rw [Bool.eq_iff_iff, decide_eq_true_iff, P.sat_iff hs, P.qPossible_no]

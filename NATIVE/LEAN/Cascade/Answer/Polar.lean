@@ -135,7 +135,7 @@ theorem semanticAnswer_oneDescription {I : Input} {d : Nat} {φ : Fml} (hf : fre
     · simp only [realize, hx, ↓reduceIte]; exact pick_mem hg x
   rw [semanticAnswer]
   congr 1
-  unfold possSem regionPoss
+  unfold possSem Poss.ofPossible regionPoss
   congr 1
   · rw [Bool.eq_iff_iff, decide_eq_true_iff, List.any_eq_true]
     constructor
@@ -284,7 +284,7 @@ theorem unaryQuantifierPoss_eq {I : Input} {q : Question} {s : Bool} {φ : Fml}
     constructor
     · rintro ⟨W, hW, rfl⟩; exact ⟨_, ⟨W, hW, rfl⟩, ans W⟩
     · rintro ⟨k, ⟨W, hW, rfl⟩, rfl⟩; exact ⟨W, hW, ans W⟩
-  unfold possSem unaryQuantifierPoss
+  unfold possSem Poss.ofPossible unaryQuantifierPoss
   cases s
   · simp only [Bool.false_eq_true, ↓reduceIte] at poss_iff ⊢
     congr 1
@@ -395,7 +395,7 @@ theorem semanticAnswer_congr (I : Input) {q q' : Question} (h : ∀ W, answerOf 
     semanticAnswer I q = semanticAnswer I q' := by
   have : ∀ a, PossibleAns I q a ↔ PossibleAns I q' a := fun a =>
     ⟨fun ⟨W, hW, e⟩ => ⟨W, hW, (h W).symm.trans e⟩, fun ⟨W, hW, e⟩ => ⟨W, hW, (h W).trans e⟩⟩
-  unfold semanticAnswer possSem
+  unfold semanticAnswer possSem Poss.ofPossible
   congr 1
   congr 1 <;> exact decide_eq_decide.mpr (this _)
 

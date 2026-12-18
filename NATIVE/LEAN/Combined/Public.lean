@@ -275,7 +275,7 @@ theorem evalPossT_correct {S : Catalogue} {I : Input} {r : Request} {sh : Shape}
     (hc : ClassT S I r sh h) (p : DPlan) (hp : DPlan.OKT I sh p) (feas : Bool)
     (hfeas : feas = true ↔ Feasible I (known I)) (σ : SlotInterp) (hσ : ExtendsAt σ S I) :
     Verdict.ofPoss (evalPossT I sh p feas) = Verdict.ofPossible (RPossible σ I r) := by
-  unfold Verdict.ofPossible
+  unfold Verdict.ofPossible Poss.ofPossible
   congr 1
   have key : ∀ a, RPossible σ I r a ↔ feas = true ∧ ∃ c ∈ choices I sh, ∃ m,
       m < 2 ^ (UT I sh).length ∧ ansAtT I sh c.1 c.2 m = a := by

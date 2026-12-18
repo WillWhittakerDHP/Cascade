@@ -132,7 +132,7 @@ theorem fan_cons {W : World} (h : Admissible Ifan W) : ¬ (W.val 0 0 = true ∧ 
 theorem possSem_eq (I : Input) (q : Question) (y n i : Bool)
     (hy : PossibleAns I q .yes ↔ y = true) (hn : PossibleAns I q .no ↔ n = true)
     (hi : PossibleAns I q .inapplicable ↔ i = true) : possSem I q = ⟨y, n, i⟩ := by
-  unfold possSem
+  unfold possSem Poss.ofPossible
   cases y <;> cases n <;> cases i <;> simp_all
 
 theorem never_inap {cs : List Fml} : ¬ PossibleAns (fx1 cs) qE .inapplicable := by

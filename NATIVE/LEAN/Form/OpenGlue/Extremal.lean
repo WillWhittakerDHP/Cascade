@@ -55,7 +55,7 @@ theorem verdict_route (P : Pres) (S T : List Nat) (ℓ : Nat) :
     Cascade.Verdict.ofPossible (P.QPossible .tt (.atom (.route S T ℓ))) =
       Cascade.Verdict.ofPoss ⟨decide (∃ G, P.Completes G ∧ P.Ans G S T ℓ),
         decide (∃ G, P.Completes G ∧ ¬ P.Ans G S T ℓ), false⟩ := by
-  unfold Cascade.Verdict.ofPossible
+  unfold Cascade.Verdict.ofPossible Cascade.Poss.ofPossible
   have h1 : P.QPossible .tt (.atom (.route S T ℓ)) .yes ↔ ∃ G, P.Completes G ∧ P.Ans G S T ℓ := by
     rw [P.qPossible_yes]
     simp only [Lf.holds, AHolds, true_and]

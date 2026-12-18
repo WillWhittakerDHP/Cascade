@@ -99,7 +99,7 @@ question, the verdict of its possible answers. -/
 theorem standinCandidatesCorrect_verdict {a : StandinAsk n} {v : StandinAns n}
     (h : StandinCandidatesCorrect a v) : v.verdict = Verdict.ofPossible a.PossibleCandidates := by
   classical
-  unfold Verdict.ofPossible
+  unfold Verdict.ofPossible Poss.ofPossible
   cases v with
   | noAdmissible =>
     obtain ⟨-, he⟩ := h

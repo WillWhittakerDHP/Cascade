@@ -151,7 +151,7 @@ theorem semantic_I0 : semanticAnswer I0 qDen = .underdetermined ⟨true, true, f
   have hn : PossibleAns I0 qDen .no := ⟨wNone, adm_I0_none, by rw [answer_qDen]; simp [wNone]⟩
   have hi : ¬ PossibleAns I0 qDen .inapplicable := by
     rintro ⟨W, -, h⟩; rw [answer_qDen] at h; split at h <;> cases h
-  simp only [semanticAnswer, possSem, hy, hn, hi, decide_true, decide_false, Verdict.ofPoss]
+  simp only [semanticAnswer, possSem, Poss.ofPossible, hy, hn, hi, decide_true, decide_false, Verdict.ofPoss]
 
 theorem semantic_I0f : semanticAnswer I0f qDen = .determined .yes := by
   rw [semanticAnswer_determined_iff]

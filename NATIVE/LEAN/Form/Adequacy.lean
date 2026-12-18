@@ -732,7 +732,7 @@ theorem adequacy_sound {q : JQ} {v : Cascade.Verdict} (h : J.adequacy q = .adequ
       by rw [hρ]; exact hw1, by rw [hρ]; exact hd'⟩
     rw [hv _ hl] at this; cases this
   · subst h
-    unfold Cascade.Verdict.ofPossible
+    unfold Cascade.Verdict.ofPossible Cascade.Poss.ofPossible
     congr 1
     rcases hp : J.possAll q with ⟨y, n, i⟩
     have hy := J.possAll_yes q; have hn' := J.possAll_no q; have hi := J.possAll_inap q

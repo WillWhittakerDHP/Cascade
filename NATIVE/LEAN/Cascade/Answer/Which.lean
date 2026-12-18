@@ -99,7 +99,7 @@ theorem status_verdict_eq (I : Input) (κ p : Fml) (hwf : I.checkWF = true)
     rw [Inquiry.run_eq_runPolar _ _ _ (Inquiry.checkWF_withWhich I κ p hwf hw)
       (Inquiry.checkQ_whichQ I κ p hx)]
     exact hv
-  rw [Reference.run_sound _ _ b v hrun, semanticAnswer, statusSem, possSem]
+  rw [Reference.run_sound _ _ b v hrun, semanticAnswer, statusSem, possSem, Poss.ofPossible]
   congr 1
   congr 1
   · exact decide_eq_decide.mpr (by rw [Inquiry.possible_whichQ_iff I κ p hwf hx]; simp)
@@ -193,7 +193,7 @@ theorem closureStatus_verdict (I : Input) (κ p : Fml) (hwf : I.checkWF = true)
   have hac : (Inquiry.withWhich I κ p).org.H.acyclicCheck = true := by
     have e : (Inquiry.withWhich I κ p).org = I.org := rfl
     rw [e]; exact checkWF_acyclic hwf
-  rw [Inquiry.closureRun_sound _ _ b hac hv, semanticAnswer, statusSem, possSem]
+  rw [Inquiry.closureRun_sound _ _ b hac hv, semanticAnswer, statusSem, possSem, Poss.ofPossible]
   congr 1
   congr 1
   · exact decide_eq_decide.mpr (by rw [Inquiry.possible_whichQ_iff I κ p hwf hx]; simp)

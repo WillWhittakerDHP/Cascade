@@ -1749,7 +1749,7 @@ theorem jointAsk_eq {q : JQ} {v : Cascade.Verdict} (h : J.jointAsk q = .verdict 
   split at h; · cases h
   simp only [JOut.verdict.injEq] at h; subst h
   have hs := J.wf_struct hw.1
-  unfold Cascade.Verdict.ofPossible
+  unfold Cascade.Verdict.ofPossible Cascade.Poss.ofPossible
   congr 1
   rcases hp : J.possAll q with ⟨y, n, i⟩
   have hy := J.possAll_yes q; have hn := J.possAll_no q; have hi := J.possAll_inap q
