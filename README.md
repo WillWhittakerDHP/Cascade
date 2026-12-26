@@ -1,6 +1,6 @@
 # Cascade
 
-The mathematical source of Cascade: Lean developments, their exposition (`NATIVE/BOOK`), benchmarks and native tools. The research corpus, CascadeLab, the research server and guidance live in [Cascade-Development-Environment](https://github.com/WillWhittakerDHP/Cascade-Development-Environment).
+The mathematical source of Cascade: Lean developments, their exposition (`NATIVE/BOOK`), benchmarks and native tools. The research corpus, CascadeLab, the research server and guidance live in [Chalkboard](https://github.com/WillWhittakerDHP/Chalkboard).
 
 ## Releases
 
@@ -10,7 +10,7 @@ The adopted release is **1.0.1** (tag `v1.0.1`), on Lean 4.36.0 and Mathlib v4.3
 - **Minor**: a compatible extension or new capability.
 - **Patch**: a compatible correction or improvement.
 
-Adoption is a release tag plus a change of the single `active_release` pointer in the Development Environment's `VERSIONS.json`, which also records the builds of each release with their toolchain, Mathlib pins and verification evidence.
+Adoption is a release tag plus a change of the single `active_release` pointer in Chalkboard's `VERSIONS.json`, which also records the builds of each release with their toolchain, Mathlib pins and verification evidence.
 
 ## Verify a checkout
 
