@@ -9,7 +9,7 @@
 #   Organization  — the mathematics of organization (`Organization.*`).
 #   Audit         — the build-time audit (route links, route independence, axioms, compiler substitutions).
 name = "cascade"
-defaultTargets = ["Books", "Cascade", "Organization", "Audit", "cascade"]
+defaultTargets = ["Books", "Cascade", "Organization", "Audit", "cascade", "CascadeMemory", "CorpusAudit"]
 
 [[require]]
 name = "mathlib"
@@ -32,6 +32,14 @@ globs = ["Organization.+"]
 
 [[lean_lib]]
 name = "Audit"
+
+# The research corpus, as a second library with its own module root. `CorpusAudit` holds both libraries in one environment.
+[[lean_lib]]
+name = "CascadeMemory"
+globs = ["CascadeMemory.+"]
+
+[[lean_lib]]
+name = "CorpusAudit"
 
 [[lean_exe]]
 name = "cascade"

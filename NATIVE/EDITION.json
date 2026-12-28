@@ -1,0 +1,40 @@
+{
+ "schema": "CASCADE-EDITION-1",
+ "version": "1.1.0",
+ "standing": "edition: adopted when VERSIONS.json of the environment repository says so",
+ "over": "1.0.1",
+ "adopted": {
+  "commit": "ee8084d114685a9001ce173db187620093d20034",
+  "archive_sha256": "aef6620e96a7dbc78199450a1b856832f9192e8dc6952d851bb476fb7e968bf2",
+  "native_manifest_sha256": "385de38018e0bcf059cffccc200704bda87460ff3b932054d06386cabc6188e6",
+  "modules": 281
+ },
+ "corpus": {
+  "repository": "WillWhittakerDHP/Chalkboard",
+  "commit": "64d17b214b7fbd84860f85fa9b141cfdd4c75f4c",
+  "root": "CascadeMemory",
+  "tree": "e204d939d61717456a2dbe7167f8706300a323d6",
+  "modules": 2417
+ },
+ "modules_sha256": "afa512d2c08e5fb9e243b2816599c8bd75e58c8daebb8d48f7a24ac103866774",
+ "toolchain": {
+  "elan": "leanprover/lean4:v4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "release_tarball_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+ },
+ "mathlib": {
+  "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "tag": "v4.36.0"
+ },
+ "made_with": {
+  "chalkboard": "64d17b214b7fbd84860f85fa9b141cfdd4c75f4c",
+  "chalkboard_version": "1.0.0",
+  "laboratory": {
+   "version": "1.26.0",
+   "manifest_sha256": "61b8d02766271924f68fded4a5c86234e6727dc93278f00efeed5554f05fec4e"
+  },
+  "runtime": "1.1.5",
+  "packager_sha256": "546a3d3e18d4c2ca954389a96cb8bbe0e093a77cf2afa9101b28924cab43faa6",
+  "discovery_and_comparison_sha256": "4f54445830886d763776caf8165a0b52e0985b24dc299d9a2a162f275d002a52"
+ }
+}
